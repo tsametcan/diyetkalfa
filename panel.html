@@ -10047,8 +10047,9 @@ function openLicenseRenewalWhatsApp() {
     "🔑 Lisans Kodu: " + lic.licenseKey + "\n" +
     "⏳ Kalan Süre: " + daysLeft + " Gün\n\n" +
     "Lütfen yenileme teklifini ve ödeme detaylarını iletir misiniz? Teşekkürler!";
-  var url = "javascript:void(0)" onclick="toggleAiChat(); return false;" + encodeURIComponent(text);
-  window.open(url, '_blank');
+  if (typeof toggleAiChat === 'function') {
+    toggleAiChat();
+  }
 }
 
 function testAddDays(d) {
