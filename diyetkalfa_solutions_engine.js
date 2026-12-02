@@ -981,6 +981,7 @@ function openSolutionModal(key) {
   var panel = document.getElementById('solutions-dropdown-panel');
   if (panel) panel.style.display = 'none';
 
+  if (key === 'clinic_management') key = 'clinic_mgmt';
   var data = SOLUTIONS_DATA[key];
   if (!data) return;
 

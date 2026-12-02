@@ -228,12 +228,16 @@
       (document.head || document.documentElement).appendChild(st);
     }
     var existing = document.getElementById('modal-legal-doc');
-    if (existing && !document.getElementById('legal-modal-body')) {
-      existing.parentNode.removeChild(existing);
+    if (existing && (existing.children.length === 0 || !existing.querySelector('#legal-modal-body'))) {
+      if (existing.parentNode) existing.parentNode.removeChild(existing);
       existing = null;
     }
     if (!existing && document.body) {
-      document.body.insertAdjacentHTML('beforeend', legalModalHtml);
+      var wrapper = document.createElement('div');
+      wrapper.innerHTML = legalModalHtml.trim();
+      if (wrapper.firstElementChild) {
+        document.body.appendChild(wrapper.firstElementChild);
+      }
     }
   }
 
@@ -251,14 +255,16 @@
 
     docType = docType || 'kvkk';
     switchLegalTab(docType);
-    modal.style.display = 'flex';
+    modal.style.setProperty('display', 'flex', 'important');
+    modal.style.setProperty('visibility', 'visible', 'important');
+    modal.style.setProperty('opacity', '1', 'important');
     document.body.style.overflow = 'hidden';
   };
 
   window.closeLegalModal = function() {
     var modal = document.getElementById('modal-legal-doc');
     if (modal) {
-      modal.style.display = 'none';
+      modal.style.setProperty('display', 'none', 'important');
       document.body.style.overflow = '';
     }
   };
@@ -267,8 +273,9 @@
     var aliasMap = { 'sozlesme': 'terms', 'cerez': 'cookies', 'gizlilik': 'kvkk', 'iade': 'refund' };
     docType = aliasMap[docType] || docType || 'kvkk';
     var doc = LEGAL_DOCS[docType] || LEGAL_DOCS['kvkk'];
-    var titleEl = document.getElementById('legal-modal-title');
-    var bodyEl = document.getElementById('legal-modal-body');
+    var modal = document.getElementById('modal-legal-doc');
+    var titleEl = modal ? modal.querySelector('#legal-modal-title') : document.getElementById('legal-modal-title');
+    var bodyEl = modal ? modal.querySelector('#legal-modal-body') : document.getElementById('legal-modal-body');
 
     if (titleEl) titleEl.textContent = doc.title;
     if (bodyEl) {
