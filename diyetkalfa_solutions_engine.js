@@ -467,7 +467,7 @@ var SOLUTIONS_DATA = {
             </div>
             <div>
               <label style="font-size: 11.5px; font-weight: 700; color: #475569;">Yetkili Diyetisyen & Unvan</label>
-              <input type="text" id="demo-dietitian-name" value="Uzm. Dyt. Selin Yılmaz" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1.5px solid #94a3b8; font-size: 13px; font-weight: 700;">
+              <input type="text" id="demo-dietitian-name" value="Uzm. Diyetisyen" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1.5px solid #94a3b8; font-size: 13px; font-weight: 700;">
             </div>
           </div>
           <div style="background: #ffffff; border: 1.5px dashed #1e3a8a; border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 14px;">
@@ -493,9 +493,9 @@ var SOLUTIONS_DATA = {
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 16px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
             <div style="display: flex; align-items: center; gap: 10px;">
-              <div style="width: 40px; height: 40px; border-radius: 50%; background: #1e3a8a; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900;">AY</div>
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: #1e3a8a; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900;">DK</div>
               <div>
-                <strong style="font-size: 14px; color: #0f172a;">Ahmet Yılmaz (32 Yaş)</strong>
+                <strong style="font-size: 14px; color: #0f172a;">Klinik Danışan Dosyası #104 (32 Yaş)</strong>
                 <div style="font-size: 11.5px; color: #475569;">Hedef: Kilo Verme & İnsülin Direnci • 4. Hafta</div>
               </div>
             </div>
