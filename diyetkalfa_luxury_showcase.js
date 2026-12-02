@@ -120,22 +120,20 @@
 
   // 6. 3D FEATURE MODAL OPENER
   window.openDkFeatureDetail = function (key) {
-    // Map to existing solutions engine modal
     var keyMap = {
-      'sms': 'appointments',
-      'randevu': 'appointments',
-      'adisyon': 'excel_tracking',
-      'stok': 'recipes',
-      'muhasebe': 'excel_tracking',
-      'mobil': 'online_diet'
+      'sms': 'sms',
+      'randevu': 'randevu',
+      'adisyon': 'adisyon',
+      'stok': 'stok',
+      'muhasebe': 'muhasebe',
+      'mobil': 'mobil'
     };
 
     var targetKey = keyMap[key] || 'clinic_mgmt';
     if (typeof openSolutionModal === 'function') {
       openSolutionModal(targetKey);
     } else {
-      var contactModal = document.getElementById('modal-contact');
-      if (contactModal) contactModal.style.display = 'flex';
+      window.location.href = 'demo.html';
     }
   };
 })();
