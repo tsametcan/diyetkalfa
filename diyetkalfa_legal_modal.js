@@ -7,57 +7,7 @@
 (function() {
   'use strict';
 
-  var legalModalHtml = `
-  <div id="modal-legal-doc" style="display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 999999; align-items: center; justify-content: center; padding: 20px; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;">
-    <div style="background: #0f172a; border: 1.5px solid rgba(56, 189, 248, 0.35); border-radius: 20px; max-width: 860px; width: 100%; max-height: 90vh; display: flex; flex-direction: column; box-shadow: 0 25px 60px -15px rgba(2, 6, 23, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.12); color: #f8fafc; overflow: hidden; animation: legalModalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);">
-      
-      <!-- MODAL ÜST BAŞLIK & SEKMELER -->
-      <div style="padding: 20px 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); background: linear-gradient(135deg, #060d1f 0%, #0f172a 100%); display: flex; justify-content: space-between; align-items: center; gap: 14px;">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35); display: flex; align-items: center; justify-content: center; color: #38bdf8; font-size: 18px;">
-            ⚖️
-          </div>
-          <div>
-            <h3 id="legal-modal-title" style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">DiyetKalfa™ Hukuki Bilgilendirme</h3>
-            <div style="font-size: 12px; color: #94a3b8; margin-top: 2px;">Resmi Kurumsal Standartlar, Gizlilik ve Yasal Haklarınız</div>
-          </div>
-        </div>
-        <button type="button" onclick="closeLegalModal()" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); color: #cbd5e1; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;">✕</button>
-      </div>
-
-      <!-- SEKMELER (TABS) -->
-      <div style="display: flex; gap: 4px; padding: 10px 20px; background: rgba(2, 6, 23, 0.5); border-bottom: 1px solid rgba(255, 255, 255, 0.08); overflow-x: auto; flex-shrink: 0;">
-        <button type="button" id="tab-btn-kvkk" onclick="switchLegalTab('kvkk')" class="legal-tab-btn active">KVKK Metni</button>
-        <button type="button" id="tab-btn-terms" onclick="switchLegalTab('terms')" class="legal-tab-btn">Kullanıcı Sözleşmesi</button>
-        <button type="button" id="tab-btn-cookies" onclick="switchLegalTab('cookies')" class="legal-tab-btn">Çerez Politikası</button>
-        <button type="button" id="tab-btn-iso" onclick="switchLegalTab('iso')" class="legal-tab-btn">ISO 27001 Güvenlik</button>
-        <button type="button" id="tab-btn-refund" onclick="switchLegalTab('refund')" class="legal-tab-btn">14 Gün İade İlkesi</button>
-      </div>
-
-      <!-- MODAL İÇERİK ALANI (KAYDIRILABİLİR) -->
-      <div id="legal-modal-body" style="padding: 24px 28px; overflow-y: auto; font-size: 13.5px; line-height: 1.7; color: #cbd5e1;">
-        <!-- Dinamik İçerik Buraya Gelecek -->
-      </div>
-
-      <!-- MODAL ALT BUTON & TEYİT ALANI -->
-      <div style="padding: 16px 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); background: #060d1f; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-        <div style="font-size: 12px; color: #64748b;">
-          Güncelleme Tarihi: <strong>Ocak 2026</strong> • DiyetKalfa Hukuk ve Uyum Birimi
-        </div>
-        <div style="display: flex; gap: 10px; align-items: center;">
-          <a href="javascript:void(0)" onclick="toggleAiChat(); return false;" style="color: #38bdf8; font-size: 12.5px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
-            <span>💬 Hukuki Destek Hattı</span>
-          </a>
-          <button type="button" onclick="closeLegalModal()" style="background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%); color: #ffffff; border: 1px solid rgba(125, 211, 252, 0.4); padding: 8px 20px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; transition: all 0.2s;">
-            Anladım & Kapat
-          </button>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <style>
+  var legalModalStyle = `
     @keyframes legalModalFadeIn {
       from { opacity: 0; transform: scale(0.96) translateY(8px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
@@ -92,21 +42,12 @@
       margin: 20px 0 8px 0;
       font-family: 'Outfit', sans-serif;
     }
-    #legal-modal-body h4:first-child {
-      margin-top: 0;
-    }
-    #legal-modal-body p {
-      margin: 0 0 12px 0;
-    }
-    #legal-modal-body ul {
-      margin: 0 0 14px 0;
-      padding-left: 20px;
-    }
-    #legal-modal-body li {
-      margin-bottom: 6px;
-    }
+    #legal-modal-body h4:first-child { margin-top: 0; }
+    #legal-modal-body p { margin: 0 0 12px 0; color: #cbd5e1; }
+    #legal-modal-body ul { margin: 0 0 14px 0; padding-left: 20px; color: #cbd5e1; }
+    #legal-modal-body li { margin-bottom: 6px; }
     .legal-highlight-box {
-      background: rgba(30, 58, 138, 0.3);
+      background: rgba(30, 58, 138, 0.35);
       border-left: 3px solid #38bdf8;
       padding: 12px 16px;
       border-radius: 8px;
@@ -114,8 +55,40 @@
       font-size: 13px;
       color: #e0f2fe;
     }
-  </style>
   `;
+
+  var legalModalHtml = `
+  <div id="modal-legal-doc" onclick="if(event.target===this) closeLegalModal();" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; inset: 0; background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 999999; align-items: center; justify-content: center; padding: 20px; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; box-sizing: border-box;">
+    <div style="background: #0f172a; border: 1.5px solid rgba(56, 189, 248, 0.35); border-radius: 20px; max-width: 860px; width: 100%; max-height: 90vh; min-height: 360px; display: flex; flex-direction: column; box-shadow: 0 25px 60px -15px rgba(2, 6, 23, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.12); color: #f8fafc; overflow: hidden; animation: legalModalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);">
+      <div style="padding: 20px 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); background: linear-gradient(135deg, #060d1f 0%, #0f172a 100%); display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-shrink: 0;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(56, 189, 248, 0.15); border: 1px solid rgba(56, 189, 248, 0.35); display: flex; align-items: center; justify-content: center; color: #38bdf8; font-size: 18px;">⚖️</div>
+          <div>
+            <h3 id="legal-modal-title" style="margin: 0; font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; color: #ffffff; letter-spacing: -0.01em;">DiyetKalfa™ Hukuki Bilgilendirme</h3>
+            <div style="font-size: 12px; color: #94a3b8; margin-top: 2px;">Resmi Kurumsal Standartlar, Gizlilik ve Yasal Haklarınız</div>
+          </div>
+        </div>
+        <button type="button" id="legal-modal-close-x" onclick="closeLegalModal()" style="background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); color: #ffffff; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">✕</button>
+      </div>
+      <div style="display: flex; gap: 6px; padding: 10px 20px; background: rgba(2, 6, 23, 0.5); border-bottom: 1px solid rgba(255, 255, 255, 0.08); overflow-x: auto; flex-shrink: 0;">
+        <button type="button" id="tab-btn-kvkk" onclick="switchLegalTab('kvkk')" class="legal-tab-btn active">KVKK Metni</button>
+        <button type="button" id="tab-btn-terms" onclick="switchLegalTab('terms')" class="legal-tab-btn">Kullanıcı Sözleşmesi</button>
+        <button type="button" id="tab-btn-cookies" onclick="switchLegalTab('cookies')" class="legal-tab-btn">Çerez Politikası</button>
+        <button type="button" id="tab-btn-iso" onclick="switchLegalTab('iso')" class="legal-tab-btn">ISO 27001 Güvenlik</button>
+        <button type="button" id="tab-btn-refund" onclick="switchLegalTab('refund')" class="legal-tab-btn">14 Gün İade İlkesi</button>
+      </div>
+      <div id="legal-modal-body" style="padding: 24px 28px; overflow-y: auto; flex: 1; font-size: 13.5px; line-height: 1.7; color: #cbd5e1;"></div>
+      <div style="padding: 16px 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); background: #060d1f; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; flex-shrink: 0;">
+        <div style="font-size: 12px; color: #64748b;">Güncelleme Tarihi: <strong>Ocak 2026</strong> • DiyetKalfa Hukuk ve Uyum Birimi</div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <a href="javascript:void(0)" onclick="if(typeof toggleAiChat==='function'){closeLegalModal();toggleAiChat();}return false;" style="color: #38bdf8; font-size: 12.5px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
+            <span>💬 Hukuki Destek Hattı</span>
+          </a>
+          <button type="button" onclick="closeLegalModal()" style="background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%); color: #ffffff; border: 1px solid rgba(125, 211, 252, 0.4); padding: 8px 20px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;">Anladım & Kapat</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
 
   var LEGAL_DOCS = {
     'kvkk': {
@@ -246,14 +219,30 @@
     }
   };
 
-  // Modalı Sayfaya Ekle
+  // Modalı Sayfaya Ekle (boş veya eksikse yeniden oluştur)
   function injectLegalModal() {
-    if (!document.getElementById('modal-legal-doc')) {
-      var div = document.createElement('div');
-      div.innerHTML = legalModalHtml;
-      document.body.appendChild(div);
+    if (!document.getElementById('dk-legal-modal-style')) {
+      var st = document.createElement('style');
+      st.id = 'dk-legal-modal-style';
+      st.textContent = legalModalStyle;
+      (document.head || document.documentElement).appendChild(st);
+    }
+    var existing = document.getElementById('modal-legal-doc');
+    if (existing && !document.getElementById('legal-modal-body')) {
+      existing.parentNode.removeChild(existing);
+      existing = null;
+    }
+    if (!existing && document.body) {
+      document.body.insertAdjacentHTML('beforeend', legalModalHtml);
     }
   }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      var m = document.getElementById('modal-legal-doc');
+      if (m && m.style.display !== 'none') closeLegalModal();
+    }
+  });
 
   window.openLegalModal = function(docType) {
     injectLegalModal();
