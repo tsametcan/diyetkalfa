@@ -1,4 +1,4 @@
-﻿/**
+/**
  * ============================================================================
  * DIYETKALFA AI ULTRA ENGINE 2026 - TÜRKİYE'NİN EN GELİŞMİŞ KLİNİK AI ASİSTANI
  * ============================================================================
@@ -210,7 +210,7 @@
         '</div>' +
         '<div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">' +
           '<a href="fiyatlar.html" class="ai-link-btn" style="background: #1e3a8a; color: #fff; font-weight: bold;">💳 Paket Seç & Satın Al →</a>' +
-          '<a href="javascript:void(0)" onclick="toggleAiChat(); return false;" target="_blank" class="ai-link-btn" style="background: #25d366; color: #fff;">💬 WhatsApp 7/24 Canlı Destek Masası</a>' +
+          '<a href="javascript:void(0)" onclick="toggleAiChat(); return false;" class="ai-link-btn" style="background: #25d366; color: #fff;">💬 WhatsApp 7/24 Canlı Destek Masası</a>' +
         '</div>';
     }
 
@@ -512,7 +512,7 @@
           '• <strong>7/24 WhatsApp & Çağrı Hattı:</strong> 7/24 Canlı Destek Masası' +
         '</div>' +
         '<div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">' +
-          '<a href="javascript:void(0)" onclick="toggleAiChat(); return false;" target="_blank" class="ai-link-btn" style="background: #25d366; color: #fff;">💬 7/24 Canlı Destek Masası WhatsApp</a>' +
+          '<a href="javascript:void(0)" onclick="toggleAiChat(); return false;" class="ai-link-btn" style="background: #25d366; color: #fff;">💬 7/24 Canlı Destek Masası WhatsApp</a>' +
           '<a href="kayit.html" class="ai-link-btn" style="background: #1e3a8a; color: #fff;">🚀 7 Gün Ücretsiz Başlat</a>' +
         '</div>';
     }

@@ -6,12 +6,13 @@
   <title>Sayfa Bulunamadı • DiyetKalfa Klinik Sistemleri</title>
   <link rel="icon" href="logo.png" type="image/png">
   <script>
-    // Akıllı SPA / GitHub Pages Yönlendirici
+    // Akıllı SPA / GitHub Pages Yönlendirici — Her zaman doğru sayfaya veya ana sayfaya yönlendirir
     (function() {
-      var path = window.location.pathname;
-      var file = path.split('/').pop().toLowerCase();
-      
-      // Uzantısız yazımları otomatik yönlendir
+      var path = window.location.pathname || '';
+      var segments = path.split('/').filter(Boolean);
+      var last = (segments.length ? segments[segments.length - 1] : '').toLowerCase();
+      var base = path.toLowerCase().indexOf('/dlarasaglikliyasam') === 0 ? '/dlarasaglikliyasam/' : './';
+
       var routes = {
         'panel': 'panel.html',
         'demo': 'demo.html',
@@ -19,12 +20,14 @@
         'iletisim': 'iletisim.html',
         'ozellikler': 'ozellikler.html',
         'sss': 'sss.html',
-        'kayit': 'kayit.html'
+        'kayit': 'kayit.html',
+        'index': 'index.html',
+        'home': 'index.html',
+        'anasayfa': 'index.html'
       };
-      
-      if (routes[file]) {
-        window.location.replace(routes[file]);
-      }
+
+      var target = routes[last] || 'index.html';
+      window.location.replace(base + target);
     })();
   </script>
   <style>

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
@@ -396,7 +396,32 @@
 <header class="app-header dk-top-architecture">
   <div class="dk-command-inner">
     <a href="index.html" class="dk-brand-pod" title="DiyetKalfa Klinik Karar Destek Sistemi">
-      <img src="logo.png" alt="DiyetKalfa" class="dk-original-logo-img">
+              <div class="dk-3d-crest-box">
+          <svg viewBox="0 0 44 44" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.65));">
+            <defs>
+              <linearGradient id="dkGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a"/>
+                <stop offset="45%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#b45309"/>
+              </linearGradient>
+              <linearGradient id="dkCyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e0f2fe"/>
+                <stop offset="50%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+            </defs>
+            <path d="M22 3L38 9.5V21.5C38 31.2 31.1 38.8 22 41C12.9 38.8 6 31.2 6 21.5V9.5L22 3Z" fill="rgba(15,23,42,0.85)" stroke="url(#dkGoldGrad)" stroke-width="2.4"/>
+            <path d="M15 13H22.5C27.5 13 31 16.5 31 22C31 27.5 27.5 31 22.5 31H15V13Z" stroke="url(#dkCyanGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19 22C19 18.5 22.5 15.5 27 15.5C27 20 24 23.5 19 23.5" fill="url(#dkGoldGrad)"/>
+            <circle cx="19" cy="22" r="2.2" fill="#fef08a"/>
+          </svg>
+        </div>
+        <div class="dk-3d-wordmark-wrap">
+          <div class="dk-3d-wordmark">
+            <span class="dk-3d-diyet">DİYET</span><span class="dk-3d-kalfa">KALFA</span>
+          </div>
+          <span class="dk-3d-sub">KLİNİK YÖNETİM SİSTEMİ</span>
+        </div>
     </a>
 
     <!-- Center Navigation -->
@@ -538,9 +563,9 @@
       <span>•</span>
       <a href="javascript:void(0)" onclick="openLegalModal('kvkk')" style="color: #94a3b8; text-decoration: none;">KVKK Metni</a>
       <span>•</span>
-      <a href="javascript:void(0)" onclick="openLegalModal('sozlesme')" style="color: #94a3b8; text-decoration: none;">Kullanıcı Sözleşmesi</a>
+      <a href="javascript:void(0)" onclick="openLegalModal('terms')" style="color: #94a3b8; text-decoration: none;">Kullanıcı Sözleşmesi</a>
       <span>•</span>
-      <a href="javascript:void(0)" onclick="openLegalModal('cerez')" style="color: #94a3b8; text-decoration: none;">Çerez Politikası</a>
+      <a href="javascript:void(0)" onclick="openLegalModal('cookies')" style="color: #94a3b8; text-decoration: none;">Çerez Politikası</a>
     </div>
   </div>
 </footer>
@@ -609,8 +634,43 @@
   </div>
 </div>
 
+<script src="diyetkalfa_license_db.js"></script>
+<script src="diyetkalfa_ai_engine.js"></script>
+<script src="diyetkalfa_luxury_ui.js"></script>
 <script src="diyetkalfa_solutions_engine.js"></script>
 <script src="diyetkalfa_legal_modal.js"></script>
+
+<!-- 7/24 AI KLİNİK ASİSTANI FLOATING WIDGET -->
+<div style="position: fixed; bottom: 22px; right: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; z-index: 99999;">
+  <div id="diyetkalfa-ai-widget" style="display: none; width: 370px; max-width: 90vw; height: 500px; max-height: 80vh; background: #ffffff; border-radius: 20px; box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35); border: 1.5px solid #0284c7; flex-direction: column; overflow: hidden;">
+    <div style="background: #0f172a; padding: 14px 16px; color: #ffffff; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #0284c7;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); display: flex; align-items: center; justify-content: center; font-size: 18px;">🤖</div>
+        <div>
+          <div style="font-weight: 800; font-size: 13.5px;">DiyetKalfa Asistanı</div>
+          <div style="font-size: 11px; color: #94a3b8;">7/24 Canlı Klinik Destek</div>
+        </div>
+      </div>
+      <button type="button" onclick="toggleAiChat()" style="background: rgba(255,255,255,0.1); border: none; width: 28px; height: 28px; border-radius: 50%; color: #ffffff; font-size: 14px; cursor: pointer;">✕</button>
+    </div>
+    <div id="ai-chat-messages" style="flex: 1; padding: 14px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #0f172a;">
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; padding: 10px 12px; border-radius: 12px;">
+        Merhaba! Ben <strong>DiyetKalfa Klinik Asistanıyım</strong>. Canlı demo, paketler veya klinik özellikler hakkında her şeyi sorabilirsiniz.
+      </div>
+      <div id="ai-quick-chips" style="display: flex; flex-direction: column; gap: 6px;">
+        <button type="button" onclick="triggerQuickPrompt('Paketler ve fiyatlar ne kadar?')" style="text-align:left; background:#eff6ff; color:#1e3a8a; border:1px solid #bfdbfe; padding:8px 10px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">💳 Paketler ve Fiyatlar</button>
+        <button type="button" onclick="triggerQuickPrompt('7 gün ücretsiz nasıl deneyebilirim?')" style="text-align:left; background:#eff6ff; color:#1e3a8a; border:1px solid #bfdbfe; padding:8px 10px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">🚀 7 Gün Ücretsiz Deneme</button>
+      </div>
+    </div>
+    <form onsubmit="handleAiChatSubmit(event)" style="display: flex; align-items: center; gap: 6px; padding: 10px; background: #ffffff; border-top: 1px solid #e2e8f0; margin: 0;">
+      <input type="text" id="ai-chat-input" placeholder="Sorunuzu yazın..." style="flex: 1; padding: 9px 12px; border-radius: 999px; border: 1.5px solid #cbd5e1; font-size: 13px; outline: none; color: #0f172a;">
+      <button type="submit" style="background: #0284c7; color: #ffffff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 14px; cursor: pointer;">➔</button>
+    </form>
+  </div>
+  <button type="button" onclick="toggleAiChat()" style="background: linear-gradient(135deg, #0f172a 0%, #0284c7 100%); color: #ffffff; border: 1.5px solid #38bdf8; padding: 10px 16px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.35);">
+    <span>🤖</span><span>7/24 AI Asistan</span>
+  </button>
+</div>
 
 <script>
 function openLoginModal() {

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * DIYETKALFA YENİ NESİL KLİNİK & SİSTEM YAPAY ZEKA MOTORU (AI CORE 2026)
  * 40+ Klinik & Operasyonel Niyet (Intent) + Dinamik Vaka & Soru Sentezleyicisi
  */
@@ -70,7 +70,7 @@ function getAiResponse(rawQuery) {
       '</div>' +
       '<div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">' +
         '<a href="javascript:void(0)" onclick="openCheckoutModal(\'Profesyonel Paket\')" class="ai-link-btn" style="background: #163b2c; color: #fff; font-weight: bold;">💳 Güvenli Satın Al & Lisansı Aç →</a>' +
-        '<a href="javascript:void(0)" onclick="toggleAiChat(); return false;" target="_blank" class="ai-link-btn" style="background: #25d366; color: #fff;">💬 WhatsApp 7/24 Canlı Destek Masası</a>' +
+        '<a href="javascript:void(0)" onclick="toggleAiChat(); return false;" class="ai-link-btn" style="background: #25d366; color: #fff;">💬 WhatsApp 7/24 Canlı Destek Masası</a>' +
       '</div>';
   }
 
@@ -131,7 +131,7 @@ function getAiResponse(rawQuery) {
       '</div>' +
       '<div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">' +
         '<a href="kayit.html" target="_blank" class="ai-link-btn" style="background: #163b2c; color: #fff; font-weight: bold;">🚀 7 Gün Ücretsiz Başlat →</a>' +
-        '<a href="javascript:void(0)" onclick="toggleAiChat(); return false;" target="_blank" class="ai-link-btn" style="background: #25d366; color: #fff;">💬 7/24 Canlı Destek Masası WhatsApp Sunumu</a>' +
+        '<a href="javascript:void(0)" onclick="toggleAiChat(); return false;" class="ai-link-btn" style="background: #25d366; color: #fff;">💬 7/24 Canlı Destek Masası WhatsApp Sunumu</a>' +
       '</div>';
   }
 
@@ -328,7 +328,7 @@ function getAiResponse(rawQuery) {
         '• <strong>Çalışma Saatleri:</strong> 7/24 Kesintisiz Klinik Destek' +
       '</div>' +
       '<div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">' +
-        '<a href="javascript:void(0)" onclick="toggleAiChat(); return false;" target="_blank" class="ai-link-btn" style="background: #25d366; color: #fff;">💬 WhatsApp\'tan Yaz</a>' +
+        '<a href="javascript:void(0)" onclick="toggleAiChat(); return false;" class="ai-link-btn" style="background: #25d366; color: #fff;">💬 WhatsApp\'tan Yaz</a>' +
         '<button type="button" onclick="openContactModal()" class="ai-link-btn" style="background: #163b2c; color: #fff; border: none; cursor: pointer;">📞 Online Danışma Formu</button>' +
       '</div>';
   }

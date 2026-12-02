@@ -241,7 +241,7 @@
       status: 'active_paid',
       isTrial: false,
       isPaid: true,
-      tier: (info.planName || cfg.name),
+      tier: (tierName || cfg.name),
       tierCode: cfg.code,
       cycleMonths: months,
       cycleDays: days,

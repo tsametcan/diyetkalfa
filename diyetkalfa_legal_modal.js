@@ -1,4 +1,4 @@
-﻿/**
+/**
  * ============================================================================
  * DIYETKALFA HUKUKİ METİNLER & POLİTİKA MODALI (KVKK, SÖZLEŞME, ÇEREZ, ISO 27001)
  * ============================================================================
@@ -45,7 +45,7 @@
           Güncelleme Tarihi: <strong>Ocak 2026</strong> • DiyetKalfa Hukuk ve Uyum Birimi
         </div>
         <div style="display: flex; gap: 10px; align-items: center;">
-          <a href="javascript:void(0)" onclick="toggleAiChat(); return false;" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-size: 12.5px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
+          <a href="javascript:void(0)" onclick="toggleAiChat(); return false;" style="color: #38bdf8; font-size: 12.5px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
             <span>💬 Hukuki Destek Hattı</span>
           </a>
           <button type="button" onclick="closeLegalModal()" style="background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%); color: #ffffff; border: 1px solid rgba(125, 211, 252, 0.4); padding: 8px 20px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer; transition: all 0.2s;">
@@ -275,6 +275,8 @@
   };
 
   window.switchLegalTab = function(docType) {
+    var aliasMap = { 'sozlesme': 'terms', 'cerez': 'cookies', 'gizlilik': 'kvkk', 'iade': 'refund' };
+    docType = aliasMap[docType] || docType || 'kvkk';
     var doc = LEGAL_DOCS[docType] || LEGAL_DOCS['kvkk'];
     var titleEl = document.getElementById('legal-modal-title');
     var bodyEl = document.getElementById('legal-modal-body');
