@@ -42,18 +42,17 @@
     }
 
     .demo-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      font-size: 12px;
+      display: inline-block;
+      background: transparent;
+      border: none;
+      color: #047857;
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 6px 16px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-      letter-spacing: 0.04em;
+      padding: 0;
+      border-radius: 0;
+      margin-bottom: 14px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
     }
 
     .demo-title {
@@ -300,7 +299,7 @@
 
 <main class="demo-main">
   <div class="demo-hero">
-    <div class="demo-badge">⚡ CANLI KLİNİK SİMÜLATÖRÜ</div>
+    <div class="demo-badge">KLİNİK DENEYİM MERKEZİ</div>
     <h1 class="demo-title">DiyetKalfa'yı <span>Canlı Deneyimleyin</span></h1>
     <p class="demo-subtitle">
       Kurulum ve kredi kartı gerekmeden tam yetkili klinik panelini anında açın veya aşağıdaki interaktif modülleri sayfa içinde doğrudan test edin.
@@ -310,7 +309,7 @@
   <div class="demo-action-cards">
     <div class="demo-card">
       <div>
-        <div class="demo-card-icon">💻</div>
+        <div class="demo-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
         <h2 class="demo-card-title">Canlı Klinik Panelini Aç</h2>
         <p class="demo-card-desc">
           Hiçbir kayıt gerekmeden DSÖ 2024 diyet reçeteleri, 1.500+ Türkomp besin veritabanı, çoklu branş adisyon masası, 3'lü anamnez formları ve HOMA-IR laboratuvarını tam yetkiyle test edin.
@@ -324,7 +323,7 @@
 
     <div class="demo-card">
       <div>
-        <div class="demo-card-icon" style="background: #fffbeb; border-color: #fde68a;">🤖</div>
+        <div class="demo-card-icon" style="background: #fffbeb; border-color: #fde68a;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg></div>
         <h2 class="demo-card-title">7/24 AI Klinik Danışmanı & Hızlı Başla</h2>
         <p class="demo-card-desc">
           Kliniğinize özel tüm sorularınızı 7/24 yapay zeka asistanımıza anında sorabilir veya beklemeden 7 günlük ücretsiz tam yetkili deneme sürümünüzü saniyeler içinde başlatabilirsiniz.
@@ -348,21 +347,21 @@
 
     <div class="bench-grid">
       <div class="bench-card" onclick="openSolutionModal('diet_program')">
-        <div class="bench-card-icon">🥗</div>
+        <div class="bench-card-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
         <div class="bench-card-title">Sonsuz Diyet Menüsü Motoru</div>
         <div class="bench-card-desc">Protokol ve kaloriye göre benzersiz, tekrarsız DSÖ 2024 reçeteleri üretin.</div>
         <div class="bench-card-cta">Simülatörü Aç →</div>
       </div>
 
       <div class="bench-card" onclick="openSolutionModal('enabiz')">
-        <div class="bench-card-icon" style="background: #fef2f2; border-color: #fecaca;">🩸</div>
+        <div class="bench-card-icon" style="background: #fffbeb; border-color: #fde68a;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M7.5 14h9"/></svg></div>
         <div class="bench-card-title">e-Nabız & HOMA-IR Tahlil Labı</div>
         <div class="bench-card-desc">Açlık glukozu ve insülin değerlerinden insülin direncini saniyeler içinde hesaplayın.</div>
         <div class="bench-card-cta">Tahlil Labını Aç →</div>
       </div>
 
       <div class="bench-card" onclick="openSolutionModal('ai_assistant')">
-        <div class="bench-card-icon" style="background: #fffbeb; border-color: #fde68a;">🤖</div>
+        <div class="bench-card-icon" style="background: #f0fdf4; border-color: #bbf7d0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
         <div class="bench-card-title">Yapay Zeka Klinik Asistanı</div>
         <div class="bench-card-desc">Hashimoto, PCOS, sporcu beslenmesi ve klinik vakalarda anlık bilimsel karar desteği alın.</div>
         <div class="bench-card-cta">Asistanı Dene →</div>
@@ -400,7 +399,7 @@
     </div>
     <div id="sol-modal-body" style="min-height: 220px;"></div>
     <div style="margin-top: 22px; padding-top: 16px; border-top: 1.5px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-      <span style="font-size: 12px; color: #475569;">🛡️ 7 gün ücretsiz deneyin. Kredi kartı gerekmez.</span>
+      <span style="font-size: 12px; color: #475569;">7 gün ücretsiz deneyin. Kredi kartı gerekmez.</span>
       <button type="button" onclick="startClinicTrialOrRegister('Profesyonel Paket')" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer;">Kliniğimde Başlat (0 TL) →</button>
     </div>
   </div>
@@ -411,7 +410,7 @@
   <div id="diyetkalfa-ai-widget" style="display: none; width: 370px; max-width: 90vw; height: 500px; max-height: 80vh; background: #ffffff; border-radius: 20px; box-shadow: 0 15px 45px rgba(15, 23, 42, 0.22); border: 1.5px solid #059669; flex-direction: column; overflow: hidden;">
     <div style="background: linear-gradient(135deg, #065f46, #047857); padding: 14px 16px; color: #ffffff; display: flex; align-items: center; justify-content: space-between;">
       <div style="display: flex; align-items: center; gap: 10px;">
-        <div style="width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; font-size: 18px;">🤖</div>
+        <div style="width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; font-size: 18px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
         <div>
           <div style="font-weight: 800; font-size: 13.5px;">DiyetKalfa Asistanı</div>
           <div style="font-size: 11px; color: #d1fae5;">7/24 Canlı Klinik Destek</div>
@@ -424,8 +423,8 @@
         Merhaba! Canlı demo, paketler veya klinik özellikler hakkında her şeyi sorabilirsiniz.
       </div>
       <div id="ai-quick-chips" style="display: flex; flex-direction: column; gap: 6px;">
-        <button type="button" onclick="triggerQuickPrompt('Paketler ve fiyatlar ne kadar?')" style="text-align:left; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; padding:8px 10px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">💳 Paketler ve Fiyatlar</button>
-        <button type="button" onclick="triggerQuickPrompt('7 gün ücretsiz nasıl deneyebilirim?')" style="text-align:left; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; padding:8px 10px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">🚀 7 Gün Ücretsiz Deneme</button>
+        <button type="button" onclick="triggerQuickPrompt('Paketler ve fiyatlar ne kadar?')" style="text-align:left; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; padding:8px 10px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">Paketler ve Fiyatlar</button>
+        <button type="button" onclick="triggerQuickPrompt('7 gün ücretsiz nasıl deneyebilirim?')" style="text-align:left; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; padding:8px 10px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">7 Gün Ücretsiz Deneme</button>
       </div>
     </div>
     <form onsubmit="handleAiChatSubmit(event)" style="display: flex; align-items: center; gap: 6px; padding: 10px; background: #ffffff; border-top: 1px solid #e2e8f0; margin: 0;">
@@ -433,9 +432,10 @@
       <button type="submit" style="background: #047857; color: #ffffff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 14px; cursor: pointer;">➔</button>
     </form>
   </div>
-  <button type="button" onclick="toggleAiChat()" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: 1px solid #a7f3d0; padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(6, 95, 70, 0.28);">
-    <span>🤖</span><span>7/24 AI Asistan</span>
-  </button>
+  <button type="button" onclick="toggleAiChat()" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.22); padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(6, 95, 70, 0.28); transition: all 0.2s;" title="DiyetKalfa 7/24 Klinik Destek">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Klinik Destek</span>
+      </button>
 </div>
 
 <script src="diyetkalfa_license_db.js"></script>

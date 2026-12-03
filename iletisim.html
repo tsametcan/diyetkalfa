@@ -492,7 +492,7 @@ body {
 <!-- MAIN CONTENT -->
 <main class="contact-main">
   <div class="contact-hero">
-    <div class="contact-badge">🛡️ 7/24 KESİNTİSİZ KLİNİK & TEKNİK DESTEK</div>
+    <div class="contact-badge" style="background:transparent !important;border:none !important;padding:0 !important;letter-spacing:0.14em;">KLİNİK VE TEKNİK DESTEK</div>
     <h1 class="contact-title">Klinik İletişim & Danışma Merkezi</h1>
     <p class="contact-subtitle">
       DiyetKalfa klinik uzmanları, kurulum danışmanları ve teknik ekibimizle 7/24 doğrudan iletişime geçin. Ortalama geri dönüş süremiz 4 dakikadır.
@@ -524,9 +524,7 @@ body {
         <!-- 7/24 AI Klinik Danışmanı -->
         <a href="javascript:void(0)" onclick="if(typeof toggleAiChat==='function')toggleAiChat();return false;" style="text-decoration: none;">
           <div class="contact-item">
-            <div class="contact-icon-bubble" style="border-color: #38bdf8; background: rgba(56, 189, 248, 0.15); color: #38bdf8;">
-              🤖
-            </div>
+            <div class="contact-icon-bubble" style="border-color: #38bdf8; background: rgba(56, 189, 248, 0.15); color: #38bdf8;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
             <div>
               <div class="contact-lbl" style="color: #38bdf8;">7/24 AI KLİNİK DANIŞMANI</div>
               <div class="contact-val">Anında Canlı Yanıt</div>
@@ -618,7 +616,7 @@ body {
 
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; font-size: 12.5px; color: #94a3b8;">
           <span style="display: flex; align-items: center; gap: 8px;">
-            <span style="color: #22c55e;">●</span> <span>Online Klinik Destek Masası Aktif</span>
+            <span>Online Klinik Destek Masası Aktif</span>
           </span>
           <span style="color: #38bdf8; font-weight: 700;">🛡️ KVKK Korumalı</span>
         </div>
@@ -705,7 +703,7 @@ body {
   <div id="diyetkalfa-ai-widget" style="display: none; width: 370px; max-width: 90vw; height: 500px; max-height: 80vh; background: #ffffff; border-radius: 20px; box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35); border: 1.5px solid #0284c7; flex-direction: column; overflow: hidden;">
     <div style="background: #0f172a; padding: 14px 16px; color: #ffffff; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #0284c7;">
       <div style="display: flex; align-items: center; gap: 10px;">
-        <div style="width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); display: flex; align-items: center; justify-content: center; font-size: 18px;">🤖</div>
+        <div style="width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); display: flex; align-items: center; justify-content: center; font-size: 18px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
         <div>
           <div style="font-weight: 800; font-size: 13.5px;">DiyetKalfa Asistanı</div>
           <div style="font-size: 11px; color: #94a3b8;">7/24 Canlı Klinik Destek</div>
@@ -727,9 +725,10 @@ body {
       <button type="submit" style="background: #0284c7; color: #ffffff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 14px; cursor: pointer;">➔</button>
     </form>
   </div>
-  <button type="button" onclick="toggleAiChat()" style="background: linear-gradient(135deg, #0f172a 0%, #0284c7 100%); color: #ffffff; border: 1.5px solid #38bdf8; padding: 10px 16px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.35);">
-    <span>🤖</span><span>7/24 AI Asistan</span>
-  </button>
+  <button type="button" onclick="toggleAiChat()" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.22); padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(6, 95, 70, 0.28); transition: all 0.2s;" title="DiyetKalfa 7/24 Klinik Destek">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Klinik Destek</span>
+      </button>
 </div>
 
 <script>

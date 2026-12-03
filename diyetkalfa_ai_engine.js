@@ -85,7 +85,7 @@
     if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) {
       var candidateText = data.candidates[0].content.parts.map(function(p) { return p.text; }).join('\n');
       return '<div style="line-height:1.55; color:#1e293b;">' + formatMarkdownToHtml(candidateText) + '</div>' +
-        '<div style="margin-top: 8px; font-size: 11px; color: #2563eb; font-weight: 700;">✨ Google Gemini 1.5 Flash ile Canlı Analiz Edildi</div>';
+        '';
     }
     throw new Error('Yanıt boş döndü');
   }
