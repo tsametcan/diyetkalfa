@@ -7,384 +7,234 @@
   <meta name="description" content="DiyetKalfa klinik karar destek sistemini ve yapay zeka reçete motorunu canlı test edin. Kurulum ve kredi kartı gerekmez.">
   <link rel="icon" type="image/png" href="logo.png">
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="diyetkalfa_luxury_showcase.css">
 
   <style>
-    :root {
-      --bg-dark: #060d1d;
-      --bg-card: rgba(15, 23, 42, 0.75);
-      --border-card: rgba(56, 189, 248, 0.22);
-      --gold-accent: #fbbf24;
-      --blue-accent: #38bdf8;
-      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: var(--font-main);
-      background: radial-gradient(circle at 50% 10%, #0f1f3d 0%, #060d1c 55%, #020617 100%);
-      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
+                  radial-gradient(circle at 85% 15%, rgba(217, 119, 6, 0.05) 0%, transparent 45%),
+                  linear-gradient(180deg, #ffffff 0%, #f8fafc 60%, #ffffff 100%);
+      color: #0f172a;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    /* TOP ARCHITECTURE & NAVBAR */
-    .dk-top-architecture {
-      position: sticky;
-      top: 0;
-      z-index: 9999;
-      background: rgba(6, 13, 29, 0.88);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.15);
-    }
-    .dk-command-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .dk-brand-pod {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-    }
-    .dk-original-logo-img {
-      height: 42px;
-      width: auto;
-      max-width: 160px;
-      object-fit: contain;
-      filter: drop-shadow(0 3px 8px rgba(0,0,0,0.45));
-    }
-    .dk-segmented-nav {
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 3px 5px;
-      display: flex;
-      align-items: center;
-      gap: 2px;
-    }
-    .dk-nav-pill {
-      color: #94a3b8;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 13px;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: all 0.2s ease;
-      border: 1px solid transparent;
-      background: transparent;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .dk-nav-pill:hover {
-      color: #f8fafc;
-      background: rgba(255, 255, 255, 0.06);
-    }
-    .dk-nav-pill.active {
-      background: rgba(56, 189, 248, 0.12);
-      color: #38bdf8 !important;
-      border-color: rgba(56, 189, 248, 0.28);
-      font-weight: 700;
-    }
-    .dk-action-pod {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .dk-btn-sim {
-      background: rgba(56, 189, 248, 0.12);
-      color: #38bdf8 !important;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 7px 14px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-    .dk-btn-login {
-      background: rgba(251, 191, 36, 0.08);
-      color: #fbbf24;
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      padding: 7px 14px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .dk-btn-login:hover {
-      background: rgba(251, 191, 36, 0.18);
-      color: #ffffff;
-    }
-    .dk-btn-start {
-      background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
-      color: #ffffff !important;
-      text-decoration: none;
-      padding: 7px 18px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 13px;
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid rgba(125, 211, 252, 0.4);
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
-      transition: all 0.2s ease;
-    }
-    .dk-btn-start:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.5);
-    }
-
-    /* BENTO MEGA SOLUTIONS DROPDOWN */
-    .dk-bento-mega-menu {
-      display: none;
-      position: absolute;
-      top: calc(100% + 14px);
-      left: 50%;
-      transform: translateX(-50%);
-      width: 620px;
-      max-width: 90vw;
-      background: #ffffff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 22px;
-      box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.45);
-      padding: 16px;
-      z-index: 10005;
-      max-height: 82vh;
-      overflow-y: auto;
-    }
-    .dk-bento-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    .dk-bento-mega-menu .solution-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      text-decoration: none;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      transition: all 0.18s ease;
-    }
-    .dk-bento-mega-menu .solution-item:hover {
-      background: #eff6ff;
-      border-color: #38bdf8;
-    }
-    .dk-bento-mega-menu .sol-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: linear-gradient(145deg, #1e3a8a, #0f172a);
-      color: #38bdf8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .dk-bento-mega-menu .sol-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-    .dk-bento-mega-menu .sol-desc {
-      font-size: 11px;
-      color: #64748b;
-      line-height: 1.35;
-    }
-
-    /* MAIN DEMO CONTAINER */
     .demo-main {
       flex: 1;
-      max-width: 1240px;
-      width: 100%;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 40px 20px 80px;
-      box-sizing: border-box;
+      padding: 56px 24px 80px;
+      width: 100%;
     }
 
     .demo-hero {
       text-align: center;
-      margin-bottom: 40px;
+      max-width: 780px;
+      margin: 0 auto 48px;
     }
+
     .demo-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #38bdf8;
-      padding: 5px 16px;
-      border-radius: 999px;
-      font-size: 11.5px;
+      gap: 8px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    .demo-title {
-      font-size: clamp(28px, 4.5vw, 42px);
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 12px;
-      letter-spacing: -0.03em;
-    }
-    .demo-subtitle {
-      font-size: 15px;
-      color: #94a3b8;
-      max-width: 660px;
-      margin: 0 auto;
-      line-height: 1.6;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
     }
 
-    /* 2 BIG ACTION CARDS */
+    .demo-title {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(32px, 4.4vw, 48px);
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .demo-title span {
+      background: linear-gradient(135deg, #065f46 0%, #059669 55%, #b45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .demo-subtitle {
+      font-size: 16px;
+      color: #475569;
+      line-height: 1.65;
+    }
+
     .demo-action-cards {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      margin-bottom: 40px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 42px;
     }
+
     .demo-card {
-      background: rgba(15, 23, 42, 0.7);
-      border: 1.5px solid rgba(56, 189, 248, 0.25);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
       border-radius: 24px;
-      padding: 36px 30px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      padding: 34px 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: all 0.25s ease;
+      gap: 24px;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.05);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
+
     .demo-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(56, 189, 248, 0.5);
-      box-shadow: 0 25px 60px rgba(2, 132, 199, 0.2);
+      border-color: #a7f3d0;
+      box-shadow: 0 24px 54px rgba(6, 95, 70, 0.09);
     }
+
     .demo-card-icon {
       width: 56px;
       height: 56px;
       border-radius: 16px;
-      background: linear-gradient(135deg, rgba(2, 132, 199, 0.25), rgba(30, 58, 138, 0.5));
-      border: 1.5px solid rgba(56, 189, 248, 0.4);
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 26px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
+
     .demo-card-title {
-      font-size: 22px;
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: 23px;
       font-weight: 900;
-      color: #ffffff;
+      color: #0f172a;
       margin-bottom: 10px;
     }
+
     .demo-card-desc {
-      font-size: 13.5px;
-      color: #94a3b8;
-      line-height: 1.6;
-      margin-bottom: 24px;
+      font-size: 14.5px;
+      color: #475569;
+      line-height: 1.65;
     }
+
     .demo-card-btn {
       width: 100%;
-      padding: 14px 20px;
-      border-radius: 12px;
+      padding: 15px 20px;
+      border-radius: 14px;
+      font-size: 15px;
       font-weight: 800;
-      font-size: 14.5px;
-      text-decoration: none;
-      display: flex;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      cursor: pointer;
+      text-decoration: none;
       transition: all 0.2s ease;
-    }
-    .btn-panel-direct {
-      background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
-      color: #ffffff;
-      border: 1px solid rgba(125, 211, 252, 0.4);
-      box-shadow: 0 4px 18px rgba(2, 132, 199, 0.4);
-    }
-    .btn-panel-direct:hover {
-      background: linear-gradient(135deg, #0369a1 0%, #1e40af 100%);
-      box-shadow: 0 6px 24px rgba(2, 132, 199, 0.6);
-      transform: translateY(-2px);
-    }
-    .btn-call-direct {
-      background: rgba(255, 255, 255, 0.05);
-      color: #f8fafc;
-      border: 1.5px solid rgba(56, 189, 248, 0.3);
-    }
-    .btn-call-direct:hover {
-      background: rgba(56, 189, 248, 0.12);
-      border-color: #38bdf8;
-      color: #38bdf8;
+      font-family: inherit;
     }
 
-    /* IN-PAGE CLINICAL TEST BENCH */
-    .demo-bench-box {
-      background: rgba(15, 23, 42, 0.6);
-      border: 1.5px solid rgba(56, 189, 248, 0.2);
-      border-radius: 24px;
-      padding: 32px 28px;
-      margin-bottom: 40px;
+    .btn-panel-direct {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(6, 95, 70, 0.24);
     }
+
+    .btn-panel-direct:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(6, 95, 70, 0.34);
+    }
+
+    .btn-trial-gold {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(180, 83, 9, 0.24);
+    }
+
+    .btn-trial-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(180, 83, 9, 0.34);
+    }
+
+    .demo-bench-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 26px;
+      padding: 34px 32px;
+      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.05);
+    }
+
     .bench-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-top: 20px;
+      gap: 18px;
+      margin-top: 22px;
     }
+
     .bench-card {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 20px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 22px 20px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
+
     .bench-card:hover {
-      background: rgba(56, 189, 248, 0.08);
-      border-color: rgba(56, 189, 248, 0.4);
-      transform: translateY(-2px);
-    }
-    .bench-card-icon {
-      font-size: 28px;
-      margin-bottom: 10px;
-    }
-    .bench-card-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-    .bench-card-desc {
-      font-size: 12px;
-      color: #94a3b8;
-      line-height: 1.5;
+      background: #ffffff;
+      border-color: #10b981;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(6, 95, 70, 0.1);
     }
 
-    @media (max-width: 820px) {
+    .bench-card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .bench-card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .bench-card-desc {
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .bench-card-cta {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #047857;
+    }
+
+    @media (max-width: 860px) {
       .demo-action-cards { grid-template-columns: 1fr; }
       .bench-grid { grid-template-columns: 1fr; }
     }
@@ -392,44 +242,16 @@
 </head>
 <body>
 
-<!-- TOP HEADER -->
 <header class="app-header dk-top-architecture">
   <div class="dk-command-inner">
-    <a href="index.html" class="dk-brand-pod" title="DiyetKalfa Klinik Karar Destek Sistemi">
-              <div class="dk-3d-crest-box">
-          <svg viewBox="0 0 44 44" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.65));">
-            <defs>
-              <linearGradient id="dkGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fef08a"/>
-                <stop offset="45%" stop-color="#f59e0b"/>
-                <stop offset="100%" stop-color="#b45309"/>
-              </linearGradient>
-              <linearGradient id="dkCyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#e0f2fe"/>
-                <stop offset="50%" stop-color="#38bdf8"/>
-                <stop offset="100%" stop-color="#0284c7"/>
-              </linearGradient>
-            </defs>
-            <path d="M22 3L38 9.5V21.5C38 31.2 31.1 38.8 22 41C12.9 38.8 6 31.2 6 21.5V9.5L22 3Z" fill="rgba(15,23,42,0.85)" stroke="url(#dkGoldGrad)" stroke-width="2.4"/>
-            <path d="M15 13H22.5C27.5 13 31 16.5 31 22C31 27.5 27.5 31 22.5 31H15V13Z" stroke="url(#dkCyanGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M19 22C19 18.5 22.5 15.5 27 15.5C27 20 24 23.5 19 23.5" fill="url(#dkGoldGrad)"/>
-            <circle cx="19" cy="22" r="2.2" fill="#fef08a"/>
-          </svg>
-        </div>
-        <div class="dk-3d-wordmark-wrap">
-          <div class="dk-3d-wordmark">
-            <span class="dk-3d-diyet">DİYET</span><span class="dk-3d-kalfa">KALFA</span>
-          </div>
-          <span class="dk-3d-sub">KLİNİK YÖNETİM SİSTEMİ</span>
-        </div>
+    <a href="index.html" class="dk-brand-pod" title="DiyetKalfa Klinik Yönetim Sistemi">
+      <img src="logo.png" alt="DiyetKalfa" class="dk-embossed-logo">
     </a>
 
-    <!-- Center Navigation -->
     <nav class="header-nav header-nav-links dk-segmented-nav">
       <a href="index.html" class="dk-nav-pill">Ana Sayfa</a>
       <a href="ozellikler.html" class="dk-nav-pill">Özellikler</a>
 
-      <!-- 2-Column Bento Mega Solutions Dropdown -->
       <div class="dropdown-solutions-container" style="position: relative; display: inline-block;">
         <button type="button" id="btn-toggle-solutions" onclick="toggleSolutionsMenu(event)" class="dk-nav-pill">
           <span>Çözümler</span>
@@ -438,10 +260,10 @@
         <div id="solutions-dropdown-panel" class="solutions-dropdown-box dk-bento-mega-menu">
           <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 8px 10px; border-bottom: 1.5px solid #e2e8f0; margin-bottom: 10px;">
             <div>
-              <div style="font-size: 11px; font-weight: 900; color: #0284c7; text-transform: uppercase;">DİYETKALFA İNTERAKTİF KLİNİK MODÜLLERİ</div>
+              <div style="font-size: 11px; font-weight: 900; color: #047857; text-transform: uppercase;">DİYETKALFA İNTERAKTİF KLİNİK MODÜLLERİ</div>
               <div style="font-size: 12px; color: #64748b;">15 Uzman Klinik Aracı Tek Tıkla Canlı Simüle Edin</div>
             </div>
-            <span style="background: #eff6ff; color: #1d4ed8; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;">15 Aktif Modül</span>
+            <span style="background: #ecfdf5; color: #065f46; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;">15 Aktif Modül</span>
           </div>
           <div class="dk-bento-grid">
             <a href="javascript:void(0)" onclick="openSolutionModal('diet_program')" class="solution-item"><span class="sol-icon">🥗</span><div class="sol-text"><div class="sol-title">Diyet Programı Hazırlama</div><div class="sol-desc">DSÖ ve TÜBER uyumlu sonsuz reçete motoru</div></div></a>
@@ -468,34 +290,30 @@
       <a href="iletisim.html" class="dk-nav-pill">İletişim</a>
     </nav>
 
-    <!-- Right Actions -->
     <div class="header-actions dk-action-pod">
       <a href="demo.html" class="dk-btn-sim active">Demo Talep Et</a>
-      <button type="button" onclick="openLoginModal()" class="dk-btn-login">Giriş Yap</button>
+      <a href="giris.html" class="dk-btn-login">Giriş Yap</a>
       <a href="kayit.html" class="dk-btn-start">Ücretsiz Başla</a>
     </div>
   </div>
 </header>
 
-<!-- MAIN CONTENT -->
 <main class="demo-main">
   <div class="demo-hero">
     <div class="demo-badge">⚡ CANLI KLİNİK SİMÜLATÖRÜ</div>
-    <h1 class="demo-title">DiyetKalfa'yı Canlı Deneyimleyin</h1>
+    <h1 class="demo-title">DiyetKalfa'yı <span>Canlı Deneyimleyin</span></h1>
     <p class="demo-subtitle">
-      Doğrudan demo panelini açarak tam yetkili klinik arayüzünü inceleyebilir veya uzman ekibimizle 15 dakikalık birebir ekran paylaşımı talep edebilirsiniz.
+      Kurulum ve kredi kartı gerekmeden tam yetkili klinik panelini anında açın veya aşağıdaki interaktif modülleri sayfa içinde doğrudan test edin.
     </p>
   </div>
 
-  <!-- 2 MAIN CARDS -->
   <div class="demo-action-cards">
-    <!-- Card 1: Direct Panel Launch -->
     <div class="demo-card">
       <div>
         <div class="demo-card-icon">💻</div>
         <h2 class="demo-card-title">Canlı Klinik Panelini Aç</h2>
         <p class="demo-card-desc">
-          Hiçbir kayıt gerekmeden, gerçek bir kliniğin tüm modüllerini (DSÖ diyet reçeteleri, danışan takip kartları, randevu takvimi ve e-Nabız laboratuvar tahlili) anında tam yetkili olarak test edin.
+          Hiçbir kayıt gerekmeden DSÖ 2024 diyet reçeteleri, 1.500+ Türkomp besin veritabanı, çoklu branş adisyon masası, 3'lü anamnez formları ve HOMA-IR laboratuvarını tam yetkiyle test edin.
         </p>
       </div>
       <button type="button" onclick="launchLiveDemoPanel()" class="demo-card-btn btn-panel-direct">
@@ -504,134 +322,120 @@
       </button>
     </div>
 
-        <!-- Card 2: Interactive AI Clinical Assistant -->
     <div class="demo-card">
       <div>
-        <div class="demo-card-icon">🤖</div>
+        <div class="demo-card-icon" style="background: #fffbeb; border-color: #fde68a;">🤖</div>
         <h2 class="demo-card-title">7/24 AI Klinik Danışmanı & Hızlı Başla</h2>
         <p class="demo-card-desc">
-          Kliniğinize özel tüm sorularınızı 7/24 yapay zeka asistanımıza anında sorabilir veya hiç beklemeden 7 günlük ücretsiz tam yetkili deneme sürümünüzü saniyeler içinde başlatabilirsiniz.
+          Kliniğinize özel tüm sorularınızı 7/24 yapay zeka asistanımıza anında sorabilir veya beklemeden 7 günlük ücretsiz tam yetkili deneme sürümünüzü saniyeler içinde başlatabilirsiniz.
         </p>
       </div>
-      <a href="kayit.html" class="demo-card-btn btn-panel-direct" style="background: linear-gradient(135deg, #0284c7 0%, #1e3a8a 100%);">
+      <a href="kayit.html" class="demo-card-btn btn-trial-gold">
         <span>7 Gün Ücretsiz Denemeyi Başlat</span>
         <span>→</span>
       </a>
     </div>
   </div>
 
-  <!-- IN-PAGE CLINICAL TEST BENCH -->
   <div class="demo-bench-box">
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
       <div>
-        <span style="font-size: 11px; font-weight: 800; color: #38bdf8; text-transform: uppercase;">İNTERAKTİF MODÜL VİTRİNİ</span>
-        <h3 style="font-size: 20px; font-weight: 900; color: #ffffff; margin-top: 4px;">Modülleri Şimdi Sayfa İçinde Test Edin</h3>
+        <span style="font-size: 11px; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.06em;">İNTERAKTİF MODÜL VİTRİNİ</span>
+        <h3 style="font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px;">Modülleri Şimdi Sayfa İçinde Test Edin</h3>
       </div>
-      <span style="font-size: 12px; color: #94a3b8;">Tıklayarak modal içinde anlık deneyin</span>
+      <span style="font-size: 12.5px; color: #64748b; font-weight: 600;">Tıklayarak anlık deneyimleyin</span>
     </div>
 
     <div class="bench-grid">
       <div class="bench-card" onclick="openSolutionModal('diet_program')">
         <div class="bench-card-icon">🥗</div>
         <div class="bench-card-title">Sonsuz Diyet Menüsü Motoru</div>
-        <div class="bench-card-desc">Protokol ve kaloriye göre benzersiz, tekrarsız reçeteler üretin.</div>
+        <div class="bench-card-desc">Protokol ve kaloriye göre benzersiz, tekrarsız DSÖ 2024 reçeteleri üretin.</div>
+        <div class="bench-card-cta">Simülatörü Aç →</div>
       </div>
 
       <div class="bench-card" onclick="openSolutionModal('enabiz')">
-        <div class="bench-card-icon">🩸</div>
+        <div class="bench-card-icon" style="background: #fef2f2; border-color: #fecaca;">🩸</div>
         <div class="bench-card-title">e-Nabız & HOMA-IR Tahlil Labı</div>
-        <div class="bench-card-desc">Glikoz ve insülin değerlerinden insülin direncini saniyeler içinde hesaplayın.</div>
+        <div class="bench-card-desc">Açlık glukozu ve insülin değerlerinden insülin direncini saniyeler içinde hesaplayın.</div>
+        <div class="bench-card-cta">Tahlil Labını Aç →</div>
       </div>
 
       <div class="bench-card" onclick="openSolutionModal('ai_assistant')">
-        <div class="bench-card-icon">🤖</div>
+        <div class="bench-card-icon" style="background: #fffbeb; border-color: #fde68a;">🤖</div>
         <div class="bench-card-title">Yapay Zeka Klinik Asistanı</div>
-        <div class="bench-card-desc">Karmaşık vaka ve kronik hastalıklarda kanıta dayalı beslenme sorgulayın.</div>
+        <div class="bench-card-desc">Hashimoto, PCOS, sporcu beslenmesi ve klinik vakalarda anlık bilimsel karar desteği alın.</div>
+        <div class="bench-card-cta">Asistanı Dene →</div>
       </div>
     </div>
   </div>
 </main>
 
-<!-- FOOTER -->
-<footer style="background: rgba(2, 6, 23, 0.95); border-top: 1px solid rgba(56, 189, 248, 0.15); padding: 30px 20px; font-size: 12.5px; color: #64748b; text-align: center;">
-  <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
-    <div>
-      © 2026 DiyetKalfa Klinik Karar Destek Sistemleri A.Ş. Tüm hakları saklıdır.
-    </div>
+<footer style="background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 26px 20px 88px; font-size: 12.5px; color: #64748b;">
+  <div style="max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+    <div>© 2026 <strong>DiyetKalfa™</strong> Klinik Karar Destek Sistemleri. Tüm hakları saklıdır.</div>
     <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-      <a href="javascript:void(0)" onclick="openLegalModal('iso')" style="color: #38bdf8; text-decoration: none; font-weight: 700;">ISO/IEC 27001 Bilgi Güvenliği</a>
+      <a href="javascript:void(0)" onclick="openLegalModal('iso')" style="color: #047857; text-decoration: none; font-weight: 700;">ISO/IEC 27001 Bilgi Güvenliği</a>
       <span>•</span>
-      <a href="javascript:void(0)" onclick="openLegalModal('kvkk')" style="color: #94a3b8; text-decoration: none;">KVKK Metni</a>
+      <a href="javascript:void(0)" onclick="openLegalModal('kvkk')" style="color: #475569; text-decoration: none;">KVKK Metni</a>
       <span>•</span>
-      <a href="javascript:void(0)" onclick="openLegalModal('terms')" style="color: #94a3b8; text-decoration: none;">Kullanıcı Sözleşmesi</a>
+      <a href="javascript:void(0)" onclick="openLegalModal('terms')" style="color: #475569; text-decoration: none;">Kullanıcı Sözleşmesi</a>
       <span>•</span>
-      <a href="javascript:void(0)" onclick="openLegalModal('cookies')" style="color: #94a3b8; text-decoration: none;">Çerez Politikası</a>
+      <a href="javascript:void(0)" onclick="openLegalModal('cookies')" style="color: #475569; text-decoration: none;">Çerez Politikası</a>
     </div>
   </div>
 </footer>
 
 <!-- SOLUTIONS MODAL CONTAINER -->
-<div id="modal-solution-viewer" class="modal-backdrop" onclick="if(event.target === this) closeSolutionModal();" style="display: none; align-items: center; justify-content: center; z-index: 10006; background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 16px; position: fixed; inset: 0;">
-  <div style="background: #ffffff; border-radius: 24px; max-width: 780px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 30px 28px; box-shadow: 0 25px 60px -15px rgba(2, 6, 23, 0.5); border: 1.5px solid #cbd5e1; position: relative;">
-    
-    <!-- Kapatma Butonu -->
-    <button type="button" onclick="closeSolutionModal()" style="position: absolute; top: 18px; right: 18px; background: #e2e8f0; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; color: #0f172a; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;">✕</button>
-
-    <!-- Modal Başlık Alanı -->
+<div id="modal-solution-viewer" class="modal-backdrop" onclick="if(event.target === this) closeSolutionModal();" style="display: none; align-items: center; justify-content: center; z-index: 10006; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 16px;">
+  <div style="background: #ffffff; border-radius: 24px; max-width: 780px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 30px 28px; box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.35); border: 1.5px solid #cbd5e1; position: relative;">
+    <button type="button" onclick="closeSolutionModal()" style="position: absolute; top: 18px; right: 18px; background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; color: #0f172a; cursor: pointer;">✕</button>
     <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 16px;">
-      <div id="sol-modal-icon-badge" style="width: 50px; height: 50px; border-radius: 16px; background: #eff6ff; color: #1e3a8a; font-size: 26px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #3b82f6;">
-        🥗
-      </div>
+      <div id="sol-modal-icon-badge" style="width: 50px; height: 50px; border-radius: 16px; background: #ecfdf5; color: #065f46; font-size: 26px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #a7f3d0;">🥗</div>
       <div>
-        <div style="font-size: 11px; font-weight: 800; color: #4f46e5; text-transform: uppercase; letter-spacing: 0.06em;">DİYETKALFA KLİNİK ÇÖZÜMÜ</div>
-        <h2 id="sol-modal-title" style="font-size: 22px; font-weight: 900; color: #0f172a; margin: 2px 0 0; letter-spacing: -0.02em;">
-          Diyet Programı Hazırlama
-        </h2>
-        <p id="sol-modal-desc" style="font-size: 13px; color: #475569; margin: 3px 0 0;">
-          Kişiye özel 7 günlük reçeteler ve Dünya Sağlık Örgütü besin değişim modeli
-        </p>
+        <div style="font-size: 11px; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.06em;">DİYETKALFA KLİNİK ÇÖZÜMÜ</div>
+        <h2 id="sol-modal-title" style="font-size: 22px; font-weight: 900; color: #0f172a; margin: 2px 0 0;">Diyet Programı Hazırlama</h2>
+        <p id="sol-modal-desc" style="font-size: 13px; color: #475569; margin: 3px 0 0;"></p>
       </div>
     </div>
-
-    <!-- Dinamik İnteraktif İçerik Gövdesi -->
-    <div id="sol-modal-body" style="min-height: 240px;">
-      <!-- JavaScript ile 15 çözüme ait interaktif araç buraya enjekte edilir -->
+    <div id="sol-modal-body" style="min-height: 220px;"></div>
+    <div style="margin-top: 22px; padding-top: 16px; border-top: 1.5px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+      <span style="font-size: 12px; color: #475569;">🛡️ 7 gün ücretsiz deneyin. Kredi kartı gerekmez.</span>
+      <button type="button" onclick="startClinicTrialOrRegister('Profesyonel Paket')" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer;">Kliniğimde Başlat (0 TL) →</button>
     </div>
-
-    <!-- Alt Çubuk: Lisans Başlatma & Aksiyon Butonları -->
-    <div style="margin-top: 24px; padding-top: 18px; border-top: 1.5px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-      <div style="font-size: 12px; color: #475569; display: flex; align-items: center; gap: 6px;">
-        <span>🛡️</span> <span>Tüm özellikler 7 gün boyunca kliniğinizde tamamen ücretsiz test edilebilir.</span>
-      </div>
-      <div style="display: flex; gap: 10px;">
-        <button type="button" onclick="startClinicTrialOrRegister('Profesyonel Paket');" style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);">
-          <span>Kliniğimde Başlat (0 TL)</span>
-          <span>→</span>
-        </button>
-      </div>
-    </div>
-
   </div>
 </div>
 
-<!-- LOGIN MODAL -->
-<div id="modal-login" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 10006; align-items: center; justify-content: center; padding: 16px;">
-  <div style="background: #ffffff; border-radius: 24px; max-width: 440px; width: 100%; box-shadow: 0 25px 60px rgba(0,0,0,0.3); border: 1.5px solid #cbd5e1; padding: 28px; position: relative;">
-    <button type="button" onclick="closeLoginModal()" style="position: absolute; top: 16px; right: 16px; background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; color: #475569; font-size: 15px; font-weight: 800; cursor: pointer;">✕</button>
-    <h3 style="font-size: 20px; font-weight: 900; color: #0f172a; margin-bottom: 6px;">Diyetisyen Klinik Girişi</h3>
-    <p style="font-size: 13px; color: #64748b; margin-bottom: 18px;">Lisanslı klinik panelinize güvenli giriş yapın.</p>
-    <form onsubmit="handleModalLogin(event)">
-      <div style="margin-bottom: 14px;">
-        <label style="display: block; font-size: 12px; font-weight: 800; color: #334155; margin-bottom: 4px;">E-Posta veya Sicil No</label>
-        <input type="text" id="modal-login-email" placeholder="diyetisyen@klinik.com veya Sicil No" style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #94a3b8; font-size: 13.5px; outline: none;">
+<!-- 7/24 AI KLİNİK ASİSTANI FLOATING WIDGET -->
+<div style="position: fixed; bottom: 22px; right: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; z-index: 99999;">
+  <div id="diyetkalfa-ai-widget" style="display: none; width: 370px; max-width: 90vw; height: 500px; max-height: 80vh; background: #ffffff; border-radius: 20px; box-shadow: 0 15px 45px rgba(15, 23, 42, 0.22); border: 1.5px solid #059669; flex-direction: column; overflow: hidden;">
+    <div style="background: linear-gradient(135deg, #065f46, #047857); padding: 14px 16px; color: #ffffff; display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; font-size: 18px;">🤖</div>
+        <div>
+          <div style="font-weight: 800; font-size: 13.5px;">DiyetKalfa Asistanı</div>
+          <div style="font-size: 11px; color: #d1fae5;">7/24 Canlı Klinik Destek</div>
+        </div>
       </div>
-      <div style="margin-bottom: 16px;">
-        <label style="display: block; font-size: 12px; font-weight: 800; color: #334155; margin-bottom: 4px;">Şifre</label>
-        <input type="password" id="modal-login-password" placeholder="••••••••" style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #94a3b8; font-size: 13.5px; outline: none;">
+      <button type="button" onclick="toggleAiChat()" style="background: rgba(255,255,255,0.16); border: none; width: 28px; height: 28px; border-radius: 50%; color: #ffffff; font-size: 14px; cursor: pointer;">✕</button>
+    </div>
+    <div id="ai-chat-messages" style="flex: 1; padding: 14px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #0f172a;">
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; padding: 10px 12px; border-radius: 12px;">
+        Merhaba! Canlı demo, paketler veya klinik özellikler hakkında her şeyi sorabilirsiniz.
       </div>
-      <button type="submit" style="width: 100%; background: linear-gradient(135deg, #0284c7, #1d4ed8); color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer;">Giriş Yap & Panele Geç →</button>
+      <div id="ai-quick-chips" style="display: flex; flex-direction: column; gap: 6px;">
+        <button type="button" onclick="triggerQuickPrompt('Paketler ve fiyatlar ne kadar?')" style="text-align:left; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; padding:8px 10px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">💳 Paketler ve Fiyatlar</button>
+        <button type="button" onclick="triggerQuickPrompt('7 gün ücretsiz nasıl deneyebilirim?')" style="text-align:left; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; padding:8px 10px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">🚀 7 Gün Ücretsiz Deneme</button>
+      </div>
+    </div>
+    <form onsubmit="handleAiChatSubmit(event)" style="display: flex; align-items: center; gap: 6px; padding: 10px; background: #ffffff; border-top: 1px solid #e2e8f0; margin: 0;">
+      <input type="text" id="ai-chat-input" placeholder="Sorunuzu yazın..." style="flex: 1; padding: 9px 12px; border-radius: 999px; border: 1.5px solid #cbd5e1; font-size: 13px; outline: none; color: #0f172a;">
+      <button type="submit" style="background: #047857; color: #ffffff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 14px; cursor: pointer;">➔</button>
     </form>
   </div>
+  <button type="button" onclick="toggleAiChat()" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: 1px solid #a7f3d0; padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(6, 95, 70, 0.28);">
+    <span>🤖</span><span>7/24 AI Asistan</span>
+  </button>
 </div>
 
 <script src="diyetkalfa_license_db.js"></script>
@@ -639,63 +443,10 @@
 <script src="diyetkalfa_luxury_ui.js"></script>
 <script src="diyetkalfa_solutions_engine.js"></script>
 <script src="diyetkalfa_legal_modal.js"></script>
-
-<!-- 7/24 AI KLİNİK ASİSTANI FLOATING WIDGET -->
-<div style="position: fixed; bottom: 22px; right: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; z-index: 99999;">
-  <div id="diyetkalfa-ai-widget" style="display: none; width: 370px; max-width: 90vw; height: 500px; max-height: 80vh; background: #ffffff; border-radius: 20px; box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35); border: 1.5px solid #0284c7; flex-direction: column; overflow: hidden;">
-    <div style="background: #0f172a; padding: 14px 16px; color: #ffffff; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #0284c7;">
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <div style="width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); display: flex; align-items: center; justify-content: center; font-size: 18px;">🤖</div>
-        <div>
-          <div style="font-weight: 800; font-size: 13.5px;">DiyetKalfa Asistanı</div>
-          <div style="font-size: 11px; color: #94a3b8;">7/24 Canlı Klinik Destek</div>
-        </div>
-      </div>
-      <button type="button" onclick="toggleAiChat()" style="background: rgba(255,255,255,0.1); border: none; width: 28px; height: 28px; border-radius: 50%; color: #ffffff; font-size: 14px; cursor: pointer;">✕</button>
-    </div>
-    <div id="ai-chat-messages" style="flex: 1; padding: 14px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #0f172a;">
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; padding: 10px 12px; border-radius: 12px;">
-        Merhaba! Ben <strong>DiyetKalfa Klinik Asistanıyım</strong>. Canlı demo, paketler veya klinik özellikler hakkında her şeyi sorabilirsiniz.
-      </div>
-      <div id="ai-quick-chips" style="display: flex; flex-direction: column; gap: 6px;">
-        <button type="button" onclick="triggerQuickPrompt('Paketler ve fiyatlar ne kadar?')" style="text-align:left; background:#eff6ff; color:#1e3a8a; border:1px solid #bfdbfe; padding:8px 10px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">💳 Paketler ve Fiyatlar</button>
-        <button type="button" onclick="triggerQuickPrompt('7 gün ücretsiz nasıl deneyebilirim?')" style="text-align:left; background:#eff6ff; color:#1e3a8a; border:1px solid #bfdbfe; padding:8px 10px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">🚀 7 Gün Ücretsiz Deneme</button>
-      </div>
-    </div>
-    <form onsubmit="handleAiChatSubmit(event)" style="display: flex; align-items: center; gap: 6px; padding: 10px; background: #ffffff; border-top: 1px solid #e2e8f0; margin: 0;">
-      <input type="text" id="ai-chat-input" placeholder="Sorunuzu yazın..." style="flex: 1; padding: 9px 12px; border-radius: 999px; border: 1.5px solid #cbd5e1; font-size: 13px; outline: none; color: #0f172a;">
-      <button type="submit" style="background: #0284c7; color: #ffffff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 14px; cursor: pointer;">➔</button>
-    </form>
-  </div>
-  <button type="button" onclick="toggleAiChat()" style="background: linear-gradient(135deg, #0f172a 0%, #0284c7 100%); color: #ffffff; border: 1.5px solid #38bdf8; padding: 10px 16px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.35);">
-    <span>🤖</span><span>7/24 AI Asistan</span>
-  </button>
-</div>
-
 <script>
 function openLoginModal() {
-  var modal = document.getElementById('modal-login');
-  if (modal) modal.style.display = 'flex';
+  window.location.href = 'giris.html';
 }
-function closeLoginModal() {
-  var modal = document.getElementById('modal-login');
-  if (modal) modal.style.display = 'none';
-}
-function handleModalLogin(e) {
-  if (e) e.preventDefault();
-  var email = document.getElementById('modal-login-email') ? document.getElementById('modal-login-email').value.trim() : '';
-  if (email) {
-    try {
-      localStorage.setItem('diyetkalfa_licensed', 'true');
-      localStorage.setItem('diyetkalfa_unlocked', 'true');
-      localStorage.setItem('diyetkalfa_dietitian_name', email.split('@')[0]);
-    } catch(err) {}
-    window.location.href = 'panel.html';
-  } else {
-    alert('Lütfen e-posta adresinizi girin.');
-  }
-}
-
 function launchLiveDemoPanel() {
   try {
     localStorage.setItem('diyetkalfa_licensed', 'true');
@@ -706,6 +457,5 @@ function launchLiveDemoPanel() {
   window.location.href = 'panel.html';
 }
 </script>
-
 </body>
 </html>

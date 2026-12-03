@@ -759,32 +759,7 @@
     <div class="dk-command-inner">
             <!-- Orijinal Yüksek Çözünürlüklü Şeffaf DiyetKalfa Logosu -->
       <a href="index.html" class="dk-brand-pod" title="DiyetKalfa Klinik Karar Destek Sistemi">
-                <div class="dk-3d-crest-box">
-          <svg viewBox="0 0 44 44" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.65));">
-            <defs>
-              <linearGradient id="dkGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fef08a"/>
-                <stop offset="45%" stop-color="#f59e0b"/>
-                <stop offset="100%" stop-color="#b45309"/>
-              </linearGradient>
-              <linearGradient id="dkCyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#e0f2fe"/>
-                <stop offset="50%" stop-color="#38bdf8"/>
-                <stop offset="100%" stop-color="#0284c7"/>
-              </linearGradient>
-            </defs>
-            <path d="M22 3L38 9.5V21.5C38 31.2 31.1 38.8 22 41C12.9 38.8 6 31.2 6 21.5V9.5L22 3Z" fill="rgba(15,23,42,0.85)" stroke="url(#dkGoldGrad)" stroke-width="2.4"/>
-            <path d="M15 13H22.5C27.5 13 31 16.5 31 22C31 27.5 27.5 31 22.5 31H15V13Z" stroke="url(#dkCyanGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M19 22C19 18.5 22.5 15.5 27 15.5C27 20 24 23.5 19 23.5" fill="url(#dkGoldGrad)"/>
-            <circle cx="19" cy="22" r="2.2" fill="#fef08a"/>
-          </svg>
-        </div>
-        <div class="dk-3d-wordmark-wrap">
-          <div class="dk-3d-wordmark">
-            <span class="dk-3d-diyet">DİYET</span><span class="dk-3d-kalfa">KALFA</span>
-          </div>
-          <span class="dk-3d-sub">KLİNİK YÖNETİM SİSTEMİ</span>
-        </div>
+                <img src="logo.png" alt="DiyetKalfa" class="dk-embossed-logo">
         
       </a>
 
@@ -835,7 +810,7 @@
       <!-- Right Executive Action Pod (3D Embossed Vector Icons) -->
             <div class="header-actions dk-action-pod">
         <a href="demo.html" class="dk-btn-sim">Demo Talep Et</a>
-        <button type="button" onclick="openLoginModal()" class="dk-btn-login">Giriş Yap</button>
+        <a href="giris.html" class="dk-btn-login">Giriş Yap</a>
         <a href="kayit.html" class="dk-btn-start">Ücretsiz Başla</a>
       </div>
     </div>
@@ -1245,32 +1220,7 @@
       <div>
         <div style="display: inline-flex; align-items: center; margin-bottom: 16px;">
           <a href="index.html" class="dk-brand-pod">
-                    <div class="dk-3d-crest-box">
-          <svg viewBox="0 0 44 44" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.65));">
-            <defs>
-              <linearGradient id="dkGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fef08a"/>
-                <stop offset="45%" stop-color="#f59e0b"/>
-                <stop offset="100%" stop-color="#b45309"/>
-              </linearGradient>
-              <linearGradient id="dkCyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#e0f2fe"/>
-                <stop offset="50%" stop-color="#38bdf8"/>
-                <stop offset="100%" stop-color="#0284c7"/>
-              </linearGradient>
-            </defs>
-            <path d="M22 3L38 9.5V21.5C38 31.2 31.1 38.8 22 41C12.9 38.8 6 31.2 6 21.5V9.5L22 3Z" fill="rgba(15,23,42,0.85)" stroke="url(#dkGoldGrad)" stroke-width="2.4"/>
-            <path d="M15 13H22.5C27.5 13 31 16.5 31 22C31 27.5 27.5 31 22.5 31H15V13Z" stroke="url(#dkCyanGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M19 22C19 18.5 22.5 15.5 27 15.5C27 20 24 23.5 19 23.5" fill="url(#dkGoldGrad)"/>
-            <circle cx="19" cy="22" r="2.2" fill="#fef08a"/>
-          </svg>
-        </div>
-        <div class="dk-3d-wordmark-wrap">
-          <div class="dk-3d-wordmark">
-            <span class="dk-3d-diyet">DİYET</span><span class="dk-3d-kalfa">KALFA</span>
-          </div>
-          <span class="dk-3d-sub">KLİNİK YÖNETİM SİSTEMİ</span>
-        </div>
+                    <span class="dk-footer-logo-badge"><img src="logo.png" alt="DiyetKalfa" class="dk-embossed-logo"></span>
             
           </a>
         </div>
@@ -2512,14 +2462,7 @@ window.addEventListener('click', function(e) {
 </div>
 
 <script>
-function openLoginModal() {
-  var modal = document.getElementById('modal-login');
-  if (modal) {
-    modal.style.display = 'flex';
-    var emailInput = document.getElementById('modal-login-email');
-    if (emailInput) setTimeout(function() { emailInput.focus(); }, 100);
-  }
-}
+function openLoginModal() { window.location.href = "giris.html"; }
 
 function closeLoginModal() {
   var modal = document.getElementById('modal-login');

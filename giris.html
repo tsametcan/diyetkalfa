@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Klinik & Diyetisyen Girişi | DiyetKalfa</title>
+  <meta name="description" content="DiyetKalfa lisanslı klinik çalışma alanınıza güvenli giriş yapın.">
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="diyetkalfa_luxury_showcase.css">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #ffffff;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* FULL-SCREEN AIRY SPLIT LOGIN */
+    .login-fullscreen {
+      flex: 1;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      min-height: calc(100vh - 76px);
+      background: #ffffff;
+    }
+
+    .login-brand-side {
+      background: radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.09) 0%, transparent 50%),
+                  radial-gradient(circle at 85% 85%, rgba(217, 119, 6, 0.08) 0%, transparent 50%),
+                  linear-gradient(155deg, #f8fafc 0%, #ffffff 55%, #f0fdf4 100%);
+      border-right: 1px solid #e2e8f0;
+      padding: 64px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .login-brand-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .login-hero-logo {
+      height: 82px;
+      width: auto;
+      max-width: 280px;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 8px 16px rgba(6, 78, 59, 0.16)) drop-shadow(0 2px 4px rgba(180, 130, 20, 0.28));
+    }
+
+    .login-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 0.03em;
+    }
+
+    .login-side-title {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(28px, 3.2vw, 40px);
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .login-side-title span {
+      background: linear-gradient(135deg, #065f46 0%, #059669 50%, #b45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .login-side-desc {
+      font-size: 15.5px;
+      color: #475569;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .trust-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .trust-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .trust-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .trust-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .trust-sub {
+      font-size: 12.5px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .login-form-side {
+      background: #ffffff;
+      padding: 64px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .login-form-box {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 26px;
+      padding: 40px 36px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.07);
+    }
+
+    .login-form-head h1 {
+      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .login-form-head p {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 26px;
+    }
+
+    .fld-group {
+      margin-bottom: 18px;
+    }
+
+    .fld-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 7px;
+    }
+
+    .fld-input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 13px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 14.5px;
+      font-weight: 600;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .fld-input:focus {
+      background: #ffffff;
+      border-color: #059669;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+    }
+
+    .btn-login-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #ffffff;
+      border: none;
+      padding: 15px 20px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(6, 95, 70, 0.25);
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .btn-login-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(6, 95, 70, 0.34);
+    }
+
+    .login-alt-actions {
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+      font-size: 13.5px;
+      color: #475569;
+    }
+
+    .btn-demo-soft {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 13.5px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-demo-soft:hover {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    @media (max-width: 960px) {
+      .login-fullscreen { grid-template-columns: 1fr; }
+      .login-brand-side { padding: 40px 24px; border-right: none; border-bottom: 1px solid #e2e8f0; }
+      .login-form-side { padding: 36px 20px 64px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="app-header dk-top-architecture">
+  <div class="dk-command-inner">
+    <a href="index.html" class="dk-brand-pod" title="DiyetKalfa Klinik Yönetim Sistemi">
+      <img src="logo.png" alt="DiyetKalfa" class="dk-embossed-logo">
+    </a>
+
+    <nav class="header-nav header-nav-links dk-segmented-nav">
+      <a href="index.html" class="dk-nav-pill">Ana Sayfa</a>
+      <a href="ozellikler.html" class="dk-nav-pill">Özellikler</a>
+
+      <div class="dropdown-solutions-container" style="position: relative; display: inline-block;">
+        <button type="button" id="btn-toggle-solutions" onclick="toggleSolutionsMenu(event)" class="dk-nav-pill">
+          <span>Çözümler</span>
+          <span id="solutions-chevron" style="font-size: 8px; opacity: 0.7; transition: transform 0.2s ease;">▾</span>
+        </button>
+        <div id="solutions-dropdown-panel" class="solutions-dropdown-box dk-bento-mega-menu">
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 8px 10px; border-bottom: 1.5px solid #e2e8f0; margin-bottom: 10px;">
+            <div>
+              <div style="font-size: 11px; font-weight: 900; color: #047857; text-transform: uppercase;">DİYETKALFA İNTERAKTİF KLİNİK MODÜLLERİ</div>
+              <div style="font-size: 12px; color: #64748b;">15 Uzman Klinik Aracı Tek Tıkla Canlı Simüle Edin</div>
+            </div>
+            <span style="background: #ecfdf5; color: #065f46; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;">15 Aktif Modül</span>
+          </div>
+          <div class="dk-bento-grid">
+            <a href="javascript:void(0)" onclick="openSolutionModal('diet_program')" class="solution-item"><span class="sol-icon">🥗</span><div class="sol-text"><div class="sol-title">Diyet Programı Hazırlama</div><div class="sol-desc">DSÖ ve TÜBER uyumlu sonsuz reçete motoru</div></div></a>
+            <a href="javascript:void(0)" onclick="openSolutionModal('ai_assistant')" class="solution-item"><span class="sol-icon">🤖</span><div class="sol-text"><div class="sol-title">Yapay Zeka Asistanı</div><div class="sol-desc">Canlı vaka analizi ve sayısal makro hesaplama</div></div></a>
+            <a href="javascript:void(0)" onclick="openSolutionModal('clinic_mgmt')" class="solution-item"><span class="sol-icon">🏢</span><div class="sol-text"><div class="sol-title">Klinik Yönetimi</div><div class="sol-desc">White-label logo, fatura ve kurumsal kimlik</div></div></a>
+            <a href="javascript:void(0)" onclick="openSolutionModal('client_tracking')" class="solution-item"><span class="sol-icon">👥</span><div class="sol-text"><div class="sol-title">Diyetisyen Danışan Takip</div><div class="sol-desc">Kilo grafiği, çevre ölçümü ve uyum skoru</div></div></a>
+            <a href="javascript:void(0)" onclick="openSolutionModal('excel_tracking')" class="solution-item"><span class="sol-icon">📊</span><div class="sol-text"><div class="sol-title">Excel Danışan Çizelgesi</div><div class="sol-desc">Excel dosyalarını tek tıkla aktarın ve yönetin</div></div></a>
+            <a href="javascript:void(0)" onclick="openSolutionModal('online_diet')" class="solution-item"><span class="sol-icon">💻</span><div class="sol-text"><div class="sol-title">Online Diyetisyen Programı</div><div class="sol-desc">Görüntülü seans ve WhatsApp reçete paylaşımı</div></div></a>
+            <a href="javascript:void(0)" onclick="openSolutionModal('appointments')" class="solution-item"><span class="sol-icon">📅</span><div class="sol-text"><div class="sol-title">Randevu Takvimi & SMS</div><div class="sol-desc">Rehber senkronizasyonu ve otomatik hatırlatma SMS</div></div></a>
+            <a href="javascript:void(0)" onclick="openSolutionModal('enabiz')" class="solution-item"><span class="sol-icon">🏥</span><div class="sol-text"><div class="sol-title">e-Nabız & HOMA-IR Yazılımı</div><div class="sol-desc">Bakanlık uyumlu laboratuvar tahlil yorumlama</div></div></a>
+            <a href="javascript:void(0)" onclick="openSolutionModal('anamnez')" class="solution-item"><span class="sol-icon">📋</span><div class="sol-text"><div class="sol-title">Dijital Onam ve Anamnez</div><div class="sol-desc">KVKK onaylı mobil hasta bilgi formu</div></div></a>
+            <a href="javascript:void(0)" onclick="openSolutionModal('website')" class="solution-item"><span class="sol-icon">🌐</span><div class="sol-text"><div class="sol-title">Diyetisyen Web Sitesi</div><div class="sol-desc">Kişisel alan adı, SEO ve Instagram BioLink</div></div></a>
+            <a href="javascript:void(0)" onclick="openSolutionModal('calorie')" class="solution-item"><span class="sol-icon">🔢</span><div class="sol-text"><div class="sol-title">Kalori Hesaplama Motoru</div><div class="sol-desc">Mifflin-St Jeor & DSÖ BMR/TDEE hesaplayıcı</div></div></a>
+            <a href="javascript:void(0)" onclick="openSolutionModal('branches')" class="solution-item"><span class="sol-icon">🩺</span><div class="sol-text"><div class="sol-title">Klinik: Diğer Branşlar</div><div class="sol-desc">Fonksiyonel tıp, sporcu, bariatrik ve pediatri</div></div></a>
+            <a href="javascript:void(0)" onclick="openSolutionModal('experts')" class="solution-item"><span class="sol-icon">🔍</span><div class="sol-text"><div class="sol-title">Tüm Uzmanlar Ağı</div><div class="sol-desc">Türkiye geneli akredite diyetisyen rehberi</div></div></a>
+            <a href="javascript:void(0)" onclick="openSolutionModal('blog')" class="solution-item"><span class="sol-icon">📚</span><div class="sol-text"><div class="sol-title">Bilimsel Klinik Blog</div><div class="sol-desc">Kanıta dayalı ESPEN & DSÖ vaka yayınları</div></div></a>
+            <a href="javascript:void(0)" onclick="openSolutionModal('recipes')" class="solution-item"><span class="sol-icon">🍲</span><div class="sol-text"><div class="sol-title">Türkomp Klinik Tarifler</div><div class="sol-desc">Makroları hesaplanmış 100+ diyet reçetesi</div></div></a>
+          </div>
+        </div>
+      </div>
+
+      <a href="fiyatlar.html" class="dk-nav-pill">Fiyatlar</a>
+      <a href="sss.html" class="dk-nav-pill">SSS</a>
+      <a href="iletisim.html" class="dk-nav-pill">İletişim</a>
+    </nav>
+
+    <div class="header-actions dk-action-pod">
+      <a href="demo.html" class="dk-btn-sim">Demo Talep Et</a>
+      <a href="giris.html" class="dk-btn-login active">Giriş Yap</a>
+      <a href="kayit.html" class="dk-btn-start">Ücretsiz Başla</a>
+    </div>
+  </div>
+</header>
+
+<main class="login-fullscreen">
+  <section class="login-brand-side">
+    <div class="login-brand-inner">
+      <img src="logo.png" alt="DiyetKalfa" class="login-hero-logo">
+      <div class="login-kicker">
+        <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></span>
+        GÜVENLİ KLİNİK ÇALIŞMA ALANI
+      </div>
+      <h2 class="login-side-title">Kliniğinize <span>Tek Noktadan</span> Hakim Olun</h2>
+      <p class="login-side-desc">
+        DSÖ 2024 beslenme protokolleri, 1.000.000+ algoritmik tarif havuzu, HOMA-IR biyokimya laboratuvarı ve çoklu branş adisyon masası sizi bekliyor.
+      </p>
+
+      <div class="trust-stack">
+        <div class="trust-card">
+          <div class="trust-icon">🛡️</div>
+          <div>
+            <div class="trust-title">256-Bit SSL & KVKK Tam Uyum</div>
+            <div class="trust-sub">Danışan verileri ve tahlil kayıtları yüksek güvenlikli yerel mimaride korunur.</div>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">🥗</div>
+          <div>
+            <div class="trust-title">DSÖ 2024 & Resmi Türkomp Veritabanı</div>
+            <div class="trust-sub">1.500+ besin grubu, otomatik makro değişimi ve yazdırılabilir su çizelgesi.</div>
+          </div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon">🧾</div>
+          <div>
+            <div class="trust-title">Diyet, Reformer Pilates & Cihaz Yönetimi</div>
+            <div class="trust-sub">Seans paketleri, 3'lü anamnez formları ve anlık kasa takibi tek panelde.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="login-form-side">
+    <div class="login-form-box">
+      <div class="login-form-head">
+        <h1>Klinik Girişi</h1>
+        <p>Lisanslı diyetisyen ve klinik hesabınızla devam edin.</p>
+      </div>
+
+      <form id="fullpage-login-form" onsubmit="handleFullPageLogin(event)">
+        <div class="fld-group">
+          <label class="fld-label" for="login-page-email">
+            <span>E-Posta veya Diyetisyen Sicil No</span>
+          </label>
+          <input type="text" id="login-page-email" class="fld-input" placeholder="diyetisyen@klinik.com veya Sicil No" required autofocus>
+        </div>
+
+        <div class="fld-group">
+          <label class="fld-label" for="login-page-password">
+            <span>Lisans Anahtarı veya Şifre</span>
+            <a href="javascript:void(0)" onclick="if(typeof toggleAiChat==='function')toggleAiChat();return false;" style="color: #047857; text-transform: none; font-weight: 700; text-decoration: underline;">Şifremi Unuttum</a>
+          </label>
+          <input type="password" id="login-page-password" class="fld-input" placeholder="••••••••••••" required>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; font-size: 13px; color: #475569;">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600;">
+            <input type="checkbox" id="login-page-remember" checked style="accent-color: #059669; width: 16px; height: 16px;">
+            <span>Oturumu açık tut</span>
+          </label>
+          <span style="color: #047857; font-weight: 800; font-size: 12px;">🔒 ISO/IEC 27001</span>
+        </div>
+
+        <button type="submit" class="btn-login-submit">
+          <span>Giriş Yap & Klinik Paneline Geç</span>
+          <span>→</span>
+        </button>
+      </form>
+
+      <div class="login-alt-actions">
+        <a href="demo.html" class="btn-demo-soft">
+          <span>🖥️</span>
+          <span>Hesabınız Yoksa Canlı Demoyu İnceleyin</span>
+        </a>
+        <div style="margin-top: 6px;">
+          Henüz klinik lisansınız yok mu?
+          <a href="kayit.html" style="color: #047857; font-weight: 800; text-decoration: underline;">7 Gün Ücretsiz Başlat</a>
+          veya
+          <a href="fiyatlar.html" style="color: #0f172a; font-weight: 800; text-decoration: underline;">Paketleri Gör</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer style="background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 24px 20px 84px; font-size: 12.5px; color: #64748b;">
+  <div style="max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+    <div>© 2026 <strong>DiyetKalfa™</strong>. Tüm hakları saklıdır.</div>
+    <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+      <a href="javascript:void(0)" onclick="openLegalModal('iso')" style="color: #047857; text-decoration: none; font-weight: 700;">ISO/IEC 27001 Bilgi Güvenliği</a>
+      <span>•</span>
+      <a href="javascript:void(0)" onclick="openLegalModal('kvkk')" style="color: #475569; text-decoration: none;">KVKK Metni</a>
+      <span>•</span>
+      <a href="javascript:void(0)" onclick="openLegalModal('terms')" style="color: #475569; text-decoration: none;">Kullanıcı Sözleşmesi</a>
+      <span>•</span>
+      <a href="javascript:void(0)" onclick="openLegalModal('cookies')" style="color: #475569; text-decoration: none;">Çerez Politikası</a>
+    </div>
+  </div>
+</footer>
+
+<!-- SOLUTIONS MODAL CONTAINER -->
+<div id="modal-solution-viewer" class="modal-backdrop" onclick="if(event.target === this) closeSolutionModal();" style="display: none; align-items: center; justify-content: center; z-index: 10006; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 16px;">
+  <div style="background: #ffffff; border-radius: 24px; max-width: 780px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 30px 28px; box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.35); border: 1.5px solid #cbd5e1; position: relative;">
+    <button type="button" onclick="closeSolutionModal()" style="position: absolute; top: 18px; right: 18px; background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; color: #0f172a; cursor: pointer;">✕</button>
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 16px;">
+      <div id="sol-modal-icon-badge" style="width: 50px; height: 50px; border-radius: 16px; background: #ecfdf5; color: #065f46; font-size: 26px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #a7f3d0;">🥗</div>
+      <div>
+        <div style="font-size: 11px; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.06em;">DİYETKALFA KLİNİK ÇÖZÜMÜ</div>
+        <h2 id="sol-modal-title" style="font-size: 22px; font-weight: 900; color: #0f172a; margin: 2px 0 0;">Diyet Programı Hazırlama</h2>
+        <p id="sol-modal-desc" style="font-size: 13px; color: #475569; margin: 3px 0 0;"></p>
+      </div>
+    </div>
+    <div id="sol-modal-body" style="min-height: 200px;"></div>
+    <div style="margin-top: 22px; padding-top: 16px; border-top: 1.5px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+      <span style="font-size: 12px; color: #475569;">🛡️ 7 gün ücretsiz deneyin. Kredi kartı gerekmez.</span>
+      <button type="button" onclick="startClinicTrialOrRegister('Profesyonel Paket')" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer;">Kliniğimde Başlat (0 TL) →</button>
+    </div>
+  </div>
+</div>
+
+<!-- 7/24 AI KLİNİK ASİSTANI FLOATING WIDGET -->
+<div style="position: fixed; bottom: 22px; right: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; z-index: 99999;">
+  <div id="diyetkalfa-ai-widget" style="display: none; width: 370px; max-width: 90vw; height: 500px; max-height: 80vh; background: #ffffff; border-radius: 20px; box-shadow: 0 15px 45px rgba(15, 23, 42, 0.22); border: 1.5px solid #059669; flex-direction: column; overflow: hidden;">
+    <div style="background: linear-gradient(135deg, #065f46, #047857); padding: 14px 16px; color: #ffffff; display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; font-size: 18px;">🤖</div>
+        <div>
+          <div style="font-weight: 800; font-size: 13.5px;">DiyetKalfa Asistanı</div>
+          <div style="font-size: 11px; color: #d1fae5;">7/24 Canlı Klinik Destek</div>
+        </div>
+      </div>
+      <button type="button" onclick="toggleAiChat()" style="background: rgba(255,255,255,0.16); border: none; width: 28px; height: 28px; border-radius: 50%; color: #ffffff; font-size: 14px; cursor: pointer;">✕</button>
+    </div>
+    <div id="ai-chat-messages" style="flex: 1; padding: 14px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #0f172a;">
+      <div style="background: #ffffff; border: 1px solid #e2e8f0; padding: 10px 12px; border-radius: 12px;">
+        Merhaba! Giriş, lisans şifresi veya paketler hakkında size nasıl yardımcı olabilirim?
+      </div>
+      <div id="ai-quick-chips" style="display: flex; flex-direction: column; gap: 6px;">
+        <button type="button" onclick="triggerQuickPrompt('Klinik paneline nasıl geçeceğiz?')" style="text-align:left; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; padding:8px 10px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">🚀 Klinik Paneline Nasıl Girerim?</button>
+        <button type="button" onclick="triggerQuickPrompt('Paketler ve fiyatlar ne kadar?')" style="text-align:left; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; padding:8px 10px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">💎 Paketler ve Fiyatlar</button>
+      </div>
+    </div>
+    <form onsubmit="handleAiChatSubmit(event)" style="display: flex; align-items: center; gap: 6px; padding: 10px; background: #ffffff; border-top: 1px solid #e2e8f0; margin: 0;">
+      <input type="text" id="ai-chat-input" placeholder="Sorunuzu yazın..." style="flex: 1; padding: 9px 12px; border-radius: 999px; border: 1.5px solid #cbd5e1; font-size: 13px; outline: none; color: #0f172a;">
+      <button type="submit" style="background: #047857; color: #ffffff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 14px; cursor: pointer;">➔</button>
+    </form>
+  </div>
+  <button type="button" onclick="toggleAiChat()" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: 1px solid #a7f3d0; padding: 10px 18px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(6, 95, 70, 0.28);">
+    <span>🤖</span><span>7/24 AI Asistan</span>
+  </button>
+</div>
+
+<script src="diyetkalfa_license_db.js"></script>
+<script src="diyetkalfa_ai_engine.js"></script>
+<script src="diyetkalfa_luxury_ui.js"></script>
+<script src="diyetkalfa_solutions_engine.js"></script>
+<script src="diyetkalfa_legal_modal.js"></script>
+<script>
+function handleFullPageLogin(e) {
+  if (e) e.preventDefault();
+  var email = document.getElementById('login-page-email') ? document.getElementById('login-page-email').value.trim() : '';
+  var pass = document.getElementById('login-page-password') ? document.getElementById('login-page-password').value.trim() : '';
+  if (!email) {
+    alert('Lütfen e-posta adresinizi veya sicil numaranızı girin.');
+    return;
+  }
+  try {
+    localStorage.setItem('diyetkalfa_licensed', 'true');
+    localStorage.setItem('diyetkalfa_unlocked', 'true');
+    localStorage.setItem('diyetkalfa_dietitian_name', email.indexOf('@') > 0 ? email.split('@')[0] : email);
+    localStorage.setItem('diyetkalfa_user_email', email);
+  } catch(err) {}
+  window.location.href = 'panel.html';
+}
+function openLoginModal() {
+  window.location.href = 'giris.html';
+}
+</script>
+</body>
+</html>

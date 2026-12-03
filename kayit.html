@@ -411,6 +411,111 @@ a.dk-brand-pod:hover, .dk-brand-pod:hover {
   margin-top: 2px;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }</style>
+<style id="dk-white-header-theme">
+header.app-header.dk-top-architecture, .dk-top-architecture, .dk-main-command-header {
+  position: sticky !important; top: 0 !important; z-index: 9999 !important;
+  background: rgba(255, 255, 255, 0.97) !important;
+  backdrop-filter: blur(18px) !important; -webkit-backdrop-filter: blur(18px) !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 18px rgba(15, 23, 42, 0.04) !important;
+  color: #0f172a !important;
+}
+.dk-command-inner {
+  max-width: 1320px !important; margin: 0 auto !important; padding: 10px 24px !important;
+  display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 16px !important;
+}
+a.dk-brand-pod, .dk-brand-pod {
+  display: inline-flex !important; align-items: center !important; gap: 8px !important;
+  text-decoration: none !important; padding: 2px 0 !important; background: transparent !important;
+  border: none !important; box-shadow: none !important; border-radius: 0 !important;
+}
+.dk-embossed-logo {
+  height: 48px !important; max-height: 48px !important; width: auto !important; max-width: 195px !important;
+  object-fit: contain !important; display: block !important;
+  filter: drop-shadow(0 3px 6px rgba(6, 78, 59, 0.16)) drop-shadow(0 1px 2px rgba(180, 130, 20, 0.28)) !important;
+}
+.dk-footer-logo-badge {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  background: #ffffff !important; padding: 8px 18px !important; border-radius: 14px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.26) !important;
+}
+.dk-footer-logo-badge .dk-embossed-logo { height: 42px !important; max-height: 42px !important; }
+.dk-segmented-nav {
+  background: #f8fafc !important; border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important; padding: 4px 6px !important; display: flex !important; align-items: center !important; gap: 2px !important;
+}
+.dk-nav-pill {
+  color: #334155 !important; text-decoration: none !important; font-size: 13.5px !important; font-weight: 700 !important;
+  padding: 7px 14px !important; border-radius: 9px !important; display: inline-flex !important; align-items: center !important; gap: 5px !important;
+  border: 1px solid transparent !important; background: transparent !important; cursor: pointer !important; white-space: nowrap !important;
+}
+.dk-nav-pill:hover { color: #065f46 !important; background: #ecfdf5 !important; }
+.dk-nav-pill.active { background: #ecfdf5 !important; color: #065f46 !important; border-color: #a7f3d0 !important; font-weight: 800 !important; }
+.dk-action-pod { display: flex !important; align-items: center !important; gap: 8px !important; }
+.dk-btn-sim {
+  background: transparent !important; color: #475569 !important; border: 1px solid transparent !important;
+  padding: 8px 13px !important; border-radius: 9px !important; font-weight: 700 !important; font-size: 13px !important; text-decoration: none !important; white-space: nowrap !important;
+}
+.dk-btn-sim:hover { color: #065f46 !important; background: #ecfdf5 !important; border-color: #a7f3d0 !important; }
+.dk-btn-login {
+  background: #fffbeb !important; color: #92400e !important; border: 1px solid #fde68a !important;
+  padding: 8px 15px !important; border-radius: 9px !important; font-weight: 800 !important; font-size: 13px !important;
+  text-decoration: none !important; display: inline-flex !important; align-items: center !important; white-space: nowrap !important;
+}
+.dk-btn-login:hover { background: #fef3c7 !important; color: #78350f !important; border-color: #f59e0b !important; }
+.dk-btn-start {
+  background: linear-gradient(135deg, #065f46 0%, #059669 100%) !important; color: #ffffff !important;
+  text-decoration: none !important; padding: 8px 18px !important; border-radius: 9px !important;
+  font-weight: 800 !important; font-size: 13px !important; display: inline-flex !important; align-items: center !important;
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.24) !important; white-space: nowrap !important;
+}
+.dk-bento-mega-menu {
+  display: none; position: absolute; top: calc(100% + 12px); left: 50%; transform: translateX(-50%);
+  width: 640px; max-width: 92vw; background: #ffffff !important; border: 1.5px solid #e2e8f0 !important;
+  border-radius: 22px !important; box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.18) !important;
+  padding: 16px !important; z-index: 10005 !important; max-height: 82vh; overflow-y: auto; text-align: left;
+}
+.dk-bento-mega-menu .dk-bento-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+.dk-bento-mega-menu .sol-icon { background: linear-gradient(145deg, #065f46, #047857) !important; color: #fef3c7 !important; }
+</style>
+<style id="dk-bright-kayit-theme">
+body {
+  background: radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
+              radial-gradient(circle at 85% 15%, rgba(217, 119, 6, 0.05) 0%, transparent 45%),
+              linear-gradient(180deg, #ffffff 0%, #f8fafc 60%, #ffffff 100%) !important;
+  color: #0f172a !important;
+}
+.register-card-wrap {
+  background: #ffffff !important; border: 1.5px solid #e2e8f0 !important;
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.08) !important;
+}
+.register-left {
+  background: radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.09) 0%, transparent 50%),
+              linear-gradient(155deg, #f8fafc 0%, #ffffff 55%, #f0fdf4 100%) !important;
+  color: #0f172a !important; border-right: 1px solid #e2e8f0 !important;
+}
+.register-badge { background: #ecfdf5 !important; border-color: #a7f3d0 !important; color: #065f46 !important; }
+.register-left h2 { color: #0f172a !important; }
+.register-left h2 span { color: #059669 !important; }
+.register-left p, .benefit-item div { color: #475569 !important; }
+.benefit-item div strong { color: #0f172a !important; }
+.benefit-item .icon { background: #ecfdf5 !important; border-color: #a7f3d0 !important; color: #065f46 !important; }
+.register-right { background: #ffffff !important; }
+.form-title { color: #0f172a !important; }
+.form-subtitle { color: #475569 !important; }
+.form-group label { color: #334155 !important; }
+.form-group input, .form-group select {
+  background: #f8fafc !important; border: 1.5px solid #cbd5e1 !important; color: #0f172a !important;
+}
+.form-group input:focus, .form-group select:focus {
+  background: #ffffff !important; border-color: #059669 !important; box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14) !important;
+}
+.form-group option { background: #ffffff !important; color: #0f172a !important; }
+.btn-submit-reg { background: linear-gradient(135deg, #065f46 0%, #059669 100%) !important; box-shadow: 0 10px 24px rgba(5, 150, 105, 0.26) !important; }
+.btn-submit-reg:hover { background: linear-gradient(135deg, #047857 0%, #065f46 100%) !important; }
+.login-link { color: #475569 !important; }
+.login-link a { color: #065f46 !important; }
+</style>
 </head>
 <body>
 
@@ -639,32 +744,7 @@ a.dk-brand-pod:hover, .dk-brand-pod:hover {
     <div class="dk-command-inner">
             <!-- Orijinal Yüksek Çözünürlüklü Şeffaf DiyetKalfa Logosu -->
       <a href="index.html" class="dk-brand-pod" title="DiyetKalfa Klinik Karar Destek Sistemi">
-                <div class="dk-3d-crest-box">
-          <svg viewBox="0 0 44 44" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.65));">
-            <defs>
-              <linearGradient id="dkGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fef08a"/>
-                <stop offset="45%" stop-color="#f59e0b"/>
-                <stop offset="100%" stop-color="#b45309"/>
-              </linearGradient>
-              <linearGradient id="dkCyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#e0f2fe"/>
-                <stop offset="50%" stop-color="#38bdf8"/>
-                <stop offset="100%" stop-color="#0284c7"/>
-              </linearGradient>
-            </defs>
-            <path d="M22 3L38 9.5V21.5C38 31.2 31.1 38.8 22 41C12.9 38.8 6 31.2 6 21.5V9.5L22 3Z" fill="rgba(15,23,42,0.85)" stroke="url(#dkGoldGrad)" stroke-width="2.4"/>
-            <path d="M15 13H22.5C27.5 13 31 16.5 31 22C31 27.5 27.5 31 22.5 31H15V13Z" stroke="url(#dkCyanGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M19 22C19 18.5 22.5 15.5 27 15.5C27 20 24 23.5 19 23.5" fill="url(#dkGoldGrad)"/>
-            <circle cx="19" cy="22" r="2.2" fill="#fef08a"/>
-          </svg>
-        </div>
-        <div class="dk-3d-wordmark-wrap">
-          <div class="dk-3d-wordmark">
-            <span class="dk-3d-diyet">DİYET</span><span class="dk-3d-kalfa">KALFA</span>
-          </div>
-          <span class="dk-3d-sub">KLİNİK YÖNETİM SİSTEMİ</span>
-        </div>
+                <img src="logo.png" alt="DiyetKalfa" class="dk-embossed-logo">
         
       </a>
 
@@ -715,7 +795,7 @@ a.dk-brand-pod:hover, .dk-brand-pod:hover {
       <!-- Right Executive Action Pod (3D Embossed Vector Icons) -->
       <div class="header-actions dk-action-pod">
         <a href="demo.html" class="dk-btn-sim">Demo Talep Et</a>
-        <button type="button" onclick="openLoginModal()" class="dk-btn-login">Giriş Yap</button>
+        <a href="giris.html" class="dk-btn-login">Giriş Yap</a>
         <a href="kayit.html" class="dk-btn-start">Ücretsiz Başla</a>
       </div>
     </div>
@@ -863,7 +943,7 @@ a.dk-brand-pod:hover, .dk-brand-pod:hover {
 
         <div class="login-link">
           Zaten lisansınız veya hesabınız var mı? <br>
-          <a href="javascript:void(0)" onclick="openLoginModal()">Klinik Paneline Doğrudan Giriş Yapın →</a>
+          <a href="giris.html">Klinik Paneline Doğrudan Giriş Yapın →</a>
         </div>
       </div>
 
@@ -1476,14 +1556,7 @@ function handleExpertDemoSubmit(e) {
 </div>
 
 <script>
-function openLoginModal() {
-  var modal = document.getElementById('modal-login');
-  if (modal) {
-    modal.style.display = 'flex';
-    var emailInput = document.getElementById('modal-login-email');
-    if (emailInput) setTimeout(function() { emailInput.focus(); }, 100);
-  }
-}
+function openLoginModal() { window.location.href = "giris.html"; }
 
 function closeLoginModal() {
   var modal = document.getElementById('modal-login');

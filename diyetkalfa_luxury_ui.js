@@ -137,10 +137,11 @@
   function enforceLogoSize() {
     var logos = document.querySelectorAll('.dk-original-logo-img, .dk-brand-pod img');
     logos.forEach(function(img) {
-      img.style.setProperty('height', '42px', 'important');
-      img.style.setProperty('max-height', '42px', 'important');
+      if (img.classList.contains('dk-hero-embossed-logo') || img.classList.contains('login-hero-logo')) return;
+      img.style.setProperty('height', '48px', 'important');
+      img.style.setProperty('max-height', '48px', 'important');
       img.style.setProperty('width', 'auto', 'important');
-      img.style.setProperty('max-width', '160px', 'important');
+      img.style.setProperty('max-width', '195px', 'important');
       img.style.setProperty('object-fit', 'contain', 'important');
       img.style.setProperty('display', 'inline-block', 'important');
     });

@@ -2339,6 +2339,34 @@ a.dk-brand-pod:hover, .dk-brand-pod:hover {
   margin-top: 2px;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }</style>
+<style id="dk-panel-white-header">
+header.app-header {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-bottom: 1.5px solid #e2e8f0 !important;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05) !important;
+  color: #0f172a !important;
+}
+a.dk-brand-pod, .dk-brand-pod {
+  background: transparent !important; border: none !important; box-shadow: none !important; padding: 2px 0 !important;
+}
+.dk-embossed-logo {
+  height: 46px !important; max-height: 46px !important; width: auto !important; max-width: 190px !important;
+  object-fit: contain !important; display: block !important;
+  filter: drop-shadow(0 3px 6px rgba(6, 78, 59, 0.16)) drop-shadow(0 1px 2px rgba(180, 130, 20, 0.28)) !important;
+}
+.header-clinical-actions button:nth-child(1) {
+  background: #ecfdf5 !important; color: #065f46 !important; border: 1px solid #a7f3d0 !important;
+}
+.header-clinical-actions button:nth-child(2) {
+  background: #f8fafc !important; color: #334155 !important; border: 1px solid #cbd5e1 !important;
+}
+.header-clinical-actions #header-license-btn {
+  background: #fffbeb !important; color: #92400e !important; border: 1px solid #fde68a !important;
+}
+.header-clinical-actions button:last-child {
+  background: #fef2f2 !important; color: #b91c1c !important; border: 1px solid #fecaca !important;
+}
+</style>
 </head>
 <body class="app-unlocked" style="background: #f4f7fb;">
 
@@ -2417,38 +2445,13 @@ a.dk-brand-pod:hover, .dk-brand-pod:hover {
     }
   }
 </style>
-<header class="app-header" style="background: linear-gradient(135deg, #020617 0%, #0f172a 55%, #172554 100%) !important; border-bottom: 1.5px solid rgba(56, 189, 248, 0.3); box-shadow: 0 8px 25px rgba(2, 6, 23, 0.35); position: sticky; top: 0; z-index: 1000;">
+<header class="app-header" style="background: rgba(255, 255, 255, 0.98) !important; border-bottom: 1.5px solid #e2e8f0 !important; box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05) !important; position: sticky; top: 0; z-index: 1000;">
   <div class="header-inner" style="max-width: 1320px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
     
         <!-- Sol Logo Alanı: 3D Kabartmalı (Embossed) Lüks Marka Logosu -->
       <!-- Orijinal Yüksek Çözünürlüklü Şeffaf DiyetKalfa Logosu -->
       <a href="panel.html" class="dk-brand-pod" title="DiyetKalfa Klinik Paneli">
-                <div class="dk-3d-crest-box">
-          <svg viewBox="0 0 44 44" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 2px 3px rgba(0,0,0,0.65));">
-            <defs>
-              <linearGradient id="dkGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fef08a"/>
-                <stop offset="45%" stop-color="#f59e0b"/>
-                <stop offset="100%" stop-color="#b45309"/>
-              </linearGradient>
-              <linearGradient id="dkCyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#e0f2fe"/>
-                <stop offset="50%" stop-color="#38bdf8"/>
-                <stop offset="100%" stop-color="#0284c7"/>
-              </linearGradient>
-            </defs>
-            <path d="M22 3L38 9.5V21.5C38 31.2 31.1 38.8 22 41C12.9 38.8 6 31.2 6 21.5V9.5L22 3Z" fill="rgba(15,23,42,0.85)" stroke="url(#dkGoldGrad)" stroke-width="2.4"/>
-            <path d="M15 13H22.5C27.5 13 31 16.5 31 22C31 27.5 27.5 31 22.5 31H15V13Z" stroke="url(#dkCyanGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M19 22C19 18.5 22.5 15.5 27 15.5C27 20 24 23.5 19 23.5" fill="url(#dkGoldGrad)"/>
-            <circle cx="19" cy="22" r="2.2" fill="#fef08a"/>
-          </svg>
-        </div>
-        <div class="dk-3d-wordmark-wrap">
-          <div class="dk-3d-wordmark">
-            <span class="dk-3d-diyet">DİYET</span><span class="dk-3d-kalfa">KALFA</span>
-          </div>
-          <span class="dk-3d-sub">KLİNİK YÖNETİM SİSTEMİ</span>
-        </div>
+                <img src="logo.png" alt="DiyetKalfa" class="dk-embossed-logo">
         
       </a>
 
