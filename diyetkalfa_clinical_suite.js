@@ -696,6 +696,14 @@
       const counterEl = document.getElementById('food-counter-badge');
       if (!container) return;
 
+      document.querySelectorAll('.food-cat-btn').forEach(b => {
+        if (b.getAttribute('data-cat') === this.activeCategory) {
+          b.classList.add('active');
+        } else {
+          b.classList.remove('active');
+        }
+      });
+
       const filtered = this.getFilteredList();
       if (counterEl) {
         const catLabel = this.activeCategory === 'all' ? 'Tüm Gruplar' : (FOOD_CATEGORIES[this.activeCategory] || this.activeCategory);
