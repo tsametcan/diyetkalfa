@@ -2049,6 +2049,135 @@ function quickDemoLogin() { window.location.href = "kayit.html"; }
 </script>
   <script src="diyetkalfa_legal_modal.js"></script>
   <script src="diyetkalfa_luxury_showcase.js"></script>
+
+<!-- DK-OZELLIKLER-SCROLL-REVEAL-START -->
+<style id="dk-ozellikler-scroll-reveal-css">
+  [data-dk-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    will-change: opacity, transform;
+    transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+                transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .dk-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-dk-reveal] {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+      will-change: auto !important;
+    }
+  }
+</style>
+<script id="dk-ozellikler-scroll-reveal-js">
+(function initOzelliklerScrollReveal() {
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var selectorGroups = [
+    '.stats-strip .stat-item',
+    '.modules-section .section-header .section-badge, .modules-section .section-header .section-title, .modules-section .section-header .section-sub',
+    '.modules-grid .module-card',
+    '.preview-section .preview-inner > div',
+    '.preview-section .preview-item',
+    '.dk-iso-features-section > div:first-child > *',
+    '.dk-iso-grid .dk-iso-card',
+    '.bottom-cta-banner .cta-inner > *'
+  ];
+
+  var targets = [];
+  selectorGroups.forEach(function(sel) {
+    var nodes = document.querySelectorAll(sel);
+    nodes.forEach(function(el, idx) {
+      if (el.closest('.features-hero') || el.closest('header')) return;
+      if (el.hasAttribute('data-dk-reveal')) return;
+      targets.push({ el: el, delay: (idx % 3) * 50 });
+    });
+  });
+
+  if (reduced || typeof IntersectionObserver === 'undefined') {
+    targets.forEach(function(t) {
+      t.el.classList.add('dk-revealed');
+      t.el.style.opacity = '1';
+      t.el.style.transform = 'none';
+    });
+    return;
+  }
+
+  var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+  var pending = new Set();
+
+  var revealEl = function(el) {
+    if (el.classList.contains('dk-revealed')) return;
+    el.classList.add('dk-revealed');
+    pending.delete(el);
+    el.addEventListener('transitionend', function onEnd(ev) {
+      if (ev.target !== el) return;
+      if (ev.propertyName === 'transform' || ev.propertyName === 'opacity') {
+        el.style.willChange = 'auto';
+        el.style.transitionDelay = '';
+        el.removeAttribute('data-dk-reveal');
+        el.removeEventListener('transitionend', onEnd);
+      }
+    });
+  };
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        revealEl(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.05,
+    rootMargin: '0px 0px -24px 0px'
+  });
+
+  targets.forEach(function(item) {
+    var el = item.el;
+    var rect = el.getBoundingClientRect();
+    el.setAttribute('data-dk-reveal', '1');
+    if (rect.top < vh * 0.94) {
+      el.classList.add('dk-revealed');
+      el.removeAttribute('data-dk-reveal');
+      el.style.willChange = 'auto';
+    } else {
+      if (item.delay > 0) {
+        el.style.transitionDelay = item.delay + 'ms';
+      }
+      pending.add(el);
+      observer.observe(el);
+    }
+  });
+
+  var scrollTick = false;
+  var checkScrollFallback = function() {
+    scrollTick = false;
+    if (pending.size === 0) {
+      window.removeEventListener('scroll', onScroll);
+      return;
+    }
+    var curVh = window.innerHeight || document.documentElement.clientHeight || 800;
+    pending.forEach(function(el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < curVh - 12 && r.bottom > 0) {
+        revealEl(el);
+        observer.unobserve(el);
+      }
+    });
+  };
+  var onScroll = function() {
+    if (!scrollTick) {
+      scrollTick = true;
+      requestAnimationFrame(checkScrollFallback);
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+</script>
+<!-- DK-OZELLIKLER-SCROLL-REVEAL-END -->
 </body>
 </html>
 

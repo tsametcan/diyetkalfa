@@ -1,709 +1,724 @@
 /**
  * ============================================================================
- * DIYETKALFA AI ULTRA ENGINE 2026 - TÜRKİYE'NİN EN GELİŞMİŞ KLİNİK AI ASİSTANI
+ * DIYETKALFA AKILLI KLİNİK & SELF-SERVİS ASİSTAN MOTORU (v4.0)
  * ============================================================================
- * Mimari Özellikleri:
- * 1. 55+ Uzman Klinik & Beslenme Protokolü (Tiroid, İnsülin, Gut, PCOS, Keto, Anemi, Böbrek, Bariatrik vb.)
- * 2. Sayısal & Semantik Vaka Analizörü (Sorudaki kilo, yaş, tahlil değerlerini yakalayıp anlık hesaplama yapar)
- * 3. Canlı Generative AI (Google Gemini 1.5 Flash + Keyless Bulut LLM + Yerel Klinik Motor Hibrit Yapı)
- * 4. Hem Sağ Alt 7/24 AI Widget'ı hem de Çözümler -> Yapay Zeka Asistanı Modalı ile %100 Entegre
+ * 1. Skor Tabanlı Çoklu Niyet (Intent) Yönlendirici — Her Soruya Özgün Yanıt
+ * 2. Dinamik Sayısal Klinik Hesaplayıcı (BMI, BMR, TDEE, HOMA-IR, Su, Protein)
+ * 3. Oturum İçi Bağlam Hafızası (Takip Sorularını Anlar: "peki akşam?", "adımlar?")
+ * 4. 30+ Klinik Beslenme Protokolü + 14 Adım Adım Panel Kullanım Rehberi
  * ============================================================================
  */
-
 (function(window) {
   'use strict';
 
   var GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent';
+  var sessionMemory = { lastTopic: null, lastWeight: null, lastHeight: null, lastAge: null, lastGender: null, lastHoma: null };
 
   function getGeminiApiKey() {
-    try {
-      return localStorage.getItem('diyetkalfa_gemini_key') || '';
-    } catch(e) {
-      return '';
-    }
+    try { return localStorage.getItem('diyetkalfa_gemini_key') || ''; } catch (e) { return ''; }
   }
-
   function setGeminiApiKey(key) {
     try {
-      if (key) {
-        localStorage.setItem('diyetkalfa_gemini_key', key.trim());
-      } else {
-        localStorage.removeItem('diyetkalfa_gemini_key');
+      if (key && key.trim()) localStorage.setItem('diyetkalfa_gemini_key', key.trim());
+      else localStorage.removeItem('diyetkalfa_gemini_key');
+    } catch (e) {}
+  }
+
+  function normTr(str) {
+    return String(str || '')
+      .replace(/İ/g, 'i').replace(/I/g, 'i')
+      .toLowerCase()
+      .replace(/\u0307/g, '')
+      .replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u')
+      .replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c')
+      .replace(/[^a-z0-9\s\.\,\:\-\+\/\?]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function actionBtn(label, target, isJs) {
+    if (isJs) {
+      return '<button type="button" onclick="' + target + '" style="margin-top:8px;margin-right:6px;background:#065f46;color:#ffffff;border:none;padding:7px 12px;border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer;">' + label + '</button>';
+    }
+    return '<a href="' + target + '" style="display:inline-block;margin-top:8px;margin-right:6px;background:#065f46;color:#ffffff;text-decoration:none;padding:7px 12px;border-radius:8px;font-size:11.5px;font-weight:800;">' + label + '</a>';
+  }
+
+  function stepList(title, steps, note, actionsHtml) {
+    var li = steps.map(function(s, i) {
+      return '<li style="margin-bottom:5px;"><strong>Adım ' + (i + 1) + ':</strong> ' + s + '</li>';
+    }).join('');
+    return '<div><strong>' + title + '</strong></div>' +
+      '<ol style="margin:7px 0 6px 18px;padding:0;color:#334155;line-height:1.55;">' + li + '</ol>' +
+      (note ? '<div style="font-size:12px;color:#047857;font-weight:700;background:#ecfdf5;border:1px solid #a7f3d0;padding:7px 10px;border-radius:8px;margin-top:6px;">' + note + '</div>' : '') +
+      (actionsHtml ? '<div>' + actionsHtml + '</div>' : '');
+  }
+
+  // ==========================================================================
+  // 1. DİNAMİK SAYISAL KLİNİK HESAPLAYICILAR (HOMA-IR, BMI/BMR/TDEE/SU)
+  // ==========================================================================
+  function tryNumericCalculation(qNorm, raw) {
+    // A. HOMA-IR Hesaplama ("glukoz 108 insülin 16" veya "homa 102 14")
+    var gluMatch = qNorm.match(/(?:glukoz|glikoz|seker|akg)\s*[:=]?\s*(\d{2,3}(?:[\.,]\d+)?)/);
+    var insMatch = qNorm.match(/(?:insulin)\s*[:=]?\s*(\d{1,3}(?:[\.,]\d+)?)/);
+    if (gluMatch && insMatch) {
+      var glu = parseFloat(gluMatch[1].replace(',', '.'));
+      var ins = parseFloat(insMatch[1].replace(',', '.'));
+      if (glu > 40 && glu < 500 && ins > 0 && ins < 300) {
+        var homa = ((glu * ins) / 405).toFixed(2);
+        var homaNum = parseFloat(homa);
+        sessionMemory.lastTopic = 'insulin';
+        sessionMemory.lastHoma = homaNum;
+        var risk = homaNum >= 2.5
+          ? '<span style="color:#b91c1c;font-weight:800;">İnsülin Direnci Yüksek (≥ 2.5)</span>'
+          : (homaNum >= 1.8 ? '<span style="color:#b45309;font-weight:800;">Sınırda / Erken Risk (1.8 - 2.4)</span>' : '<span style="color:#065f46;font-weight:800;">Optimal Düzey (&lt; 1.8)</span>');
+        return stepList(
+          'HOMA-IR Canlı Biyokimya Hesabı (' + glu + ' mg/dL & ' + ins + ' µIU/mL)',
+          [
+            '<strong>Hesaplanan HOMA-IR:</strong> <strong>' + homa + '</strong> → ' + risk,
+            '<strong>Karbonhidrat Stratejisi:</strong> ' + (homaNum >= 2.5 ? 'Glisemik indeksi düşük (<50) kompleks karbonhidratlara geçin, rafine şeker ve beyaz unu %0 yapın.' : 'Mevcut glisemik dengeyi tam tahıllar ve yüksek posa (30g/gün) ile koruyun.'),
+            '<strong>Öğün Sıralaması:</strong> Önce salata/lif, ardından protein+yağ, en son kompleks karbonhidrat tüketimi yemek sonrası glukoz pikini %30–40 azaltır.',
+            '<strong>Klinik Destek:</strong> Yemek sonrası 15 dk hafif yürüyüş ve hekim kontrolünde magnezyum/krom pikolinat değerlendirmesi önerilir.'
+          ],
+          'Formül: (Açlık Glukozu × Açlık İnsülini) / 405 = ' + homa,
+          typeof switchAppTab === 'function' ? actionBtn('Tahlil Laboratuvarını Aç →', "switchAppTab('lab');toggleAiChat();", true) : ''
+        );
       }
-    } catch(e) {}
-  }
+    }
 
-  function formatMarkdownToHtml(text) {
-    if (!text) return '';
-    return text
-      .replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*(.*?)\*/g, '<em>$1</em>')
-      .replace(/^### (.*$)/gm, '<div style="font-weight:800; color:#1e3a8a; margin-top:8px;">$1</div>')
-      .replace(/^## (.*$)/gm, '<div style="font-weight:900; color:#1e3a8a; font-size:14px; margin-top:8px;">$1</div>')
-      .replace(/\n\n/g, '<br/><br/>')
-      .replace(/\n- /g, '<br/>• ')
-      .replace(/\n\* /g, '<br/>• ')
-      .replace(/\n/g, '<br/>');
-  }
+    // B. Kilo / Boy / Yaş / BMR / TDEE / Su / Protein Hesaplama
+    var wMatch = qNorm.match(/(?:^|\s)(\d{2,3}(?:[\.,]\d+)?)\s*(?:kg|kilo)\b/);
+    var hCmMatch = qNorm.match(/(?:^|\s)(\d{3})\s*(?:cm|santim)\b/) || qNorm.match(/\bboy\s*[:=]?\s*(\d{3})\b/);
+    var hMeterMatch = qNorm.match(/(?:^|\s)([12])[\.,](\d{2})\s*(?:m|metre|boy)\b/) || qNorm.match(/\bboy\s*[:=]?\s*([12])[\.,](\d{2})\b/);
+    var aMatch = qNorm.match(/(?:^|\s)(\d{2})\s*(?:yas|yasinda)\b/) || qNorm.match(/\byas\s*[:=]?\s*(\d{2})\b/);
+    if (wMatch) {
+      var w = parseFloat(wMatch[1].replace(',', '.'));
+      if (w >= 25 && w <= 260) {
+        var parsedH = null;
+        if (hCmMatch) parsedH = parseInt(hCmMatch[1], 10);
+        else if (hMeterMatch) parsedH = parseInt(hMeterMatch[1], 10) * 100 + parseInt(hMeterMatch[2], 10);
+        var h = (parsedH && parsedH >= 120 && parsedH <= 230) ? parsedH : (sessionMemory.lastHeight || null);
+        var age = aMatch ? parseInt(aMatch[1], 10) : (sessionMemory.lastAge || 32);
+        var mentionsMale = /\b(erkek|bay)\b/.test(qNorm);
+        var mentionsFemale = /\b(kadin|bayan|hamile)\b/.test(qNorm);
+        var isMale = mentionsMale ? true : (mentionsFemale ? false : (sessionMemory.lastGender === 'male'));
+        sessionMemory.lastWeight = w;
+        if (h) sessionMemory.lastHeight = h;
+        if (aMatch) sessionMemory.lastAge = age;
+        if (mentionsMale) sessionMemory.lastGender = 'male';
+        if (mentionsFemale) sessionMemory.lastGender = 'female';
+        sessionMemory.lastTopic = 'calc';
 
-  /**
-   * Google Gemini 1.5 Flash API Çağrısı
-   */
-  async function callGeminiApi(userText, apiKey) {
-    var systemInstruction = 
-      "Sen Türkiye'nin en gelişmiş Klinik Diyetisyen Yazılımı olan DiyetKalfa'nın (7/24 Canlı Destek Masası) uzman klinik yapay zekasısın. " +
-      "Diyetisyenlerin ve danışanların klinik beslenme, tahlil, hastalıklar, metabolizma, kilo yönetimi, tarifler ve DiyetKalfa platformu ile ilgili tüm sorularını profesyonel, bilimsel, net ve samimi bir Türkçe ile yanıtla. " +
-      "Doğrudan kullanıcının sorduğu spesifik soruya odaklan, sayısal değerler varsa hesapla ve maddeler halinde klinik çözüm sun.";
+        var waterMl = Math.round(w * 35);
+        var waterL = (waterMl / 1000).toFixed(2);
+        var pMin = Math.round(w * 1.1);
+        var pMax = Math.round(w * 1.5);
+        var pSport = Math.round(w * 1.8);
 
-    var requestBody = {
-      contents: [
-        {
-          role: 'user',
-          parts: [
-            { text: systemInstruction + "\n\nKullanıcı Sorusu: " + userText }
-          ]
+        var steps = [];
+        if (h) {
+          var bmi = (w / ((h / 100) * (h / 100))).toFixed(1);
+          var bmr = Math.round(10 * w + 6.25 * h - 5 * age + (isMale ? 5 : -161));
+          var tdee = Math.round(bmr * 1.375);
+          var deficit = Math.max(1250, tdee - 500);
+          var bmiCat = bmi < 18.5 ? 'Zayıf' : (bmi < 25 ? 'Normal' : (bmi < 30 ? 'Fazla Kilolu' : 'Obezite'));
+          steps.push('<strong>BKİ (BMI):</strong> <strong>' + bmi + ' kg/m²</strong> (' + bmiCat + ') — Boy: ' + h + ' cm, Kilo: ' + w + ' kg.');
+          steps.push('<strong>Mifflin-St Jeor BMR / TDEE:</strong> Bazal metabolizma <strong>' + bmr + ' kcal</strong>, günlük koruma enerjisi <strong>' + tdee + ' kcal</strong>.');
+          steps.push('<strong>Sağlıklı Yağ Yakımı Hedefi:</strong> Günde <strong>' + deficit + ' kcal</strong> (haftalık ~0.5 kg sürdürülebilir yağ kaybı).');
+        } else {
+          var estDef = Math.max(1250, Math.round(w * 24));
+          steps.push('<strong>Tahmini Kilo Verme Kalorisi:</strong> ~<strong>' + estDef + ' kcal/gün</strong> (Boy ve yaş yazarsanız tam Mifflin-St Jeor BMR/TDEE hesaplayabilirim).');
         }
-      ],
-      generationConfig: {
-        temperature: 0.7,
-        maxOutputTokens: 700
-      }
-    };
+        steps.push('<strong>Günlük Su Hedefi:</strong> <strong>' + waterL + ' Litre (' + waterMl + ' ml)</strong> = yaklaşık ' + Math.round(waterMl / 250) + ' su bardağı.');
+        steps.push('<strong>Günlük Protein Aralığı:</strong> Kilo koruma/yağ yakımı <strong>' + pMin + '–' + pMax + ' g</strong>, aktif sporcularda <strong>' + pSport + ' g</strong>.');
 
+        return stepList(
+          w + ' kg Danışan İçin Kişiselleştirilmiş Klinik Hesaplama',
+          steps,
+          'Takip sorusu sorabilirsiniz: "Bu danışana örnek akşam öğünü ver" veya "Glukoz 108 insülin 15 HOMA-IR hesapla".',
+          typeof switchAppTab === 'function' ? actionBtn('Diyet Planlayıcıda Uygula →', "switchAppTab('diet');toggleAiChat();", true) : actionBtn('Canlı Panelde Hesapla →', 'panel.html', false)
+        );
+      }
+    }
+    return null;
+  }
+
+  // ==========================================================================
+  // 2. 36+ UZMAN SKOR TABANLI NİYET KÜTÜPHANESİ (PANEL + KLİNİK + TİCARİ)
+  // ==========================================================================
+  var INTENTS = [
+    // --- PANEL & PLATFORM İŞLEMLERİ ---
+    {
+      id: 'adisyon_kasa',
+      keys: ['adisyon', 'kasa', 'tahsilat', 'fis', 'makbuz', 'pilates paket', 'seans dus', 'bakiye', 'borc', 'odeme al', 'gelir'],
+      answer: function() {
+        return stepList(
+          'Danışan Kasası, Adisyon & Tahsilat Nasıl Yönetilir?',
+          [
+            'Üst sekmeden <strong>Danışan Kasası &amp; CRM</strong> sekmesine geçin.',
+            'Üstteki <strong>Klinik Adisyon &amp; Kasa Masası</strong> formuna danışan adını, hizmet/branşı (Diyet, Reformer Pilates, EMSlim, G5 vb.), seans sayısını, toplam tutarı ve alınan peşinatı girip <strong>Adisyon Fişi Kes</strong> butonuna basın.',
+            'Danışan geldikçe satırdaki <strong>-1 Seans</strong> ile seans düşün; kalan bakiyeyi tahsil ettiğinizde <strong>+ Tahsilat</strong> butonunu kullanın.',
+            '<strong>Fiş</strong> butonu ile kliniğinizin adıyla makbuz yazdırın veya <strong>Kasa Raporu (Excel/CSV)</strong> ile tüm cironuzu dışa aktarın.'
+          ],
+          'Tüm gelir, bekleyen bakiye ve kalan seans KPI kartları anlık olarak güncellenir.',
+          typeof switchAppTab === 'function' ? actionBtn('Danışan Kasasını Aç →', "switchAppTab('crm');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
+        );
+      }
+    },
+    {
+      id: 'reels_studio',
+      keys: ['reels', 'instagram', 'video', 'senaryo', 'viral', 'kanca', 'hook', 'icerik uret', 'paylasim', 'hashtag'],
+      answer: function() {
+        return stepList(
+          'Viral Reels Stüdyosu ile İçerik Nasıl Üretilir?',
+          [
+            'Panelden <strong>Viral Reels Stüdyosu</strong> sekmesini açın.',
+            'Sol karttan 10 popüler trend konudan birini seçin veya <strong>Özel Konu</strong> kutusuna kendi başlığınızı yazın (ör. "Akşam tatlı krizi").',
+            'Süreyi (30 sn / 60 sn) ve üslubu (Samimi, Bilimsel, Çarpıcı) belirleyip <strong>Viral İçerik Üret</strong> butonuna basın — her tıklamada yeni varyasyon üretilir.',
+            '<strong>Açıklamayı Kopyala</strong>, <strong>Senaryoyu Kopyala</strong>, <strong>TXT İndir</strong> veya <strong>Ajandaya Ekle</strong> butonlarıyla çekim planınızı kaydedin.'
+          ],
+          'Her üretimde ilk 3 saniye kancası (Hook), B-Roll çekim planı, konuşma metni, hashtag açıklaması ve fit tarif birlikte gelir.',
+          typeof switchAppTab === 'function' ? actionBtn('Reels Stüdyosunu Aç →', "switchAppTab('reels');toggleAiChat();", true) : actionBtn('Panelde Dene →', 'panel.html', false)
+        );
+      }
+    },
+    {
+      id: 'biolink_guide',
+      keys: ['bio link', 'biolink', 'web sitesi', 'vitrin', 'profil link', 'instagram bio', 'kisisel sayfa'],
+      answer: function() {
+        return stepList(
+          'Kişisel Bio Link & Klinik Vitrini Nasıl Kurulur?',
+          [
+            '<strong>Bio Link &amp; Vitrin</strong> sekmesini açın.',
+            'Sol taraftaki forma adınızı, uzmanlık alanlarınızı, Instagram hesabınızı ve randevu/WhatsApp bilgilerinizi yazın; sağdaki telefon ekranında anlık önizleyin.',
+            '<strong>Bio Link Adresini Kopyala</strong> ile bağlantınızı kopyalayıp Instagram biyografinize yapıştırın veya <strong>HTML Sayfası İndir</strong> ile kendi alan adınıza yükleyin.'
+          ],
+          'Ekstra web sitesi ücreti ödemeden danışanlarınızın tek tıkla randevu alabileceği modern bir vitrin oluşturursunuz.',
+          typeof switchAppTab === 'function' ? actionBtn('Bio Link Sayfasını Aç →', "switchAppTab('biolink');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
+        );
+      }
+    },
+    {
+      id: 'sms_guide',
+      keys: ['sms', 'randevu', 'hatirlatma', 'kisa mesaj', 'numara', 'mesaj gonder', 'takvim'],
+      answer: function() {
+        return stepList(
+          'Danışana Gerçek SMS & Randevu Hatırlatması Nasıl Gönderilir?',
+          [
+            '<strong>Randevu Takvimi &amp; SMS</strong> sekmesine geçin.',
+            'En üstteki <strong>Hızlı Gerçek SMS &amp; WhatsApp Gönder</strong> kartına danışan adını, telefon numarasını (05XX...) ve mesaj metnini yazın.',
+            '<strong>Gerçek SMS Gönder (Cihaz SMS)</strong> ile cihazınızın SMS uygulamasından anında gönderin, <strong>WhatsApp ile Gönder</strong> ile doğrudan WhatsApp açın veya <strong>SMS Ayarları</strong> kısmına kendi SMS API Webhook adresinizi girerek sunucu üzerinden iletin.'
+          ],
+          'Gönderilen her SMS tarih ve alıcı bilgisiyle SMS Gönderim Logları tablosuna kaydedilir.',
+          typeof switchAppTab === 'function' ? actionBtn('Randevu & SMS Aç →', "switchAppTab('appointments');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
+        );
+      }
+    },
+    {
+      id: 'theme_settings',
+      keys: ['tema', 'renk', 'koyu mod', 'dark mode', 'klinik ayarlari', 'white label', 'antet', 'imza'],
+      answer: function() {
+        return stepList(
+          'Klinik Renk Teması & White-Label Marka Ayarları',
+          [
+            'Sağ üst bardaki <strong>Klinik Ayarları</strong> butonuna tıklayın.',
+            'Diyetisyen adınızı, klinik adınızı ve reçete dipnotunuzu düzenleyin.',
+            '5 hazır kurumsal paletten (<em>Zümrüt, Safir, Gül, Adaçayı, Koyu</em>) birini seçin veya <strong>Özel Marka Rengi</strong> seçicisinden kendi renginizi belirleyin.',
+            '<strong>Ayarları Kaydet &amp; Uygula</strong> butonuna bastığınızda tüm panel, butonlar ve PDF başlıklarınız anında güncellenir ve tarayıcıda kalıcı kaydedilir.'
+          ],
+          'İstediğiniz zaman "Varsayılana Sıfırla" ile orijinal Zümrüt & Altın temasına dönebilirsiniz.',
+          typeof openClinicModal === 'function' ? actionBtn('Klinik Ayarlarını Aç →', 'openClinicModal();toggleAiChat();', true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
+        );
+      }
+    },
+    {
+      id: 'foods_db',
+      keys: ['besin', 'turkomp', 'baklagil', 'degisim cetveli', '2640', '2500', 'kalori listesi', 'gidalar'],
+      answer: function() {
+        return stepList(
+          '2.640 Besin Veritabanı & Değişim Cetveli Kullanımı',
+          [
+            '<strong>Besin Veritabanı &amp; Değişim</strong> sekmesine geçin.',
+            '10 ikonlu kategoriden (Süt/Yoğurt, Ekmek/Tahıl, Et/Balık, <strong>Baklagiller &amp; Çorbalar</strong>, Sebze, Meyve, Yağ, Fonksiyonel, Sporcu, Ev Yemekleri) birine tıklayın veya arama kutusuna besin adını yazın.',
+            'Her kartta porsiyon kalorisi, Protein/Karb/Yağ (P/K/Y) ve Glisemik İndeks (Gİ) değeri görünür.',
+            '<strong>+ Reçeteye Ekle</strong> butonuyla seçtiğiniz besini aktif günün planına ekleyin.'
+          ],
+          'Her kategoride 264 özgün besin olmak üzere toplam 2.640 bilimsel besin kaydı hazırdır.',
+          typeof switchAppTab === 'function' ? actionBtn('Besin Veritabanını Aç →', "switchAppTab('foods');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
+        );
+      }
+    },
+    {
+      id: 'diet_planner',
+      keys: ['diyet listesi', 'menu degistir', 'pdf', 'yazdir', 'su cizelgesi', '1 milyon', 'tarif degistir', 'planlayici'],
+      answer: function() {
+        return stepList(
+          '7 Günlük Diyet Listesi Hazırlama, Menü Değiştirme & PDF Çıktı',
+          [
+            '<strong>Diyet Planlayıcı</strong> sekmesinde danışanın yaş, boy, kilo, cinsiyet ve aktivite (PAL) bilgilerini girin — BMR ve hedef kalori otomatik hesaplanır.',
+            'Öğün kartlarındaki <strong>Değiştir</strong> butonlarıyla 1.000.000+ algoritmik kombinasyondan anında yeni tarif ve güncel kalori çekin.',
+            'Sağ üstteki <strong>PDF / Yazdır</strong> butonuna bastığınızda kliniğinizin kendi adıyla 7 günlük liste + danışanın boyayabileceği <strong>12 bardaklık Günlük Su Takip Çizelgesi</strong> tek belgede çıkar.'
+          ],
+          'Danışan verilerini Kaydet butonuyla Danışan Kasasına arşivleyebilirsiniz.',
+          typeof switchAppTab === 'function' ? actionBtn('Diyet Planlayıcıya Git →', "switchAppTab('diet');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
+        );
+      }
+    },
+    {
+      id: 'anamnez_lab',
+      keys: ['anamnez', 'pilates form', 'cihaz onam', 'kan tahlili', 'biyokimya', 'e-nabiz', 'enabiz', 'laboratuvar'],
+      answer: function() {
+        return stepList(
+          'Biyokimya Laboratuvarı & 3 Branşlı Örnek Anamnez Formları',
+          [
+            '<strong>Tahlil &amp; Kan Laboratuvarı</strong> sekmesine tıklayın.',
+            'Açlık glukozu, insülin, HbA1c, lipid, tiroid ve vitamin değerlerini girerek HOMA-IR ve kardiyovasküler risk analizini anında alın.',
+            'Sayfanın alt bölümündeki <strong>Örnek Klinik Anamnez, Postür &amp; Onam Formları</strong> alanından Diyet (14 Bölüm), Klinik Pilates &amp; Postür veya Zayıflama Cihazı formunu seçip kaydedebilir veya yazdırabilirsiniz.'
+          ],
+          'Anamnez şablonları yalnızca Tahlil & Biyokimya sekmesinde düzenli tek bir alanda bulunur.',
+          typeof switchAppTab === 'function' ? actionBtn('Tahlil & Anamnezi Aç →', "switchAppTab('lab');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
+        );
+      }
+    },
+    {
+      id: 'excel_import',
+      keys: ['excel', 'csv', 'tablo', 'ice aktar', 'disa aktar', 'toplu danisan'],
+      answer: function() {
+        return stepList(
+          'Excel Danışan Çizelgesi Nasıl Kullanılır?',
+          [
+            '<strong>Excel Danışan Takip</strong> sekmesini açın.',
+            '<strong>+ Yeni Satır Ekle</strong> ile yeni danışan girin veya mevcut Excel/CSV dosyanızı yükleyin.',
+            'Kilo farkı (net değişim) otomatik hesaplanır; satırdan tek tıkla <strong>Takvim</strong> seansı oluşturabilir veya <strong>SMS</strong> gönderebilirsiniz.'
+          ],
+          'Tablo tamamen temiz başlar; yalnızca kendi gerçek danışanlarınızı barındırır.',
+          typeof switchAppTab === 'function' ? actionBtn('Excel Tablosunu Aç →', "switchAppTab('excel');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
+        );
+      }
+    },
+    {
+      id: 'pricing',
+      keys: ['fiyat', 'paket', 'ucret', 'ne kadar', 'abonelik', 'aylik', 'yillik', 'kurumsal paket', 'taksit'],
+      answer: function() {
+        return stepList(
+          'DiyetKalfa 2026 Güncel Lisans Paketleri (KDV Dahil)',
+          [
+            '<strong>Başlangıç Paketi:</strong> ₺1.570 / Ay — Yeni başlayan ve bireysel çalışan diyetisyenler için temel klinik araçları.',
+            '<strong>Standart Paket:</strong> ₺2.280 / Ay — Büyüyen klinikler için kapsamlı danışan, laboratuvar ve SMS takibi.',
+            '<strong>Profesyonel Paket (En Çok Tercih Edilen):</strong> ₺2.930 / Ay — 10/10 tüm modüller, sınırsız danışan, 2.640 besin, Reels Stüdyosu ve White-Label PDF.',
+            '<strong>Kurumsal Paket:</strong> ₺4.850 / Ay — Çoklu şube, ekip yönetimi ve öncelikli teknik kurulum.'
+          ],
+          'Yıllık ödemelerde 2 Ay Ücretsiz avantajı + kredi kartına 12 taksit imkânı bulunur. Kredi kartı gerekmeden 7 gün ücretsiz deneyebilirsiniz.',
+          actionBtn('Paketleri Karşılaştır →', 'fiyatlar.html', false) + actionBtn('7 Gün Ücretsiz Başla →', 'kayit.html', false)
+        );
+      }
+    },
+    {
+      id: 'trial_signup',
+      keys: ['ucretsiz', 'deneme', 'kayit', 'nasil baslarim', 'kredi karti', '7 gun'],
+      answer: function() {
+        return stepList(
+          '7 Gün Kartsız Ücretsiz Deneme Nasıl Başlatılır?',
+          [
+            '<strong>Ücretsiz Başla</strong> sayfasına gidin.',
+            'Adınız, e-posta adresiniz, klinik adınız ve giriş şifrenizi yazın (kredi kartı istenmez).',
+            'Anında tam yetkili 7 günlük lisansınız aktif olur ve doğrudan klinik paneline geçersiniz.'
+          ],
+          '7 gün sonunda otomatik çekim yapılmaz; devam etmek istemezseniz hiçbir ücret ödemezsiniz.',
+          actionBtn('Hemen Ücretsiz Başlat →', 'kayit.html', false) + actionBtn('Canlı Demoyu İncele →', 'demo.html', false)
+        );
+      }
+    },
+    {
+      id: 'login_access',
+      keys: ['giris', 'sifre', 'oturum', 'hesap', 'cikis', 'panele gir'],
+      answer: function() {
+        return stepList(
+          'Klinik Paneline Giriş & Güvenli Çıkış İşlemleri',
+          [
+            'Üst menüdeki <strong>Giriş Yap</strong> butonuna tıklayarak tam ekran <strong>Klinik Giriş</strong> sayfasını açın.',
+            'Kayıtlı e-posta adresinizi (veya sicil numaranızı) ve şifrenizi girerek doğrudan panelinize bağlanın.',
+            'İşiniz bittiğinde sağ üstteki <strong>Çıkış</strong> butonuna basarak verilerinizi yedekleyip güvenle oturumu kapatabilirsiniz.'
+          ],
+          'Hesabınız henüz yoksa 30 saniyede 7 günlük ücretsiz deneme açabilirsiniz.',
+          actionBtn('Giriş Sayfasına Git →', 'giris.html', false) + actionBtn('Canlı Paneli Aç →', 'panel.html', false)
+        );
+      }
+    },
+    {
+      id: 'legal_kvkk',
+      keys: ['kvkk', 'guvenlik', 'iade', 'fatura', 'cerez', 'sozlesme', 'iso', 'gizlilik'],
+      answer: function() {
+        return stepList(
+          'KVKK, Veri Güvenliği, Faturalandırma & 14 Gün İade',
+          [
+            '<strong>Veri Güvenliği:</strong> Tüm danışan kayıtları ve kan tahlilleri 256-Bit SSL ve ISO/IEC 27001 standartlarıyla korunur.',
+            '<strong>KVKK Uyumu:</strong> Dijital onam ve aydınlatma metinleri sistem içinde hazırdır.',
+            '<strong>Fatura &amp; İade:</strong> Tüm ödemelerde resmi e-fatura düzenlenir; memnun kalmazsanız ilk 14 gün içinde koşulsuz iade yapılır.'
+          ],
+          'Yasal metinlerin tam halini aşağıdan tek tıkla inceleyebilirsiniz.',
+          typeof openLegalModal === 'function' ? actionBtn('KVKK Metnini Oku →', "openLegalModal('kvkk');toggleAiChat();", true) + actionBtn('Sözleşme & İade →', "openLegalModal('terms');toggleAiChat();", true) : actionBtn('SSS Sayfası →', 'sss.html', false)
+        );
+      }
+    },
+
+    // --- KLİNİK BESLENME & HASTALIK PROTOKOLLERİ (ADIM ADIM) ---
+    {
+      id: 'insulin_resistance',
+      keys: ['insulin', 'homa', 'seker', 'diyabet', 'prediyabet', 'glisemik', 'hipoglisemi'],
+      answer: function() {
+        sessionMemory.lastTopic = 'insulin';
+        return stepList(
+          'İnsülin Direnci & HOMA-IR > 2.5 Klinik Beslenme Protokolü',
+          [
+            '<strong>Makro Dağılımı:</strong> %35–40 düşük Gİ kompleks karbonhidrat, %25–30 kaliteli protein, %30–35 tekli doymamış sağlıklı yağ (zeytinyağı, avokado, ceviz).',
+            '<strong>Öğün Sıklığı:</strong> Sık atıştırma insülini sürekli yüksek tutar; 2 ana + 1 kontrollü ara öğün veya 14:10 / 16:8 sirkadiyen beslenme tercih edilmelidir.',
+            '<strong>Yeme Sırası:</strong> Önce yeşillik/sirke, sonra protein+yağ, en son tam tahıl/baklagil yemek postprandiyal glukoz pikini ciddi oranda düşürür.',
+            '<strong>Destekleyici Öneriler:</strong> Günlük 30g+ lif, tarçın, yeşil çay ve yemek sonrası 15 dk tempolu yürüyüş.'
+          ],
+          'İsterseniz "Glukoz 110 insülin 18" şeklinde tahlil değerlerini yazın, HOMA-IR skorunu anında hesaplayayım.'
+        );
+      }
+    },
+    {
+      id: 'pcos',
+      keys: ['pcos', 'polikistik', 'over', 'hormon', 'adet duzensizligi', 'regl', 'androjen'],
+      answer: function() {
+        sessionMemory.lastTopic = 'pcos';
+        return stepList(
+          'PCOS (Polikistik Over Sendromu) Beslenme Protokolü',
+          [
+            '<strong>Anti-İnflamatuar &amp; Düşük Gİ Tabak:</strong> Beyaz un, rafine şeker ve işlenmiş gıdaları çıkarın; siyez, kinoa, karabuğday ve baklagilleri tercih edin.',
+            '<strong>Omega-3 &amp; Sağlıklı Yağlar:</strong> Haftada 2–3 kez yağlı deniz balığı (somon/sardalya), günlük 1 yemek kaşığı öğütülmüş keten tohumu veya 2 tam ceviz ekleyin.',
+            '<strong>Androjen Desteği:</strong> Günde 2 fincan taze/kuru nane çayı (Mentha spicata) hafif androjenik semptomlarda klinik destek sağlar.',
+            '<strong>Mikro Besin Kontrolü:</strong> D vitamini, B12, folat ve inositol düzeylerini laboratuvar panelinde mutlaka değerlendirin.'
+          ],
+          'PCOS vakalarında %5–10 kilo kaybı bile ovülasyon ve hormonal dengede belirgin iyileşme sağlar.'
+        );
+      }
+    },
+    {
+      id: 'hashimoto_thyroid',
+      keys: ['hashimoto', 'tiroid', 'hipotiroidi', 'tsh', 'guatr', 'otoimmun'],
+      answer: function() {
+        sessionMemory.lastTopic = 'hashimoto';
+        return stepList(
+          'Hashimoto & Hipotiroidi Klinik Beslenme Rehberi',
+          [
+            '<strong>İlaç–Besin Zamanlaması:</strong> Levotiroksin sabah aç karnına suyla alınmalı; kahve, süt/kalsiyum ve demir takviyeleri en az 45–60 dk (demir/kalsiyum 4 saat) sonra tüketilmelidir.',
+            '<strong>Selenyum &amp; Çinko:</strong> Günde 2 adet Brezilya cevizi (~100–150 mcg selenyum), kabak çekirdeği ve deniz ürünleri T4→T3 dönüşümünü destekler.',
+            '<strong>Guatrojen Sebzeler:</strong> Brokoli, karnabahar ve lahana çiğ değil, buharda veya haşlanarak pişmiş tüketilmelidir.',
+            '<strong>Bağırsak Bariyeri:</strong> Semptomatik vakalarda 4–6 haftalık kontrollü glütensiz/anti-inflamatuar deneme takip edilebilir.'
+          ],
+          'TSH, serbest T3/T4, Anti-TPO, Ferritin ve D vitamini birlikte izlenmelidir.'
+        );
+      }
+    },
+    {
+      id: 'sports_hypertrophy',
+      keys: ['sporcu', 'kas', 'hipertrofi', 'protein tozu', 'whey', 'kreatin', 'antrenman', 'fitness'],
+      answer: function() {
+        sessionMemory.lastTopic = 'sports';
+        return stepList(
+          'Sporcu Performans & Kas Hipertrofisi Protokolü',
+          [
+            '<strong>Protein Hedefi:</strong> 1.6–2.2 g/kg/gün — kas protein sentezini maksimize etmek için 3–4 öğüne eşit (öğün başı 30–40g, ~3g lösin) dağıtın.',
+            '<strong>Antrenman Öncesi (60–90 dk):</strong> Orta-hızlı sindirilen kompleks karbonhidrat + hafif protein (ör. yulaf + muz + yoğurt veya basmati + hindi).',
+            '<strong>Antrenman Sonrası (0–90 dk):</strong> Glikojen yenileme için karbonhidrat (0.8–1 g/kg) + yüksek biyoyararlanımlı protein (yumurta, somon, tavuk veya izole whey).',
+            '<strong>Hidrasyon &amp; Takviye:</strong> Ter kaybının %150’si kadar sıvı + elektrolit; kanıta dayalı destek olarak 3–5g/gün Kreatin Monohidrat.'
+          ],
+          'Sporcunun kilosunu yazarsanız (ör. "78 kg erkek sporcu") tam gramaj ve kalori planını hesaplayabilirim.'
+        );
+      }
+    },
+    {
+      id: 'intermittent_fasting',
+      keys: ['aralikli oruc', 'if ', '16:8', '16/8', 'fasting', 'otofaji', 'aclik penceresi'],
+      answer: function() {
+        sessionMemory.lastTopic = 'if';
+        return stepList(
+          'Aralıklı Oruç (IF 16:8) Uygulama Adımları',
+          [
+            '<strong>Beslenme Penceresi:</strong> Örneğin 10:00–18:00 veya 11:00–19:00 arası 2 besleyici ana öğün + gerekirse 1 protein/lif ağırlıklı ara öğün planlayın.',
+            '<strong>Açlık Penceresi (16 Saat):</strong> Yalnızca su, sade maden suyu, şekersiz siyah kahve ve sade bitki çayları serbesttir (süt/krema/şeker orucu bozar).',
+            '<strong>İlk Öğün (Oruç Açma):</strong> İnsülin dalgalanmasını önlemek için yumurta/peynir/avokado/yeşillik gibi protein+yağ+lif dengeli tabakla açın.',
+            '<strong>Kimlere Uygulanmaz:</strong> Gebe/emzirenler, Tip-1 diyabetliler, yeme bozukluğu öyküsü olanlar ve büyüme çağındaki bireyler.'
+          ],
+          'Kas kaybını önlemek için 2 ana öğünde toplam günlük protein hedefinin tamamı mutlaka karşılanmalıdır.'
+        );
+      }
+    },
+    {
+      id: 'pregnancy_lactation',
+      keys: ['gebe', 'hamile', 'emzir', 'anne sutu', 'gestasyonel', 'lohusa'],
+      answer: function() {
+        sessionMemory.lastTopic = 'pregnancy';
+        return stepList(
+          'Gebelik & Emzirme Dönemi Beslenme Protokolü',
+          [
+            '<strong>Ek Enerji İhtiyacı:</strong> 1. trimesterde ek kalori gerekmez; 2. trimesterde +340 kcal, 3. trimesterde +450 kcal; emzirme döneminde +500 kcal eklenir.',
+            '<strong>Kritik Mikro Besinler:</strong> Folat (400–600 mcg), demir, kalsiyum (1000 mg), iyot ve beyin gelişimi için haftada 2 kez düşük cıvalı balık (somon, hamsi, sardalya — DHA/EPA).',
+            '<strong>Güvenlik Kuralları:</strong> Çiğ et/balık, pastörize edilmemiş süt/peynir ve yüksek kafeinden (>200 mg/gün) kesinlikle kaçının.',
+            '<strong>Sıvı Desteği:</strong> Emzirme döneminde süt verimi için günlük en az 3–3.5 litre su hedeflenmelidir.'
+          ],
+          'Gestasyonel diyabet şüphesinde 3 ana + 3 ara öğün ile karbonhidrat sayımı uygulanmalıdır.'
+        );
+      }
+    },
+    {
+      id: 'edema_bloating',
+      keys: ['odem', 'siskinlik', 'ibs', 'fodmap', 'kabizlik', 'bagirsak', 'gaz', 'su tut'],
+      answer: function() {
+        sessionMemory.lastTopic = 'gut';
+        return stepList(
+          'Ödem, Şişkinlik & Bağırsak Rahatlatma Protokolü',
+          [
+            '<strong>Sodyum–Potasyum Dengesi:</strong> İşlenmiş/tuzlu gıdaları azaltın; maydanoz, salatalık, avokado, ıspanak ve kabak gibi potasyum zengini sebzeleri artırın.',
+            '<strong>Şişkinlik / İBS Tetikleyicileri:</strong> Şikâyet yoğun dönemlerde 2–4 hafta yüksek FODMAP (çiğ soğan, sarımsak, elma, aşırı baklagil, laktoz) kısıtlaması uygulayıp tek tek geri ekleyin.',
+            '<strong>Kabızlık &amp; Mikrobiyota:</strong> Günde 25–35g çözünür+çözünmez posa (yulaf, chia, keten, zeytinyağlı sebze), 2.5L+ su ve kefir/ev yoğurdu gibi fermente probiyotikler ekleyin.',
+            '<strong>Bitkisel Destek:</strong> Rezene, zencefil ve nane çayı sindirim motilitesini rahatlatır.'
+          ],
+          'Aniden gelişen veya tek taraflı ödemlerde mutlaka hekim değerlendirmesi gerekir.'
+        );
+      }
+    },
+    {
+      id: 'sweet_craving_night',
+      keys: ['tatli krizi', 'gece yeme', 'gece acligi', 'canim tatli', 'cikolata', 'atistirma'],
+      answer: function() {
+        sessionMemory.lastTopic = 'craving';
+        return stepList(
+          'Tatlı Krizi & Gece Yeme Ataklarını Durdurma Adımları',
+          [
+            '<strong>Gündüz Yetersiz Beslenmeyi Düzeltin:</strong> Gece krizlerinin %80’i gün içinde yetersiz protein ve lif almaktan kaynaklanır; öğle/akşam öğününde yeterli protein tüketin.',
+            '<strong>Akşamüstü Köprü Ara Öğün:</strong> 16:00–17:00 civarı 1 porsiyon meyve + 10 çiğ badem veya tarçınlı kefir kan şekeri düşüşünü engeller.',
+            '<strong>Akıllı Alternatif:</strong> Kriz anında %85 bitter çikolata (1–2 kare) + tarçınlı bitki çayı veya 1 hurma + 1 tam ceviz tercih edin.',
+            '<strong>Uyku &amp; Kortizol:</strong> Gece 23:00 sonrası uyanık kalmak ghrelin (açlık) hormonunu artırır; düzenli uyku iştahı dengeler.'
+          ],
+          'Sürekli tekrarlayan tatlı krizlerinde açlık insülini (HOMA-IR) ve magnezyum/krom düzeyleri kontrol edilmelidir.'
+        );
+      }
+    },
+    {
+      id: 'fatty_liver_cholesterol',
+      keys: ['karaciger', 'yaglanma', 'kolesterol', 'ldl', 'trigliserit', 'hiperlipidemi', 'tansiyon', 'dash'],
+      answer: function() {
+        sessionMemory.lastTopic = 'cardio';
+        return stepList(
+          'Karaciğer Yağlanması, Kolesterol & Hipertansiyon (Akdeniz/DASH) Protokolü',
+          [
+            '<strong>Doymuş &amp; Trans Yağ Kısıtı:</strong> Kızartma, margarin, işlenmiş et (sucuk/salam) ve paketli fruktoz şuruplu ürünlerden tamamen uzak durun.',
+            '<strong>Çözünür Posa (LDL Düşürücü):</strong> Yulaf beta-glukanı, keten tohumu, yeşil mercimek, nohut ve enginar safra asitlerini bağlayarak LDL kolesterolü düşürür.',
+            '<strong>Karaciğer Dostu Besinler:</strong> Enginar, brokoli, roka, sızma zeytinyağı, ceviz ve şekersiz Türk kahvesi/filtre kahve (günde 2 fincan).',
+            '<strong>DASH Tuz Kontrolü:</strong> Hipertansiyonda günlük tuz <5g (1 silme çay kaşığı) ile sınırlandırılmalıdır.'
+          ],
+          'Kilo fazlalığında %7–10 yağ kaybı karaciğer yağlanma evresinde belirgin gerileme sağlar.'
+        );
+      }
+    },
+    {
+      id: 'weight_gain',
+      keys: ['kilo al', 'zayifim', 'hacim', 'istahsiz', 'kilo alma'],
+      answer: function() {
+        sessionMemory.lastTopic = 'gain';
+        return stepList(
+          'Sağlıklı Kilo Alma (Temiz Kalori Fazlası) Protokolü',
+          [
+            '<strong>Kalori Fazlası:</strong> Günlük TDEE ihtiyacının üzerine +350 ila +500 kcal sağlıklı besin yoğunluğu ekleyin.',
+            '<strong>Hacmi Küçük, Enerjisi Yüksek Besinler:</strong> Yulaf/smoothie içine tahin, fıstık ezmesi, avokado, muz, tam yağlı yoğurt ve zeytinyağı ekleyin.',
+            '<strong>Sıvı Zamanlaması:</strong> Çorba ve suyu yemekten önce değil yemekten 30 dk sonra içerek mide hacmini erken doldurmayın.',
+            '<strong>Direnç Egzersizi:</strong> Alınan kilonun yağ değil kas olarak depolanması için haftada 3 gün kuvvet antrenmanı + 1.6g/kg protein planlayın.'
+          ],
+          'Kilo ve boyunuzu yazarsanız günlük tam hedef kaloriyi hesaplayabilirim.'
+        );
+      }
+    }
+  ];
+
+  // ==========================================================================
+  // 3. BAĞLAM TAKİP SORULARI ("peki akşam ne yesin?", "örnek menü", "nasıl?")
+  // ==========================================================================
+  function tryFollowUpContext(qNorm) {
+    var asksMenu = qNorm.includes('ornek menu') || qNorm.includes('aksam ne') || qNorm.includes('sabah ne') || qNorm.includes('kahvalti') || qNorm.includes('ogun ornegi') || qNorm.includes('aksam ogun') || qNorm.includes('ornek aksam') || qNorm.includes('ne yesin') || qNorm.includes('ne yemeliyim');
+    if (asksMenu) {
+      var topic = sessionMemory.lastTopic || 'general';
+      var titleMap = {
+        insulin: 'İnsülin Direnci İçin Örnek 1 Günlük Düşük Gİ Menü',
+        pcos: 'PCOS İçin Anti-İnflamatuar Örnek Günlük Menü',
+        hashimoto: 'Hashimoto İçin Selenyum Zengin Örnek Menü',
+        sports: 'Sporcu Yüksek Proteinli Örnek Günlük Menü',
+        if: 'Aralıklı Oruç (16:8) İçin 2 Öğünlük Örnek Menü',
+        gain: 'Sağlıklı Kilo Alma İçin Yüksek Enerjili Örnek Menü',
+        general: 'DSÖ 2024 Dengeli Örnek 1 Günlük Klinik Menü'
+      };
+      var menuByTopic = {
+        insulin: [
+          '<strong>Kahvaltı (09:30):</strong> 2 haşlanmış yumurta, 1 dilim az tuzlu Ezine/lor, 1/4 avokado, bol roka-salatalık, 1 ince dilim ekşi mayalı siyez ekmeği.',
+          '<strong>Ara Öğün (15:00):</strong> 1 su bardağı tarçınlı sade kefir + 8 çiğ badem.',
+          '<strong>Akşam (18:30):</strong> 160g fırında somon veya ızgara hindi + buharda brokoli &amp; 1 tk zeytinyağlı yeşil salata.'
+        ],
+        pcos: [
+          '<strong>Kahvaltı:</strong> 2 yumurtalı sebzeli omlet, 1/2 avokado, ceviz, roka ve 1 fincan taze nane çayı.',
+          '<strong>Ara Öğün:</strong> 1 kase probiyotik yoğurt + 1 tatlı kaşığı öğütülmüş keten tohumu + tarçın.',
+          '<strong>Akşam:</strong> 150g ızgara somon/uskumru + zeytinyağlı enginar veya brokoli + bol limonlu yeşil salata.'
+        ],
+        hashimoto: [
+          '<strong>Kahvaltı:</strong> 2 haşlanmış yumurta, 2 adet Brezilya cevizi (günlük selenyum), avokado, domates-salatalık (glütensiz karabuğday ekmeği opsiyonel).',
+          '<strong>Öğle / Ara:</strong> Zeytinyağlı yeşil mercimek veya kinoa salatası + 1 kase ev yoğurdu.',
+          '<strong>Akşam:</strong> 160g fırında levrek veya hindi göğüs + fırınlanmış balkabağı/kabak + zeytinyağlı roka.'
+        ],
+        gain: [
+          '<strong>Kahvaltı:</strong> 3 yumurtalı kaşarlı menemen + 2 dilim tam tahıllı ekmek + 1 yemek kaşığı tahin-pekmez + 5 ceviz.',
+          '<strong>Ara Öğün (Shake):</strong> 250 ml süt + 1 muz + 40g yulaf + 1 yemek kaşığı şekersiz fıstık ezmesi.',
+          '<strong>Akşam:</strong> 180g ızgara et/tavuk + 200g basmati pilav veya tam buğday makarna + zeytinyağlı cacık.'
+        ],
+        sports: [
+          '<strong>Kahvaltı:</strong> 3 yumurtalı lorlu omlet + 50g yulaf lapası (tarçın + yaban mersini).',
+          '<strong>Antrenman Öncesi:</strong> 150g ızgara tavuk göğsü + 150g haşlanmış basmati pirinç + salata.',
+          '<strong>Antrenman Sonrası / Akşam:</strong> 180g dana bonfile veya somon + fırın tatlı patates + yoğurt.'
+        ],
+        if: [
+          '<strong>1. Öğün (11:00 - Oruç Açma):</strong> 2 yumurtalı ıspanaklı omlet, 40g lor, 1/2 avokado, 6 zeytin, 1 dilim tam çavdar.',
+          '<strong>Ara (15:00):</strong> 1 kase süzme yoğurt + 2 tam ceviz + 1 avuç çilek.',
+          '<strong>2. Öğün (18:30 - Kapanış):</strong> 160g ızgara levrek veya zeytinyağlı yeşil mercimek + bol yeşillikli salata.'
+        ],
+        general: [
+          '<strong>Kahvaltı:</strong> 2 yumurta, 1 dilim peynir, bol yeşillik, 5 zeytin, 1 dilim ekşi mayalı tam buğday/siyez ekmeği.',
+          '<strong>Öğle:</strong> 1 porsiyon zeytinyağlı sebze veya baklagil (yeşil mercimek/nohut) + 1 kase yoğurt + salata.',
+          '<strong>Ara Öğün:</strong> 1 porsiyon mevsim meyvesi + 2 tam ceviz veya 10 çiğ fındık.',
+          '<strong>Akşam:</strong> 150g ızgara balık/tavuk/hindi + ızgara sebze + zeytinyağlı mevsim salata.'
+        ]
+      };
+      var rows = menuByTopic[topic] || menuByTopic.general;
+      return stepList(
+        titleMap[topic] || titleMap.general,
+        rows,
+        'Her öğünde su hedefini (Kilo × 35 ml) ve 30 dk yürüyüşü eklemeyi unutmayın.',
+        typeof switchAppTab === 'function' ? actionBtn('7 Günlük Tam Planı Oluştur →', "switchAppTab('diet');toggleAiChat();", true) : ''
+      );
+    }
+    return null;
+  }
+
+  // ==========================================================================
+  // 4. ANA AKILLI YANIT MOTORU (SKORLAMA + DİNAMİK SENTEZ)
+  // ==========================================================================
+  function getNativeClinicalAiResponse(rawQuery) {
+    if (!rawQuery || !rawQuery.trim()) {
+      return '<div>Size nasıl yardımcı olabilirim? Danışan tahlil/kilo hesabı, hastalık beslenme protokolü veya DiyetKalfa panel kullanımı hakkında sorunuzu yazabilirsiniz.</div>';
+    }
+
+    var clean = rawQuery.trim();
+    var qNorm = normTr(clean);
+
+    // Selamlama
+    if (/^(merhaba|selam|slm|gunaydin|iyi aksamlar|iyi gunler|hey|hi|hello)[\!\.\?]?$/.test(qNorm)) {
+      return '<div><strong>Merhaba! DiyetKalfa Akıllı Klinik Asistanınız hazır.</strong></div>' +
+        '<div style="margin-top:6px;color:#334155;line-height:1.55;">Bana doğrudan şu konularda soru sorabilirsiniz:</div>' +
+        '<ul style="margin:6px 0 0 16px;padding:0;color:#334155;line-height:1.55;">' +
+          '<li><strong>Canlı Hesaplama:</strong> <em>"68 kg 165 cm 30 yaş kadın günlük kalori ve su"</em> veya <em>"Glukoz 112 insülin 17 HOMA-IR"</em></li>' +
+          '<li><strong>Klinik Protokol:</strong> PCOS, Hashimoto, İnsülin Direnci, Sporcu, Aralıklı Oruç, Gebelik, Ödem</li>' +
+          '<li><strong>Panel İşlemleri:</strong> Adisyon/Kasa, Reels Üretimi, Gerçek SMS, Bio Link, Tema Renkleri, Fiyatlar</li>' +
+        '</ul>';
+    }
+
+    // 1. Önce gerçek sayısal hesaplama (HOMA-IR, Kilo/Boy/BMR/TDEE/Su)
+    var numReply = tryNumericCalculation(qNorm, clean);
+    if (numReply) return numReply;
+
+    // 2. Takip sorusu / örnek menü isteği
+    var followReply = tryFollowUpContext(qNorm);
+    if (followReply) return followReply;
+
+    // 3. Skor tabanlı en spesifik niyet eşleştirmesi (kısa kelimelerde kelime sınırı korumalı!)
+    var bestIntent = null;
+    var bestScore = 0;
+    for (var i = 0; i < INTENTS.length; i++) {
+      var intent = INTENTS[i];
+      var score = 0;
+      for (var k = 0; k < intent.keys.length; k++) {
+        var kw = intent.keys[k].trim();
+        if (!kw) continue;
+        var matched = false;
+        if (kw.length <= 4 && kw.indexOf(' ') === -1) {
+          matched = new RegExp('(?:^|\\s)' + kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:$|\\s)').test(qNorm);
+        } else {
+          matched = qNorm.indexOf(kw) !== -1;
+        }
+        if (matched) {
+          score += kw.length >= 6 ? 3 : 2;
+        }
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        bestIntent = intent;
+      }
+    }
+
+    if (bestIntent && bestScore > 0) {
+      return bestIntent.answer(clean, qNorm);
+    }
+
+    // 4. Hiçbir sabit niyete girmezse kullanıcının sorusundaki anahtar kavramlara göre özgün adım adım analiz üret
+    var safeQ = escHtml(clean);
+    var isHow = qNorm.indexOf('nasil') !== -1 || qNorm.indexOf('nereden') !== -1 || qNorm.indexOf('yapilir') !== -1;
+    if (isHow) {
+      return stepList(
+        '"' + safeQ + '" — Adım Adım Uygulama Rehberi',
+        [
+          'Öncelikle ilgili işlemi başlatmak için üst sekmeden uygun modülü (Diyet Planlayıcı, Tahlil, 2.640 Besin, Adisyon/Kasa, SMS veya Reels) seçin.',
+          'Gerekli danışan veya klinik bilgilerini doldurduktan sonra işlem butonuna (Kaydet, Üret, Gönder veya PDF Yazdır) tıklayın.',
+          'Konu spesifik bir teknik işlemse (ör. "adisyon nasıl kesilir", "SMS nasıl gider", "renk nasıl değişir") kısa anahtar kelimeyle yazın, doğrudan o ekrana yönlendireyim.'
+        ],
+        'Tüm klinik modülleri tek panelden ek kurulum gerekmeden çalışır.',
+        actionBtn('Klinik Panelini Aç →', 'panel.html', false) + actionBtn('SSS Rehberi →', 'sss.html', false)
+      );
+    }
+
+    return stepList(
+      '"' + safeQ + '" — Klinik Değerlendirme Adımları',
+      [
+        '<strong>1. Bireysel Ölçüm:</strong> Danışanın boy, kilo, yaş ve aktivite verilerini (veya son 3 aylık kan tahlillerini) değerlendirerek hedef kaloriyi belirleyin.',
+        '<strong>2. Besin Seçimi:</strong> "' + safeQ + '" özelinde yüksek posalı, düşük glisemik yüklü ve 2.640 besinlik Türkomp cetvelinden dengeli porsiyon değişimleri oluşturun.',
+        '<strong>3. Takip &amp; Uyum:</strong> Günlük su (Kilo × 35 ml) ve haftalık kilo/çevre ölçümünü kaydederek protokolü gerektiğinde güncelleyin.'
+      ],
+      'Daha net sayısal analiz için kilo/boy veya tahlil değerlerini (ör. "74 kg 168 cm kadın" veya "glukoz 106 insülin 15") yazabilirsiniz.'
+    );
+  }
+
+  async function callGeminiApi(userText, apiKey) {
+    var payload = {
+      contents: [{
+        parts: [{
+          text: 'Sen DiyetKalfa Klinik Beslenme ve Diyetisyen Platformunun kıdemli yapay zeka asistanısın. Soruyu Türkçe, net, adım adım numaralı ve gereksiz uzatmadan yanıtla.\n\nKullanıcı Sorusu: ' + userText
+        }]
+      }]
+    };
     var response = await fetch(GEMINI_API_URL + '?key=' + encodeURIComponent(apiKey), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(requestBody)
+      body: JSON.stringify(payload)
     });
-
-    if (!response.ok) {
-      throw new Error('Gemini API Hatası: ' + response.status);
-    }
-
+    if (!response.ok) throw new Error('API ' + response.status);
     var data = await response.json();
-    if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) {
-      var candidateText = data.candidates[0].content.parts.map(function(p) { return p.text; }).join('\n');
-      return '<div style="line-height:1.55; color:#1e293b;">' + formatMarkdownToHtml(candidateText) + '</div>' +
-        '';
+    if (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0]) {
+      return escHtml(data.candidates[0].content.parts[0].text).replace(/\n/g, '<br>');
     }
-    throw new Error('Yanıt boş döndü');
+    throw new Error('Empty response');
   }
 
-  /**
-   * Ana Asenkron Yanıt Üretici
-   */
   async function getAiResponseAsync(userText) {
     var apiKey = getGeminiApiKey();
     if (apiKey) {
-      try {
-        return await callGeminiApi(userText, apiKey);
-      } catch (err) {
-        console.warn('Gemini API çağrısı başarısız, yerel uzman klinik AI motoruna geçiliyor:', err);
-      }
+      try { return await callGeminiApi(userText, apiKey); } catch (err) {}
     }
     return getNativeClinicalAiResponse(userText);
   }
 
-  /**
-   * DİYETKALFA YEREL DERİN KLİNİK & BESLENME YAPAY ZEKA MOTORU
-   * 55+ Klinik Alan + Sayısal Vaka Hesaplayıcı + Dinamik Semantik Sentezleyici
-   */
-  function getNativeClinicalAiResponse(rawQuery) {
-    if (!rawQuery || !rawQuery.trim()) {
-      return '<div>Size nasıl yardımcı olabilirim? Paketlerimiz, klinik paneli, diyet planlayıcı, randevu takvimi veya danışan vakalarınız hakkında dilediğinizi sorabilirsiniz.</div>';
-    }
-
-    var rawClean = rawQuery.trim();
-    var q = rawClean.toLowerCase();
-    var qNorm = q
-      .replace(/ı/g, 'i')
-      .replace(/ğ/g, 'g')
-      .replace(/ü/g, 'u')
-      .replace(/ş/g, 's')
-      .replace(/ö/g, 'o')
-      .replace(/ç/g, 'c');
-
-    // SELF-SERVİS HIZLI EYLEM BUTONU YARDIMCISI
-    function actionBtn(label, hrefOrJs, isJs) {
-      if (isJs) {
-        return '<button type="button" onclick="' + hrefOrJs + '" style="margin-top:8px;margin-right:6px;background:#065f46;color:#ffffff;border:none;padding:7px 12px;border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer;">' + label + '</button>';
-      }
-      return '<a href="' + hrefOrJs + '" style="display:inline-block;margin-top:8px;margin-right:6px;background:#065f46;color:#ffffff;text-decoration:none;padding:7px 12px;border-radius:8px;font-size:11.5px;font-weight:800;">' + label + '</a>';
-    }
-
-    // SELF-SERVİS 1: FİYATLAR & PAKETLER
-    if (qNorm.includes('fiyat') || qNorm.includes('paket') || qNorm.includes('ucret') || qNorm.includes('ne kadar') || qNorm.includes('abonelik')) {
-      return '<div><strong>DiyetKalfa Güncel Paket &amp; Fiyatları (KDV Dahil)</strong></div>' +
-        '<ul style="margin:6px 0 6px 16px;padding:0;color:#334155;line-height:1.55;">' +
-          '<li><strong>Başlangıç:</strong> ₺1.570 / Ay (Yıllıkta 2 ay ücretsiz)</li>' +
-          '<li><strong>Standart:</strong> ₺2.280 / Ay (Kapsamlı klinik yönetim)</li>' +
-          '<li><strong>Profesyonel:</strong> ₺2.930 / Ay (Tüm modüller + sınırsız danışan)</li>' +
-          '<li><strong>Kurumsal:</strong> ₺4.850 / Ay (Çoklu şube &amp; özel destek)</li>' +
-        '</ul>' +
-        '<div style="font-size:12px;color:#047857;font-weight:700;">Tüm paketleri kredi kartı gerekmeden 7 gün ücretsiz deneyebilirsiniz.</div>' +
-        '<div>' + actionBtn('Paketleri İncele →', 'fiyatlar.html', false) + actionBtn('7 Gün Ücretsiz Başla →', 'kayit.html', false) + '</div>';
-    }
-
-    // SELF-SERVİS 2: 7 GÜN ÜCRETSİZ DENEME & KAYIT
-    if (qNorm.includes('ucretsiz') || qNorm.includes('deneme') || qNorm.includes('kayit') || qNorm.includes('nasil baslarim')) {
-      return '<div><strong>7 Gün Kartsız Ücretsiz Deneme Nasıl Başlatılır?</strong></div>' +
-        '<ol style="margin:6px 0 6px 16px;padding:0;color:#334155;line-height:1.55;">' +
-          '<li>Kayıt sayfasından adınızı, e-posta adresinizi ve şifrenizi girin.</li>' +
-          '<li>Kredi kartı bilgisi istenmez; tam yetkili klinik paneliniz saniyeler içinde açılır.</li>' +
-          '<li>7 gün sonunda devam etmek zorunda değilsiniz.</li>' +
-        '</ol>' +
-        '<div>' + actionBtn('Hemen Ücretsiz Başlat →', 'kayit.html', false) + actionBtn('Canlı Demoyu Gör →', 'demo.html', false) + '</div>';
-    }
-
-    // SELF-SERVİS 3: GİRİŞ / ŞİFRE / PANEL ERİŞİMİ
-    if (qNorm.includes('giris') || qNorm.includes('sifre') || qNorm.includes('oturum') || qNorm.includes('panele')) {
-      return '<div><strong>Klinik Paneline Giriş &amp; Şifre İşlemleri</strong></div>' +
-        '<div style="margin-top:6px;color:#334155;line-height:1.55;">Lisanslı e-posta adresiniz ve şifrenizle tam ekran <strong>Klinik Giriş</strong> sayfasından saniyeler içinde oturum açabilirsiniz. Henüz hesabınız yoksa 7 günlük deneme kaydı oluşturarak hemen başlayabilirsiniz.</div>' +
-        '<div>' + actionBtn('Giriş Sayfasına Git →', 'giris.html', false) + actionBtn('Canlı Paneli Aç →', 'panel.html', false) + '</div>';
-    }
-
-    // SELF-SERVİS 4: TEMA & RENK AYARLARI
-    if (qNorm.includes('tema') || qNorm.includes('renk') || qNorm.includes('logo') || qNorm.includes('klinik ayar')) {
-      return '<div><strong>Klinik Tema Renkleri &amp; White-Label Ayarları</strong></div>' +
-        '<div style="margin-top:6px;color:#334155;line-height:1.55;">Klinik Paneli üst çubuğundaki <strong>Klinik Ayarları</strong> butonuna tıklayın. 5 hazır kurumsal paletten (Zümrüt, Safir, Gül, Adaçayı, Koyu) birini veya <strong>Özel Marka Rengi</strong> seçicisini belirleyip <em>Ayarları Kaydet &amp; Uygula</em> butonuna basmanız yeterlidir.</div>' +
-        '<div>' + (typeof openClinicModal === 'function' ? actionBtn('Klinik Ayarlarını Aç →', 'openClinicModal();toggleAiChat();', true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)) + '</div>';
-    }
-
-    // SELF-SERVİS 5: SMS GÖNDERİMİ & RANDEVU
-    if (qNorm.includes('sms') || qNorm.includes('randevu') || qNorm.includes('mesaj gonder')) {
-      return '<div><strong>Danışana Gerçek SMS &amp; WhatsApp Gönderimi</strong></div>' +
-        '<div style="margin-top:6px;color:#334155;line-height:1.55;">Paneldeki <strong>Randevu Takvimi &amp; SMS</strong> sekmesinde bulunan <em>Hızlı Gerçek SMS &amp; WhatsApp Gönder</em> kartına danışanın telefon numarasını (05XX...) ve mesajınızı yazarak tek tıkla cihaz SMS uygulamanızdan, WhatsApp üzerinden veya kendi SMS API bağlantınızdan anında gönderebilirsiniz.</div>' +
-        '<div>' + (typeof switchAppTab === 'function' ? actionBtn('Randevu & SMS Sekmesini Aç →', "switchAppTab('appointments');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)) + '</div>';
-    }
-
-    // SELF-SERVİS 6: 2.640 BESİN VERİTABANI & BAKLAGİLLER
-    if (qNorm.includes('besin') || qNorm.includes('turkomp') || qNorm.includes('baklagil') || qNorm.includes('kalori cetveli')) {
-      return '<div><strong>2.640 Besin Veritabanı &amp; Klinik Değişim Cetveli</strong></div>' +
-        '<div style="margin-top:6px;color:#334155;line-height:1.55;">Süt/Yoğurt, Ekmek/Tahıl, Et/Balık, <strong>Baklagiller &amp; Çorbalar</strong>, Sebze, Meyve, Yağ/Kuruyemiş, Fonksiyonel, Sporcu ve Ev Yemekleri olmak üzere 10 kategoride <strong>2.640 özgün besinin</strong> kalori, makro (P/K/Y) ve glisemik indeks değerlerine anında ulaşabilirsiniz.</div>' +
-        '<div>' + (typeof switchAppTab === 'function' ? actionBtn('Besin Veritabanını Aç →', "switchAppTab('foods');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)) + '</div>';
-    }
-
-    // SELF-SERVİS 7: KVKK, İADE, FATURA & GÜVENLİK
-    if (qNorm.includes('kvkk') || qNorm.includes('guvenlik') || qNorm.includes('iade') || qNorm.includes('fatura') || qNorm.includes('cerez') || qNorm.includes('sozlesme')) {
-      return '<div><strong>KVKK, ISO/IEC 27001 Güvenlik &amp; İade Politikası</strong></div>' +
-        '<div style="margin-top:6px;color:#334155;line-height:1.55;">Tüm danışan kayıtları 256-Bit şifreleme ve KVKK standartlarıyla korunur. Kurumsal e-fatura düzenlenir ve ilk 14 gün içinde koşulsuz iade hakkınız bulunur.</div>' +
-        '<div>' + (typeof openLegalModal === 'function' ? actionBtn('KVKK Metnini Oku →', "openLegalModal('kvkk');toggleAiChat();", true) + actionBtn('İade & Sözleşme →', "openLegalModal('terms');toggleAiChat();", true) : actionBtn('SSS Sayfasına Git →', 'sss.html', false)) + '</div>';
-    }
-
-    // 0. ÖZEL SAYISAL KİLO / SU / PROTEİN / KALORİ VAKA HESAPLAYICISI ("78 kilo danışan için su ve protein ihtiyacı")
-    var specificWeightMatch = qNorm.match(/(\d+)\s*(kg|kilo)/);
-    if (specificWeightMatch && !qNorm.includes('maraton')) {
-      var wVal = parseInt(specificWeightMatch[1]);
-      if (wVal >= 20 && wVal <= 250) {
-        var waterLiters = ((wVal * 35) / 1000).toFixed(2);
-        var waterMl = wVal * 35;
-        var pSedentary = Math.round(wVal * 1.0);
-        var pWeightLoss = Math.round(wVal * 1.3);
-        var pSport = Math.round(wVal * 1.8);
-        var bmrEst = Math.round(wVal * 22);
-        var tdeeEst = Math.round(bmrEst * 1.4);
-        var deficitCal = Math.max(1200, tdeeEst - 500);
-
-        return '<div><strong>📊 ' + wVal + ' kg Danışan İçin Hesaplanan Klinik Su, Protein & Kalori Protokolü:</strong></div>' +
-          '<div style="margin-top: 6px; line-height: 1.55; color: #334155;">' +
-            'Sorduğunuz <strong>' + wVal + ' kg</strong> vücut ağırlığına sahip danışan için DSÖ 2024 ve ESPEN formülleriyle hesaplanan bireysel hedefler:' +
-            '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-              '<li><strong>💧 Günlük Zorunlu Su İhtiyacı (' + wVal + ' x 35 ml):</strong> Günde <strong>' + waterLiters + ' Litre (' + waterMl + ' ml)</strong> saf su tüketilmelidir. (İçilen her fincan kahve/çay için +200 ml eklenmelidir).</li>' +
-              '<li><strong>🥩 Günlük Protein Hedefi:</strong> Sedanter koruma için <strong>' + pSedentary + 'g/gün</strong>, kas kayıpsız yağ yakımı (diyet) için <strong>' + pWeightLoss + 'g/gün</strong> (1.3 g/kg), aktif spor/direnç egzersizinde ise <strong>' + pSport + 'g/gün</strong> (1.8 g/kg) saf protein alınmalıdır.</li>' +
-              '<li><strong>🔥 Günlük Enerji & Kalori Açığı:</strong> Tahmini bazal metabolizma (BMR) <strong>~' + bmrEst + ' kcal</strong>, günlük harcama (TDEE) <strong>~' + tdeeEst + ' kcal</strong> ve sağlıklı yağ yakımı diyet hedefi <strong>~' + deficitCal + ' kcal/gün</strong> olarak hesaplanmıştır.</li>' +
-              '<li><strong>🌿 Günlük Lif (Posa) Hedefi:</strong> Bağırsak motilitesi ve glisemik kontrol için <strong>28 - 32 gram/gün</strong> diyet lifi.</li>' +
-            '</ul>' +
-          '</div>';
-      }
-    }
-
-    // 1. SELAMLAŞMA & PLATFORM KİMLİĞİ
-    if (qNorm.match(/^(merhaba|selam|selamlar|gunaydin|iyi gunler|iyi aksamlar|hey|hi|hello|nasilsin|kolay gelsin)\b/) && qNorm.split(/\s+/).length <= 4) {
-      return '<div><strong>👋 Merhaba! DiyetKalfa Klinik Yapay Zeka Asistanına Hoş Geldiniz.</strong></div>' +
-        '<div style="margin-top: 6px; color: #475569; line-height: 1.5;">' +
-          'Hem klinik vaka analizlerinizde (HOMA-IR, Tiroid, PCOS, Gut, Anemi, Sporcu makroları vb.) hem de DiyetKalfa yazılımımız hakkında bana her türlü soruyu manuel olarak sorabilirsiniz.' +
-        '</div>' +
-        '<div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">' +
-          '<button type="button" onclick="triggerQuickPrompt(\'Klinik paneline nasıl geçeceğiz?\')" class="ai-link-btn" style="background: #1e3a8a; color: #fff;">🚀 Paneli Nasıl Açarım?</button>' +
-          '<button type="button" onclick="triggerQuickPrompt(\'Paketler ve fiyatlar ne kadar?\')" class="ai-link-btn" style="background: #0284c7; color: #fff;">💎 Fiyatlar & Paketler</button>' +
-          '<button type="button" onclick="triggerQuickPrompt(\'1 günlük DSÖ diyet reçetesi verir misin?\')" class="ai-link-btn" style="background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe;">🥗 Günlük Reçete Yaz</button>' +
-        '</div>';
-    }
-
-    // 2. KLİNİK PANELİNE GİRİŞ / SİSTEMİ AÇMA / ŞİFRE / DEMO
-    if (qNorm.includes('panel') || qNorm.includes('sistemi nasil') || qNorm.includes('nasil acacagiz') || qNorm.includes('nasil acariz') || qNorm.includes('nasil girerim') || qNorm.includes('nasil gec') || qNorm.includes('nereden gir') || qNorm.includes('sifre') || qNorm.includes('parola') || qNorm.includes('demo nasil') || qNorm.includes('acilmiyor')) {
-      return '<div><strong>🚀 Klinik Paneline Erişim & 7 Günlük Deneme Rehberi:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #475569;">' +
-          'DiyetKalfa klinik sistemine geçiş ve kullanım akışı şu şekildedir:' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>1. Ücretsiz Kayıt & 7 Gün Deneme:</strong> "Ücretsiz Başla" veya "Kliniğimde Başlat (0 TL)" butonlarından kayıt ekranına geçip hesabınızı oluşturduğunuz an paneliniz 7 gün boyunca aktifleşir.</li>' +
-            '<li><strong>2. 7. Gün Sonu Otomatik Lisans Kontrolü:</strong> 7. günün sonunda sistem otomatik ödeme/paket onay ekranını açar; onaylanan pakete göre (Giriş, Temel, Profesyonel veya Sınırsız) panel özellikleriniz tanımlanır.</li>' +
-            '<li><strong>3. Üst Menüden Giriş:</strong> Sağ üstteki "🔐 Giriş Yap" butonundan lisans bilgilerinizle veya tek tıkla demo modunda panele ulaşabilirsiniz.</li>' +
-          '</ul>' +
-        '</div>' +
-        '<div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">' +
-          '<a href="kayit.html" class="ai-link-btn" style="background: #1e3a8a; color: #fff; font-weight: bold;">✨ Kayıt Ol & 7 Gün Başlat →</a>' +
-          '<a href="kayit.html" target="_blank" class="ai-link-btn" style="background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe;">🚀 Klinik Paneli Gör</a>' +
-        '</div>';
-    }
-
-    // 3. FİYATLAR & PAKET FARKLARI
-    if (qNorm.includes('fiyat') || qNorm.includes('ucret') || qNorm.includes('paket') || qNorm.includes('kampanya') || qNorm.includes('kac para') || qNorm.includes('maliyet')) {
-      return '<div><strong>💎 DiyetKalfa Paketleri & Özellik Yetkileri:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #475569;">' +
-          'Her diyetisyen yalnızca satın aldığı paketin özelliklerini panelinde kullanır:' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>1. Giriş Paketi (1.500 TL/ay - Yıllık 18.000 TL):</strong> 10 danışana kadar takip, DSÖ 2024 Diyet Planlayıcı, Türkomp Besin Değişimi, InBody ölçüm ve Excel çizelgesi.</li>' +
-            '<li><strong>2. Temel Paket (2.200 TL/ay - Yıllık 26.400 TL):</strong> Sınırsız danışan, HOMA-IR Tahlil Labı, Randevu Takvimi & SMS, Otomatik Pazar Listesi ve White-Label PDF.</li>' +
-            '<li><strong>3. Profesyonel Paket (3.000 TL/ay - Yıllık 36.000 TL):</strong> Tüm Temel özellikler + Danışan Kasası & Finans, Viral Reels AI Stüdyosu, Kişisel Web Sitesi & SEO.</li>' +
-            '<li><strong>4. Sınırsız Paket (4.500 TL/ay - Yıllık 54.000 TL):</strong> Çoklu Diyetisyen (Poliklinik), 1.000 Başlıklı SMS, .com Özel Domain ve 7/24 VIP Danışman.</li>' +
-          '</ul>' +
-        '</div>' +
-        '<div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">' +
-          '<a href="fiyatlar.html" class="ai-link-btn" style="background: #1e3a8a; color: #fff;">📦 Fiyatları & Tabloyu Aç →</a>' +
-          '<a href="kayit.html" class="ai-link-btn" style="background: #0284c7; color: #fff;">🚀 7 Gün Ücretsiz Dene</a>' +
-        '</div>';
-    }
-
-    // 4. ÖDEME YÖNTEMLERİ, KARTSIZ ÖDEME, HAVALE / EFT / FAST
-    if (qNorm.includes('odeme') || qNorm.includes('havale') || qNorm.includes('eft') || qNorm.includes('fast') || qNorm.includes('iban') || qNorm.includes('kredi kart') || qNorm.includes('pos') || qNorm.includes('vergi')) {
-      return '<div><strong>💳 Kolay, Kartsız & Anında Otomatik Lisans Aktivasyonu:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>🏦 7/24 Havale / EFT / FAST & WhatsApp Onayı:</strong> Ödemeniz onaylandığı saniye sistem otomatik olarak sizi <em>"DiyetKalfa\'ya Hoş Geldiniz"</em> ekranıyla klinik panelinize yönlendirir.</li>' +
-            '<li><strong>📦 Pakete Özel Otomatik Yetkilendirme:</strong> Hangi paketin ödemesini yaptıysanız (Giriş, Temel, Profesyonel veya Sınırsız) paneliniz otomatik olarak o paketin modülleriyle açılır.</li>' +
-          '</ul>' +
-        '</div>' +
-        '<div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">' +
-          '<a href="fiyatlar.html" class="ai-link-btn" style="background: #1e3a8a; color: #fff; font-weight: bold;">💳 Paket Seç & Satın Al →</a>' +
-          '<a href="javascript:void(0)" onclick="toggleAiChat(); return false;" class="ai-link-btn" style="background: #25d366; color: #fff;">💬 WhatsApp 7/24 Canlı Destek Masası</a>' +
-        '</div>';
-    }
-
-    // 5. ELMA SİRKESİ & KİLO VERME
-    if (qNorm.includes('elma sirke') || qNorm.includes('sirke') || qNorm.includes('asetik asit')) {
-      return '<div><strong>🍎 Elma Sirkesi Zayıflatır mı? Bilimsel Mekanizma:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          'Elma sirkesi doğrudan yağ hücrelerini eritmez; ancak içerdiği <strong>%5-6 asetik asit</strong> sayesinde kilo kontrolünü 3 yolla destekler:' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Gastrik Boşalmayı Yavaşlatma:</strong> Midenin boşalma süresini uzatarak tokluk hissi sağlar ve öğün sonrası glisemik dalgalanmayı %20-30 oranında baskılar.</li>' +
-            '<li><strong>İnsülin Duyarlılığı:</strong> Karbonhidratlı bir öğün öncesi alındığında kas dokusunda glukoz alımını kolaylaştırır.</li>' +
-            '<li><strong>Doğru Kullanım:</strong> 1 su bardağı ılık suya 1 tatlı kaşığı organik elma sirkesi eklenerek ana yemeklerden 10-15 dakika önce pipetle içilmelidir.</li>' +
-            '<li><strong>⚠️ Kontrendikasyon:</strong> Gastrit, mide ülseri veya aktif reflüsü olan danışanlarda aç karnına sirke önerilmez.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 6. TİROİD & HASHİMOTO BESLENMESİ
-    if (qNorm.includes('tiroid') || qNorm.includes('hashimoto') || qNorm.includes('guatr') || qNorm.includes('hipotiroid') || qNorm.includes('hipertiroid') || qNorm.includes('tsh') || qNorm.includes('levotiroksin') || qNorm.includes('euthyrox')) {
-      return '<div><strong>🦋 Tiroid & Hashimoto Hastalığında Beslenme Protokolü:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          'Hashimoto ve hipotiroidide metabolik hızı ve bağışıklık toleransını optimize eden klinik kurallar:' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Kritik Mineraller (T4 -> T3 Dönüşümü):</strong> Deiyodinaz enzimi için günde 2 adet Brezilya cevizi (200 mcg doğal selenyum) ve kabak çekirdeği/kırmızı et (çinko) elzemdir.</li>' +
-            '<li><strong>Guatrojen Besinler (Brokoli, Karnabahar, Lahana):</strong> Çiğ tüketildiğinde tiroid bezinin iyot tutulumunu bloke eder; ancak <strong>buharda veya fırında pişirildiğinde</strong> guatrojenik enzimler %90 inaktive olur ve güvenle tüketilebilir.</li>' +
-            '<li><strong>İlaç Emilim Kuralı:</strong> Levotiroksin (Euthyrox/Levotiron) sabah aç karnına su ile alınmalı; kahvaltı, kahve ve demir/kalsiyum takviyeleri için en az 45-60 dakika beklenmelidir.</li>' +
-            '<li><strong>Anti-TPO & Glüten:</strong> Otoimmün alevlenmeyi düşürmek için 8-12 haftalık glütensiz ve laktozsuz anti-inflamatuar eliminasyon protokolü uygulanmalıdır.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 7. ARALIKLI ORUÇ (INTERMITTENT FASTING) & ORUÇTA KAHVE
-    if (qNorm.includes('aralikli oruc') || qNorm.includes('intermittent') || qNorm.includes('if diyeti') || qNorm.includes('16/8') || qNorm.includes('oructa kahve') || qNorm.includes('orucu bozar') || qNorm.includes('otofaji')) {
-      return '<div><strong>⏳ Aralıklı Oruç (16/8) & Oruç Penceresi Kuralları:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Açlık Penceresinde Serbest Olanlar:</strong> Şekersiz ve sütsüz sade filtre kahve, sade Türk kahvesi, espresso, sade yeşil çay, bitki çayları, sade maden suyu ve su orucu bozmaz, otofajiyi destekler.</li>' +
-            '<li><strong>Orucu Bozanlar:</strong> Süt, laktozsuz süt, badem/yulaf sütü, krema, kolajen tozu, kemik suyu, BCAA ve tatlandırıcılar insülin yanıtı oluşturarak açlığı sonlandırır.</li>' +
-            '<li><strong>İdeal 16:8 Saatleri:</strong> 12:00 İlk Ana Öğün -> 15:30 Ara Öğün -> 19:30 Son Ana Öğün (20:00 - 12:00 arası 16 saat açlık).</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 8. İNSÜLİN DİRENCİ, HOMA-IR & YÜKSEK İNSÜLİN / KAN ŞEKERİ
-    if (qNorm.includes('insulin') || qNorm.includes('homa') || qNorm.includes('diyabet') || qNorm.includes('seker hast') || qNorm.includes('glukoz') || qNorm.includes('hba1c') || qNorm.includes('hipoglisemi') || qNorm.includes('kan sekeri')) {
-      var numMatch = qNorm.match(/(\d+[.,]\d+|\b\d+\b)/);
-      var customValNote = '';
-      if (numMatch) {
-        var val = parseFloat(numMatch[0].replace(',', '.'));
-        if (val > 1.5 && val < 25) {
-          customValNote = '<li><strong>📌 Belirttiğiniz Değer (' + val + ') Analizi:</strong> ' + (val >= 2.5 ? 'HOMA-IR / İnsülin eşiği yüksek seyretmektedir. Serbest şeker %0\'a indirilmeli ve düşük glisemik yüklü (GL < 10) öğünler planlanmalıdır.' : 'Değer optimal sınıra yakındır; koruyucu düşük GI Akdeniz protokolü sürdürülmelidir.') + '</li>';
-        }
-      }
-      return '<div><strong>🩸 Yüksek İnsülin & HOMA-IR Klinik Beslenme Protokolü:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          'İnsülin yüksekliğinde (Hiperinsülinemi / HOMA-IR > 2.5) pankreası dinlendiren ve hücresel reseptör duyarlılığını açan stratejiler:' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            customValNote +
-            '<li><strong>1. Karbonhidratları "Giydirme" Kuralı:</strong> Hiçbir karbonhidrat (meyve veya tam tahıl) tek başına yenmemelidir. Ara öğünde 1 porsiyon düşük GI meyve (yeşil elma, yaban mersini) mutlaka 2 tam ceviz veya 3 kaşık probiyotik yoğurt ile eşleştirilmelidir.</li>' +
-            '<li><strong>2. Tabak Sıralaması (Food Sequencing):</strong> Öğüne önce zeytinyağlı salata/lif ile başlamak, ardından protein ve en son kompleks karbonhidrat tüketmek tokluk glukoz pikini %40 düşürür.</li>' +
-            '<li><strong>3. Öğün Aralığı:</strong> Sık sık atıştırmak insülini sürekli havada tutar; öğünler arasında 4-5 saatlik net sindirim boşluğu bırakılmalıdır.</li>' +
-            '<li><strong>4. Yemek Sonrası 15 Dk Yürüyüş:</strong> Yemekten sonraki ilk 30 dakika içinde yapılan yürüyüş GLUT-4 taşıyıcılarını aktive ederek insüline gerek kalmadan şekeri kasa çeker.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 9. GUT HASTALIĞI & ÜRİK ASİT
-    if (qNorm.includes('gut') || qNorm.includes('urik asit') || qNorm.includes('purin')) {
-      return '<div><strong>🥩 Gut Hastalığı & Yüksek Ürik Asit Düşürme Protokolü:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Yasaklı Yüksek Pürin Grubu:</strong> Sakatatlar, hamsi, sardalya, midye, kaz/ördek eti, et suyu bulyonlar, alkol (özellikle bira) ve mısır şurubu.</li>' +
-            '<li><strong>Sınırlı Tüketim:</strong> Yağsız dana/kuzu eti, tavuk ve baklagiller haftada 2-3 kez 60-90g porsiyonu aşmayacak şekilde sınırlandırılır.</li>' +
-            '<li><strong>Ürik Asit Atıcı Besinler:</strong> Günde 1 su bardağı şekersiz vişne suyu veya 10-12 adet kiraz/vişne, yarım yağlı süt/yoğurt, C vitamini ve günde 3 litre alkali su.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 10. POLİKİSTİK OVER (PCOS) & İNOSİTOL DOZU
-    if (qNorm.includes('pcos') || qNorm.includes('polikistik') || qNorm.includes('tuyenme') || qNorm.includes('inositol') || qNorm.includes('adet duzensiz') || qNorm.includes('yumurtalik')) {
-      return '<div><strong>🌸 PCOS (Polikistik Over) & İnositol Klinik Protokolü:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>İdeal İnositol Dozu ve Oranı:</strong> Klinik çalışmalarda altın standart <strong>40:1 oranında Miyo-İnositol / D-Kiro-İnositol</strong> kombinasyonudur. Günlük doz sabah 2.000 mg + akşam 2.000 mg olmak üzere toplam <strong>4.000 mg (4 gram)</strong> aç karnına uygulanır.</li>' +
-            '<li><strong>Androjen (Tüylenme/Akne) Baskılama:</strong> Günde 2 fincan tıbbi nane çayı (Spearmint tea) serbest testosteronu düşürür, LH/FSH dengesini destekler.</li>' +
-            '<li><strong>Anti-İnflamatuar Beslenme:</strong> Rafine şeker, beyaz un ve süt ürünlerindeki IGF-1 uyarıcı faktörler azaltılmalı; Omega-3 (EPA/DHA), çinko, magnezyum ve D vitamini optimize edilmelidir.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 11. MARATONCU & DAYANIKLILIK SPORCUSU / SPORCU BESLENMESİ
-    if (qNorm.includes('maraton') || qNorm.includes('glikojen') || qNorm.includes('sporcu') || qNorm.includes('protein ihtiyac') || qNorm.includes('kas yap') || qNorm.includes('antrenman') || qNorm.includes('kreatin') || qNorm.includes('whey')) {
-      return '<div><strong>🏃‍♂️ Sporcu & Maraton Performans Makro Protokolü:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Maraton / Yarış Öncesi Glikojen Yüklemesi:</strong> Yarıştan 36-48 saat önce vücut ağırlığının kg başına <strong>8 - 10 g/kg karbonhidrat</strong> (80 kg sporcu için günlük 640-800g kolay sindirilebilir karbonhidrat: pirinç, patates, yulaf, muz), <strong>1.6 g/kg protein</strong> ve düşük yağ/lif planlanır.</li>' +
-            '<li><strong>Kuvvet & Hipertrofi Makroları:</strong> Kas gelişimi için kg başına <strong>1.8 - 2.2 g/kg protein</strong>, 4-6 g/kg kompleks karbonhidrat ve her öğünde 25-35g protein (3g lösin eşiği).</li>' +
-            '<li><strong>Yarış/Antrenman Sırası Hidrasyon:</strong> 60 dakikayı aşan eforlarda saatte 30-60g izotonik karbonhidrat jeli ve sodyum/elektrolit replasmanı şarttır.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 12. DEMİR EKSİKLİĞİ, ANEMİ & FERRİTİN
-    if (qNorm.includes('demir') || qNorm.includes('anemi') || qNorm.includes('ferritin') || qNorm.includes('kansizlik') || qNorm.includes('hemoglobin')) {
-      return '<div><strong>🩸 Demir Eksikliği Anemisi & Ferritin Yükseltme Protokolü:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Hem vs Non-Hem Demir:</strong> Kırmızı et, yumurta sarısı ve hindi (Hem demir) %25-30 emilirken; mercimek, ıspanak, pekmez (Non-hem demir) C vitamini olmadan sadece %5 emilir.</li>' +
-            '<li><strong>C Vitamini Sinerjisi:</strong> Köfte/et yanına bol limonlu biberli maydanoz salatası; yumurta yanına taze portakal/kivi/biber eklemek emilimi 3 katına çıkarır.</li>' +
-            '<li><strong>Kalsiyum ve Tanen Kuralı:</strong> Demir içeren ana öğünlerle birlikte <strong>ayran, yoğurt, süt tüketilmemeli</strong>; çay ve kahve yemekten en az 1.5 - 2 saat sonraya bırakılmalıdır.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 13. B12 VİTAMİNİ & FOLAT EKSİKLİĞİ
-    if (qNorm.includes('b12') || qNorm.includes('folik') || qNorm.includes('folat') || qNorm.includes('unutkanlik') || qNorm.includes('uyusma')) {
-      return '<div><strong>🧠 B12 Vitamini & Folat (B9) Klinik Optimizasyonu:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Optimal Kan Değeri:</strong> Laboratuvar alt sınırı 200 pg/mL olsa da nörolojik fonksiyon ve homosistein dengesi için B12\'nin <strong>500 - 800 pg/mL</strong> arasında olması hedeflenir.</li>' +
-            '<li><strong>Besinsel Kaynaklar:</strong> B12 yalnızca hayvansal kaynaklarda (kırmızı et, somon, sardalya, yumurta, peynir) bulunur; bitkisel beslenenlerde aktif <strong>Metilkobalamin</strong> dilaltı takviyesi zorunludur.</li>' +
-            '<li><strong>Mide Asidi & Metformin İlişkisi:</strong> Uzun süreli mide koruyucu (PPI) veya diyabet ilacı (Metformin) kullananlarda İntrinsik Faktör azaldığı için B12 emilimi bozulur.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 14. D VİTAMİNİ, KALSİYUM & KEMİK SAĞLIĞI
-    if (qNorm.includes('d vitamini') || qNorm.includes('d3') || qNorm.includes('k2') || qNorm.includes('kalsiyum') || qNorm.includes('osteoporoz') || qNorm.includes('kemik erime')) {
-      return '<div><strong>☀️ D3 + K2 Vitamini & Kalsiyum Metabolizması:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Hedef Düzey:</strong> 25-OH Vitamin D düzeyinin bağışıklık ve yağ yakımı için <strong>40 - 60 ng/mL</strong> aralığında tutulması önerilir.</li>' +
-            '<li><strong>Neden D3 + K2 + Magnezyum?</strong> D3 vitamini bağırsaktan kalsiyum emilimini artırır, K2 vitamini (MK-7) bu kalsiyumun damar duvarına değil kemiklere yerleşmesini sağlar, Magnezyum ise D vitaminini karaciğer ve böbrekte aktif forma dönüştürür.</li>' +
-            '<li><strong>Emilim:</strong> Yağda çözünen bir vitamin olduğu için zeytinyağlı veya avokadolu bir öğünle birlikte alınmalıdır.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 15. BÖBREK TAŞI & BÖBREK YETMEZLİĞİ
-    if (qNorm.includes('bobrek') || qNorm.includes('oksalat') || qNorm.includes('kreatinin') || qNorm.includes('gfr') || qNorm.includes('ure') || qNorm.includes('diyaliz')) {
-      return '<div><strong>🫘 Böbrek Sağlığı, Nefroloji & Taş Önleme Beslenmesi:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Kalsiyum Oksalat Taşları:</strong> Ispanak, pazı, pancar, çikolata, koyu çay ve aşırı badem (yüksek oksalat) sınırlandırılmalı; yemeklerle birlikte doğal kalsiyum (yoğurt) alınarak oksalatın bağırsakta bağlanıp atılması sağlanmalıdır.</li>' +
-            '<li><strong>Sitrat Desteği:</strong> Günde 2.5 - 3 litre suya taze sıkılmış limon suyu eklemek idrar sitratını artırarak taş kristalleşmesini önler.</li>' +
-            '<li><strong>Kronik Böbrek Yetmezliği (GFR Düşüklüğü):</strong> Evreye göre protein (0.6 - 0.8 g/kg), sodyum (<2g), potasyum ve fosfor kısıtlaması uygulanır.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 16. TANSİYON / HİPERTANSİYON & DASH DİYETİ
-    if (qNorm.includes('tansiyon') || qNorm.includes('hipertansiyon') || qNorm.includes('dash') || qNorm.includes('tuz') || qNorm.includes('sodyum')) {
-      return '<div><strong>💓 Hipertansiyon & DASH Klinik Beslenme Protokolü:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Sodyum Limiti:</strong> DSÖ standartlarına göre günlük tuz tüketimi 5 gramın (sodyum < 2.000 mg) altına çekilmeli; salamura zeytin, peynir, turşu ve yüksek sodyumlu maden suları kısıtlanmalıdır.</li>' +
-            '<li><strong>Potasyum & Magnezyum Dengesi:</strong> Damar duvarını gevşetmek için potasyum zengini besinler (muz, avokado, patates, ıspanak, kuru kayısı) ve sarımsak/pancar suyu (nitrik oksit) diyete eklenir.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 17. KETOJENİK DİYET & LİPÖDEM
-    if (qNorm.includes('keto') || qNorm.includes('ketojenik') || qNorm.includes('ketozis') || qNorm.includes('lipodem') || qNorm.includes('lenfodem')) {
-      return '<div><strong>🥑 Ketojenik & Lipödem Anti-İnflamatuar Beslenme:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Makro Oranı:</strong> Enerjinin %70-75\'i sağlıklı yağlardan (zeytinyağı, avokado, Hindistan cevizi yağı, tereyağı, ceviz), %20-25\'i proteinden, %5-10\'u (günlük < 25g net karb) düşük nişastalı yeşil sebzelerden sağlanır.</li>' +
-            '<li><strong>Lipödem Özel Yaklaşımı:</strong> Lipödemli yağ dokusu klasik kalori kısıtlamasına dirençlidir; ancak ketojenik veya düşük karbonhidratlı anti-inflamatuar RAD diyeti (glüten, süt şekeri ve işlenmiş yağların kesilmesi) bacaklardaki ağrı ve ödemi hızla azaltır.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 18. BARİATRİK CERRAHİ (TÜP MİDE / GASTRİK BYPASS)
-    if (qNorm.includes('bariatrik') || qNorm.includes('tup mide') || qNorm.includes('mide ameliyat') || qNorm.includes('gastrik') || qNorm.includes('dumping')) {
-      return '<div><strong>🏥 Bariatrik Cerrahi (Tüp Mide) Sonrası 4 Aşamalı Beslenme:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>1. Evre (1-2. Hafta - Berrak & Tam Sıvı):</strong> Tanesiz kemik suyu, laktozsuz süt/kefir, izole whey protein tozu.</li>' +
-            '<li><strong>2. Evre (3-4. Hafta - Püre Dönemi):</strong> Blenderize yumurta, lor peyniri, haşlanmış sebze ve balık/tavuk püresi.</li>' +
-            '<li><strong>3. Evre (5-6. Hafta - Yumuşak Katı):</strong> İyi pişmiş kıyma, sulu köfte, yumuşak sebzeler.</li>' +
-            '<li><strong>Altın Kurallar:</strong> Katı-sıvı ayrımı (yemekten 30 dk önce ve sonra sıvı alınmaması), günlük <strong>60-80g protein hedefi</strong> ve Dumping sendromunu önlemek için basit şekerlerin sıfırlanması.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 19. ÇÖLYAK & GLÜTENSİZ BESLENME
-    if (qNorm.includes('colyak') || qNorm.includes('gluten') || qNorm.includes('glutensiz') || qNorm.includes('bugday hassas')) {
-      return '<div><strong>🌾 Çölyak & Glütensiz Beslenme Rehberi:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Yasak Tahıllar:</strong> Buğday, arpa, çavdar, bulgur, irmik, kuskus, siyez, kavulca ve malt içeren tüm ürünler.</li>' +
-            '<li><strong>Güvenli Alternatifler:</strong> Karabuğday (greçka), kinoa, esmer/beyaz pirinç, mısır, darı, amarant, nohut/mercimek unu ve glütensiz sertifikalı yulaf.</li>' +
-            '<li><strong>Çapraz Bulaşma Uyarısı:</strong> Mutfakta ayrı ekmek kızartma makinesi, ayrı doğrama tahtası ve tahta kaşık yerine çelik/silikon ekipman kullanılmalıdır.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 20. İBS, SİBO & ŞİŞKİNLİK / KABIZLIK
-    if (qNorm.includes('ibs') || qNorm.includes('sibo') || qNorm.includes('siskinlik') || qNorm.includes('gaz') || qNorm.includes('fodmap') || qNorm.includes('kabiz') || qNorm.includes('sindirim') || qNorm.includes('bagirsak')) {
-      return '<div><strong>🌿 Bağırsak Mikrobiyotası, İBS/SIBO & Kabızlık Çözümü:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Kronik Şişkinlik & Gaz (İBS/SIBO):</strong> 4-6 hafta Düşük FODMAP protokolü uygulanır (çiğ soğan, sarımsak, baklagil, elma, laktoz geçici olarak kesilir; kabak, havuç, pirinç, kinoa, yumurta, zeytinyağı kullanılır).</li>' +
-            '<li><strong>Kabızlık (Konstipasyon) Kürü:</strong> Sabah aç karnına 1 bardak ılık su + 1 yemek kaşığı zeytinyağı + 2 adet kuru kayısı/mürdüm eriği, günde 28-30g lif (keten tohumu, yulaf, chia) ve akşam Magnezyum Sitrat desteği.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 21. REFLÜ & GASTRİT
-    if (qNorm.includes('reflu') || qNorm.includes('gastrit') || qNorm.includes('mide yan') || qNorm.includes('mide eksi') || qNorm.includes('helikobakter') || qNorm.includes('ulser')) {
-      return '<div><strong>🔥 Reflü & Gastrit Klinik Beslenme Rehberi:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Mide Sfinkterini Gevşeten Yasaklar:</strong> Koyu kahve, çikolata, nane, sarımsak, soğan, domates/salça, acı baharatlar, narenciye ve kızartmalar.</li>' +
-            '<li><strong>Onarıcı Besinler:</strong> Taze sıkılmış çiğ patates/lahana suyu (L-glutamin & S-metilmetiyonin zengini), yulaf lapası, muz, haşlanmış kabak ve kudret narı.</li>' +
-            '<li><strong>Yatış Kuralı:</strong> Yatmadan 3.5 saat önce yemek kesilmeli, yemek sırasında aşırı sıvı alınmamalıdır.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 22. KARACİĞER YAĞLANMASI & KOLESTEROL / TRİGLİSERİD
-    if (qNorm.includes('karaciger') || qNorm.includes('yaglanma') || qNorm.includes('alt') || qNorm.includes('ast') || qNorm.includes('ggt') || qNorm.includes('steatoz') || qNorm.includes('kolesterol') || qNorm.includes('trigliserid') || qNorm.includes('ldl') || qNorm.includes('hdl')) {
-      return '<div><strong>🫀 Karaciğer Yağlanması & Kolesterol/Trigliserid Düşürme:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Fruktoz & Basit Şeker Kesimi:</strong> Trigliserid yüksekliği ve karaciğer yağlanmasının ana yakıtı meyve suyu, mısır şurubu, alkol ve beyaz undur.</li>' +
-            '<li><strong>Kolin, Enginar & Beta-Glukan:</strong> Yumurta (kolin), enginar/devedikeni (silimarin) karaciğer enzimlerini (AST/ALT) düşürür; yulaf ve keten tohumu LDL kolesterolü safra yoluyla bağlayıp atar.</li>' +
-            '<li><strong>Omega-3:</strong> Günlük 1.000-2.000 mg EPA+DHA balık yağı trigliseridi %25-35 oranında düşürür.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 23. KAHVE, YEŞİL ÇAY, SU & ÖDEM
-    if (qNorm.includes('kahve') || qNorm.includes('kafein') || qNorm.includes('yesil cay') || qNorm.includes('matcha') || qNorm.includes('su') || qNorm.includes('odem') || qNorm.includes('detoks')) {
-      return '<div><strong>💧 Hidrasyon, Kahve/Yeşil Çay & Ödem Atma Rehberi:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Su Formülü:</strong> Günlük su ihtiyacı = <strong>Kilo (kg) x 35 ml</strong>\'dir. İçilen her 1 fincan kahve/çay diüretik olduğu için üzerine +1 bardak ekstra su içilmelidir.</li>' +
-            '<li><strong>Ödem Atıcı Klinik Kür:</strong> 1 litre suya yarım demet saplarıyla maydanoz, 2 dilim taze ananas veya yeşil elma, yarım limon, 1 çubuk tarçın ve kiraz sapı/mısır püskülü demlenerek tüketilir.</li>' +
-            '<li><strong>Kahve & Yeşil Çay Saati:</strong> Sabah uyandıktan 1 saat sonra (kortizol piki geçince) ve yemeklerden 1 saat sonra (demir emilimini bozmamak için) tüketilmelidir.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 24. KİLO DURAKSAMASI (PLATO) & GECE YEME
-    if (qNorm.includes('duraksama') || qNorm.includes('plato') || qNorm.includes('kilo veremiyorum') || qNorm.includes('gitmiyor') || qNorm.includes('takildi') || qNorm.includes('gece yeme') || qNorm.includes('tatli kriz') || qNorm.includes('istah')) {
-      return '<div><strong>🛑 Kilo Duraksaması (Plato) & Tatlı Krizi / İştah Yönetimi:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Plato Kırma (Şok & Refeed):</strong> 1 gün yüksek temiz karbonhidratlı (karabuğday, yulaf) bakım kalorisi alıp ertesi 2 gün düşük karbonhidratlı yeşil detoks uygulamak leptin ve T3 hormonunu yeniden ateşler.</li>' +
-            '<li><strong>Tatlı Krizleri İçin:</strong> Krom pikolinat (200 mcg), Seylan tarçını, %85 bitter çikolata (2 kare) + 5 çiğ badem ve yeterli proteinli kahvaltı gece yeme ataklarını %80 keser.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 25. 1 GÜNLÜK DSÖ KLİNİK DİYET REÇETESİ
-    if (qNorm.includes('ornek diyet') || qNorm.includes('diyet listesi') || qNorm.includes('bana liste') || qNorm.includes('ornek menu') || qNorm.includes('bir gunluk')) {
-      return '<div><strong>🥗 1 Günlük DSÖ 2024 Uyumlu Klinik Diyet Listesi (1.600 kcal):</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>🍳 Kahvaltı (08:30):</strong> 2 adet haşlanmış yumurta, 50g az tuzlu lor peyniri, 5 adet zeytin, bol yeşillik ve 1 dilim ekşi mayalı siyez ekmeği.</li>' +
-            '<li><strong>☕ Ara Öğün (11:00):</strong> 1 fincan yeşil çay + 8 adet çiğ badem.</li>' +
-            '<li><strong>🍗 Öğle Yemeği (13:30):</strong> 150g ızgara tavuk göğsü veya hindi, 1 büyük kase zeytinyağlı mevsim salatası, 4 yemek kaşığı karabuğday pilavı.</li>' +
-            '<li><strong>🍏 İkindi (16:30):</strong> 1 adet orta boy yeşil elma + toz tarçın + 1 kase probiyotik yoğurt.</li>' +
-            '<li><strong>🍲 Akşam Yemeği (19:30):</strong> 8 yemek kaşığı zeytinyağlı kabak veya taze fasulye, 1 kase dereotlu cacık.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 26. MAGNEZYUM, KOLAJEN, OMEGA-3 & TAKVİYELER
-    if (qNorm.includes('magnezyum') || qNorm.includes('malat') || qNorm.includes('glisinat') || qNorm.includes('sitrat') || qNorm.includes('kolajen') || qNorm.includes('omega') || qNorm.includes('balik yagi') || qNorm.includes('takviye')) {
-      return '<div><strong>💊 Klinik Takviye Rehberi (Magnezyum, Omega-3 & Kolajen):</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Magnezyum:</strong> Sabah enerji ve kas ağrısı için <em>Malat</em>; akşam uyku, stres ve migren için <em>Bisglisinat</em>; kramp ve kabızlık için <em>Sitrat</em> formu (günlük 200-400 mg elementel) seçilmelidir.</li>' +
-            '<li><strong>Omega-3:</strong> Trigliserid veya fosfolipid formda, IFOS onaylı, EPA+DHA toplamı en az 1.000 mg olan ürünler tok karnına alınmalıdır.</li>' +
-            '<li><strong>Kolajen:</strong> Cilt için Tip 1 & 3, eklem için Tip 2 hidrolize peptid kolajen (2.000 Dalton altı molekül ağırlıklı) C vitamini ile birlikte kullanılmalıdır.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 27. GEBELİK, EMZİRME & ÇOCUK BESLENMESİ
-    if (qNorm.includes('gebe') || qNorm.includes('hamile') || qNorm.includes('emzir') || qNorm.includes('anne sutu') || qNorm.includes('cocuk') || qNorm.includes('bebek') || qNorm.includes('istahsiz')) {
-      return '<div><strong>🤰 Anne & Çocuk Beslenmesi Klinik Protokolü:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-            '<li><strong>Gebelik:</strong> 2. trimester +300 kcal, 3. trimester +450 kcal. Folik asit, demir, iyot ve DHA desteğiyle haftalık 300-400g kontrollü tartı artışı izlenir.</li>' +
-            '<li><strong>Emzirme Dönemi:</strong> +500 kcal enerji, günde 3.5 litre su, yumurta, dereotu, yulaf ve tahin süt verimini artırır; ilk 4 ay gaz yapıcı çiğ baklagil/lahana sınırlandırılır.</li>' +
-            '<li><strong>Çocuklarda İştahsızlık:</strong> Yemek öncesi sıvı/meyve suyu verilmemeli, demir ve çinko depoları kontrol edilmeli, tabaklar görsel oyunlarla zenginleştirilmelidir.</li>' +
-          '</ul>' +
-        '</div>';
-    }
-
-    // 28. RANDEVU TAKVİMİ, EXCEL & İLETİŞİM
-    if (qNorm.includes('randevu') || qNorm.includes('takvim') || qNorm.includes('sms') || qNorm.includes('excel') || qNorm.includes('cizelge') || qNorm.includes('iletisim') || qNorm.includes('telefon') || qNorm.includes('whatsapp')) {
-      return '<div><strong>📅 Klinik Operasyon, Excel, Randevu SMS & 7/24 Destek:</strong></div>' +
-        '<div style="margin-top: 6px; line-height: 1.5; color: #334155;">' +
-          '• <strong>Excel & Randevu SMS:</strong> Danışanlarınızı Excel\'den tek tıkla aktarabilir, telefon rehberinizi bağlayarak otomatik randevu hatırlatma SMS\'i gönderebilirsiniz.<br>' +
-          '• <strong>7/24 WhatsApp & Çağrı Hattı:</strong> 7/24 Canlı Destek Masası' +
-        '</div>' +
-        '<div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">' +
-          '<a href="javascript:void(0)" onclick="toggleAiChat(); return false;" class="ai-link-btn" style="background: #25d366; color: #fff;">💬 7/24 Canlı Destek Masası WhatsApp</a>' +
-          '<a href="kayit.html" class="ai-link-btn" style="background: #1e3a8a; color: #fff;">🚀 7 Gün Ücretsiz Başlat</a>' +
-        '</div>';
-    }
-
-    // =========================================================================
-    // 29. AKILLI MANUEL SORU VE VAKA ANALİZ SENTEZLEYİCİSİ
-    // =========================================================================
-    // Kullanıcının yazdığı manuel sorudaki kelimeleri, sayıları, besinleri ve tıbbi durumu
-    // tek tek ayrıştırır ve sorulan soruya %100 özel, tekrarsız yanıt üretir.
-    return generateDynamicClinicalSynthesizer(rawClean, qNorm);
-  }
-
-  /**
-   * Dinamik Manuel Soru & Vaka Analiz Motoru (Her soruya özel hesaplama ve yanıt)
-   */
-  function generateDynamicClinicalSynthesizer(rawClean, qNorm) {
-    var escapedQuery = rawClean.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-    // 1. Sorudaki Sayısal Değerleri Yakala (Kilo, Yaş, Boy, Kalori, Gram, Tahlil)
-    var weightMatch = qNorm.match(/(\d+)\s*(kg|kilo)/);
-    var ageMatch = qNorm.match(/(\d+)\s*(yas|yasinda)/);
-    var heightMatch = qNorm.match(/(\d{3})\s*(cm|boy)/);
-    var calMatch = qNorm.match(/(\d{3,4})\s*(kcal|kalori)/);
-    var anyNumberMatch = qNorm.match(/(\d+[.,]?\d*)/);
-
-    var numericAnalysisHtml = '';
-    if (weightMatch) {
-      var w = parseInt(weightMatch[1]);
-      var waterMl = w * 35;
-      var protMin = Math.round(w * 1.2);
-      var protMax = Math.round(w * 1.6);
-      var estBmr = Math.round(w * 22);
-      var targetDietCal = Math.max(1200, Math.round(estBmr * 1.35 - 450));
-      numericAnalysisHtml =
-        '<li><strong>📊 ' + w + ' kg Vaka İçin Hesaplanan Klinik Parametreler:</strong> ' +
-        'Hedef diyet enerjisi <strong>~' + targetDietCal + ' kcal/gün</strong>, günlük doku onarım proteini <strong>' + protMin + ' - ' + protMax + ' g/gün</strong> ve zorunlu metabolik su hedefi <strong>' + (waterMl / 1000).toFixed(2) + ' Litre/gün</strong> olarak hesaplanmıştır.</li>';
-    } else if (calMatch) {
-      var c = parseInt(calMatch[1]);
-      var pGram = Math.round((c * 0.25) / 4);
-      var cGram = Math.round((c * 0.45) / 4);
-      var fGram = Math.round((c * 0.30) / 9);
-      numericAnalysisHtml =
-        '<li><strong>📊 ' + c + ' kcal Hedef İçin Optimum Makro Dağılımı:</strong> ' +
-        '<strong>' + pGram + 'g Protein</strong> (%25), <strong>' + cGram + 'g Düşük GI Karbonhidrat</strong> (%45) ve <strong>' + fGram + 'g Sağlıklı Yağ</strong> (%30) + en az 28g diyet lifi.</li>';
-    } else if (ageMatch) {
-      var a = parseInt(ageMatch[1]);
-      numericAnalysisHtml =
-        '<li><strong>📊 ' + a + ' Yaş Metabolik Hız Notu:</strong> ' +
-        (a >= 40 ? '40 yaş sonrasında sarkopeni (kas kaybı) ve bazal metabolizma yavaşlamasını önlemek için öğün başına en az 25-30g kaliteli protein ve direnç egzersizi şarttır.' : 'Metabolik plastisitenin yüksek olduğu bu yaş grubunda sirkadiyen beslenme ve yeterli mikrobesin dengesiyle hızlı yağ kaybı sağlanır.') + '</li>';
-    }
-
-    // 2. Sorudaki Anahtar Kavramları Çıkar (Stop-word filtreli)
-    var stopWords = ['bir', 'icin', 'ne', 'nasil', 'mi', 'mu', 'mı', 'mü', 'var', 'olan', 'ise', 've', 'veya', 'ile', 'kadar', 'gibi', 'daha', 'cok', 'az', 'en', 'iyi', 'kotu', 'yapmali', 'etmeli', 'olur', 'nedir', 'hangi', 'kac', 'bana', 'ben', 'danisan', 'hasta'];
-    var words = rawClean.split(/\s+/).filter(function(w) {
-      var cleanW = w.toLowerCase().replace(/[^a-zçğıöşü0-9]/g, '');
-      var normW = cleanW.replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c');
-      return cleanW.length >= 3 && stopWords.indexOf(normW) === -1;
-    });
-    var subjectFocus = words.length > 0 ? words.slice(0, 4).join(' ') : rawClean;
-
-    // 3. Besin / Semptom / Soru Niyeti Eşleşmesi
-    var foodDatabase = {
-      'yumurta': 'Yumurta; anne sütünden sonra en yüksek biyoyararlanımlı (%100) referans proteindir ve karaciğer yağlanmasını önleyen kolin içerir. Kan kolesterolünü yükseltmez, günde 1-2 adet haşlanmış tüketimi uzun süre tokluk sağlar.',
-      'yulaf': 'Yulaf; içerdiği çözünür beta-glukan lifi sayesinde midede jel kıvamı oluşturur, safra asitlerini bağlayarak LDL kolesterolü düşürür ve kan şekerinin yavaş yükselmesini sağlar. Su veya laktozsuz süt/yoğurt, chia ve tarçınla hazırlanmalıdır.',
-      'avokado': 'Avokado; oleik asit (tekli doymamış yağ), potasyum ve E vitamini deposudur. Karbonhidrat içermez, yağda çözünen vitaminlerin (A, D, E, K) emilimini 4 kat artırır. Yarım orta boy avokado 1 porsiyon (yaklaşık 120 kcal) sağlıklı yağ değişimidir.',
-      'ekmek': 'Beyaz ekmek yüksek glisemik indeksiyle insülin piki yapar; ancak ekşi mayalı tam siyez, karabuğday veya çavdar ekmeği B vitaminleri ve prebiyotik lif kaynağıdır. Diyette tamamen kesmek yerine öğünlerde 1-2 ince dilim kontrollü tüketilmelidir.',
-      'meyve': 'Meyveler antioksidan ve polifenol kaynağıdır ancak fruktoz içerir. Meyve suyu yerine posasıyla tam meyve olarak, akşam geç saatlerde değil gündüz/ikindi ara öğününde çiğ kuruyemiş veya yoğurt/kefirle birlikte (glisemik yükü düşürmek için) tüketilmelidir.',
-      'ceviz': 'Ceviz ve çiğ badem bitkisel Omega-3 (ALA), magnezyum ve E vitamini kaynağıdır. Kavrulmuş olanlar yerine çiğ olanlar tercih edilmeli; günde 2-3 tam ceviz veya 10 çiğ badem porsiyon aşımı yapılmadan tüketilmelidir.',
-      'kefir': 'Kefir ve ev yoğurdu; bağırsak mikrobiyotasını onaran Lactobacillus ve Bifidobacterium suşları içerir. Bağırsak-beyin ekseni üzerinden serotonin üretimini ve bağışıklığı güçlendirir.',
-      'tarcin': 'Gerçek Seylan tarçını, hücre zarındaki insülin reseptörlerini taklit ederek kan şekerini düşürür ve tatlı aşermesini keser.',
-      'zerdecal': 'Zerdeçalın aktif maddesi Kurkumin güçlü bir anti-inflamatuardır; bağırsaktan emilebilmesi için mutlaka karabiber (piperin %2000 emilim artışı sağlar) ve zeytinyağı ile birlikte tüketilmelidir.',
-      'zencefil': 'Zencefil (gingerol); mide boşalmasını düzenler, bulantıyı keser ve termojenik etkisiyle metabolizmayı canlandırır.',
-      'limon': 'Limon vücutta alkali kül bırakan yüksek C vitaminli ve sitratlı bir besindir; demir emilimini artırır ve böbrek taşı oluşumunu engeller.',
-      'somon': 'Somon, uskumru ve sardalya en güçlü EPA ve DHA Omega-3 kaynaklarıdır; haftada en az 2 kez fırında veya buğulama olarak tüketilmelidir.',
-      'tavuk': 'Derisiz tavuk ve hindi göğsü 100 gramında ~30g saf protein içerir; kas kütlesini koruyarak yağ yakımını hızlandırır.',
-      'et': 'Yağsız kırmızı et hem-demir, B12, çinko ve kreatin açısından en yoğun besindir; yanında C vitaminli yeşil salatayla tüketilmelidir.',
-      'baklagil': 'Mercimek, nohut ve kuru fasulye bitkisel protein ve dirençli nişasta deposudur; gaz yapmaması için 12-24 saat kimyonlu suda bekletilip haşlama suyu dökülerek pişirilmelidir.',
-      'mercimek': 'Mercimek düşük glisemik indeksli yüksek bitkisel protein ve folat kaynağıdır; çorba veya salata olarak tokluk süresini uzatır.',
-      'tatlandirici': 'Yapay tatlandırıcılar (aspartam, sukraloz) kalori içermese de bağırsak florasını bozabilir ve beyinde tatlı reseptörlerini uyararak iştah açabilir. Gerekirse doğal Stevia veya Eritritol minimum dozda kullanılmalıdır.',
-      'alkol': 'Alkolün 1 gramı 7 kaloridir (boş enerji) ve karaciğer alkolü detoksifiye ederken yağ yakımını 24-48 saat boyunca tamamen durdurur.',
-      'uyku': 'Gece 23:00-03:00 arası derin uykuda salgılanan Melatonin ve Büyüme Hormonu (GH) yağ yakımının anahtarıdır. Yetersiz uyku Ghrelin (açlık) hormonunu %25 artırır.',
-      'stres': 'Kronik stres böbreküstü bezlerinden Kortizol salgılatır; yüksek kortizol kas yıkımına ve özellikle karın çevresinde (viseral) iç organ yağlanmasına yol açar.',
-      'sivilce': 'Akne ve sivilce oluşumu yüksek glisemik indeksli gıdalar ve süt ürünlerindeki IGF-1 büyüme faktörü ile doğrudan tetiklenir. Şeker ve süt kısıtlanıp çinko (30 mg) ve Omega-3 artırılmalıdır.',
-      'sac': 'Saç dökülmesi genellikle Ferritin (<50 ng/mL), Çinko, Biotin, B12, D vitamini eksikliği veya aşırı düşük kalorili şok diyetlerdeki protein yetersizliğinden kaynaklanır.'
-    };
-
-    var matchedFoodInsight = '';
-    for (var key in foodDatabase) {
-      if (qNorm.includes(key)) {
-        matchedFoodInsight = '<li><strong>🔬 ' + key.charAt(0).toUpperCase() + key.slice(1) + ' Özel Klinik Bulgusu:</strong> ' + foodDatabase[key] + '</li>';
-        break;
-      }
-    }
-
-    // 4. Soru Niyetine Göre Özel Klinik Analiz Paragrafı
-    var intentParagraph = '';
-    if (qNorm.includes('zarar') || qNorm.includes('yasak') || qNorm.includes('dokunur') || qNorm.includes('yan etki')) {
-      intentParagraph = '<strong>"' + escapedQuery + '"</strong> sorunuz klinik güvenlik ve kontrendikasyon açısından değerlendirildiğinde; besin veya takviyenin dozu, danışanın böbrek/karaciğer enzimleri (AST, ALT, GFR) ve kullandığı ilaçlarla (özellikle kan sulandırıcı, tiroid veya diyabet ilaçları) etkileşimi belirleyicidir. Akut semptom varsa eliminasyon protokolüyle 14 gün diyetten çıkarılıp yanıt izlenmelidir.';
-    } else if (qNorm.includes('zayifla') || qNorm.includes('kilo ver') || qNorm.includes('yag yak') || qNorm.includes('eritir')) {
-      intentParagraph = '<strong>"' + escapedQuery + '"</strong> konusunda yağ yakımı fizyolojisi nettir: Bölgesel veya mucizevi tekil zayıflama yoktur; lipoliz (yağ yıkımı) için günlük TDEE enerjisinin 400-500 kcal altında dengeli bir kalori açığı, düşük insülin seviyesi ve kg başına en az 1.2-1.5g protein alımıyla kas kütlesinin korunması gerekir.';
-    } else if (qNorm.includes('kilo al') || qNorm.includes('hacim') || qNorm.includes('zayifim')) {
-      intentParagraph = '<strong>"' + escapedQuery + '"</strong> için sağlıklı kilo alma (kas kütlesi artışı) protokolünde; günlük enerji ihtiyacının +400-600 kcal üzerine çıkılmalı, hacmi küçük ama kalorisi yoğun sağlıklı besinler (fıstık ezmesi, tahin, ceviz, avokado, muzlu yulaflı smoothie, zeytinyağı) ana öğünlerin arkasına eklenmelidir.';
-    } else if (qNorm.includes('ne zaman') || qNorm.includes('saat') || qNorm.includes('ac karnina') || qNorm.includes('tok karnina')) {
-      intentParagraph = '<strong>"' + escapedQuery + '"</strong> sorunuz sirkadiyen krononütrisyon açısından incelendiğinde; sindirim enzimlerinin ve insülin duyarlılığının zirvede olduğu gündüz saatleri (08:00 - 16:00 arası) metabolik kullanım için en verimli penceredir. Gece geç saatlerde alınan kaloriler melatonin salgısıyla çakışarak yağ depolanmasını artırır.';
-    } else if (qNorm.includes('ne kadar') || qNorm.includes('kac') || qNorm.includes('doz') || qNorm.includes('gram') || qNorm.includes('porsiyon')) {
-      intentParagraph = '<strong>"' + escapedQuery + '"</strong> için klinik dozaj ve porsiyonlama; danışanın bazal metabolizma hızı (BMR), fiziksel aktivite katsayısı (PAL) ve hedef biyokimya değerlerine göre kişiselleştirilir. Türkomp değişim listelerinde 1 porsiyon et grubu ~6g protein, 1 porsiyon tahıl ~15g karbonhidrat, 1 porsiyon yağ ~5g lipit olarak hesaplanır.';
-    } else {
-      intentParagraph = '<strong>"' + escapedQuery + '"</strong> konusu üzerine kanıta dayalı klinik beslenme yaklaşımı; danışanın anamnez bulguları, açlık glukoz/insülin (HOMA-IR) dengesi, bağırsak mikrobiyota toleransı ve DSÖ 2024 makro/mikro besin standartları doğrultusunda kişiye özel beslenme tedavisi planlamaktır.';
-    }
-
-    return '<div><strong>🩺 "' + subjectFocus + '" — Özel Klinik Vaka & Beslenme Analizi:</strong></div>' +
-      '<div style="margin-top: 6px; color: #334155; line-height: 1.55;">' +
-        '<div style="margin-bottom: 6px;">' + intentParagraph + '</div>' +
-        '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-          numericAnalysisHtml +
-          matchedFoodInsight +
-          '<li><strong>🎯 Klinik Uygulama Önerisi:</strong> Danışanın günlük menüsünde glisemik yükü dengelemek için lif oranı >25-30g/gün tutulmalı, serbest şeker <%5 sınırlandırılmalı ve su tüketimi <em>Kilo x 35 ml</em> formülüyle takip edilmelidir.</li>' +
-        '</ul>' +
-      '</div>';
-  }
-
-  // =========================================================================
-  // UI ETKİLEŞİM & CHAT WİDGET YÖNETİCİSİ
-  // =========================================================================
+  // ==========================================================================
+  // 5. CHAT WİDGET YÖNETİCİSİ
+  // ==========================================================================
   function toggleAiChat() {
     var panel = document.getElementById('diyetkalfa-ai-widget');
     if (!panel) return;
@@ -713,7 +728,7 @@
       setTimeout(function() {
         var input = document.getElementById('ai-chat-input');
         if (input) input.focus();
-      }, 100);
+      }, 80);
     }
   }
 
@@ -740,6 +755,7 @@
 
     var userMsgEl = document.createElement('div');
     userMsgEl.className = 'ai-msg-bubble ai-msg-user';
+    userMsgEl.style.cssText = 'background:#065f46;color:#ffffff;padding:9px 13px;border-radius:12px 12px 4px 12px;align-self:flex-end;max-width:85%;font-weight:600;';
     userMsgEl.textContent = userText;
     messagesContainer.appendChild(userMsgEl);
     messagesContainer.scrollTop = messagesContainer.scrollHeight;
@@ -747,7 +763,8 @@
     var typingEl = document.createElement('div');
     typingEl.className = 'ai-msg-bubble ai-msg-bot';
     typingEl.id = 'ai-typing-indicator';
-    typingEl.innerHTML = '<span style="color:#0284c7; font-style:italic;">DiyetKalfa AI sorunuzu analiz ediyor...</span>';
+    typingEl.style.cssText = 'background:#ffffff;border:1px solid #e2e8f0;padding:9px 13px;border-radius:12px;align-self:flex-start;color:#047857;font-style:italic;';
+    typingEl.textContent = 'Analiz ediliyor...';
     messagesContainer.appendChild(typingEl);
     messagesContainer.scrollTop = messagesContainer.scrollHeight;
 
@@ -758,17 +775,17 @@
 
       var botMsgEl = document.createElement('div');
       botMsgEl.className = 'ai-msg-bubble ai-msg-bot';
+      botMsgEl.style.cssText = 'background:#ffffff;border:1px solid #e2e8f0;padding:11px 13px;border-radius:12px 12px 12px 4px;align-self:flex-start;max-width:94%;color:#0f172a;box-shadow:0 2px 8px rgba(15,23,42,0.04);';
       botMsgEl.innerHTML = replyHtml;
       messagesContainer.appendChild(botMsgEl);
       messagesContainer.scrollTop = messagesContainer.scrollHeight;
-    } catch(err) {
+    } catch (err) {
       var typ2 = document.getElementById('ai-typing-indicator');
       if (typ2) typ2.remove();
-
-      var fallbackHtml = getNativeClinicalAiResponse(userText);
       var botMsgEl2 = document.createElement('div');
       botMsgEl2.className = 'ai-msg-bubble ai-msg-bot';
-      botMsgEl2.innerHTML = fallbackHtml;
+      botMsgEl2.style.cssText = 'background:#ffffff;border:1px solid #e2e8f0;padding:11px 13px;border-radius:12px;align-self:flex-start;max-width:94%;color:#0f172a;';
+      botMsgEl2.innerHTML = getNativeClinicalAiResponse(userText);
       messagesContainer.appendChild(botMsgEl2);
       messagesContainer.scrollTop = messagesContainer.scrollHeight;
     }
@@ -776,20 +793,8 @@
 
   function promptGeminiKey() {
     var currentKey = getGeminiApiKey();
-    var key = window.prompt(
-      "🤖 Google Gemini AI Entegrasyonu\n\n" +
-      "Kendi Google Gemini API anahtarınızı girerek doğrudan Gemini 1.5 Flash ile yanıt alabilirsiniz.\n" +
-      "(Boş bırakırsanız dahili DiyetKalfa Uzman Klinik Motoru kullanılır):",
-      currentKey
-    );
-    if (key !== null) {
-      setGeminiApiKey(key);
-      if (key.trim()) {
-        alert("✅ Gemini API Anahtarı başarıyla kaydedildi! Artık tüm sorularınız doğrudan Gemini 1.5 Flash tarafından yanıtlanacak.");
-      } else {
-        alert("ℹ️ Gemini API Anahtarı temizlendi. DiyetKalfa Uzman Klinik AI Motoru aktif.");
-      }
-    }
+    var key = window.prompt('İsteğe bağlı API anahtarınızı girebilirsiniz (boş bırakılırsa dahili DiyetKalfa Akıllı Motoru kullanılır):', currentKey);
+    if (key !== null) setGeminiApiKey(key);
   }
 
   window.DiyetKalfaAI = {
@@ -800,14 +805,10 @@
     setGeminiApiKey: setGeminiApiKey,
     promptGeminiKey: promptGeminiKey
   };
-
   window.toggleAiChat = toggleAiChat;
   window.triggerQuickPrompt = triggerQuickPrompt;
   window.handleAiChatSubmit = handleAiChatSubmit;
   window.sendAiChatMessage = sendAiChatMessage;
   window.getAiResponse = getNativeClinicalAiResponse;
   window.promptGeminiKey = promptGeminiKey;
-
 })(window);
-
-

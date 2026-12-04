@@ -203,85 +203,274 @@
   };
 
   // ==========================================================================
-  // 3. ÇOK BRANŞLI ADİSYON & SEANS PAKETİ YÖNETİMİ
+  // 3. ÇOK BRANŞLI ADİSYON, TAHSİLAT & SEANS PAKETİ KASA MOTORU (PRODUCTION)
   // ==========================================================================
+  function roundMoney(v) {
+    return Math.round((Number(v) || 0) * 100) / 100;
+  }
+
+  function parseTrAmount(val) {
+    let s = String(val === undefined || val === null ? '' : val).trim();
+    if (!s) return NaN;
+    s = s.replace(/[₺\s]/g, '');
+    if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) {
+      s = s.replace(/\./g, '').replace(',', '.');
+    } else if (s.includes(',') && !s.includes('.')) {
+      s = s.replace(',', '.');
+    }
+    return parseFloat(s);
+  }
+
+  function csvSafeCell(v) {
+    let s = String(v === undefined || v === null ? '' : v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  function loadSafeAdisyons() {
+    try {
+      const raw = localStorage.getItem('diyetkalfa_adisyons');
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      return arr.map(a => {
+        const price = roundMoney(Math.max(0, Number(a.price) || 0));
+        const paid = (a.paidAmount !== undefined && a.paidAmount !== null) ? roundMoney(Math.min(price, Math.max(0, Number(a.paidAmount) || 0))) : price;
+        const remainingBalance = roundMoney(Math.max(0, price - paid));
+        const totalSessions = Math.max(1, parseInt(a.totalSessions, 10) || 1);
+        const remainingSessions = Math.min(totalSessions, Math.max(0, parseInt(a.remainingSessions, 10) || 0));
+        return {
+          ...a,
+          price,
+          paidAmount: paid,
+          remainingBalance,
+          totalSessions,
+          remainingSessions,
+          status: remainingSessions === 0 ? 'Tamamlandı' : (remainingBalance > 0 ? 'Bakiyeli' : 'Aktif')
+        };
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function escapeHtmlSafe(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
   window.ClinicalAdisyonEngine = {
-    adisyons: (function(){ try { return JSON.parse(localStorage.getItem('diyetkalfa_adisyons') || '[]'); } catch(e) { return []; } })(),
+    adisyons: loadSafeAdisyons(),
+    filterStatus: 'all',
+    searchQuery: '',
 
     init: function() {
+      this.adisyons = loadSafeAdisyons();
+      this.renderTable();
+    },
+
+    persist: function() {
+      try {
+        localStorage.setItem('diyetkalfa_adisyons', JSON.stringify(this.adisyons));
+      } catch (e) {}
+    },
+
+    notify: function(msg) {
+      if (typeof window.showToastNotification === 'function') {
+        window.showToastNotification(msg);
+      }
+      const box = document.getElementById('adisyon-inline-feedback');
+      if (box) {
+        box.style.display = 'block';
+        box.textContent = msg;
+        clearTimeout(this._fbTimer);
+        this._fbTimer = setTimeout(() => { box.style.display = 'none'; }, 4000);
+      }
+    },
+
+    setFilter: function(status) {
+      this.filterStatus = status || 'all';
+      document.querySelectorAll('.adisyon-filter-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-filter') === this.filterStatus);
+      });
+      this.renderTable();
+    },
+
+    setSearch: function(q) {
+      this.searchQuery = String(q || '').toLocaleLowerCase('tr-TR').trim();
       this.renderTable();
     },
 
     createAdisyon: function(e) {
       if (e) e.preventDefault();
-      const client = document.getElementById('ad-client').value.trim();
-      const branch = document.getElementById('ad-branch').value;
-      const totalSessions = parseInt(document.getElementById('ad-sessions').value, 10) || 1;
-      const price = parseFloat(document.getElementById('ad-price').value) || 0;
-      const payType = document.getElementById('ad-paytype').value;
+      const clientEl = document.getElementById('ad-client');
+      const branchEl = document.getElementById('ad-branch');
+      const sessionsEl = document.getElementById('ad-sessions');
+      const priceEl = document.getElementById('ad-price');
+      const paidEl = document.getElementById('ad-paid');
+      const payTypeEl = document.getElementById('ad-paytype');
+
+      const client = clientEl ? clientEl.value.trim() : '';
+      const branch = branchEl ? branchEl.value : 'Bireysel Beslenme Danışmanlığı';
+      const totalSessions = Math.max(1, parseInt(sessionsEl ? sessionsEl.value : '1', 10) || 1);
+      const parsedPrice = parseTrAmount(priceEl ? priceEl.value : '0');
+      const price = roundMoney(Math.max(0, isNaN(parsedPrice) ? 0 : parsedPrice));
+      const rawPaid = paidEl && paidEl.value !== '' ? parseTrAmount(paidEl.value) : price;
+      const paidAmount = roundMoney(Math.min(price, Math.max(0, isNaN(rawPaid) ? price : rawPaid)));
+      const remainingBalance = roundMoney(Math.max(0, price - paidAmount));
+      const payType = payTypeEl ? payTypeEl.value : 'Kredi Kartı / POS';
 
       if (!client) {
-        alert('Lütfen danışan adı giriniz.');
+        this.notify('Lütfen danışan adı soyadı giriniz.');
+        if (clientEl) clientEl.focus();
         return;
       }
 
       const newRecord = {
-        id: `AD-${Date.now().toString().slice(-6)}`,
+        id: 'AD-' + Date.now().toString().slice(-6),
         date: new Date().toLocaleDateString('tr-TR'),
         client: client,
         branch: branch,
         totalSessions: totalSessions,
         remainingSessions: totalSessions,
         price: price,
+        paidAmount: paidAmount,
+        remainingBalance: remainingBalance,
         payType: payType,
-        status: 'Aktif'
+        status: remainingBalance > 0 ? 'Bakiyeli' : 'Aktif'
       };
 
       this.adisyons.unshift(newRecord);
-      localStorage.setItem('diyetkalfa_adisyons', JSON.stringify(this.adisyons));
+      this.persist();
       this.renderTable();
-      alert(`${client} adına ${branch} adisyonu başarıyla oluşturuldu.`);
+      if (clientEl) clientEl.value = '';
+      if (paidEl) {
+        delete paidEl.dataset.manual;
+        if (priceEl) paidEl.value = priceEl.value;
+      }
+      this.notify(`${client} için ${branch} adisyonu kesildi (Tahsilat: ₺${paidAmount.toLocaleString('tr-TR')}${remainingBalance > 0 ? ' • Kalan: ₺' + remainingBalance.toLocaleString('tr-TR') : ''}).`);
     },
 
     useSession: function(id) {
       const item = this.adisyons.find(a => a.id === id);
       if (item && item.remainingSessions > 0) {
         item.remainingSessions--;
-        if (item.remainingSessions === 0) item.status = 'Tamamlandı';
-        localStorage.setItem('diyetkalfa_adisyons', JSON.stringify(this.adisyons));
+        item.status = item.remainingSessions === 0 ? 'Tamamlandı' : (item.remainingBalance > 0 ? 'Bakiyeli' : 'Aktif');
+        this.persist();
         this.renderTable();
+        this.notify(`${item.client} için 1 seans düşüldü (Kalan: ${item.remainingSessions}/${item.totalSessions}).`);
       }
+    },
+
+    addSession: function(id) {
+      const item = this.adisyons.find(a => a.id === id);
+      if (item) {
+        item.remainingSessions++;
+        if (item.remainingSessions > item.totalSessions) item.totalSessions = item.remainingSessions;
+        item.status = item.remainingBalance > 0 ? 'Bakiyeli' : 'Aktif';
+        this.persist();
+        this.renderTable();
+        this.notify(`${item.client} paketine +1 seans eklendi.`);
+      }
+    },
+
+    collectPayment: function(id) {
+      const item = this.adisyons.find(a => a.id === id);
+      if (!item || item.remainingBalance <= 0) return;
+      const entered = window.prompt(`${item.client} kalan bakiye: ₺${item.remainingBalance.toLocaleString('tr-TR')}\nTahsil edilen tutarı giriniz (₺):`, String(item.remainingBalance));
+      if (entered === null) return;
+      const parsed = parseTrAmount(entered);
+      const amt = roundMoney(Math.max(0, isNaN(parsed) ? 0 : parsed));
+      if (amt <= 0) return;
+      item.paidAmount = roundMoney(Math.min(item.price, (Number(item.paidAmount) || 0) + amt));
+      item.remainingBalance = roundMoney(Math.max(0, item.price - item.paidAmount));
+      item.status = item.remainingSessions === 0 ? 'Tamamlandı' : (item.remainingBalance > 0 ? 'Bakiyeli' : 'Aktif');
+      this.persist();
+      this.renderTable();
+      this.notify(`${item.client} adına ₺${amt.toLocaleString('tr-TR')} tahsilat işlendi.`);
+    },
+
+    deleteAdisyon: function(id) {
+      const item = this.adisyons.find(a => a.id === id);
+      if (!item) return;
+      if (!window.confirm(`"${item.client}" (${item.id}) adisyon kaydını silmek istediğinize emin misiniz?`)) return;
+      this.adisyons = this.adisyons.filter(a => a.id !== id);
+      this.persist();
+      this.renderTable();
+      this.notify(`${item.id} numaralı adisyon silindi.`);
+    },
+
+    exportCSV: function() {
+      if (this.adisyons.length === 0) {
+        this.notify('Dışa aktarılacak adisyon kaydı bulunmuyor.');
+        return;
+      }
+      let csv = 'Fis No,Tarih,Danisan,Hizmet/Brans,Kalan Seans,Toplam Seans,Toplam Tutar (TL),Odenen (TL),Kalan Borc (TL),Odeme Sekli,Durum\n';
+      this.adisyons.forEach(a => {
+        csv += [
+          csvSafeCell(a.id),
+          csvSafeCell(a.date),
+          csvSafeCell(a.client),
+          csvSafeCell(a.branch),
+          a.remainingSessions,
+          a.totalSessions,
+          a.price,
+          a.paidAmount,
+          a.remainingBalance,
+          csvSafeCell(a.payType),
+          csvSafeCell(a.status)
+        ].join(',') + '\n';
+      });
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `DiyetKalfa_Kasa_Raporu_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      this.notify('Klinik Kasa & Adisyon Raporu Excel (CSV) olarak indirildi.');
     },
 
     printReceipt: function(id) {
       const item = this.adisyons.find(a => a.id === id);
       if (!item) return;
 
+      let clinicTitle = 'DİYETKALFA KLİNİK MERKEZİ';
+      try {
+        const prof = JSON.parse(localStorage.getItem('diyetkalfa_clinic_profile') || '{}');
+        if (prof && prof.clinicName) clinicTitle = prof.clinicName.toUpperCase();
+      } catch (e) {}
+
       const printWindow = window.open('', '_blank');
+      if (!printWindow) {
+        this.notify('Tarayıcı açılır pencereyi engelledi. Lütfen yazdırma için izin verin.');
+        return;
+      }
       printWindow.document.write(`
-        <!DOCTYPE html><html><head><meta charset="UTF-8"><title>Klinik Adisyon Fişi - ${item.id}</title>
+        <!DOCTYPE html><html><head><meta charset="UTF-8"><title>Klinik Adisyon Fişi - ${escapeHtmlSafe(item.id)}</title>
         <style>
-          body { font-family: monospace; width: 300px; margin: 0 auto; padding: 16px; color: #000; font-size: 11px; line-height: 1.4; }
+          body { font-family: 'Courier New', monospace; width: 320px; margin: 0 auto; padding: 18px; color: #000; font-size: 11.5px; line-height: 1.45; }
           .center { text-align: center; }
           .bold { font-weight: bold; }
           .line { border-bottom: 1px dashed #000; margin: 8px 0; }
-          .row { display: flex; justify-content: space-between; margin: 3px 0; }
+          .row { display: flex; justify-content: space-between; margin: 4px 0; gap: 8px; }
         </style>
         </head><body>
-          <div class="center bold" style="font-size: 14px;">DİYETKALFA KLİNİK MERKEZİ</div>
-          <div class="center">Sağlıklı Yaşam, Pilates & Estetik</div>
+          <div class="center bold" style="font-size: 14px;">${escapeHtmlSafe(clinicTitle)}</div>
+          <div class="center">Beslenme, Klinik Pilates &amp; Sağlıklı Yaşam</div>
           <div class="line"></div>
-          <div class="row"><span>Fiş No:</span><span>${item.id}</span></div>
-          <div class="row"><span>Tarih:</span><span>${item.date}</span></div>
-          <div class="row"><span>Danışan:</span><span class="bold">${item.client}</span></div>
+          <div class="row"><span>Fiş No:</span><span class="bold">${escapeHtmlSafe(item.id)}</span></div>
+          <div class="row"><span>Tarih:</span><span>${escapeHtmlSafe(item.date)}</span></div>
+          <div class="row"><span>Danışan:</span><span class="bold">${escapeHtmlSafe(item.client)}</span></div>
           <div class="line"></div>
-          <div class="row"><span>Hizmet/Branş:</span><span class="bold">${item.branch}</span></div>
-          <div class="row"><span>Paket Seansı:</span><span>${item.totalSessions} Seans</span></div>
-          <div class="row"><span>Kalan Seans:</span><span class="bold">${item.remainingSessions} Seans</span></div>
-          <div class="row"><span>Ödeme Şekli:</span><span>${item.payType}</span></div>
+          <div class="row"><span>Hizmet:</span><span class="bold">${escapeHtmlSafe(item.branch)}</span></div>
+          <div class="row"><span>Seans Durumu:</span><span>${item.remainingSessions} / ${item.totalSessions} Kalan</span></div>
+          <div class="row"><span>Ödeme Şekli:</span><span>${escapeHtmlSafe(item.payType)}</span></div>
           <div class="line"></div>
-          <div class="row bold" style="font-size: 13px;"><span>TOPLAM TUTAR:</span><span>₺${item.price.toLocaleString('tr-TR')}</span></div>
-          <div class="center" style="font-size: 9px; margin-top: 14px;">Fiyatlarımıza KDV Dahildir.<br>Bizi tercih ettiğiniz için teşekkür ederiz.</div>
+          <div class="row bold"><span>PAKET TUTARI:</span><span>₺${item.price.toLocaleString('tr-TR')}</span></div>
+          <div class="row bold" style="color: #065f46;"><span>TAHSİL EDİLEN:</span><span>₺${item.paidAmount.toLocaleString('tr-TR')}</span></div>
+          <div class="row bold"><span>KALAN BAKİYE:</span><span>₺${item.remainingBalance.toLocaleString('tr-TR')}</span></div>
+          <div class="line"></div>
+          <div class="center" style="font-size: 9.5px; margin-top: 10px;">Fiyatlarımıza KDV dahildir.<br>Sağlıklı günler dileriz.</div>
         </body></html>
       `);
       printWindow.document.close();
@@ -289,30 +478,81 @@
       setTimeout(function() { printWindow.print(); }, 250);
     },
 
+    updateKpis: function() {
+      let totalPaid = 0;
+      let totalPending = 0;
+      let activePacks = 0;
+      let totalRemSessions = 0;
+
+      this.adisyons.forEach(a => {
+        totalPaid += Number(a.paidAmount) || 0;
+        totalPending += Number(a.remainingBalance) || 0;
+        if (a.remainingSessions > 0) activePacks++;
+        totalRemSessions += Number(a.remainingSessions) || 0;
+      });
+
+      const elPaid = document.getElementById('kasa-kpi-paid');
+      const elPend = document.getElementById('kasa-kpi-pending');
+      const elAct = document.getElementById('kasa-kpi-active');
+      const elSes = document.getElementById('kasa-kpi-sessions');
+
+      if (elPaid) elPaid.textContent = '₺' + totalPaid.toLocaleString('tr-TR');
+      if (elPend) elPend.textContent = '₺' + totalPending.toLocaleString('tr-TR');
+      if (elAct) elAct.textContent = String(activePacks);
+      if (elSes) elSes.textContent = totalRemSessions + ' Seans';
+    },
+
     renderTable: function() {
+      this.updateKpis();
       const tbody = document.getElementById('adisyon-table-body');
       if (!tbody) return;
 
-      if (this.adisyons.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: #94a3b8; padding: 24px;">Henüz kayıtlı adisyon veya seans paketi bulunmuyor. Yukarıdaki formdan yeni adisyon oluşturabilirsiniz.</td></tr>`;
+      const filtered = this.adisyons.filter(a => {
+        const matchStatus =
+          this.filterStatus === 'all' ||
+          (this.filterStatus === 'paid' && a.remainingBalance === 0) ||
+          (this.filterStatus === 'pending' && a.remainingBalance > 0) ||
+          (this.filterStatus === 'done' && a.remainingSessions === 0);
+        const matchQ = !this.searchQuery ||
+          String(a.client).toLocaleLowerCase('tr-TR').includes(this.searchQuery) ||
+          String(a.branch).toLocaleLowerCase('tr-TR').includes(this.searchQuery) ||
+          String(a.id).toLocaleLowerCase('tr-TR').includes(this.searchQuery);
+        return matchStatus && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: #64748b; padding: 26px;">${this.adisyons.length === 0 ? 'Henüz kayıtlı adisyon veya tahsilat yok. Yukarıdaki formdan ilk seans paketinizi hemen kesebilirsiniz.' : 'Seçilen filtreye uygun adisyon kaydı bulunamadı.'}</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = this.adisyons.map(a => `
+      tbody.innerHTML = filtered.map(a => {
+        const safeId = escapeJsAttr(a.id);
+        const badgeStyle = a.status === 'Tamamlandı'
+          ? 'background:#f1f5f9;color:#475569;'
+          : (a.remainingBalance > 0 ? 'background:#fef3c7;color:#92400e;' : 'background:#dcfce7;color:#166534;');
+        return `
         <tr style="border-bottom: 1px solid #f1f5f9;">
-          <td style="font-weight: 800; color: #1e3a8a;">${a.id}</td>
-          <td>${a.date}</td>
-          <td style="font-weight: 700; color: #0f172a;">${a.client}</td>
-          <td><span style="background: #eff6ff; color: #1e3a8a; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;">${a.branch}</span></td>
-          <td><b>${a.remainingSessions}</b> / ${a.totalSessions} Seans</td>
-          <td style="font-weight: 900; color: #0284c7;">₺${a.price.toLocaleString('tr-TR')}</td>
-          <td><span style="background: ${a.status === 'Aktif' ? '#dcfce7' : '#f1f5f9'}; color: ${a.status === 'Aktif' ? '#166534' : '#64748b'}; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 700;">${a.status}</span></td>
-          <td>
-            <button onclick="ClinicalAdisyonEngine.useSession('${a.id}')" class="btn btn-secondary" style="padding: 2px 6px; font-size: 11px;" title="1 Seans Düş" ${a.remainingSessions === 0 ? 'disabled' : ''}>-1 Seans</button>
-            <button onclick="ClinicalAdisyonEngine.printReceipt('${a.id}')" class="btn btn-primary" style="padding: 2px 8px; font-size: 11px; margin-left: 4px;" title="Fiş Yazdır">Fiş</button>
+          <td style="font-weight: 800; color: #065f46; white-space: nowrap;">${escapeHtmlSafe(a.id)}</td>
+          <td style="white-space: nowrap;">${escapeHtmlSafe(a.date)}</td>
+          <td style="font-weight: 800; color: #0f172a;">${escapeHtmlSafe(a.client)}</td>
+          <td><span style="background: #f0fdf4; color: #065f46; border: 1px solid #bbf7d0; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;">${escapeHtmlSafe(a.branch)}</span></td>
+          <td style="white-space: nowrap;"><b>${a.remainingSessions}</b> / ${a.totalSessions} Seans</td>
+          <td style="white-space: nowrap;">
+            <div style="font-weight: 900; color: #065f46;">₺${a.paidAmount.toLocaleString('tr-TR')} <span style="font-size:10px;color:#64748b;font-weight:700;">/ ₺${a.price.toLocaleString('tr-TR')}</span></div>
+            ${a.remainingBalance > 0 ? `<div style="font-size:10.5px;color:#b45309;font-weight:800;">Kalan: ₺${a.remainingBalance.toLocaleString('tr-TR')}</div>` : `<div style="font-size:10px;color:#059669;font-weight:700;">${escapeHtmlSafe(a.payType)}</div>`}
           </td>
-        </tr>
-      `).join('');
+          <td><span style="${badgeStyle} padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; white-space: nowrap;">${escapeHtmlSafe(a.status)}</span></td>
+          <td style="white-space: nowrap;">
+            <div style="display: inline-flex; gap: 4px; flex-wrap: wrap;">
+              <button type="button" onclick="ClinicalAdisyonEngine.useSession('${safeId}')" class="btn btn-secondary" style="padding: 3px 7px; font-size: 11px;" title="1 Seans Düş" ${a.remainingSessions === 0 ? 'disabled' : ''}>-1 Seans</button>
+              <button type="button" onclick="ClinicalAdisyonEngine.addSession('${safeId}')" class="btn btn-secondary" style="padding: 3px 7px; font-size: 11px;" title="1 Seans Ekle">+1</button>
+              ${a.remainingBalance > 0 ? `<button type="button" onclick="ClinicalAdisyonEngine.collectPayment('${safeId}')" class="btn btn-pastel-green" style="padding: 3px 8px; font-size: 11px; font-weight: 800;" title="Kalan Bakiye Tahsil Et">+ Tahsilat</button>` : ''}
+              <button type="button" onclick="ClinicalAdisyonEngine.printReceipt('${safeId}')" class="btn btn-primary" style="padding: 3px 8px; font-size: 11px;" title="Adisyon Fişi Yazdır">Fiş</button>
+              <button type="button" onclick="ClinicalAdisyonEngine.deleteAdisyon('${safeId}')" class="btn btn-secondary" style="padding: 3px 7px; font-size: 11px; color: #b91c1c;" title="Adisyonu Sil">Sil</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
     }
   };
 
@@ -639,7 +879,13 @@
   const ALL_FOODS = build2500FoodDatabase();
 
   function escapeJsAttr(str) {
-    return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    return String(str || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/'/g, "\\'")
+      .replace(/"/g, '&quot;')
+      .replace(/&/g, '&amp;')
+      .replace(/\r/g, '')
+      .replace(/\n/g, ' ');
   }
 
   window.FoodDatabaseEngine = {
