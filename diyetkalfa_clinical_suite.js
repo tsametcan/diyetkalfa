@@ -672,10 +672,15 @@
       });
     },
 
+    _searchTimer: null,
     setSearch: function(query) {
-      this.searchQuery = (query || '').toLowerCase().trim();
-      this.page = 1;
-      this.render();
+      const self = this;
+      self.searchQuery = (query || '').toLowerCase().trim();
+      self.page = 1;
+      if (self._searchTimer) clearTimeout(self._searchTimer);
+      self._searchTimer = setTimeout(function() {
+        self.render();
+      }, 90);
     },
 
     nextPage: function() {

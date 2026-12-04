@@ -124,6 +124,73 @@
       .replace(/ö/g, 'o')
       .replace(/ç/g, 'c');
 
+    // SELF-SERVİS HIZLI EYLEM BUTONU YARDIMCISI
+    function actionBtn(label, hrefOrJs, isJs) {
+      if (isJs) {
+        return '<button type="button" onclick="' + hrefOrJs + '" style="margin-top:8px;margin-right:6px;background:#065f46;color:#ffffff;border:none;padding:7px 12px;border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer;">' + label + '</button>';
+      }
+      return '<a href="' + hrefOrJs + '" style="display:inline-block;margin-top:8px;margin-right:6px;background:#065f46;color:#ffffff;text-decoration:none;padding:7px 12px;border-radius:8px;font-size:11.5px;font-weight:800;">' + label + '</a>';
+    }
+
+    // SELF-SERVİS 1: FİYATLAR & PAKETLER
+    if (qNorm.includes('fiyat') || qNorm.includes('paket') || qNorm.includes('ucret') || qNorm.includes('ne kadar') || qNorm.includes('abonelik')) {
+      return '<div><strong>DiyetKalfa Güncel Paket &amp; Fiyatları (KDV Dahil)</strong></div>' +
+        '<ul style="margin:6px 0 6px 16px;padding:0;color:#334155;line-height:1.55;">' +
+          '<li><strong>Başlangıç:</strong> ₺1.570 / Ay (Yıllıkta 2 ay ücretsiz)</li>' +
+          '<li><strong>Standart:</strong> ₺2.280 / Ay (Kapsamlı klinik yönetim)</li>' +
+          '<li><strong>Profesyonel:</strong> ₺2.930 / Ay (Tüm modüller + sınırsız danışan)</li>' +
+          '<li><strong>Kurumsal:</strong> ₺4.850 / Ay (Çoklu şube &amp; özel destek)</li>' +
+        '</ul>' +
+        '<div style="font-size:12px;color:#047857;font-weight:700;">Tüm paketleri kredi kartı gerekmeden 7 gün ücretsiz deneyebilirsiniz.</div>' +
+        '<div>' + actionBtn('Paketleri İncele →', 'fiyatlar.html', false) + actionBtn('7 Gün Ücretsiz Başla →', 'kayit.html', false) + '</div>';
+    }
+
+    // SELF-SERVİS 2: 7 GÜN ÜCRETSİZ DENEME & KAYIT
+    if (qNorm.includes('ucretsiz') || qNorm.includes('deneme') || qNorm.includes('kayit') || qNorm.includes('nasil baslarim')) {
+      return '<div><strong>7 Gün Kartsız Ücretsiz Deneme Nasıl Başlatılır?</strong></div>' +
+        '<ol style="margin:6px 0 6px 16px;padding:0;color:#334155;line-height:1.55;">' +
+          '<li>Kayıt sayfasından adınızı, e-posta adresinizi ve şifrenizi girin.</li>' +
+          '<li>Kredi kartı bilgisi istenmez; tam yetkili klinik paneliniz saniyeler içinde açılır.</li>' +
+          '<li>7 gün sonunda devam etmek zorunda değilsiniz.</li>' +
+        '</ol>' +
+        '<div>' + actionBtn('Hemen Ücretsiz Başlat →', 'kayit.html', false) + actionBtn('Canlı Demoyu Gör →', 'demo.html', false) + '</div>';
+    }
+
+    // SELF-SERVİS 3: GİRİŞ / ŞİFRE / PANEL ERİŞİMİ
+    if (qNorm.includes('giris') || qNorm.includes('sifre') || qNorm.includes('oturum') || qNorm.includes('panele')) {
+      return '<div><strong>Klinik Paneline Giriş &amp; Şifre İşlemleri</strong></div>' +
+        '<div style="margin-top:6px;color:#334155;line-height:1.55;">Lisanslı e-posta adresiniz ve şifrenizle tam ekran <strong>Klinik Giriş</strong> sayfasından saniyeler içinde oturum açabilirsiniz. Henüz hesabınız yoksa 7 günlük deneme kaydı oluşturarak hemen başlayabilirsiniz.</div>' +
+        '<div>' + actionBtn('Giriş Sayfasına Git →', 'giris.html', false) + actionBtn('Canlı Paneli Aç →', 'panel.html', false) + '</div>';
+    }
+
+    // SELF-SERVİS 4: TEMA & RENK AYARLARI
+    if (qNorm.includes('tema') || qNorm.includes('renk') || qNorm.includes('logo') || qNorm.includes('klinik ayar')) {
+      return '<div><strong>Klinik Tema Renkleri &amp; White-Label Ayarları</strong></div>' +
+        '<div style="margin-top:6px;color:#334155;line-height:1.55;">Klinik Paneli üst çubuğundaki <strong>Klinik Ayarları</strong> butonuna tıklayın. 5 hazır kurumsal paletten (Zümrüt, Safir, Gül, Adaçayı, Koyu) birini veya <strong>Özel Marka Rengi</strong> seçicisini belirleyip <em>Ayarları Kaydet &amp; Uygula</em> butonuna basmanız yeterlidir.</div>' +
+        '<div>' + (typeof openClinicModal === 'function' ? actionBtn('Klinik Ayarlarını Aç →', 'openClinicModal();toggleAiChat();', true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)) + '</div>';
+    }
+
+    // SELF-SERVİS 5: SMS GÖNDERİMİ & RANDEVU
+    if (qNorm.includes('sms') || qNorm.includes('randevu') || qNorm.includes('mesaj gonder')) {
+      return '<div><strong>Danışana Gerçek SMS &amp; WhatsApp Gönderimi</strong></div>' +
+        '<div style="margin-top:6px;color:#334155;line-height:1.55;">Paneldeki <strong>Randevu Takvimi &amp; SMS</strong> sekmesinde bulunan <em>Hızlı Gerçek SMS &amp; WhatsApp Gönder</em> kartına danışanın telefon numarasını (05XX...) ve mesajınızı yazarak tek tıkla cihaz SMS uygulamanızdan, WhatsApp üzerinden veya kendi SMS API bağlantınızdan anında gönderebilirsiniz.</div>' +
+        '<div>' + (typeof switchAppTab === 'function' ? actionBtn('Randevu & SMS Sekmesini Aç →', "switchAppTab('appointments');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)) + '</div>';
+    }
+
+    // SELF-SERVİS 6: 2.640 BESİN VERİTABANI & BAKLAGİLLER
+    if (qNorm.includes('besin') || qNorm.includes('turkomp') || qNorm.includes('baklagil') || qNorm.includes('kalori cetveli')) {
+      return '<div><strong>2.640 Besin Veritabanı &amp; Klinik Değişim Cetveli</strong></div>' +
+        '<div style="margin-top:6px;color:#334155;line-height:1.55;">Süt/Yoğurt, Ekmek/Tahıl, Et/Balık, <strong>Baklagiller &amp; Çorbalar</strong>, Sebze, Meyve, Yağ/Kuruyemiş, Fonksiyonel, Sporcu ve Ev Yemekleri olmak üzere 10 kategoride <strong>2.640 özgün besinin</strong> kalori, makro (P/K/Y) ve glisemik indeks değerlerine anında ulaşabilirsiniz.</div>' +
+        '<div>' + (typeof switchAppTab === 'function' ? actionBtn('Besin Veritabanını Aç →', "switchAppTab('foods');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)) + '</div>';
+    }
+
+    // SELF-SERVİS 7: KVKK, İADE, FATURA & GÜVENLİK
+    if (qNorm.includes('kvkk') || qNorm.includes('guvenlik') || qNorm.includes('iade') || qNorm.includes('fatura') || qNorm.includes('cerez') || qNorm.includes('sozlesme')) {
+      return '<div><strong>KVKK, ISO/IEC 27001 Güvenlik &amp; İade Politikası</strong></div>' +
+        '<div style="margin-top:6px;color:#334155;line-height:1.55;">Tüm danışan kayıtları 256-Bit şifreleme ve KVKK standartlarıyla korunur. Kurumsal e-fatura düzenlenir ve ilk 14 gün içinde koşulsuz iade hakkınız bulunur.</div>' +
+        '<div>' + (typeof openLegalModal === 'function' ? actionBtn('KVKK Metnini Oku →', "openLegalModal('kvkk');toggleAiChat();", true) + actionBtn('İade & Sözleşme →', "openLegalModal('terms');toggleAiChat();", true) : actionBtn('SSS Sayfasına Git →', 'sss.html', false)) + '</div>';
+    }
+
     // 0. ÖZEL SAYISAL KİLO / SU / PROTEİN / KALORİ VAKA HESAPLAYICISI ("78 kilo danışan için su ve protein ihtiyacı")
     var specificWeightMatch = qNorm.match(/(\d+)\s*(kg|kilo)/);
     if (specificWeightMatch && !qNorm.includes('maraton')) {
