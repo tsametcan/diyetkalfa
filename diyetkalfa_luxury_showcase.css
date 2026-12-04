@@ -107,7 +107,7 @@
 .dk-meal-header-date {
   font-size: 10px;
   font-weight: 800;
-  color: #94a3b8;
+  color: #64748b;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 3px;
@@ -237,7 +237,7 @@
   border-radius: 6px;
   padding: 3px 12px;
   font-size: 10.5px;
-  color: #94a3b8;
+  color: #64748b;
   font-family: monospace;
   margin-left: 6px;
 }
@@ -583,7 +583,7 @@
 .dk-bento-inner-lbl {
   font-size: 9px;
   font-weight: 800;
-  color: #94a3b8;
+  color: #64748b;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-bottom: 4px;
@@ -858,7 +858,7 @@ input:checked + .dk-slider:before {
 
 .dk-pcard-kdv {
   font-size: 10.5px;
-  color: #94a3b8;
+  color: #64748b;
   font-weight: 600;
   margin-bottom: 16px;
 }

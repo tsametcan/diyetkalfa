@@ -619,7 +619,7 @@ var SOLUTIONS_DATA = {
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <div style="background: #ffffff; border-left: 4px solid #1e3a8a; border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1;">
               <div>
-                <strong style="font-size: 13px; color: #0f172a;">10:00 - Zeynep Kaya (Online)</strong>
+                <strong style="font-size: 13px; color: #0f172a;">10:00 - Danışan #112 (Online)</strong>
                 <div style="font-size: 11.5px; color: #475569;">2. Kontrol Seansı • SMS Bildirimi İletildi (✓)</div>
               </div>
               <span style="background: #eff6ff; color: #1e3a8a; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;">SMS İletildi</span>
@@ -752,7 +752,7 @@ var SOLUTIONS_DATA = {
           <h4 style="font-size: 14.5px; font-weight: 800; color: #0f172a; margin-bottom: 12px;">Kliniğinize Özel Canlı BioLink Vitrini</h4>
           <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px; max-width: 380px; margin: 0 auto 14px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
             <div style="width: 64px; height: 64px; border-radius: 50%; background: #1e3a8a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 10px;">🩺</div>
-            <h3 style="font-size: 16px; font-weight: 900; color: #0f172a; margin: 0;">Uzm. Dyt. Selin Yılmaz</h3>
+            <h3 style="font-size: 16px; font-weight: 900; color: #0f172a; margin: 0;">Uzm. Dyt. Klinik Uzmanı</h3>
             <p style="font-size: 12px; color: #475569; margin: 4px 0 14px;">Klinik & Fonksiyonel Beslenme Uzmanı</p>
             
             <div style="display: flex; flex-direction: column; gap: 8px;">
@@ -874,7 +874,7 @@ var SOLUTIONS_DATA = {
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
               <div>
-                <strong style="font-size: 13px; color: #0f172a;">Uzm. Dyt. Selin Yılmaz</strong>
+                <strong style="font-size: 13px; color: #0f172a;">Uzm. Dyt. Klinik Uzmanı</strong>
                 <div style="font-size: 11.5px; color: #475569;">İstanbul • Fonksiyonel Tıp & İnsülin Direnci</div>
               </div>
               <span style="background: #eff6ff; color: #1e3a8a; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 6px;">Doğrulanmış Klinik</span>

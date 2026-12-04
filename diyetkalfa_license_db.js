@@ -1,4 +1,4 @@
-﻿/**
+/**
  * ============================================================================
  * DIYETKALFA LICENSE, USER DATABASE & PACKAGE FEATURE GATING ENGINE (2026)
  * ============================================================================
@@ -288,7 +288,7 @@
    */
   function triggerSeventhDayExpiration() {
     var raw = localStorage.getItem('diyetkalfa_license');
-    var lic = raw ? JSON.parse(raw) : registerTrialUser({ name: 'Uzm. Dyt. Selin Yılmaz', planName: 'Profesyonel Paket' });
+    var lic = raw ? JSON.parse(raw) : registerTrialUser({ name: 'Uzm. Dyt. Klinik Uzmanı', planName: 'Profesyonel Paket' });
     var pastDate = new Date(Date.now() - 1000 * 60 * 60); // Süresi dolmuş
     lic.isTrial = true;
     lic.isPaid = false;

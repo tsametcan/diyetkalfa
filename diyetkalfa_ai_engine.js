@@ -587,7 +587,6 @@
       'zencefil': 'Zencefil (gingerol); mide boşalmasını düzenler, bulantıyı keser ve termojenik etkisiyle metabolizmayı canlandırır.',
       'limon': 'Limon vücutta alkali kül bırakan yüksek C vitaminli ve sitratlı bir besindir; demir emilimini artırır ve böbrek taşı oluşumunu engeller.',
       'somon': 'Somon, uskumru ve sardalya en güçlü EPA ve DHA Omega-3 kaynaklarıdır; haftada en az 2 kez fırında veya buğulama olarak tüketilmelidir.',
-      'चिकन': 'Derisiz tavuk ve hindi göğsü düşük doymuş yağlı yüksek lösin kaynağıdır.',
       'tavuk': 'Derisiz tavuk ve hindi göğsü 100 gramında ~30g saf protein içerir; kas kütlesini koruyarak yağ yakımını hızlandırır.',
       'et': 'Yağsız kırmızı et hem-demir, B12, çinko ve kreatin açısından en yoğun besindir; yanında C vitaminli yeşil salatayla tüketilmelidir.',
       'baklagil': 'Mercimek, nohut ve kuru fasulye bitkisel protein ve dirençli nişasta deposudur; gaz yapmaması için 12-24 saat kimyonlu suda bekletilip haşlama suyu dökülerek pişirilmelidir.',
