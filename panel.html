@@ -5094,9 +5094,11 @@ a.dk-brand-pod, .dk-brand-pod {
       const pal = { ...DK_THEME_PALETTES[key] };
       if (customHex && /^#[0-9a-fA-F]{6}$/.test(customHex)) {
         pal.primary = customHex;
-        pal.primaryDark = customHex;
+        pal.primaryDark = `color-mix(in srgb, ${customHex} 82%, #000000)`;
         pal.accent = customHex;
         if (!pal.isDark) {
+          pal.tint = `color-mix(in srgb, ${customHex} 10%, #ffffff)`;
+          pal.border = `color-mix(in srgb, ${customHex} 34%, #ffffff)`;
           pal.heroGrad = `linear-gradient(135deg, ${customHex} 0%, #0f172a 100%)`;
         }
       }
@@ -12418,6 +12420,307 @@ body.theme-dark .dk-exec-kpi-label,
 body.theme-dark .dk-exec-kpi-sub,
 body.theme-dark .dk-exec-protocol-foot { color: #94a3b8 !important; }
 body.theme-dark .dk-exec-pill:not(.dk-exec-pill-emerald) { background: #1e293b !important; color: #f8fafc !important; border-color: #334155 !important; }
+
+/* DK-MASTER-THEME-PERFECTION-START */
+/* ALL 5 PALETTES + CUSTOM BRAND COLOR FULL-PAGE HARMONIZATION */
+.dk-exec-hero {
+  border-color: var(--dk-theme-border) !important;
+  background: linear-gradient(135deg, var(--dk-theme-surface) 0%, var(--dk-theme-bg) 52%, var(--dk-theme-tint) 100%) !important;
+}
+.dk-exec-hero-accent {
+  background: linear-gradient(90deg, var(--dk-theme-primary) 0%, var(--dk-theme-accent) 62%, #d97706 100%) !important;
+}
+.dk-exec-hero-kicker {
+  background: var(--dk-theme-tint) !important;
+  color: var(--dk-theme-primary) !important;
+  border-color: var(--dk-theme-border) !important;
+}
+.dk-exec-pill-emerald,
+.adisyon-filter-btn.active,
+.day-tab-btn.active,
+.topic-chip-btn.active,
+.mode-btn.active {
+  background: var(--dk-theme-primary) !important;
+  border-color: var(--dk-theme-primary) !important;
+  color: #ffffff !important;
+}
+.day-tab-btn.active .day-title,
+.day-tab-btn.active .day-sub {
+  color: #ffffff !important;
+}
+.dk-exec-pill:not(.dk-exec-pill-emerald):hover,
+.adisyon-filter-btn:hover {
+  border-color: var(--dk-theme-primary) !important;
+  color: var(--dk-theme-primary) !important;
+}
+.dk-exec-protocol-label,
+#cockpit-target-cal,
+.logo-badge {
+  color: var(--dk-theme-primary) !important;
+}
+.logo-badge {
+  background: var(--dk-theme-tint) !important;
+  border-color: var(--dk-theme-border) !important;
+}
+#diyetkalfa-ai-widget {
+  border-color: var(--dk-theme-primary) !important;
+}
+
+/* BULLETPROOF KOYU TEMA (DARK MODE) — ZERO INVISIBLE TEXT, ZERO DARK-ON-DARK */
+body.theme-dark {
+  background-color: #0b1120 !important;
+  color: #f1f5f9 !important;
+}
+body.theme-dark header.app-header,
+body.theme-dark .app-header {
+  background: #0f172a !important;
+  background-image: none !important;
+  border-bottom-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+body.theme-dark #modal-clinic-settings div[style*="background: #f8fafc"],
+body.theme-dark #modal-clinic-settings div[style*="background: #ffffff"],
+body.theme-dark #modal-clinic-settings div[style*="background:#f8fafc"],
+body.theme-dark #modal-clinic-settings div[style*="background:#ffffff"] {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+body:not(.theme-dark) .saas-nav-dock .saas-tab-btn:not(.active),
+body:not(.theme-dark) .saas-nav-dock .saas-tab-btn:not(.active) span {
+  color: #0f172a !important;
+}
+body:not(.theme-dark) .saas-nav-dock .saas-tab-btn:not(.active):hover,
+body:not(.theme-dark) .saas-nav-dock .saas-tab-btn:not(.active):hover span {
+  color: var(--dk-theme-primary) !important;
+}
+body.theme-dark #btn-header-clinic {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+body.theme-dark #header-license-btn {
+  background: rgba(245, 158, 11, 0.16) !important;
+  color: #fde68a !important;
+  border-color: rgba(245, 158, 11, 0.4) !important;
+}
+body.theme-dark #btn-header-logout {
+  background: rgba(239, 68, 68, 0.16) !important;
+  color: #fecaca !important;
+  border-color: rgba(239, 68, 68, 0.4) !important;
+}
+body.theme-dark .saas-nav-dock {
+  background: #0f172a !important;
+  border-bottom-color: #1e293b !important;
+}
+body.theme-dark .saas-nav-dock .saas-tab-btn {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+body.theme-dark .saas-nav-dock .saas-tab-btn:hover {
+  background: #273549 !important;
+  border-color: #10b981 !important;
+  color: #6ee7b7 !important;
+}
+body.theme-dark .saas-nav-dock .saas-tab-btn.active {
+  background: var(--dk-theme-primary) !important;
+  border-color: var(--dk-theme-primary) !important;
+  color: #ffffff !important;
+}
+body.theme-dark .card,
+body.theme-dark .metric-card,
+body.theme-dark .plan-day-card,
+body.theme-dark .food-card,
+body.theme-dark .meal-card,
+body.theme-dark .reels-card-box,
+body.theme-dark .reels-studio-header,
+body.theme-dark .calc-stat-badge,
+body.theme-dark .exchange-box,
+body.theme-dark .commercial-modal-box,
+body.theme-dark .modal-box,
+body.theme-dark #modal-clinic-settings > div,
+body.theme-dark .dk-kasa-kpi-grid > div {
+  background: #111827 !important;
+  border-color: #243044 !important;
+  color: #f1f5f9 !important;
+}
+body.theme-dark .card-header,
+body.theme-dark .meal-header,
+body.theme-dark .exchange-header {
+  background: #0f172a !important;
+  border-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+body.theme-dark .card-title,
+body.theme-dark .card-title span,
+body.theme-dark h1, body.theme-dark h2, body.theme-dark h3, body.theme-dark h4, body.theme-dark h5, body.theme-dark h6,
+body.theme-dark .form-label,
+body.theme-dark label,
+body.theme-dark .meal-title,
+body.theme-dark .calc-stat-item .val,
+body.theme-dark .dk-kasa-kpi-grid .num-font {
+  color: #f8fafc !important;
+}
+body.theme-dark p,
+body.theme-dark .sub,
+body.theme-dark .meal-desc,
+body.theme-dark .exchange-item .grp-desc,
+body.theme-dark .form-hint {
+  color: #cbd5e1 !important;
+}
+body.theme-dark .card-body [style*="background: #f8fafc"],
+body.theme-dark .card-body [style*="background: #f1f5f9"],
+body.theme-dark .card-body [style*="background: #ffffff"],
+body.theme-dark .card-body [style*="background: #fafafa"],
+body.theme-dark .card-body [style*="background: #f4f7fb"],
+body.theme-dark .card-body [style*="background: #f0fdf4"],
+body.theme-dark .card-body [style*="background: #eef2ff"],
+body.theme-dark .card-body [style*="background: #fffbeb"],
+body.theme-dark .card-body [style*="background: #fff5f5"],
+body.theme-dark .clinical-directive-card,
+body.theme-dark .portion-item-box,
+body.theme-dark #modal-who-guidelines > div,
+body.theme-dark #modal-who-guidelines div[style*="background:"],
+body.theme-dark #modal-onboarding-welcome > div,
+body.theme-dark #modal-paid-welcome > div,
+body.theme-dark #modal-trial-expired-gate > div,
+body.theme-dark #modal-feature-locked > div,
+body.theme-dark #adisyon-create-form,
+body.theme-dark #crm-quick-add-form,
+body.theme-dark #view-biolink > div:first-child,
+body.theme-dark #view-biolink > div:first-child div[style*="background: #ffffff"] {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+body.theme-dark #modal-commercial-license [style*="color: #1e293b"],
+body.theme-dark #modal-commercial-license [style*="color: #475569"],
+body.theme-dark #modal-commercial-license [style*="color: #0f172a"],
+body.theme-dark .clinical-directive-card,
+body.theme-dark .clinical-directive-card * {
+  color: #e2e8f0 !important;
+}
+body.theme-dark #view-biolink [style*="color: #0f172a"],
+body.theme-dark #view-crm [style*="color: #0f172a"],
+body.theme-dark #view-reels [style*="color: #0f172a"],
+body.theme-dark #view-reels [style*="color: #1e1b22"],
+body.theme-dark #view-reels [style*="color: #991b1b"],
+body.theme-dark #view-reels [style*="color: #92400e"],
+body.theme-dark #view-foods [style*="color: #0f172a"],
+body.theme-dark #view-lab [style*="color: #0f172a"],
+body.theme-dark #view-appointments [style*="color: #0f172a"],
+body.theme-dark #view-excel [style*="color: #0f172a"],
+body.theme-dark #modal-clinic-settings [style*="color: #0f172a"],
+body.theme-dark #modal-clinic-settings [style*="color: #1e293b"],
+body.theme-dark #modal-clinic-settings [style*="color: #334155"] {
+  color: #f1f5f9 !important;
+}
+body.theme-dark #view-biolink [style*="color: #475569"],
+body.theme-dark #view-biolink [style*="color: #64748b"],
+body.theme-dark #view-crm [style*="color: #475569"],
+body.theme-dark #view-crm [style*="color: #64748b"],
+body.theme-dark #modal-clinic-settings [style*="color: #475569"],
+body.theme-dark #modal-clinic-settings [style*="color: #64748b"] {
+  color: #cbd5e1 !important;
+}
+/* Keep live mobile phone preview inside Bio Link crisp light as a realistic phone screen */
+body.theme-dark #view-biolink #bio-prev-name { color: #0f172a !important; }
+body.theme-dark #view-biolink #bio-prev-about { color: #475569 !important; }
+body.theme-dark #view-biolink #bio-prev-insta { color: #0f172a !important; }
+body.theme-dark #view-biolink #bio-prev-url { color: #475569 !important; }
+
+body.theme-dark .form-input,
+body.theme-dark .form-select,
+body.theme-dark input[type="text"],
+body.theme-dark input[type="number"],
+body.theme-dark input[type="tel"],
+body.theme-dark input[type="email"],
+body.theme-dark input[type="date"],
+body.theme-dark select,
+body.theme-dark textarea {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+body.theme-dark input::placeholder,
+body.theme-dark textarea::placeholder {
+  color: #94a3b8 !important;
+}
+body.theme-dark .crm-table,
+body.theme-dark table {
+  color: #e2e8f0 !important;
+  background: #111827 !important;
+}
+body.theme-dark .crm-table th,
+body.theme-dark table th {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+body.theme-dark .crm-table td,
+body.theme-dark table td {
+  background: #111827 !important;
+  color: #e2e8f0 !important;
+  border-color: #1e293b !important;
+}
+body.theme-dark .crm-table td b,
+body.theme-dark .crm-table td strong,
+body.theme-dark .crm-table td div {
+  color: #f8fafc !important;
+}
+body.theme-dark .day-tab-btn,
+body.theme-dark .food-cat-btn,
+body.theme-dark .topic-chip-btn,
+body.theme-dark .mode-btn,
+body.theme-dark .adisyon-filter-btn,
+body.theme-dark .allergen-chip,
+body.theme-dark .btn-secondary,
+body.theme-dark .btn-outline-pink,
+body.theme-dark .btn-pastel-sage {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #e2e8f0 !important;
+}
+body.theme-dark .day-tab-btn .day-title { color: #f8fafc !important; }
+body.theme-dark .day-tab-btn .day-sub { color: #94a3b8 !important; }
+body.theme-dark .day-tab-btn.active,
+body.theme-dark .food-cat-btn.active,
+body.theme-dark .topic-chip-btn.active,
+body.theme-dark .mode-btn.active,
+body.theme-dark .adisyon-filter-btn.active {
+  background: var(--dk-theme-primary) !important;
+  border-color: var(--dk-theme-primary) !important;
+  color: #ffffff !important;
+}
+body.theme-dark .dk-exec-select {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+body.theme-dark .dk-exec-protocol-label,
+body.theme-dark #cockpit-target-cal {
+  color: var(--dk-theme-primary) !important;
+}
+body.theme-dark .dk-exec-kpi-icon {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+  color: #34d399 !important;
+}
+body.theme-dark #diyetkalfa-ai-widget {
+  background: #111827 !important;
+  border-color: #10b981 !important;
+}
+body.theme-dark #ai-chat-messages {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+body.theme-dark #ai-chat-messages > div {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+/* DK-MASTER-THEME-PERFECTION-END */
 </style>
 <!-- AKILLI SELF-SERVİS KLİNİK ASİSTANI (PANEL) -->
 <div style="position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; z-index: 99990;">
@@ -12455,5 +12758,37 @@ body.theme-dark .dk-exec-pill:not(.dk-exec-pill-emerald) { background: #1e293b !
   </button>
 </div>
 <script src="diyetkalfa_ai_engine.js"></script>
+
+<script id="dk-panel-session-badge-sync">
+(function() {
+  function syncHeaderSessionBadge() {
+    var btn = document.getElementById('header-license-btn');
+    if (!btn) return;
+    try {
+      var lic = (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.getActiveSession === 'function')
+        ? window.DiyetKalfaDB.getActiveSession()
+        : JSON.parse(localStorage.getItem('diyetkalfa_license') || 'null');
+      if (!lic) return;
+      var daysLeft = 7;
+      if (lic.expiryDate) {
+        daysLeft = Math.max(1, Math.ceil((new Date(lic.expiryDate).getTime() - Date.now()) / 86400000));
+      }
+      if (lic.isPaid) {
+        btn.innerHTML = '<span id="header-license-tier">' + (lic.tier || 'Profesyonel Paket') + '</span> • <span id="header-license-days">' + daysLeft + ' gün aktif</span>';
+      } else if (lic.isTrial) {
+        btn.innerHTML = '<span id="header-license-tier">7 Günlük Deneme</span> • <span id="header-license-days">' + daysLeft + ' gün kaldı</span>';
+      }
+      if (lic.dietitianName) {
+        document.querySelectorAll('.dynamic-dietitian-name').forEach(function(el) { el.textContent = lic.dietitianName; });
+      }
+      if (lic.clinicName) {
+        document.querySelectorAll('.dynamic-clinic-name').forEach(function(el) { el.textContent = lic.clinicName; });
+      }
+    } catch (e) {}
+  }
+  window.addEventListener('DOMContentLoaded', syncHeaderSessionBadge);
+  setTimeout(syncHeaderSessionBadge, 350);
+})();
+</script>
 </body>
 </html>

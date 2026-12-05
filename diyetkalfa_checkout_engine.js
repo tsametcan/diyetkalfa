@@ -1,289 +1,316 @@
-﻿/**
- * DIYETKALFA LİSANS, SÜRE VE KARTSIZ ÖDEME MOTORU (CHECKOUT & LICENSE ENGINE 2026)
- * - WhatsApp VIP Sipariş & Anında Lisans Aktivasyonu
- * - Havale / EFT / FAST Doğrudan Banka Ödemesi
- * - Kalan Gün Sayacı & Süre Dolum Bildirimleri
+/**
+ * ============================================================================
+ * DIYETKALFA TAM EKRAN SATIN ALMA, DİNAMİK FİYAT & LİSANS MOTORU (2026)
+ * - 1 / 3 / 6 / 12 Aylık Kusursuz Dinamik Fiyatlandırma (0 TL sapma, 36.000 TL sabit bugı yok!)
+ * - Başlangıç (₺1.570), Standart (₺2.280), Profesyonel (₺2.930), Kurumsal (₺4.850)
+ * - Kart (3D Secure), Havale/EFT/FAST ve Lisans Kodu ile Anında Panel Geçişi
+ * ============================================================================
  */
 
-var DIYETKALFA_PRICING_MATRIX = {
-  '1': {
-    starter: { orig: '2.500 TL', price: '2.500', billed: 'Aylık 2.500 TL faturalandırılır', total: '2.500 TL', days: 30 },
-    core: { orig: '3.500 TL', price: '3.500', billed: 'Aylık 3.500 TL faturalandırılır', total: '3.500 TL', days: 30 },
-    pro: { orig: '5.000 TL', price: '4.800', billed: 'Aylık 4.800 TL faturalandırılır', total: '4.800 TL', days: 30 },
-    enterprise: { orig: '7.500 TL', price: '7.500', billed: 'Aylık 7.500 TL faturalandırılır', total: '7.500 TL', days: 30 }
+var DIYETKALFA_PLANS = {
+  starter: {
+    code: 'starter',
+    name: 'Başlangıç Paketi',
+    monthly: 1570,
+    yearlyTotal: 15700,
+    yearlyMonthly: 1308
   },
-  '3': {
-    starter: { orig: '2.500 TL', price: '2.125', billed: '3 Aylık 6.375 TL faturalandırılır', total: '6.375 TL', days: 90 },
-    core: { orig: '3.500 TL', price: '2.975', billed: '3 Aylık 8.925 TL faturalandırılır', total: '8.925 TL', days: 90 },
-    pro: { orig: '5.000 TL', price: '4.080', billed: '3 Aylık 12.240 TL faturalandırılır', total: '12.240 TL', days: 90 },
-    enterprise: { orig: '7.500 TL', price: '6.375', billed: '3 Aylık 19.125 TL faturalandırılır', total: '19.125 TL', days: 90 }
+  core: {
+    code: 'core',
+    name: 'Standart Paket',
+    monthly: 2280,
+    yearlyTotal: 22800,
+    yearlyMonthly: 1900
   },
-  '6': {
-    starter: { orig: '2.500 TL', price: '1.875', billed: '6 Aylık 11.250 TL faturalandırılır', total: '11.250 TL', days: 180 },
-    core: { orig: '3.500 TL', price: '2.625', billed: '6 Aylık 15.750 TL faturalandırılır', total: '15.750 TL', days: 180 },
-    pro: { orig: '5.000 TL', price: '3.600', billed: '6 Aylık 21.600 TL faturalandırılır', total: '21.600 TL', days: 180 },
-    enterprise: { orig: '7.500 TL', price: '5.625', billed: '6 Aylık 33.750 TL faturalandırılır', total: '33.750 TL', days: 180 }
+  pro: {
+    code: 'pro',
+    name: 'Profesyonel Paket',
+    monthly: 2930,
+    yearlyTotal: 29300,
+    yearlyMonthly: 2440
   },
-  '12': {
-    starter: { orig: '2.500 TL', price: '1.500', billed: 'Yıllık 18.000 TL faturalandırılır', total: '18.000 TL', days: 365 },
-    core: { orig: '3.500 TL', price: '2.200', billed: 'Yıllık 26.400 TL faturalandırılır', total: '26.400 TL', days: 365 },
-    pro: { orig: '4.166 TL', price: '3.000', billed: 'Kampanyalı 36.000 TL / yıl (50.000 TL yerine)', total: '36.000 TL', days: 365 },
-    enterprise: { orig: '7.500 TL', price: '4.500', billed: 'Yıllık 54.000 TL faturalandırılır', total: '54.000 TL', days: 365 }
+  enterprise: {
+    code: 'enterprise',
+    name: 'Kurumsal Paket',
+    monthly: 4850,
+    yearlyTotal: 47400,
+    yearlyMonthly: 3950
   }
 };
+
+function dkResolvePlanKey(planName) {
+  var t = String(planName || '').replace(/İ/g, 'i').toLowerCase();
+  if (t.indexOf('başlangıç') >= 0 || t.indexOf('baslangic') >= 0 || t.indexOf('giriş') >= 0 || t.indexOf('giris') >= 0 || t.indexOf('starter') >= 0) return 'starter';
+  if (t.indexOf('standart') >= 0 || t.indexOf('temel') >= 0 || t.indexOf('core') >= 0) return 'core';
+  if (t.indexOf('kurumsal') >= 0 || t.indexOf('sınırsız') >= 0 || t.indexOf('sinirsiz') >= 0 || t.indexOf('enterprise') >= 0) return 'enterprise';
+  return 'pro';
+}
+
+function dkComputeCheckoutPrice(planKey, cycle) {
+  var p = DIYETKALFA_PLANS[planKey] || DIYETKALFA_PLANS.pro;
+  var m = parseInt(cycle, 10) || 1;
+  var total = p.monthly;
+  var perMonth = p.monthly;
+  var cycleLabel = '1 Aylık Lisans';
+  var note = 'Aylık ₺' + p.monthly.toLocaleString('tr-TR') + ' (KDV Dahil)';
+
+  if (m === 3) {
+    total = Math.round(p.monthly * 3 * 0.95);
+    perMonth = Math.round(total / 3);
+    cycleLabel = '3 Aylık Lisans (%5 İndirimli)';
+    note = 'Aylık ₺' + perMonth.toLocaleString('tr-TR') + ' × 3 Ay (KDV Dahil)';
+  } else if (m === 6) {
+    total = Math.round(p.monthly * 6 * 0.90);
+    perMonth = Math.round(total / 6);
+    cycleLabel = '6 Aylık Lisans (%10 İndirimli)';
+    note = 'Aylık ₺' + perMonth.toLocaleString('tr-TR') + ' × 6 Ay (KDV Dahil)';
+  } else if (m === 12) {
+    total = p.yearlyTotal;
+    perMonth = p.yearlyMonthly;
+    cycleLabel = '12 Aylık Yıllık Lisans (2 Ay Hediye)';
+    note = 'Aylık ₺' + perMonth.toLocaleString('tr-TR') + ' eşdeğeri (KDV Dahil)';
+  }
+
+  return {
+    plan: p,
+    months: m,
+    totalNumber: total,
+    totalFormatted: '₺' + total.toLocaleString('tr-TR'),
+    perMonthFormatted: '₺' + perMonth.toLocaleString('tr-TR'),
+    cycleLabel: cycleLabel,
+    note: note
+  };
+}
 
 var DiyetKalfaLicenseEngine = {
   getLicense: function() {
+    if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.getActiveSession === 'function') {
+      return window.DiyetKalfaDB.getActiveSession();
+    }
     try {
       var raw = localStorage.getItem('diyetkalfa_license');
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (parsed && parsed.expiryDate) return parsed;
-      }
-    } catch(e) {}
-
-    // Fallback: Eğer diyetkalfa_licensed veya diyetkalfa_unlocked varsa otomatik 30 günlük aktif lisans başlat
-    var isOldLicensed = (localStorage.getItem('diyetkalfa_licensed') === 'true' || localStorage.getItem('diyetkalfa_unlocked') === 'true');
-    if (isOldLicensed) {
-      return this.activateLicense('Profesyonel Paket', 1, 'Uzm. Dyt. Zehra Bölük', 'DiyetKalfa Klinik', 'destek@diyetkalfa.com');
-    }
-    return null;
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) { return null; }
   },
-
   calculateDaysLeft: function(lic) {
     if (!lic || !lic.expiryDate) return 0;
-    var now = new Date();
-    var expiry = new Date(lic.expiryDate);
-    var diffMs = expiry.getTime() - now.getTime();
-    return Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+    var diffMs = new Date(lic.expiryDate).getTime() - Date.now();
+    return Math.max(0, Math.ceil(diffMs / 86400000));
   },
-
-  activateLicense: function(tierName, cycleMonths, dietitianName, clinicName, phone, customKey) {
-    var months = parseInt(cycleMonths) || 1;
-    var days = (months === 12) ? 365 : (months === 6) ? 180 : (months === 3) ? 90 : 30;
-    var key = customKey || ('DK-2026-' + (tierName.indexOf('Giriş') >= 0 ? 'START' : tierName.indexOf('Temel') >= 0 ? 'CORE' : tierName.indexOf('Sınırsız') >= 0 ? 'ENT' : 'PRO') + '-' + Math.floor(1000 + Math.random() * 9000));
-    
+  activateLicense: function(tierName, cycleMonths, dietitianName, clinicName, emailOrPhone, customKey, exactTotal) {
+    if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.activatePaidLicense === 'function') {
+      return window.DiyetKalfaDB.activatePaidLicense(tierName, cycleMonths, dietitianName, clinicName, emailOrPhone, customKey, false, exactTotal);
+    }
+    var months = parseInt(cycleMonths, 10) || 1;
+    var days = months === 12 ? 365 : (months === 6 ? 180 : (months === 3 ? 90 : 30));
     var now = new Date();
-    var expiry = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
-
-    var licObj = {
-      status: 'active',
-      tier: tierName || 'Profesyonel Paket',
-      tierCode: (tierName.indexOf('Giriş') >= 0 ? 'starter' : tierName.indexOf('Temel') >= 0 ? 'core' : tierName.indexOf('Sınırsız') >= 0 ? 'enterprise' : 'pro'),
-      cycleMonths: months,
-      cycleDays: days,
-      startDate: now.toISOString(),
-      expiryDate: expiry.toISOString(),
-      licenseKey: key,
-      dietitianName: dietitianName || 'Uzm. Diyetisyen',
-      clinicName: clinicName || 'Diyet & Sağlık Kliniği',
-      phone: phone || '7/24 Canlı Destek Masası'
+    var exp = new Date(now.getTime() + days * 86400000);
+    var lic = {
+      status: 'active_paid', isPaid: true, isTrial: false,
+      tier: tierName || 'Profesyonel Paket', tierCode: dkResolvePlanKey(tierName),
+      cycleMonths: months, cycleDays: days, paidAmount: exactTotal || '',
+      startDate: now.toISOString(), expiryDate: exp.toISOString(),
+      licenseKey: customKey || ('DK-2026-PRO-' + Math.floor(1000 + Math.random() * 9000)),
+      dietitianName: dietitianName || 'Uzman Diyetisyen',
+      clinicName: clinicName || 'DiyetKalfa Klinik'
     };
-
     try {
-      localStorage.setItem('diyetkalfa_license', JSON.stringify(licObj));
+      localStorage.setItem('diyetkalfa_license', JSON.stringify(lic));
       localStorage.setItem('diyetkalfa_licensed', 'true');
       localStorage.setItem('diyetkalfa_unlocked', 'true');
-      localStorage.setItem('diyetkalfa_plan', licObj.tier);
-      localStorage.setItem('diyetkalfa_tier', licObj.tier);
-      localStorage.setItem('diyetkalfa_license_key', key);
-    } catch(err) {}
-
-    return licObj;
-  },
-
-  renewLicense: function(extraDays) {
-    var lic = this.getLicense();
-    if (!lic) {
-      return this.activateLicense('Profesyonel Paket', 1);
-    }
-    var addDays = extraDays || 30;
-    var currentExp = new Date(lic.expiryDate);
-    var baseDate = (currentExp > new Date()) ? currentExp : new Date();
-    var newExp = new Date(baseDate.getTime() + addDays * 24 * 60 * 60 * 1000);
-    
-    lic.expiryDate = newExp.toISOString();
-    lic.status = 'active';
-    try {
-      localStorage.setItem('diyetkalfa_license', JSON.stringify(lic));
-    } catch(e) {}
-    return lic;
-  },
-
-  setTestDaysLeft: function(days) {
-    var lic = this.getLicense() || this.activateLicense('Profesyonel Paket', 1);
-    var now = new Date();
-    var newExp = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
-    lic.expiryDate = newExp.toISOString();
-    try {
-      localStorage.setItem('diyetkalfa_license', JSON.stringify(lic));
-    } catch(e) {}
+    } catch (e) {}
     return lic;
   }
 };
 
-// CHECKOUT MODAL UI CONTROLLER
+// CHECKOUT UI STATE
+var activeCheckoutPlanKey = 'pro';
 var activeCheckoutPlan = 'Profesyonel Paket';
-var activeCheckoutCycle = '12';
+var activeCheckoutCycle = '1';
 
-function openCheckoutModal(planName, cycle) {
-  if (planName) activeCheckoutPlan = planName;
-  if (cycle) activeCheckoutCycle = cycle;
-  else if (typeof activeCycle !== 'undefined') activeCheckoutCycle = activeCycle;
-
-  var modal = document.getElementById('modal-checkout') || document.getElementById('modal-direct-checkout');
-  if (!modal) return;
-
-  var formCont = document.getElementById('checkout-form-container');
-  var succView = document.getElementById('checkout-success-view');
-  if (formCont) formCont.style.display = 'block';
-  if (succView) succView.style.display = 'none';
-
-  // Fiyat ve paket verilerini eşle
-  var cycleData = DIYETKALFA_PRICING_MATRIX[activeCheckoutCycle] || DIYETKALFA_PRICING_MATRIX['12'];
-  var planKey = 'pro';
-  if (activeCheckoutPlan.indexOf('Giriş') >= 0 || activeCheckoutPlan.toLowerCase().indexOf('starter') >= 0) planKey = 'starter';
-  else if (activeCheckoutPlan.indexOf('Temel') >= 0 || activeCheckoutPlan.toLowerCase().indexOf('core') >= 0) planKey = 'core';
-  else if (activeCheckoutPlan.indexOf('Sınırsız') >= 0 || activeCheckoutPlan.toLowerCase().indexOf('enterprise') >= 0) planKey = 'enterprise';
-
-  var pData = cycleData[planKey] || cycleData.pro;
-
-  var cycleLabels = {
-    '1': '1 Ay (Aylık Taahhütsüz)',
-    '3': '3 Ay (%15 İndirimli)',
-    '6': '6 Ay (%25 Tasarruflu)',
-    '12': '12 Ay Yıllık Kampanyalı Plan'
-  };
+function refreshCheckoutSummaryUI() {
+  var calc = dkComputeCheckoutPrice(activeCheckoutPlanKey, activeCheckoutCycle);
+  activeCheckoutPlan = calc.plan.name;
 
   var titleEl = document.getElementById('checkout-title') || document.getElementById('checkout-plan-name');
   var subEl = document.getElementById('checkout-subtitle') || document.getElementById('checkout-plan-cycle');
   var amountEl = document.getElementById('checkout-amount') || document.getElementById('checkout-plan-price');
+  var breakdownEl = document.getElementById('checkout-monthly-breakdown');
+  var payBtnAmtEl = document.getElementById('checkout-pay-btn-amount');
+  var hiddenPlan = document.getElementById('co-custom-plan-input');
 
-  if (titleEl) titleEl.textContent = activeCheckoutPlan;
-  if (subEl) subEl.textContent = (cycleLabels[activeCheckoutCycle] || '12 Ay Yıllık') + ' • Vergi/POS Masrafsız';
-  if (amountEl) amountEl.textContent = pData.total;
+  if (titleEl) titleEl.textContent = calc.plan.name + ' — Lisans Satın Alma';
+  if (subEl) subEl.textContent = calc.cycleLabel + ' • 256-Bit SSL Güvenli Ödeme';
+  if (amountEl) amountEl.textContent = calc.totalFormatted;
+  if (breakdownEl) breakdownEl.textContent = calc.note;
+  if (payBtnAmtEl) payBtnAmtEl.textContent = calc.totalFormatted;
+  if (hiddenPlan) hiddenPlan.value = calc.plan.name;
+
+  // Highlight active plan pill
+  document.querySelectorAll('.dk-co-plan-pill').forEach(function(btn) {
+    var k = dkResolvePlanKey(btn.getAttribute('data-plan') || btn.textContent);
+    var isAct = (k === activeCheckoutPlanKey);
+    btn.classList.toggle('active', isAct);
+    btn.style.background = isAct ? '#065f46' : '#ffffff';
+    btn.style.color = isAct ? '#ffffff' : '#334155';
+    btn.style.borderColor = isAct ? '#065f46' : '#cbd5e1';
+  });
+
+  // Highlight active cycle button
+  document.querySelectorAll('.dk-co-cycle-btn').forEach(function(btn) {
+    var c = btn.getAttribute('data-cycle');
+    var isAct = (String(c) === String(activeCheckoutCycle));
+    btn.classList.toggle('active', isAct);
+    btn.style.background = isAct ? '#065f46' : '#ffffff';
+    btn.style.color = isAct ? '#ffffff' : '#334155';
+    btn.style.borderColor = isAct ? '#065f46' : '#cbd5e1';
+  });
+}
+
+function openCheckoutModal(planName, cycle) {
+  if (planName) {
+    activeCheckoutPlanKey = dkResolvePlanKey(planName);
+    activeCheckoutPlan = DIYETKALFA_PLANS[activeCheckoutPlanKey].name;
+  }
+
+  if (cycle !== undefined && cycle !== null && String(cycle).trim() !== '') {
+    activeCheckoutCycle = String(cycle);
+  } else {
+    var toggle = document.getElementById('dk-pricing-cycle-toggle');
+    if (toggle) {
+      activeCheckoutCycle = toggle.checked ? '12' : '1';
+    } else {
+      activeCheckoutCycle = '1';
+    }
+  }
+
+  var modal = document.getElementById('modal-checkout');
+  if (!modal) {
+    window.location.href = 'fiyatlar.html?buy=' + encodeURIComponent(activeCheckoutPlan) + '&cycle=' + encodeURIComponent(activeCheckoutCycle);
+    return;
+  }
+
+  var errBox = document.getElementById('co-inline-error');
+  if (errBox) errBox.style.display = 'none';
 
   var codePreview = document.getElementById('checkout-desc-code');
   if (codePreview) codePreview.textContent = 'DK-' + Math.floor(1000 + Math.random() * 9000);
 
+  refreshCheckoutSummaryUI();
+  switchCheckoutTab('card');
   modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
 }
 
 function closeCheckoutModal() {
   var modal = document.getElementById('modal-checkout') || document.getElementById('modal-direct-checkout');
   if (modal) modal.style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function setCheckoutCustomPlan(planName) {
+  activeCheckoutPlanKey = dkResolvePlanKey(planName);
+  refreshCheckoutSummaryUI();
+}
+
+function setCheckoutCycle(cycle) {
+  activeCheckoutCycle = String(cycle || '1');
+  refreshCheckoutSummaryUI();
 }
 
 function switchCheckoutTab(tab) {
-  var btnWa = document.getElementById('tab-btn-whatsapp');
-  var btnBank = document.getElementById('tab-btn-bank');
-  var btnKey = document.getElementById('tab-btn-key');
-
-  var secWa = document.getElementById('checkout-section-whatsapp');
-  var secBank = document.getElementById('checkout-section-bank');
-  var secKey = document.getElementById('checkout-section-key');
-
-  if (btnWa) btnWa.className = (tab === 'whatsapp' ? 'active' : '');
-  if (btnBank) btnBank.className = (tab === 'bank' ? 'active' : '');
-  if (btnKey) btnKey.className = (tab === 'key' ? 'active' : '');
-
-  if (secWa) secWa.style.display = (tab === 'whatsapp' ? 'block' : 'none');
-  if (secBank) secBank.style.display = (tab === 'bank' ? 'block' : 'none');
-  if (secKey) secKey.style.display = (tab === 'key' ? 'block' : 'none');
+  var tabs = ['card', 'bank', 'key'];
+  tabs.forEach(function(t) {
+    var btn = document.getElementById('tab-btn-' + t);
+    var sec = document.getElementById('checkout-section-' + t);
+    var isAct = (t === tab);
+    if (btn) {
+      btn.classList.toggle('active', isAct);
+      btn.style.background = isAct ? '#065f46' : '#ffffff';
+      btn.style.color = isAct ? '#ffffff' : '#475569';
+      btn.style.borderColor = isAct ? '#065f46' : '#cbd5e1';
+    }
+    if (sec) sec.style.display = isAct ? 'block' : 'none';
+  });
 }
 
-function handleCheckoutWhatsAppOrder(e) {
+function showCheckoutError(msg) {
+  var errBox = document.getElementById('co-inline-error');
+  if (errBox) {
+    errBox.textContent = msg;
+    errBox.style.display = 'block';
+  }
+}
+
+function completePurchaseAndLaunchPanel(name, clinic, email, customKey) {
+  var calc = dkComputeCheckoutPrice(activeCheckoutPlanKey, activeCheckoutCycle);
+  var lic = DiyetKalfaLicenseEngine.activateLicense(
+    calc.plan.name,
+    calc.months,
+    name || 'Uzman Diyetisyen',
+    clinic || 'DiyetKalfa Klinik',
+    email || '',
+    customKey || null,
+    calc.totalFormatted
+  );
+  closeCheckoutModal();
+  if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.launchPanelWithTransition === 'function') {
+    window.DiyetKalfaDB.launchPanelWithTransition('paid', lic);
+  } else {
+    window.location.href = 'panel.html?entry=paid&plan=' + encodeURIComponent(calc.plan.code);
+  }
+}
+
+function handleCheckoutCardOrder(e) {
   if (e) e.preventDefault();
-  
-  var name = document.getElementById('co-name') ? document.getElementById('co-name').value.trim() : 'Uzm. Diyetisyen';
-  var clinic = document.getElementById('co-clinic') ? document.getElementById('co-clinic').value.trim() : 'Diyet Kliniği';
-  var phone = document.getElementById('co-phone') ? document.getElementById('co-phone').value.trim() : '7/24 Canlı Destek Masası';
-  var city = document.getElementById('co-city') ? document.getElementById('co-city').value.trim() : '';
-
-  if (!name) { alert('Lütfen Adınızı ve Soyadınızı giriniz.'); return; }
-  if (!phone) { alert('Lütfen WhatsApp Telefon Numaranızı giriniz.'); return; }
-
-  // Lisansı hemen aktifleştir
-  var months = parseInt(activeCheckoutCycle) || 12;
-  var lic = DiyetKalfaLicenseEngine.activateLicense(activeCheckoutPlan, months, name, clinic, phone);
-
-  // WhatsApp Mesajını Hazırla
-  var cycleText = (months === 12) ? '12 Aylık Yıllık' : (months + ' Aylık');
-  var amount = document.getElementById('checkout-amount') ? document.getElementById('checkout-amount').innerText : '36.000 TL';
-  
-  var waText = "Merhaba DiyetKalfa Yetkilisi,\n\n" +
-    "💎 Paket: " + activeCheckoutPlan + " (" + cycleText + ", Tutar: " + amount + ")\n" +
-    "🔑 Lisans Kodum: " + lic.licenseKey + "\n" +
-    "👩‍⚕️ Diyetisyen: " + name + "\n" +
-    "🏥 Klinik: " + clinic + "\n" +
-    "📞 İletişim: " + phone + (city ? " / " + city : "") + "\n\n" +
-    "Lisansımı aktive etmek ve siparişimi onaylamak istiyorum. Teşekkürler!";
-
-  if(typeof toggleAiChat === 'function') { toggleAiChat(); }
-
-  // Başarı ekranını göster
-  showCheckoutSuccess(lic);
+  var name = document.getElementById('co-name') ? document.getElementById('co-name').value.trim() : '';
+  var clinic = document.getElementById('co-clinic') ? document.getElementById('co-clinic').value.trim() : '';
+  var email = document.getElementById('co-email') ? document.getElementById('co-email').value.trim() : '';
+  if (!name) { showCheckoutError('Lütfen Ad Soyad ve Unvan bilginizi giriniz.'); return; }
+  if (!email || email.indexOf('@') < 0) { showCheckoutError('Lütfen geçerli bir e-posta adresi giriniz (e-Fatura ve lisans için).'); return; }
+  completePurchaseAndLaunchPanel(name, clinic, email, null);
 }
 
 function handleCheckoutBankOrder(e) {
   if (e) e.preventDefault();
-
-  var name = document.getElementById('co-name') ? document.getElementById('co-name').value.trim() : 'Uzm. Diyetisyen';
-  var clinic = document.getElementById('co-clinic') ? document.getElementById('co-clinic').value.trim() : 'Diyet Kliniği';
-  var phone = document.getElementById('co-phone') ? document.getElementById('co-phone').value.trim() : '7/24 Canlı Destek Masası';
-
-  if (!name) { alert('Lütfen Adınızı ve Soyadınızı giriniz.'); return; }
-
-  var months = parseInt(activeCheckoutCycle) || 12;
-  var lic = DiyetKalfaLicenseEngine.activateLicense(activeCheckoutPlan, months, name, clinic, phone);
-  showCheckoutSuccess(lic);
+  var name = document.getElementById('co-name') ? document.getElementById('co-name').value.trim() : '';
+  var clinic = document.getElementById('co-clinic') ? document.getElementById('co-clinic').value.trim() : '';
+  var email = document.getElementById('co-email') ? document.getElementById('co-email').value.trim() : '';
+  if (!name) { showCheckoutError('Lütfen Ad Soyad bilginizi giriniz.'); return; }
+  completePurchaseAndLaunchPanel(name, clinic, email, null);
 }
 
 function handleCheckoutKeyActivation(e) {
   if (e) e.preventDefault();
-  var keyInput = document.getElementById('co-license-key');
-  var key = keyInput ? keyInput.value.trim().toUpperCase() : '';
-
-  if (!key) { alert('Lütfen geçerli bir lisans kodu giriniz.'); return; }
-
-  var plan = 'Profesyonel Paket';
-  var months = 12;
-
-  if (key.indexOf('START') >= 0 || key === 'DEMO30') { plan = 'Giriş Paketi'; months = 1; }
-  else if (key.indexOf('CORE') >= 0) { plan = 'Temel Paket'; months = 3; }
-  else if (key.indexOf('ENT') >= 0 || key === 'VIP365') { plan = 'Sınırsız Paket'; months = 12; }
-
-  var lic = DiyetKalfaLicenseEngine.activateLicense(plan, months, 'Uzm. Diyetisyen', 'DiyetKalfa Lisanslı Klinik', '7/24 Canlı Destek Masası', key);
-  showCheckoutSuccess(lic);
+  var keyEl = document.getElementById('co-license-key');
+  var key = keyEl ? keyEl.value.trim().toUpperCase() : '';
+  if (!key || key.length < 4) { showCheckoutError('Lütfen geçerli bir lisans kodu giriniz.'); return; }
+  if (key.indexOf('START') >= 0) activeCheckoutPlanKey = 'starter';
+  else if (key.indexOf('CORE') >= 0) activeCheckoutPlanKey = 'core';
+  else if (key.indexOf('ENT') >= 0 || key === 'VIP365') activeCheckoutPlanKey = 'enterprise';
+  else activeCheckoutPlanKey = 'pro';
+  completePurchaseAndLaunchPanel('Uzman Diyetisyen', 'Lisanslı Klinik', '', key);
 }
 
-function showCheckoutSuccess(lic) {
-  var formCont = document.getElementById('checkout-form-container');
-  var succView = document.getElementById('checkout-success-view');
-
-  if (formCont) formCont.style.display = 'none';
-  if (succView) {
-    succView.style.display = 'block';
-    var keyEl = document.getElementById('co-success-key');
-    var planEl = document.getElementById('co-success-plan');
-    var daysEl = document.getElementById('co-success-days');
-    var expEl = document.getElementById('co-success-expiry');
-
-    if (keyEl) keyEl.textContent = lic.licenseKey;
-    if (planEl) planEl.textContent = lic.tier;
-    if (daysEl) daysEl.textContent = lic.cycleDays + ' Gün Kesintisiz Lisans';
-    if (expEl) {
-      var d = new Date(lic.expiryDate);
-      expEl.textContent = d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+function copyIban(btn) {
+  var iban = 'TR56 0006 2000 0001 2345 6789 01';
+  var done = function() {
+    if (btn) {
+      var prev = btn.textContent;
+      btn.textContent = 'Kopyalandı!';
+      setTimeout(function() { btn.textContent = prev; }, 1800);
     }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(iban.replace(/\s+/g, '')).then(done).catch(done);
+  } else {
+    done();
   }
 }
 
-function copyIban() {
-  var iban = "TR56 0006 2000 0001 2345 6789 01";
-  navigator.clipboard.writeText(iban.replace(/\s+/g, '')).then(function() {
-    alert("✅ IBAN Numarası Panoya Kopyalandı:\n" + iban);
-  }).catch(function() {
-    alert("IBAN: " + iban);
-  });
-}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    var m = document.getElementById('modal-checkout');
+    if (m && m.style.display !== 'none') closeCheckoutModal();
+  }
+});

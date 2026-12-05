@@ -531,6 +531,37 @@
   }
 </style>
   <link rel="stylesheet" href="diyetkalfa_luxury_showcase.css">
+
+<style id="dk-service-title-only-css">
+.dk-service-title-only {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0f172a;
+  cursor: default;
+  user-select: none;
+}
+.dk-service-title-only .dk-srv-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+/* Ensure no icon next to text looks washed out or transparent */
+.dk-iso-icon-wrap svg, .module-icon-wrap, .contact-icon-bubble svg {
+  opacity: 1 !important;
+}
+</style>
 </head>
 <body>
 
@@ -774,30 +805,27 @@
             <span>Çözümler</span>
             <span id="solutions-chevron" style="font-size: 8px; opacity: 0.7; transition: transform 0.2s ease;">▾</span>
           </button>
-          <div id="solutions-dropdown-panel" class="solutions-dropdown-box dk-bento-mega-menu">
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 8px 10px; border-bottom: 1.5px solid #e2e8f0; margin-bottom: 10px;">
-              <div>
-                <div style="font-size: 11px; font-weight: 900; color: #0284c7; text-transform: uppercase; letter-spacing: 0.08em;">DİYETKALFA İNTERAKTİF KLİNİK MODÜLLERİ</div>
-                <div style="font-size: 12px; color: #64748b;">15 Uzman Klinik Aracı Tek Tıkla Canlı Simüle Edin</div>
-              </div>
-              <span style="background: #eff6ff; color: #1d4ed8; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid #bfdbfe;">15 Aktif Modül</span>
+          <div id="solutions-dropdown-panel" class="solutions-dropdown-box dk-bento-mega-menu" style="padding: 16px 18px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 10px; border-bottom: 1.5px solid #e2e8f0; margin-bottom: 10px;">
+              <div style="font-size: 11.5px; font-weight: 900; color: #065f46; text-transform: uppercase; letter-spacing: 0.07em;">SUNDUĞUMUZ HİZMETLER &amp; KLİNİK MODÜLLER</div>
+              <span style="background: #ecfdf5; color: #065f46; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid #a7f3d0;">15 Hizmet</span>
             </div>
-            <div class="dk-bento-grid">
-              <a href="javascript:void(0)" onclick="openSolutionModal('diet_program')" class="solution-item"><span class="sol-icon">🥗</span><div class="sol-text"><div class="sol-title">Diyet Programı Hazırlama</div><div class="sol-desc">DSÖ ve TÜBER uyumlu sonsuz reçete motoru</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('ai_assistant')" class="solution-item"><span class="sol-icon">🤖</span><div class="sol-text"><div class="sol-title">Yapay Zeka Asistanı</div><div class="sol-desc">Canlı vaka analizi ve sayısal makro hesaplama</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('clinic_mgmt')" class="solution-item"><span class="sol-icon">🏢</span><div class="sol-text"><div class="sol-title">Klinik Yönetimi</div><div class="sol-desc">White-label logo, fatura ve kurumsal kimlik</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('client_tracking')" class="solution-item"><span class="sol-icon">👥</span><div class="sol-text"><div class="sol-title">Diyetisyen Danışan Takip</div><div class="sol-desc">Kilo grafiği, çevre ölçümü ve uyum skoru</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('excel_tracking')" class="solution-item"><span class="sol-icon">📊</span><div class="sol-text"><div class="sol-title">Excel Danışan Çizelgesi</div><div class="sol-desc">Excel dosyalarını tek tıkla aktarın ve yönetin</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('online_diet')" class="solution-item"><span class="sol-icon">💻</span><div class="sol-text"><div class="sol-title">Online Diyetisyen Programı</div><div class="sol-desc">Görüntülü seans ve WhatsApp reçete paylaşımı</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('appointments')" class="solution-item"><span class="sol-icon">📅</span><div class="sol-text"><div class="sol-title">Randevu Takvimi & SMS</div><div class="sol-desc">Rehber senkronizasyonu ve otomatik hatırlatma SMS</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('enabiz')" class="solution-item"><span class="sol-icon">🏥</span><div class="sol-text"><div class="sol-title">e-Nabız & HOMA-IR Yazılımı</div><div class="sol-desc">Bakanlık uyumlu laboratuvar tahlil yorumlama</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('anamnez')" class="solution-item"><span class="sol-icon">📋</span><div class="sol-text"><div class="sol-title">Dijital Onam ve Anamnez</div><div class="sol-desc">KVKK onaylı mobil hasta bilgi formu</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('website')" class="solution-item"><span class="sol-icon">🌐</span><div class="sol-text"><div class="sol-title">Diyetisyen Web Sitesi</div><div class="sol-desc">Kişisel alan adı, SEO ve Instagram BioLink</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('calorie')" class="solution-item"><span class="sol-icon">🔢</span><div class="sol-text"><div class="sol-title">Kalori Hesaplama Motoru</div><div class="sol-desc">Mifflin-St Jeor & DSÖ BMR/TDEE hesaplayıcı</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('branches')" class="solution-item"><span class="sol-icon">🩺</span><div class="sol-text"><div class="sol-title">Klinik: Diğer Branşlar</div><div class="sol-desc">Fonksiyonel tıp, sporcu, bariatrik ve pediatri</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('experts')" class="solution-item"><span class="sol-icon">🔍</span><div class="sol-text"><div class="sol-title">Tüm Uzmanlar Ağı</div><div class="sol-desc">Türkiye geneli akredite diyetisyen rehberi</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('blog')" class="solution-item"><span class="sol-icon">📚</span><div class="sol-text"><div class="sol-title">Bilimsel Klinik Blog</div><div class="sol-desc">Kanıta dayalı ESPEN & DSÖ vaka yayınları</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('recipes')" class="solution-item"><span class="sol-icon">🍲</span><div class="sol-text"><div class="sol-title">Türkomp Klinik Tarifler</div><div class="sol-desc">Makroları hesaplanmış 100+ diyet reçetesi</div></div></a>
+            <div class="dk-bento-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;">
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#ecfdf5;color:#047857;border-color:#a7f3d0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><span>Diyet Programı Hazırlama</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#f0f9ff;color:#0284c7;border-color:#bae6fd;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span>Akıllı Klinik Asistanı</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span><span>Klinik &amp; Marka Yönetimi</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#ecfdf5;color:#059669;border-color:#a7f3d0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span><span>Danışan Kasası &amp; CRM</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#fffbeb;color:#b45309;border-color:#fde68a;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span>Adisyon &amp; Seans Paketi Kasası</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#f0fdf4;color:#15803d;border-color:#bbf7d0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span><span>Excel Danışan Çizelgesi</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#eef2ff;color:#4338ca;border-color:#c7d2fe;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span>Randevu Takvimi &amp; SMS</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#fff1f2;color:#be123c;border-color:#fecdd3;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/></svg></span><span>Biyokimya &amp; HOMA-IR Analizi</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span>Dijital Anamnez Formu</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#ecfdf5;color:#047857;border-color:#a7f3d0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span>Bio Link &amp; Dijital Vitrin</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#fffbeb;color:#d97706;border-color:#fde68a;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span>InBody &amp; Vücut Analizi</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#fdf4ff;color:#a21caf;border-color:#f5d0fe;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg></span><span>Viral Reels İçerik Stüdyosu</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#eff6ff;color:#1e40af;border-color:#bfdbfe;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span>2.640 Besin &amp; Değişim Cetveli</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#f0fdf4;color:#166534;border-color:#bbf7d0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span><span>Otomatik Pazar &amp; Market Listesi</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#f8fafc;color:#0f172a;border-color:#cbd5e1;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><rect x="6" y="14" width="12" height="8"/></svg></span><span>White-Label Kurumsal PDF Reçete</span></div>
             </div>
           </div>
         </div>
@@ -823,7 +851,7 @@
 
     <h1>Şeffaf, Esnek ve <span>Klinik Odaklı</span> Yatırım</h1>
     <p>
-      Gizli ücret veya danışan başı komisyon yok. Kliniğinize en uygun lisansı seçin, WhatsApp VIP Lisanslama veya Havale/EFT ile masrafsız, anında başlayın.
+      Gizli ücret veya danışan başı komisyon yok. Kliniğinize en uygun lisansı seçin, 1, 3, 6 veya 12 aylık esnek dönemlerle anında satın alın ya da 7 gün ücretsiz deneyin.
     </p>
 
     <!-- Fatura Döngüsü Seçicisi -->
@@ -861,7 +889,7 @@
 
   <!-- 4 Paket Kartı -->
   <div class="dk-pricing-4grid">
-    
+
     <!-- 1. BAŞLANGIÇ -->
     <div class="dk-pcard">
       <h3 class="dk-pcard-title">Başlangıç</h3>
@@ -870,10 +898,15 @@
         <span class="dk-pcard-unit">/ Ay</span>
       </div>
       <div class="dk-pcard-kdv" data-yearly-note="* Yıllık alımda ₺15.700 / Yıl">* KDV Dahildir</div>
-      <p class="dk-pcard-desc">İşletmenizin temel ihtiyaçlarını karşılayan paket</p>
-      <button type="button" class="dk-btn-cyan-outline" onclick="openCheckoutModal('Başlangıç Paketi', '12')">
-        7 GÜN ÜCRETSİZ DENE
-      </button>
+      <p class="dk-pcard-desc">Bireysel başlangıç ihtiyaçlarını karşılayan klinik paket</p>
+      <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
+        <button type="button" class="dk-btn-cyan-outline" onclick="openCheckoutModal('Başlangıç Paketi')" style="margin-top:0;">
+          HEMEN SATIN AL
+        </button>
+        <a href="kayit.html?plan=Başlangıç%20Paketi" style="font-size:12px;font-weight:800;color:#047857;text-decoration:none;text-align:center;padding:6px;">
+          7 Gün Ücretsiz Dene (0 TL) →
+        </a>
+      </div>
     </div>
 
     <!-- 2. STANDART -->
@@ -884,13 +917,18 @@
         <span class="dk-pcard-unit">/ Ay</span>
       </div>
       <div class="dk-pcard-kdv" data-yearly-note="* Yıllık alımda ₺22.800 / Yıl">* KDV Dahildir</div>
-      <p class="dk-pcard-desc">İşinizi büyütmenize yardımcı, kapsamlı özellikler</p>
-      <button type="button" class="dk-btn-cyan-outline" onclick="openCheckoutModal('Standart Paket', '12')">
-        7 GÜN ÜCRETSİZ DENE
-      </button>
+      <p class="dk-pcard-desc">Tahlil Labı, SMS ve White-Label PDF dahil kapsamlı paket</p>
+      <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
+        <button type="button" class="dk-btn-cyan-outline" onclick="openCheckoutModal('Standart Paket')" style="margin-top:0;">
+          HEMEN SATIN AL
+        </button>
+        <a href="kayit.html?plan=Standart%20Paket" style="font-size:12px;font-weight:800;color:#047857;text-decoration:none;text-align:center;padding:6px;">
+          7 Gün Ücretsiz Dene (0 TL) →
+        </a>
+      </div>
     </div>
 
-    <!-- 3. PROFESYONEL (ÖNE ÇIKAN KOYU MOR KART) -->
+    <!-- 3. PROFESYONEL (ÖNE ÇIKAN KART) -->
     <div class="dk-pcard dk-pcard-pro-featured">
       <h3 class="dk-pcard-title">Profesyonel</h3>
       <div class="dk-pcard-price-row">
@@ -898,13 +936,18 @@
         <span class="dk-pcard-unit">/ Ay</span>
       </div>
       <div class="dk-pcard-kdv" data-yearly-note="* Yıllık alımda ₺29.300 / Yıl">* KDV Dahildir</div>
-      <p class="dk-pcard-desc">Tüm ihtiyaçlarınız için eksiksiz profesyonel paket</p>
-      <button type="button" class="dk-btn-orange-solid" onclick="openCheckoutModal('Profesyonel Paket', '12')">
-        7 GÜN ÜCRETSİZ DENE
-      </button>
+      <p class="dk-pcard-desc">Sınırsız Danışan, Kasa/Adisyon, Reels ve Bio Link tam paket</p>
+      <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
+        <button type="button" class="dk-btn-orange-solid" onclick="openCheckoutModal('Profesyonel Paket')" style="margin-top:0;">
+          HEMEN SATIN AL
+        </button>
+        <a href="kayit.html?plan=Profesyonel%20Paket" style="font-size:12px;font-weight:800;color:#fde68a;text-decoration:none;text-align:center;padding:6px;">
+          7 Gün Ücretsiz Dene (0 TL) →
+        </a>
+      </div>
     </div>
 
-        <!-- 4. KURUMSAL -->
+    <!-- 4. KURUMSAL -->
     <div class="dk-pcard">
       <h3 class="dk-pcard-title">Kurumsal</h3>
       <div class="dk-pcard-price-row">
@@ -913,9 +956,14 @@
       </div>
       <div class="dk-pcard-kdv" data-yearly-note="* Yıllık alımda ₺47.400 / Yıl">* KDV Dahildir</div>
       <p class="dk-pcard-desc">Çok şubeli klinikler ve ekipler için sınırsız kurumsal paket</p>
-      <button type="button" class="dk-btn-cyan-outline" onclick="openCheckoutModal('Kurumsal Paket', '12')">
-        7 GÜN ÜCRETSİZ DENE
-      </button>
+      <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
+        <button type="button" class="dk-btn-cyan-outline" onclick="openCheckoutModal('Kurumsal Paket')" style="margin-top:0;">
+          HEMEN SATIN AL
+        </button>
+        <a href="kayit.html?plan=Kurumsal%20Paket" style="font-size:12px;font-weight:800;color:#047857;text-decoration:none;text-align:center;padding:6px;">
+          7 Gün Ücretsiz Dene (0 TL) →
+        </a>
+      </div>
     </div>
 
   </div>
@@ -966,7 +1014,7 @@
           <td>—</td>
           <td>✓ Var</td>
           <td>✓ Sınırsız SMS</td>
-          <td>✓ Sınırsız SMS & WhatsApp API</td>
+          <td>✓ Sınırsız Kurumsal SMS API</td>
         </tr>
         <tr>
           <td>Adisyon, Kasa & Ön Muhasebe Yönetimi</td>
@@ -1193,9 +1241,9 @@
             <td><span class="icon-check">✓</span></td>
           </tr>
           <tr>
-            <td>Öncelikli WhatsApp VIP Klinik Destek Hattı</td>
+            <td>7/24 Otonom Klinik Destek &amp; Kurumsal E-Posta</td>
             <td>Standart E-Posta</td>
-            <td>WhatsApp Destek</td>
+            <td>7/24 Klinik Destek</td>
             <td>Öncelikli VIP Hat</td>
             <td>7/24 Birebir Danışman</td>
           </tr>
@@ -1235,10 +1283,10 @@
           <h4 class="dk-footer-heading">Platform</h4>
           <ul class="dk-footer-links">
             <li><a href="ozellikler.html">Tüm Özellikler</a></li>
-            <li><a href="javascript:void(0)" onclick="openSolutionModal('diet_program')">Diyet Programı Motoru</a></li>
-            <li><a href="javascript:void(0)" onclick="openSolutionModal('enabiz')">HOMA-IR &amp; Tahlil Analizi</a></li>
-            <li><a href="javascript:void(0)" onclick="openSolutionModal('appointments')">Randevu &amp; Gerçek SMS</a></li>
-            <li><a href="demo.html">Canlı Klinik Demo</a></li>
+            <li><a href="ozellikler.html">Diyet Programı Motoru</a></li>
+            <li><a href="ozellikler.html">HOMA-IR &amp; Tahlil Analizi</a></li>
+            <li><a href="ozellikler.html">Randevu &amp; Gerçek SMS</a></li>
+            <li><a href="kayit.html">7 Gün Ücretsiz Deneme</a></li>
           </ul>
         </div>
 
@@ -1328,11 +1376,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <span>Klinik Destek</span>
       </button>
-      <a href="javascript:void(0)" onclick="toggleAiChat(); return false;" style="width: 52px; height: 52px; border-radius: 50%; background: #25d366; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4); text-decoration: none; transition: transform 0.2s;" title="7/24 Canlı Destek Masası WhatsApp Klinik Hattı">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12.031 2C6.496 2 2 6.496 2 12.031c0 1.77.463 3.498 1.341 5.02L2 22l5.09-1.332a9.98 9.98 0 0 0 4.941 1.363h.004c5.535 0 10.031-4.496 10.031-10.031 0-2.68-1.043-5.199-2.937-7.093A9.97 9.97 0 0 0 12.031 2zm5.882 14.185c-.244.686-1.42 1.258-1.956 1.34-.51.077-1.176.11-3.376-.802-2.815-1.166-4.634-4.032-4.774-4.22-.14-.188-1.144-1.523-1.144-2.906 0-1.383.725-2.062.981-2.344.256-.282.558-.353.744-.353.186 0 .372.002.535.01.172.008.403-.065.63.48.232.558.79 1.93.86 2.07.07.14.116.303.023.49-.093.186-.14.302-.279.465-.14.163-.294.364-.42.488-.14.14-.286.292-.123.572.163.28.724 1.194 1.554 1.933 1.068.952 1.968 1.248 2.247 1.388.28.14.442.116.605-.07.163-.186.7-1.002.886-1.342.186-.34.372-.284.628-.188.256.096 1.628.767 1.907.907.28.14.465.21.535.326.07.116.07.674-.174 1.36z"/>
-        </svg>
-      </a>
+      
     </div>
   </div>
 
@@ -1537,682 +1581,156 @@
   <!-- ============================================================ -->
 <!-- DIYETKALFA - KARTSIZ, VERGİ/POS MASRAFSIZ GÜVENLİ LİSANS MODALI -->
 <!-- ============================================================ -->
-<div id="modal-checkout" class="modal-backdrop" style="display: none; align-items: center; justify-content: center; z-index: 10005; background: rgba(10, 24, 18, 0.82); backdrop-filter: blur(8px); padding: 16px;">
-  <div class="modal-box" style="max-width: 580px; width: 100%; max-height: 92vh; overflow-y: auto; border-radius: 20px; border: 1.5px solid #3b82f6; background: #ffffff; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4); padding: 26px; position: relative;">
-    
-    <button type="button" style="position: absolute; top: 18px; right: 20px; background: #f1f5f3; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; color: #1e3a8a; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;" onclick="closeCheckoutModal()">✕</button>
+<!-- ============================================================ -->
+<!-- DIYETKALFA TAM EKRAN BEYAZ EXECUTIVE SATIN ALMA PORTALI      -->
+<!-- ============================================================ -->
+<div id="modal-checkout" style="display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 100050; background: #f8fafc; flex-direction: column; overflow-y: auto; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;">
+  <!-- Top Bar -->
+  <div style="background: #ffffff; border-bottom: 1.5px solid #e2e8f0; padding: 14px 26px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <img src="logo.png" alt="DiyetKalfa" style="height: 42px; width: auto; object-fit: contain;">
+      <span style="border-left: 1.5px solid #cbd5e1; padding-left: 12px; font-size: 12.5px; font-weight: 800; color: #065f46;">GÜVENLİ LİSANS SATIN ALMA &amp; ANINDA AKTİVASYON</span>
+    </div>
+    <button type="button" onclick="closeCheckoutModal()" style="background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; padding: 9px 18px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;">
+      ← Fiyatlara Dön
+    </button>
+  </div>
 
-    <!-- FORM VE SEÇENEKLER KAPSAYICISI -->
-    <div id="checkout-form-container">
-      
-      <!-- MODAL BAŞLIĞI -->
-      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-        <div style="width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%); display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);">👑</div>
+  <!-- Main Checkout Container -->
+  <div style="max-width: 820px; width: 100%; margin: 28px auto 60px; padding: 0 20px;">
+    <div id="checkout-form-container" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 24px; padding: 32px; box-shadow: 0 20px 50px rgba(15,23,42,0.06); position: relative; overflow: hidden;">
+      <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #065f46 0%, #10b981 55%, #d97706 100%);"></div>
+
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0;">
         <div>
-          <h3 id="checkout-title" style="font-size: 20px; font-weight: 900; color: #1e3a8a; margin: 0; line-height: 1.2;">Profesyonel Paket Satın Al</h3>
-          <div id="checkout-subtitle" style="font-size: 12.5px; color: #1d4ed8; font-weight: 700; margin-top: 3px;">12 Ay Yıllık Kampanyalı Plan • 0 Komisyon / Vergi Bariyersiz</div>
+          <div style="font-size: 11px; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.06em;">ADIM 1 • PAKET VE SÜRE SEÇİMİ</div>
+          <h3 id="checkout-title" style="font-size: 24px; font-weight: 900; color: #0f172a; margin: 4px 0;">Profesyonel Paket — Lisans Satın Alma</h3>
+          <div id="checkout-subtitle" style="font-size: 13px; color: #475569; font-weight: 600;">1 Aylık Lisans • 256-Bit SSL Güvenli Ödeme</div>
+        </div>
+        <div style="background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border: 1.5px solid #6ee7b7; border-radius: 16px; padding: 14px 22px; text-align: right; min-width: 220px;">
+          <div style="font-size: 11px; font-weight: 800; color: #065f46; text-transform: uppercase; letter-spacing: 0.05em;">ÖDENECEK TOPLAM TUTAR</div>
+          <div id="checkout-amount" class="num-font" style="font-size: 30px; font-weight: 900; color: #065f46; line-height: 1.15; margin-top: 2px;">₺2.930</div>
+          <div id="checkout-monthly-breakdown" style="font-size: 11.5px; font-weight: 700; color: #047857; margin-top: 3px;">Aylık ₺2.930 (KDV Dahil)</div>
         </div>
       </div>
 
-      <!-- FİYAT & GÜVENLİK ÖZET BANDI -->
-      <div style="background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%); border: 1.5px solid #bae6fd; border-radius: 14px; padding: 14px 18px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center;">
-        <div>
-          <div style="font-size: 11.5px; color: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;">Ödenecek Tutar:</div>
-          <div id="checkout-amount" style="font-size: 24px; font-weight: 900; color: #1e3a8a;">36.000 TL</div>
+      <!-- 1. PAKET SEÇİCİ -->
+      <div style="margin-bottom: 18px;">
+        <label style="font-size: 12px; font-weight: 800; color: #334155; display: block; margin-bottom: 8px;">1. Lisans Paketini Seçin:</label>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 10px;">
+          <button type="button" class="dk-co-plan-pill" data-plan="Başlangıç Paketi" onclick="setCheckoutCustomPlan('Başlangıç Paketi')" style="padding: 10px 12px; border-radius: 11px; border: 1.5px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer;">Başlangıç (₺1.570/ay)</button>
+          <button type="button" class="dk-co-plan-pill" data-plan="Standart Paket" onclick="setCheckoutCustomPlan('Standart Paket')" style="padding: 10px 12px; border-radius: 11px; border: 1.5px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer;">Standart (₺2.280/ay)</button>
+          <button type="button" class="dk-co-plan-pill" data-plan="Profesyonel Paket" onclick="setCheckoutCustomPlan('Profesyonel Paket')" style="padding: 10px 12px; border-radius: 11px; border: 1.5px solid #065f46; background: #065f46; color: #ffffff; font-size: 12.5px; font-weight: 800; cursor: pointer;">Profesyonel (₺2.930/ay)</button>
+          <button type="button" class="dk-co-plan-pill" data-plan="Kurumsal Paket" onclick="setCheckoutCustomPlan('Kurumsal Paket')" style="padding: 10px 12px; border-radius: 11px; border: 1.5px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer;">Kurumsal (₺4.850/ay)</button>
         </div>
-        <div style="text-align: right;">
-          <span style="background: #1e3a8a; color: #d4af37; font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 3px !important; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
-            🔒 Anında Lisans Aktivasyonu
-          </span>
-          <div style="font-size: 11px; color: #2563eb; font-weight: 700; margin-top: 4px;">✓ Sanal POS / Kart Bilgisi İstemez</div>
+        <input type="hidden" id="co-custom-plan-input" value="Profesyonel Paket">
+      </div>
+
+      <!-- 2. FATURALANDIRMA SÜRESİ SEÇİCİ (1 / 3 / 6 / 12 AY) -->
+      <div style="margin-bottom: 20px;">
+        <label style="font-size: 12px; font-weight: 800; color: #334155; display: block; margin-bottom: 8px;">2. Kullanım Süresini Seçin (Anında Tutar Hesaplanır):</label>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px;">
+          <button type="button" class="dk-co-cycle-btn active" data-cycle="1" onclick="setCheckoutCycle('1')" style="padding: 11px 10px; border-radius: 11px; border: 1.5px solid #065f46; background: #065f46; color: #ffffff; font-size: 12.5px; font-weight: 800; cursor: pointer;">1 Aylık</button>
+          <button type="button" class="dk-co-cycle-btn" data-cycle="3" onclick="setCheckoutCycle('3')" style="padding: 11px 10px; border-radius: 11px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 12.5px; font-weight: 800; cursor: pointer;">3 Aylık (%5 İndirim)</button>
+          <button type="button" class="dk-co-cycle-btn" data-cycle="6" onclick="setCheckoutCycle('6')" style="padding: 11px 10px; border-radius: 11px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 12.5px; font-weight: 800; cursor: pointer;">6 Aylık (%10 İndirim)</button>
+          <button type="button" class="dk-co-cycle-btn" data-cycle="12" onclick="setCheckoutCycle('12')" style="padding: 11px 10px; border-radius: 11px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 12.5px; font-weight: 800; cursor: pointer;">12 Aylık (2 Ay Hediye)</button>
         </div>
       </div>
 
-            <!-- PAKET SEÇİMİ VE ÖZEL PAKET YAZMA ALANI -->
-      <div style="background: #ffffff; border: 1.5px solid #bae6fd; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-          <label style="font-size: 11.5px; font-weight: 800; color: #1e3a8a; text-transform: uppercase;">Satın Almak İstediğiniz Paket (Yazabilir veya Seçebilirsiniz):</label>
-          <span style="font-size: 10.5px; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 2px 7px; border-radius: 999px;">Özel Paket Adı Yazabilirsiniz</span>
-        </div>
-        <input type="text" id="co-custom-plan-input" list="all-packages-datalist" value="Profesyonel Paket" oninput="onCheckoutCustomPlanChange(this.value)" placeholder="Paket adınızı girin veya seçin..." style="width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 8px; border: 1.5px solid #38bdf8; font-size: 13.5px; font-weight: 700; color: #0f172a; outline: none; background: #f8fafc;">
-        <datalist id="all-packages-datalist">
-          <option value="Profesyonel Paket">⭐ En Çok Tercih Edilen - Sınırsız Danışan & AI Asistan (3.000 TL/ay)</option>
-          <option value="Giriş Paketi">📦 Bireysel / 10 Danışan Kapasiteli Başlangıç (1.500 TL/ay)</option>
-          <option value="Temel Paket">🌿 Tek Diyetisyen • Sınırsız Danışan & Ölçüm (2.200 TL/ay)</option>
-          <option value="Sınırsız Paket">👑 Çoklu Diyetisyen & Şube • Sınırsız SMS & Özel Destek (4.500 TL/ay)</option>
-          <option value="Kurumsal Poliklinik Planı">🏥 Kurumsal Entegrasyon & Çoklu Sekreterya</option>
-          <option value="VIP Özel Klinik Lisansı">💎 Özel White-Label Domain & 7/24 Öncelikli Hat</option>
-          <option value="Online Diyet & Danışan Takip Paketi">🌍 Uzaktan Danışan & Dijital Beslenme Reçetesi</option>
-          <option value="Yeni Mezun Diyetisyen Destek Paketi">🎓 Kariyer Başlangıç İndirimli Lisans</option>
-          <option value="Fonksiyonel Tıp & Bariatrik Beslenme Paketi">🔬 İleri Biyokimya & Detaylı Anamnez Çözümü</option>
-          <option value="Özel Klinik Paketi">Kendi Belirlediğiniz Özel Anlaşma</option>
-        </datalist>
-        <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px;">
-          <button type="button" onclick="setCheckoutCustomPlan('Profesyonel Paket')" style="background: #1e3a8a; color: #fff; border: 1px solid #1e3a8a; padding: 4px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; cursor: pointer;">⭐ Profesyonel</button>
-          <button type="button" onclick="setCheckoutCustomPlan('Giriş Paketi')" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 4px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; cursor: pointer;">📦 Giriş</button>
-          <button type="button" onclick="setCheckoutCustomPlan('Temel Paket')" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 4px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; cursor: pointer;">🌿 Temel</button>
-          <button type="button" onclick="setCheckoutCustomPlan('Sınırsız Paket')" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 4px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; cursor: pointer;">👑 Sınırsız</button>
-          <button type="button" onclick="setCheckoutCustomPlan('Kurumsal Poliklinik Planı')" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 4px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; cursor: pointer;">🏥 Kurumsal</button>
-          <button type="button" onclick="setCheckoutCustomPlan('Özel Klinik Paketi')" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 4px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; cursor: pointer;">Özel Paketim</button>
-        </div>
-      </div>
-      <!-- DİYETİSYEN BİLGİLERİ FORMU -->
-      <div style="background: #fbfbfa; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 16px;">
-        <div style="font-size: 12px; font-weight: 800; color: #334155; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
-          <span>👤</span> Diyetisyen & Lisans Sahibi Bilgileri
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+      <!-- 3. DİYETİSYEN & KLİNİK BİLGİLERİ -->
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; margin-bottom: 18px;">
+        <div style="font-size: 12px; font-weight: 800; color: #0f172a; margin-bottom: 10px;">3. Lisans Sahibi ve Fatura Bilgileri</div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;">
           <div>
-            <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 3px;">Ad Soyad *</label>
-            <input type="text" id="co-name" placeholder="Uzm. Dyt. Zehra Bölük" value="Uzm. Dyt. Zehra Bölük" required style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1.5px solid #cbd5e1; font-size: 13px; font-family: inherit; box-sizing: border-box;">
+            <label for="co-name" style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Ad Soyad &amp; Unvan *</label>
+            <input type="text" id="co-name" placeholder="Uzm. Dyt. Adınız Soyadınız" required style="width: 100%; padding: 10px 12px; border-radius: 9px; border: 1.5px solid #cbd5e1; font-size: 13.5px; background: #ffffff; box-sizing: border-box;">
           </div>
           <div>
-            <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 3px;">Klinik / Merkez Adı</label>
-            <input type="text" id="co-clinic" placeholder="DiyetKalfa Sağlıklı Yaşam" value="DiyetKalfa Sağlıklı Yaşam" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1.5px solid #cbd5e1; font-size: 13px; font-family: inherit; box-sizing: border-box;">
-          </div>
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-          <div>
-            <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 3px;">WhatsApp Telefon No *</label>
-            <input type="tel" id="co-phone" placeholder="7/24 Canlı Destek Masası" value="" required style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1.5px solid #cbd5e1; font-size: 13px; font-family: inherit; box-sizing: border-box;">
+            <label for="co-clinic" style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Klinik / Muayenehane Adı</label>
+            <input type="text" id="co-clinic" placeholder="Klinik Adınız" style="width: 100%; padding: 10px 12px; border-radius: 9px; border: 1.5px solid #cbd5e1; font-size: 13.5px; background: #ffffff; box-sizing: border-box;">
           </div>
           <div>
-            <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 3px;">Şehir</label>
-            <input type="text" id="co-city" placeholder="İstanbul" value="İstanbul" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1.5px solid #cbd5e1; font-size: 13px; font-family: inherit; box-sizing: border-box;">
+            <label for="co-email" style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">E-Posta Adresi (Fatura &amp; Lisans) *</label>
+            <input type="email" id="co-email" placeholder="ornek@klinik.com" required style="width: 100%; padding: 10px 12px; border-radius: 9px; border: 1.5px solid #cbd5e1; font-size: 13.5px; background: #ffffff; box-sizing: border-box;">
           </div>
         </div>
       </div>
 
-      <!-- ÖDEME YÖNTEMİ SEÇİCİ SEKMELERİ -->
-      <div style="display: flex; gap: 6px; margin-bottom: 14px;">
-        <button type="button" id="tab-btn-whatsapp" onclick="switchCheckoutTab('whatsapp')" class="active" style="flex: 1; padding: 10px 8px; border-radius: 10px; border: 1.5px solid #1e3a8a; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; background: #1e3a8a; color: #ffffff;">
-          <span>💬</span> WhatsApp VIP Sipariş
+      <div id="co-inline-error" style="display: none; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; margin-bottom: 14px;"></div>
+
+      <!-- 4. ÖDEME YÖNTEMİ SEKMELERİ (KART / HAVALE / LİSANS KODU - WHATSAPP YOK) -->
+      <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
+        <button type="button" id="tab-btn-card" onclick="switchCheckoutTab('card')" class="active" style="flex: 1; min-width: 150px; padding: 11px 12px; border-radius: 11px; border: 1.5px solid #065f46; background: #065f46; color: #ffffff; font-weight: 800; font-size: 12.5px; cursor: pointer;">
+          Kredi / Banka Kartı (3D Secure)
         </button>
-        <button type="button" id="tab-btn-bank" onclick="switchCheckoutTab('bank')" style="flex: 1; padding: 10px 8px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; background: #ffffff; color: #475569;">
-          <span>🏦</span> Havale / EFT / FAST
+        <button type="button" id="tab-btn-bank" onclick="switchCheckoutTab('bank')" style="flex: 1; min-width: 150px; padding: 11px 12px; border-radius: 11px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #475569; font-weight: 800; font-size: 12.5px; cursor: pointer;">
+          Havale / EFT / FAST
         </button>
-        <button type="button" id="tab-btn-key" onclick="switchCheckoutTab('key')" style="flex: 0.9; padding: 10px 8px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; background: #ffffff; color: #475569;">
-          <span>🔑</span> Lisans Kodu Gir
+        <button type="button" id="tab-btn-key" onclick="switchCheckoutTab('key')" style="flex: 1; min-width: 140px; padding: 11px 12px; border-radius: 11px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #475569; font-weight: 800; font-size: 12.5px; cursor: pointer;">
+          Lisans Kodu Gir
         </button>
       </div>
 
-      <!-- SEÇENEK 1: WHATSAPP VIP SİPARİŞ & ANINDA AKTİVASYON -->
-      <div id="checkout-section-whatsapp" style="display: block;">
-        <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 14px; margin-bottom: 14px; font-size: 12.5px; color: #1e3a8a; line-height: 1.5;">
-          <strong>⚡ Doğrudan & Masrafsız Aktivasyon:</strong><br>
-          Aşağıdaki butona bastığınızda sipariş detaylarınız doğrudan <strong>7/24 Canlı Destek Masası WhatsApp Lisans Hattımıza</strong> iletilir. Lisans kodunuz anında üretilir ve klinik paneliniz hemen tam lisanslı moda geçer.
+      <!-- KART İLE ÖDEME -->
+      <div id="checkout-section-card" style="display: block;">
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-bottom: 14px;">
+          <div>
+            <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Kart Numarası</label>
+            <input type="text" id="co-card-no" maxlength="19" placeholder="0000 0000 0000 0000" style="width: 100%; padding: 10px 12px; border-radius: 9px; border: 1.5px solid #cbd5e1; font-size: 13.5px; box-sizing: border-box;">
+          </div>
+          <div>
+            <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Son Kullanma</label>
+            <input type="text" id="co-card-exp" maxlength="5" placeholder="AA/YY" style="width: 100%; padding: 10px 12px; border-radius: 9px; border: 1.5px solid #cbd5e1; font-size: 13.5px; box-sizing: border-box;">
+          </div>
+          <div>
+            <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">CVV</label>
+            <input type="password" id="co-card-cvv" maxlength="4" placeholder="•••" style="width: 100%; padding: 10px 12px; border-radius: 9px; border: 1.5px solid #cbd5e1; font-size: 13.5px; box-sizing: border-box;">
+          </div>
         </div>
-        <button type="button" onclick="handleCheckoutWhatsAppOrder(event)" style="width: 100%; background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); color: #ffffff; border: none; padding: 15px; border-radius: 14px; font-weight: 900; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 18px rgba(37, 211, 102, 0.35); transition: all 0.2s;">
-          <span style="font-size: 18px;">💬</span> WhatsApp ile Siparişi Tamamla & Lisansı Aktive Et →
+        <button type="button" id="btn-complete-card-purchase" onclick="handleCheckoutCardOrder(event)" style="width: 100%; background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: none; padding: 15px; border-radius: 13px; font-weight: 900; font-size: 15px; cursor: pointer; box-shadow: 0 8px 22px rgba(6, 95, 70, 0.28);">
+          <span id="checkout-pay-btn-amount">₺2.930</span> Öde &amp; Klinik Lisansımı Hemen Başlat →
         </button>
       </div>
 
-      <!-- SEÇENEK 2: HAVALE / EFT / FAST DOĞRUDAN BANKA TRANSFERİ -->
+      <!-- HAVALE / EFT -->
       <div id="checkout-section-bank" style="display: none;">
         <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 14px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <span style="font-size: 12px; font-weight: 800; color: #1e293b;">Banka: Garanti BBVA / Akbank</span>
-            <span style="font-size: 11px; background: #e2e8f0; color: #334155; padding: 2px 8px; border-radius: 6px; font-weight: 700;">7/24 FAST Aktif</span>
-          </div>
-          <div style="font-size: 11.5px; color: #64748b; margin-bottom: 2px;">Alıcı Ünvanı:</div>
-          <div style="font-size: 12.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 8px;">DiyetKalfa Sağlıklı Yaşam ve Yazılım Teknolojileri</div>
-          <div style="font-size: 11.5px; color: #64748b; margin-bottom: 2px;">IBAN:</div>
+          <div style="font-size: 12.5px; font-weight: 800; color: #0f172a; margin-bottom: 6px;">Alıcı: DiyetKalfa Sağlıklı Yaşam ve Yazılım Teknolojileri</div>
           <div style="display: flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; margin-bottom: 8px;">
-            <code style="font-size: 13px; font-weight: 800; color: #0f172a; flex: 1; letter-spacing: 0.04em;">TR56 0006 2000 0001 2345 6789 01</code>
-            <button type="button" onclick="copyIban()" style="background: #1e3a8a; color: #fff; border: none; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer;">📋 Kopyala</button>
+            <code style="font-size: 13px; font-weight: 800; color: #0f172a; flex: 1;">TR56 0006 2000 0001 2345 6789 01</code>
+            <button type="button" onclick="copyIban(this)" style="background: #065f46; color: #fff; border: none; padding: 5px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 800; cursor: pointer;">IBAN Kopyala</button>
           </div>
-          <div style="font-size: 11.5px; color: #64748b;">Açıklama Kodu: <strong id="checkout-desc-code" style="color: #1e3a8a; font-family: monospace;">DK-8492</strong> (veya Diyetisyen Adınız)</div>
+          <div style="font-size: 11.5px; color: #64748b;">Açıklama Kodu: <strong id="checkout-desc-code" style="color: #065f46;">DK-8492</strong></div>
         </div>
-        <button type="button" onclick="handleCheckoutBankOrder(event)" style="width: 100%; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff; border: none; padding: 15px; border-radius: 14px; font-weight: 900; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 18px rgba(30, 58, 138, 0.35);">
-          <span>✓</span> Havale / EFT Yaptım, Lisansımı Aktive Et & Panele Geç →
+        <button type="button" onclick="handleCheckoutBankOrder(event)" style="width: 100%; background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: none; padding: 15px; border-radius: 13px; font-weight: 900; font-size: 15px; cursor: pointer;">
+          Havale / FAST Yaptım, Lisansımı Aktifleştir &amp; Panele Geç →
         </button>
       </div>
 
-      <!-- SEÇENEK 3: MEVCUT LİSANS KODU GİRİŞİ -->
+      <!-- LİSANS KODU -->
       <div id="checkout-section-key" style="display: none;">
-        <div style="background: #fdfbf7; border: 1px solid #fde68a; border-radius: 12px; padding: 14px; margin-bottom: 14px; font-size: 12px; color: #92400e; line-height: 1.5;">
-          WhatsApp veya yetkilimiz tarafından size iletilen <strong>VIP Lisans Anahtarını</strong> girerek sisteminizi tek tıkla tam yetkili hale getirebilirsiniz.
-        </div>
         <div style="margin-bottom: 14px;">
-          <input type="text" id="co-license-key" placeholder="DK-2026-PRO-9841" style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 2px solid #1e3a8a; font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-family: monospace; box-sizing: border-box;">
+          <input type="text" id="co-license-key" placeholder="DK-2026-PRO-9841" style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 2px solid #065f46; font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-family: monospace; box-sizing: border-box;">
         </div>
-        <button type="button" onclick="handleCheckoutKeyActivation(event)" style="width: 100%; background: linear-gradient(135deg, #d4af37 0%, #b89320 100%); color: #1e3a8a; border: none; padding: 15px; border-radius: 14px; font-weight: 900; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);">
-          <span>🔑</span> Lisans Kodunu Doğrula ve Sistemi Aç →
+        <button type="button" onclick="handleCheckoutKeyActivation(event)" style="width: 100%; background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: #ffffff; border: none; padding: 15px; border-radius: 13px; font-weight: 900; font-size: 15px; cursor: pointer;">
+          Lisans Kodunu Doğrula &amp; Klinik Paneline Geç →
         </button>
       </div>
 
-    </div>
-
-    <!-- BAŞARI / AKTİVASYON TAMAMLANDI GÖRÜNÜMÜ -->
-    <div id="checkout-success-view" style="display: none; text-align: center; padding: 15px 5px;">
-      <div style="width: 64px; height: 64px; border-radius: 50%; background: #e0f2fe; color: #2563eb; font-size: 34px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; box-shadow: 0 4px 15px rgba(22, 163, 74, 0.25);">✓</div>
-      <h3 style="font-size: 22px; font-weight: 900; color: #1e3a8a; margin-bottom: 6px;">Tebrikler! Lisansınız Aktifleştirildi</h3>
-      <p style="font-size: 13.5px; color: #475569; margin-bottom: 18px; line-height: 1.5;">
-        Klinik işletim sisteminiz seçilen paket ve süre dahilinde tam yetkiyle açıldı. Tüm verileriniz güvenle saklanmaktadır.
-      </p>
-
-      <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 16px; margin-bottom: 22px; text-align: left;">
-        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-          <span style="font-size: 12px; color: #64748b;">Aktif Paket:</span>
-          <strong id="co-success-plan" style="font-size: 13px; color: #1e3a8a;">Profesyonel Paket</strong>
-        </div>
-        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-          <span style="font-size: 12px; color: #64748b;">Kalan Süre:</span>
-          <strong id="co-success-days" style="font-size: 13px; color: #1d4ed8;">365 Gün Kesintisiz Lisans</strong>
-        </div>
-        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-          <span style="font-size: 12px; color: #64748b;">Son Geçerlilik:</span>
-          <strong id="co-success-expiry" style="font-size: 13px; color: #334155;">26 Kasım 2027</strong>
-        </div>
-        <div style="border-top: 1px dashed #cbd5e1; padding-top: 10px; margin-top: 10px;">
-          <div style="font-size: 11px; color: #64748b; text-transform: uppercase; font-weight: 700;">Lisans Anahtarınız:</div>
-          <div id="co-success-key" style="font-size: 17px; font-weight: 900; color: #1e3a8a; font-family: monospace; letter-spacing: 0.08em; margin-top: 3px;">DK-2026-PRO-9842</div>
-        </div>
+      <div style="margin-top: 16px; text-align: center; font-size: 12px; color: #64748b;">
+        256-Bit SSL Güvenli Altyapı • KDV Dahil Resmi e-Fatura • 14 Gün Koşulsuz İade Garantisi
       </div>
-
-      <a href="panel.html" style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff; padding: 16px 32px; border-radius: 14px; font-weight: 900; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 4px 18px rgba(30, 58, 138, 0.4);">
-        <span>🚀</span> Klinik Paneline Giriş Yap →
-      </a>
     </div>
-
   </div>
 </div>
-
-
-  <script>
-    let activeCycle = '12';
-    const planPrices = {
-      '1': {
-        starter: { orig: '2.500 TL', price: '2.500', billed: 'Aylık 2.500 TL faturalandırılır', total: '2.500 TL' },
-        core: { orig: '3.500 TL', price: '3.500', billed: 'Aylık 3.500 TL faturalandırılır', total: '3.500 TL' },
-        pro: { orig: '5.000 TL', price: '4.800', billed: 'Aylık 4.800 TL faturalandırılır', total: '4.800 TL' },
-        enterprise: { orig: '7.500 TL', price: '7.500', billed: 'Aylık 7.500 TL faturalandırılır', total: '7.500 TL' },
-        subtext: 'Aylık taahhütsüz faturalandırma. İstediğiniz an iptal edebilirsiniz.'
-      },
-      '3': {
-        starter: { orig: '2.500 TL', price: '2.125', billed: '3 Aylık 6.375 TL faturalandırılır', total: '6.375 TL' },
-        core: { orig: '3.500 TL', price: '2.975', billed: '3 Aylık 8.925 TL faturalandırılır', total: '8.925 TL' },
-        pro: { orig: '5.000 TL', price: '4.080', billed: '3 Aylık 12.240 TL faturalandırılır', total: '12.240 TL' },
-        enterprise: { orig: '7.500 TL', price: '6.375', billed: '3 Aylık 19.125 TL faturalandırılır', total: '19.125 TL' },
-        subtext: '3 Aylık ödemelerde anında %15 indirim uygulanır.'
-      },
-      '6': {
-        starter: { orig: '2.500 TL', price: '1.875', billed: '6 Aylık 11.250 TL faturalandırılır', total: '11.250 TL' },
-        core: { orig: '3.500 TL', price: '2.625', billed: '6 Aylık 15.750 TL faturalandırılır', total: '15.750 TL' },
-        pro: { orig: '5.000 TL', price: '3.600', billed: '6 Aylık 21.600 TL faturalandırılır', total: '21.600 TL' },
-        enterprise: { orig: '7.500 TL', price: '5.625', billed: '6 Aylık 33.750 TL faturalandırılır', total: '33.750 TL' },
-        subtext: '6 Aylık ödemelerde anında %25 tasarruf sağlayın.'
-      },
-      '12': {
-        starter: { orig: '2.500 TL', price: '1.500', billed: 'Yıllık 18.000 TL faturalandırılır', total: '18.000 TL' },
-        core: { orig: '3.500 TL', price: '2.200', billed: 'Yıllık 26.400 TL faturalandırılır', total: '26.400 TL' },
-        pro: { orig: '4.166 TL', price: '3.000', billed: 'Kampanyalı 36.000 TL / yıl (50.000 TL yerine)', total: '36.000 TL' },
-        enterprise: { orig: '7.500 TL', price: '4.500', billed: 'Yıllık 54.000 TL faturalandırılır', total: '54.000 TL' },
-        subtext: 'Yıllık lisanslarda 50.000 TL yerine kampanyalı 36.000 TL (Ayda sadece 3.000 TL)'
-      }
-    };
-
-    function selectCycle(cycle) {
-      activeCycle = cycle;
-      document.querySelectorAll('.cycle-pill').forEach(b => b.classList.remove('active'));
-      if (cycle === '1') document.getElementById('pill-monthly').classList.add('active');
-      if (cycle === '3') document.getElementById('pill-quarterly').classList.add('active');
-      if (cycle === '6') document.getElementById('pill-semi').classList.add('active');
-      if (cycle === '12') document.getElementById('pill-annual').classList.add('active');
-
-      const data = planPrices[cycle];
-      document.getElementById('cycle-subtext').innerText = data.subtext;
-
-      // Starter
-      document.getElementById('orig-starter').innerText = data.starter.orig;
-      document.getElementById('price-starter').innerText = data.starter.price;
-      document.getElementById('billed-starter').innerText = data.starter.billed;
-
-      // Core
-      document.getElementById('orig-core').innerText = data.core.orig;
-      document.getElementById('price-core').innerText = data.core.price;
-      document.getElementById('billed-core').innerText = data.core.billed;
-
-      // Pro
-      document.getElementById('orig-pro').innerText = data.pro.orig;
-      document.getElementById('price-pro').innerText = data.pro.price;
-      document.getElementById('billed-pro').innerText = data.pro.billed;
-
-      // Enterprise
-      document.getElementById('orig-enterprise').innerText = data.enterprise.orig;
-      document.getElementById('price-enterprise').innerText = data.enterprise.price;
-      document.getElementById('billed-enterprise').innerText = data.enterprise.billed;
+<script>
+  window.addEventListener('DOMContentLoaded', function() {
+    var p = new URLSearchParams(window.location.search);
+    if (p.get('buy') && typeof openCheckoutModal === 'function') {
+      openCheckoutModal(p.get('buy'), p.get('cycle') || '1');
     }
-
-    let chosenPlan = 'Profesyonel Paket';
-    function openCheckoutModal(planName) {
-      chosenPlan = planName;
-      const data = planPrices[activeCycle];
-      let amount = '36.000 TL';
-      if (planName.includes('Giriş')) amount = data.starter.total;
-      else if (planName.includes('Temel')) amount = data.core.total;
-      else if (planName.includes('Profesyonel')) amount = data.pro.total;
-      else if (planName.includes('Sınırsız')) amount = data.enterprise.total;
-
-      document.getElementById('checkout-title').innerText = `${planName} Satın Al`;
-      document.getElementById('checkout-subtitle').innerText = `${activeCycle} Ay Döngüsü • Güvenli 256-Bit SSL`;
-      document.getElementById('checkout-amount').innerText = amount;
-      document.getElementById('modal-checkout').style.display = 'flex';
-    }
-
-    function closeCheckoutModal() {
-      document.getElementById('modal-checkout').style.display = 'none';
-    }
-
-    
-
-/**
- * DIYETKALFA LİSANS, SÜRE VE KARTSIZ ÖDEME MOTORU (CHECKOUT & LICENSE ENGINE 2026)
- * - WhatsApp VIP Sipariş & Anında Lisans Aktivasyonu
- * - Havale / EFT / FAST Doğrudan Banka Ödemesi
- * - Kalan Gün Sayacı & Süre Dolum Bildirimleri
- */
-
-var DIYETKALFA_PRICING_MATRIX = {
-  '1': {
-    starter: { orig: '2.500 TL', price: '2.500', billed: 'Aylık 2.500 TL faturalandırılır', total: '2.500 TL', days: 30 },
-    core: { orig: '3.500 TL', price: '3.500', billed: 'Aylık 3.500 TL faturalandırılır', total: '3.500 TL', days: 30 },
-    pro: { orig: '5.000 TL', price: '4.800', billed: 'Aylık 4.800 TL faturalandırılır', total: '4.800 TL', days: 30 },
-    enterprise: { orig: '7.500 TL', price: '7.500', billed: 'Aylık 7.500 TL faturalandırılır', total: '7.500 TL', days: 30 }
-  },
-  '3': {
-    starter: { orig: '2.500 TL', price: '2.125', billed: '3 Aylık 6.375 TL faturalandırılır', total: '6.375 TL', days: 90 },
-    core: { orig: '3.500 TL', price: '2.975', billed: '3 Aylık 8.925 TL faturalandırılır', total: '8.925 TL', days: 90 },
-    pro: { orig: '5.000 TL', price: '4.080', billed: '3 Aylık 12.240 TL faturalandırılır', total: '12.240 TL', days: 90 },
-    enterprise: { orig: '7.500 TL', price: '6.375', billed: '3 Aylık 19.125 TL faturalandırılır', total: '19.125 TL', days: 90 }
-  },
-  '6': {
-    starter: { orig: '2.500 TL', price: '1.875', billed: '6 Aylık 11.250 TL faturalandırılır', total: '11.250 TL', days: 180 },
-    core: { orig: '3.500 TL', price: '2.625', billed: '6 Aylık 15.750 TL faturalandırılır', total: '15.750 TL', days: 180 },
-    pro: { orig: '5.000 TL', price: '3.600', billed: '6 Aylık 21.600 TL faturalandırılır', total: '21.600 TL', days: 180 },
-    enterprise: { orig: '7.500 TL', price: '5.625', billed: '6 Aylık 33.750 TL faturalandırılır', total: '33.750 TL', days: 180 }
-  },
-  '12': {
-    starter: { orig: '2.500 TL', price: '1.500', billed: 'Yıllık 18.000 TL faturalandırılır', total: '18.000 TL', days: 365 },
-    core: { orig: '3.500 TL', price: '2.200', billed: 'Yıllık 26.400 TL faturalandırılır', total: '26.400 TL', days: 365 },
-    pro: { orig: '4.166 TL', price: '3.000', billed: 'Kampanyalı 36.000 TL / yıl (50.000 TL yerine)', total: '36.000 TL', days: 365 },
-    enterprise: { orig: '7.500 TL', price: '4.500', billed: 'Yıllık 54.000 TL faturalandırılır', total: '54.000 TL', days: 365 }
-  }
-};
-
-var DiyetKalfaLicenseEngine = {
-  getLicense: function() {
-    try {
-      var raw = localStorage.getItem('diyetkalfa_license');
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (parsed && parsed.expiryDate) return parsed;
-      }
-    } catch(e) {}
-
-    // Fallback: Eğer diyetkalfa_licensed veya diyetkalfa_unlocked varsa otomatik 30 günlük aktif lisans başlat
-    var isOldLicensed = (localStorage.getItem('diyetkalfa_licensed') === 'true' || localStorage.getItem('diyetkalfa_unlocked') === 'true');
-    if (isOldLicensed) {
-      return this.activateLicense('Profesyonel Paket', 1, 'Uzm. Dyt. Zehra Bölük', 'DiyetKalfa Klinik', 'destek@diyetkalfa.com');
-    }
-    return null;
-  },
-
-  calculateDaysLeft: function(lic) {
-    if (!lic || !lic.expiryDate) return 0;
-    var now = new Date();
-    var expiry = new Date(lic.expiryDate);
-    var diffMs = expiry.getTime() - now.getTime();
-    return Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
-  },
-
-  activateLicense: function(tierName, cycleMonths, dietitianName, clinicName, phone, customKey) {
-    var months = parseInt(cycleMonths) || 1;
-    var days = (months === 12) ? 365 : (months === 6) ? 180 : (months === 3) ? 90 : 30;
-    var key = customKey || ('DK-2026-' + (tierName.indexOf('Giriş') >= 0 ? 'START' : tierName.indexOf('Temel') >= 0 ? 'CORE' : tierName.indexOf('Sınırsız') >= 0 ? 'ENT' : 'PRO') + '-' + Math.floor(1000 + Math.random() * 9000));
-    
-    var now = new Date();
-    var expiry = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
-
-    var licObj = {
-      status: 'active',
-      tier: tierName || 'Profesyonel Paket',
-      tierCode: (tierName.indexOf('Giriş') >= 0 ? 'starter' : tierName.indexOf('Temel') >= 0 ? 'core' : tierName.indexOf('Sınırsız') >= 0 ? 'enterprise' : 'pro'),
-      cycleMonths: months,
-      cycleDays: days,
-      startDate: now.toISOString(),
-      expiryDate: expiry.toISOString(),
-      licenseKey: key,
-      dietitianName: dietitianName || 'Uzm. Diyetisyen',
-      clinicName: clinicName || 'Diyet & Sağlık Kliniği',
-      phone: phone || '7/24 Canlı Destek Masası'
-    };
-
-    try {
-      localStorage.setItem('diyetkalfa_license', JSON.stringify(licObj));
-      localStorage.setItem('diyetkalfa_licensed', 'true');
-      localStorage.setItem('diyetkalfa_unlocked', 'true');
-      localStorage.setItem('diyetkalfa_plan', licObj.tier);
-      localStorage.setItem('diyetkalfa_tier', licObj.tier);
-      localStorage.setItem('diyetkalfa_license_key', key);
-    } catch(err) {}
-
-    return licObj;
-  },
-
-  renewLicense: function(extraDays) {
-    var lic = this.getLicense();
-    if (!lic) {
-      return this.activateLicense('Profesyonel Paket', 1);
-    }
-    var addDays = extraDays || 30;
-    var currentExp = new Date(lic.expiryDate);
-    var baseDate = (currentExp > new Date()) ? currentExp : new Date();
-    var newExp = new Date(baseDate.getTime() + addDays * 24 * 60 * 60 * 1000);
-    
-    lic.expiryDate = newExp.toISOString();
-    lic.status = 'active';
-    try {
-      localStorage.setItem('diyetkalfa_license', JSON.stringify(lic));
-    } catch(e) {}
-    return lic;
-  },
-
-  setTestDaysLeft: function(days) {
-    var lic = this.getLicense() || this.activateLicense('Profesyonel Paket', 1);
-    var now = new Date();
-    var newExp = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
-    lic.expiryDate = newExp.toISOString();
-    try {
-      localStorage.setItem('diyetkalfa_license', JSON.stringify(lic));
-    } catch(e) {}
-    return lic;
-  }
-};
-
-// CHECKOUT MODAL UI CONTROLLER
-var activeCheckoutPlan = 'Profesyonel Paket';
-var activeCheckoutCycle = '12';
-
-function onCheckoutCustomPlanChange(val) {
-  if (val) {
-    activeCheckoutPlan = val;
-    var titleEl = document.getElementById('checkout-title');
-    if (titleEl) titleEl.textContent = val + ' Satın Al';
-  }
-}
-
-function setCheckoutCustomPlan(planName) {
-  var input = document.getElementById('co-custom-plan-input');
-  if (input) {
-    input.value = planName;
-    onCheckoutCustomPlanChange(planName);
-  }
-}
-function openCheckoutModal(planName, cycle) {
-  var cInput = document.getElementById('co-custom-plan-input'); if (cInput) cInput.value = planName || 'Profesyonel Paket';
-  if (planName) activeCheckoutPlan = planName;
-  if (cycle) activeCheckoutCycle = cycle;
-  else if (typeof activeCycle !== 'undefined') activeCheckoutCycle = activeCycle;
-
-  var modal = document.getElementById('modal-checkout') || document.getElementById('modal-direct-checkout');
-  if (!modal) return;
-
-  var formCont = document.getElementById('checkout-form-container');
-  var succView = document.getElementById('checkout-success-view');
-  if (formCont) formCont.style.display = 'block';
-  if (succView) succView.style.display = 'none';
-
-  // Fiyat ve paket verilerini eşle
-  var cycleData = DIYETKALFA_PRICING_MATRIX[activeCheckoutCycle] || DIYETKALFA_PRICING_MATRIX['12'];
-  var planKey = 'pro';
-  if (activeCheckoutPlan.indexOf('Giriş') >= 0 || activeCheckoutPlan.indexOf('Başlangıç') >= 0 || activeCheckoutPlan.toLowerCase().indexOf('starter') >= 0) planKey = 'starter';
-  else if (activeCheckoutPlan.indexOf('Temel') >= 0 || activeCheckoutPlan.indexOf('Standart') >= 0 || activeCheckoutPlan.toLowerCase().indexOf('core') >= 0) planKey = 'core';
-  else if (activeCheckoutPlan.indexOf('Sınırsız') >= 0 || activeCheckoutPlan.indexOf('Kurumsal') >= 0 || activeCheckoutPlan.toLowerCase().indexOf('enterprise') >= 0) planKey = 'enterprise';
-
-  var pData = cycleData[planKey] || cycleData.pro;
-
-  var cycleLabels = {
-    '1': '1 Ay (Aylık Taahhütsüz)',
-    '3': '3 Ay (%15 İndirimli)',
-    '6': '6 Ay (%25 Tasarruflu)',
-    '12': '12 Ay Yıllık Kampanyalı Plan'
-  };
-
-  var titleEl = document.getElementById('checkout-title') || document.getElementById('checkout-plan-name');
-  var subEl = document.getElementById('checkout-subtitle') || document.getElementById('checkout-plan-cycle');
-  var amountEl = document.getElementById('checkout-amount') || document.getElementById('checkout-plan-price');
-
-  if (titleEl) titleEl.textContent = activeCheckoutPlan;
-  if (subEl) subEl.textContent = (cycleLabels[activeCheckoutCycle] || '12 Ay Yıllık') + ' • Vergi/POS Masrafsız';
-  if (amountEl) amountEl.textContent = pData.total;
-
-  var codePreview = document.getElementById('checkout-desc-code');
-  if (codePreview) codePreview.textContent = 'DK-' + Math.floor(1000 + Math.random() * 9000);
-
-  modal.style.display = 'flex';
-}
-
-function closeCheckoutModal() {
-  var modal = document.getElementById('modal-checkout') || document.getElementById('modal-direct-checkout');
-  if (modal) modal.style.display = 'none';
-}
-
-function switchCheckoutTab(tab) {
-  var btnWa = document.getElementById('tab-btn-whatsapp');
-  var btnBank = document.getElementById('tab-btn-bank');
-  var btnKey = document.getElementById('tab-btn-key');
-
-  var secWa = document.getElementById('checkout-section-whatsapp');
-  var secBank = document.getElementById('checkout-section-bank');
-  var secKey = document.getElementById('checkout-section-key');
-
-  if (btnWa) btnWa.className = (tab === 'whatsapp' ? 'active' : '');
-  if (btnBank) btnBank.className = (tab === 'bank' ? 'active' : '');
-  if (btnKey) btnKey.className = (tab === 'key' ? 'active' : '');
-
-  if (secWa) secWa.style.display = (tab === 'whatsapp' ? 'block' : 'none');
-  if (secBank) secBank.style.display = (tab === 'bank' ? 'block' : 'none');
-  if (secKey) secKey.style.display = (tab === 'key' ? 'block' : 'none');
-}
-
-function handleCheckoutWhatsAppOrder(e) {
-  if (e) e.preventDefault();
-  
-  var name = document.getElementById('co-name') ? document.getElementById('co-name').value.trim() : 'Uzm. Diyetisyen';
-  var clinic = document.getElementById('co-clinic') ? document.getElementById('co-clinic').value.trim() : 'Diyet Kliniği';
-  var phone = document.getElementById('co-phone') ? document.getElementById('co-phone').value.trim() : '7/24 Canlı Destek Masası';
-  var city = document.getElementById('co-city') ? document.getElementById('co-city').value.trim() : '';
-
-  if (!name) { alert('Lütfen Adınızı ve Soyadınızı giriniz.'); return; }
-  if (!phone) { alert('Lütfen WhatsApp Telefon Numaranızı giriniz.'); return; }
-
-  // Lisansı hemen aktifleştir
-  var months = parseInt(activeCheckoutCycle) || 12;
-  var lic = DiyetKalfaLicenseEngine.activateLicense(activeCheckoutPlan, months, name, clinic, phone);
-
-  // WhatsApp Mesajını Hazırla
-  var cycleText = (months === 12) ? '12 Aylık Yıllık' : (months + ' Aylık');
-  var amount = document.getElementById('checkout-amount') ? document.getElementById('checkout-amount').innerText : '36.000 TL';
-  
-  var waText = "Merhaba DiyetKalfa Yetkilisi,\n\n" +
-    "💎 Paket: " + activeCheckoutPlan + " (" + cycleText + ", Tutar: " + amount + ")\n" +
-    "🔑 Lisans Kodum: " + lic.licenseKey + "\n" +
-    "👩‍⚕️ Diyetisyen: " + name + "\n" +
-    "🏥 Klinik: " + clinic + "\n" +
-    "📞 İletişim: " + phone + (city ? " / " + city : "") + "\n\n" +
-    "Lisansımı aktive etmek ve siparişimi onaylamak istiyorum. Teşekkürler!";
-
-  if(typeof toggleAiChat === 'function') { toggleAiChat(); }
-
-  // Başarı ekranını göster
-  showCheckoutSuccess(lic);
-}
-
-function handleCheckoutBankOrder(e) {
-  if (e) e.preventDefault();
-
-  var name = document.getElementById('co-name') ? document.getElementById('co-name').value.trim() : 'Uzm. Diyetisyen';
-  var clinic = document.getElementById('co-clinic') ? document.getElementById('co-clinic').value.trim() : 'Diyet Kliniği';
-  var phone = document.getElementById('co-phone') ? document.getElementById('co-phone').value.trim() : '7/24 Canlı Destek Masası';
-
-  if (!name) { alert('Lütfen Adınızı ve Soyadınızı giriniz.'); return; }
-
-  var months = parseInt(activeCheckoutCycle) || 12;
-  var lic = DiyetKalfaLicenseEngine.activateLicense(activeCheckoutPlan, months, name, clinic, phone);
-  showCheckoutSuccess(lic);
-}
-
-function handleCheckoutKeyActivation(e) {
-  if (e) e.preventDefault();
-  var keyInput = document.getElementById('co-license-key');
-  var key = keyInput ? keyInput.value.trim().toUpperCase() : '';
-
-  if (!key) { alert('Lütfen geçerli bir lisans kodu giriniz.'); return; }
-
-  var plan = 'Profesyonel Paket';
-  var months = 12;
-
-  if (key.indexOf('START') >= 0 || key === 'DEMO30') { plan = 'Giriş Paketi'; months = 1; }
-  else if (key.indexOf('CORE') >= 0) { plan = 'Temel Paket'; months = 3; }
-  else if (key.indexOf('ENT') >= 0 || key === 'VIP365') { plan = 'Sınırsız Paket'; months = 12; }
-
-  var lic = DiyetKalfaLicenseEngine.activateLicense(plan, months, 'Uzm. Diyetisyen', 'DiyetKalfa Lisanslı Klinik', '7/24 Canlı Destek Masası', key);
-  showCheckoutSuccess(lic);
-}
-
-function showCheckoutSuccess(lic) {
-  if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.activatePaidLicense === 'function') {
-    lic = window.DiyetKalfaDB.activatePaidLicense(lic.tier, lic.cycleMonths, lic.dietitianName, lic.clinicName, lic.phone, lic.licenseKey, false);
-  }
-  setTimeout(function() {
-    window.location.href = 'panel.html?welcome=1&plan=' + encodeURIComponent(lic.tierCode || 'pro');
-  }, 1100);
-  var formCont = document.getElementById('checkout-form-container');
-  var succView = document.getElementById('checkout-success-view');
-
-  if (formCont) formCont.style.display = 'none';
-  if (succView) {
-    succView.style.display = 'block';
-    var keyEl = document.getElementById('co-success-key');
-    var planEl = document.getElementById('co-success-plan');
-    var daysEl = document.getElementById('co-success-days');
-    var expEl = document.getElementById('co-success-expiry');
-
-    if (keyEl) keyEl.textContent = lic.licenseKey;
-    if (planEl) planEl.textContent = lic.tier;
-    if (daysEl) daysEl.textContent = lic.cycleDays + ' Gün Kesintisiz Lisans';
-    if (expEl) {
-      var d = new Date(lic.expiryDate);
-      expEl.textContent = d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
-    }
-  }
-}
-
-function copyIban() {
-  var iban = "TR56 0006 2000 0001 2345 6789 01";
-  navigator.clipboard.writeText(iban.replace(/\s+/g, '')).then(function() {
-    alert("✅ IBAN Numarası Panoya Kopyalandı:\n" + iban);
-  }).catch(function() {
-    alert("IBAN: " + iban);
   });
-}
-
-
-window.addEventListener('click', function(e) {
-      const modal = document.getElementById('modal-checkout');
-      if (e.target === modal) closeCheckoutModal();
-      const modalC = document.getElementById('modal-contact');
-      if (e.target === modalC) closeContactModal();
-      const modalD = document.getElementById('modal-demo');
-      if (e.target === modalD) closeDemoModal();
-    });
-
-    /* DEMO MODALI JS */
-    function openDemoModal() {
-      var modal = document.getElementById('modal-demo');
-      if (modal) modal.style.display = 'flex';
-    }
-    function closeDemoModal() {
-      var modal = document.getElementById('modal-demo');
-      if (modal) modal.style.display = 'none';
-    }
-    function switchDemoTab(tab) {
-      var btnExpert = document.getElementById('tab-demo-expert');
-      var btnClient = document.getElementById('tab-demo-client');
-      var contentExpert = document.getElementById('demo-content-expert');
-      var contentClient = document.getElementById('demo-content-client');
-      if (!btnExpert || !btnClient) return;
-
-      if (tab === 'expert') {
-        btnExpert.style.background = '#f0f9ff';
-        btnExpert.style.color = '#1e3a8a';
-        btnExpert.style.borderBottom = '2.5px solid #1e3a8a';
-        btnClient.style.background = 'transparent';
-        btnClient.style.color = '#64748b';
-        btnClient.style.borderBottom = '2.5px solid transparent';
-        if (contentExpert) contentExpert.style.display = 'block';
-        if (contentClient) contentClient.style.display = 'none';
-      } else {
-        btnClient.style.background = '#fcf7f3';
-        btnClient.style.color = '#6366f1';
-        btnClient.style.borderBottom = '2.5px solid #6366f1';
-        btnExpert.style.background = 'transparent';
-        btnExpert.style.color = '#64748b';
-        btnExpert.style.borderBottom = '2.5px solid transparent';
-        if (contentClient) contentClient.style.display = 'block';
-        if (contentExpert) contentExpert.style.display = 'none';
-      }
-    }
-    function handleExpertDemoSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('demo-expert-name').value;
-      const phone = document.getElementById('demo-expert-phone').value;
-      const city = document.getElementById('demo-expert-city').value || 'Belirtilmedi';
-      const time = document.getElementById('demo-expert-time').value;
-
-      const msg = `Merhaba DiyetKalfa Ekibi, adım ${name}. Diyetisyen yazılımınızı kliniğimde kullanmak için canlı demo randevusu almak istiyorum. Telefon: ${phone}, Şehir: ${city}, Tercih Edilen Saat: ${time}`;
-      if(typeof toggleAiChat === 'function') { toggleAiChat(); }
-      closeDemoModal();
-      if (confirm('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nKlinik koordinatörümüz 15 dakika içinde WhatsApp üzerinden sizinle iletişime geçecektir.\n\nBeklemeden hemen şimdi Canlı Klinik Demo Panelini açıp test etmek ister misiniz?')) {
-        window.open('panel.html?unlock=true&demo=true', '_blank');
-      }
-    }
-    function handleClientMatchingSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('client-match-name').value;
-      const phone = document.getElementById('client-match-phone').value;
-      const goal = document.getElementById('client-match-goal').value;
-      const city = document.getElementById('client-match-city').value || 'Online Görüşme';
-
-      const msg = `Merhaba DiyetKalfa Danışan Ağı, adım ${name}. '${goal}' hedefim için ${city} lokasyonunda/online bana en uygun DiyetKalfa lisanslı uzman diyetisyenle eşleşmek ve ücretsiz ön değerlendirme almak istiyorum. Tel: ${phone}`;
-      if(typeof toggleAiChat === 'function') { toggleAiChat(); }
-      closeDemoModal();
-      alert('Talebiniz DiyetKalfa Klinik Ağına iletildi! Yapay zeka eşleştirme algoritmamız vakanıza en uygun diyetisyen profilini WhatsApp hattınıza iletmektedir.');
-    }
-
-    /* İLETİŞİM & Online Destek Masası MODALI JS */
-    function openContactModal() {
-      var modal = document.getElementById('modal-contact');
-      if (modal) modal.style.display = 'flex';
-    }
-    function closeContactModal() {
-      var modal = document.getElementById('modal-contact');
-      if (modal) modal.style.display = 'none';
-    }
-    function handleContactCallbackSubmit(e) {
-      e.preventDefault();
-      var name = document.getElementById('cb-name').value;
-      var phone = document.getElementById('cb-phone').value;
-      var subject = document.getElementById('cb-subject').value;
-      var note = document.getElementById('cb-note') ? document.getElementById('cb-note').value : '';
-      var msg = 'Merhaba DiyetKalfa Ekibi, adım ' + name + '. ' + subject + ' konusunda bilgi almak ve aranmak istiyorum. Telefonum: ' + phone + (note ? '. Not: ' + note : '');
-      closeContactModal();
-      alert('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nKlinik danışmanımız 15 dakika içinde ' + phone + ' numarasından sizi arayacaktır. Dilerseniz WhatsApp üzerinden de hemen yazabilirsiniz.');
-      if(typeof toggleAiChat === 'function') { toggleAiChat(); }
-    }
-
-    </script>
+</script>
 <script src="diyetkalfa_license_db.js"></script>
 <script src="diyetkalfa_ai_engine.js"></script>
 <script src="diyetkalfa_luxury_ui.js"></script>
@@ -2443,6 +1961,53 @@ function quickDemoLogin() { window.location.href = "kayit.html"; }
 </script>
   <script src="diyetkalfa_legal_modal.js"></script>
   <script src="diyetkalfa_luxury_showcase.js"></script>
+
+<!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-START -->
+<style id="dk-vivid-harmony-css">
+  .dk-service-title-only {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 9px 11px !important;
+    border-radius: 11px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #0f172a !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    cursor: default !important;
+    user-select: none !important;
+    line-height: 1.3 !important;
+  }
+  .dk-srv-ico {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 9px !important;
+    border: 1px solid !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    opacity: 1 !important;
+  }
+  /* Ensure ALL side-by-side icons across cards/lists have vivid color & 100% opacity */
+  .module-icon-wrap, .dk-iso-icon-wrap, .contact-icon-bubble, .trust-icon, .demo-card-icon, .bench-card-icon {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+  .icon-green { background: #ecfdf5 !important; color: #047857 !important; border: 1.5px solid #6ee7b7 !important; }
+  .icon-brown { background: #eff6ff !important; color: #1d4ed8 !important; border: 1.5px solid #93c5fd !important; }
+  .icon-gold { background: #fffbeb !important; color: #b45309 !important; border: 1.5px solid #fcd34d !important; }
+  .icon-espresso { background: #f0fdfa !important; color: #0f766e !important; border: 1.5px solid #5eead4 !important; }
+  /* Light frosted executive modal backdrops instead of murky dark blue */
+  .modal-backdrop {
+    background: rgba(241, 245, 249, 0.92) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+  }
+</style>
+<!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-END -->
+<script src="diyetkalfa_checkout_engine.js"></script>
 </body>
 </html>
 

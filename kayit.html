@@ -516,6 +516,37 @@ body {
 .login-link { color: #475569 !important; }
 .login-link a { color: #065f46 !important; }
 </style>
+
+<style id="dk-service-title-only-css">
+.dk-service-title-only {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0f172a;
+  cursor: default;
+  user-select: none;
+}
+.dk-service-title-only .dk-srv-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+/* Ensure no icon next to text looks washed out or transparent */
+.dk-iso-icon-wrap svg, .module-icon-wrap, .contact-icon-bubble svg {
+  opacity: 1 !important;
+}
+</style>
 </head>
 <body>
 
@@ -759,30 +790,27 @@ body {
             <span>Çözümler</span>
             <span id="solutions-chevron" style="font-size: 8px; opacity: 0.7; transition: transform 0.2s ease;">▾</span>
           </button>
-          <div id="solutions-dropdown-panel" class="solutions-dropdown-box dk-bento-mega-menu">
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 8px 10px; border-bottom: 1.5px solid #e2e8f0; margin-bottom: 10px;">
-              <div>
-                <div style="font-size: 11px; font-weight: 900; color: #0284c7; text-transform: uppercase; letter-spacing: 0.08em;">DİYETKALFA İNTERAKTİF KLİNİK MODÜLLERİ</div>
-                <div style="font-size: 12px; color: #64748b;">15 Uzman Klinik Aracı Tek Tıkla Canlı Simüle Edin</div>
-              </div>
-              <span style="background: #eff6ff; color: #1d4ed8; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid #bfdbfe;">15 Aktif Modül</span>
+          <div id="solutions-dropdown-panel" class="solutions-dropdown-box dk-bento-mega-menu" style="padding: 16px 18px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 10px; border-bottom: 1.5px solid #e2e8f0; margin-bottom: 10px;">
+              <div style="font-size: 11.5px; font-weight: 900; color: #065f46; text-transform: uppercase; letter-spacing: 0.07em;">SUNDUĞUMUZ HİZMETLER &amp; KLİNİK MODÜLLER</div>
+              <span style="background: #ecfdf5; color: #065f46; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid #a7f3d0;">15 Hizmet</span>
             </div>
-            <div class="dk-bento-grid">
-              <a href="javascript:void(0)" onclick="openSolutionModal('diet_program')" class="solution-item"><span class="sol-icon">🥗</span><div class="sol-text"><div class="sol-title">Diyet Programı Hazırlama</div><div class="sol-desc">DSÖ ve TÜBER uyumlu sonsuz reçete motoru</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('ai_assistant')" class="solution-item"><span class="sol-icon">🤖</span><div class="sol-text"><div class="sol-title">Yapay Zeka Asistanı</div><div class="sol-desc">Canlı vaka analizi ve sayısal makro hesaplama</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('clinic_mgmt')" class="solution-item"><span class="sol-icon">🏢</span><div class="sol-text"><div class="sol-title">Klinik Yönetimi</div><div class="sol-desc">White-label logo, fatura ve kurumsal kimlik</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('client_tracking')" class="solution-item"><span class="sol-icon">👥</span><div class="sol-text"><div class="sol-title">Diyetisyen Danışan Takip</div><div class="sol-desc">Kilo grafiği, çevre ölçümü ve uyum skoru</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('excel_tracking')" class="solution-item"><span class="sol-icon">📊</span><div class="sol-text"><div class="sol-title">Excel Danışan Çizelgesi</div><div class="sol-desc">Excel dosyalarını tek tıkla aktarın ve yönetin</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('online_diet')" class="solution-item"><span class="sol-icon">💻</span><div class="sol-text"><div class="sol-title">Online Diyetisyen Programı</div><div class="sol-desc">Görüntülü seans ve WhatsApp reçete paylaşımı</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('appointments')" class="solution-item"><span class="sol-icon">📅</span><div class="sol-text"><div class="sol-title">Randevu Takvimi & SMS</div><div class="sol-desc">Rehber senkronizasyonu ve otomatik hatırlatma SMS</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('enabiz')" class="solution-item"><span class="sol-icon">🏥</span><div class="sol-text"><div class="sol-title">e-Nabız & HOMA-IR Yazılımı</div><div class="sol-desc">Bakanlık uyumlu laboratuvar tahlil yorumlama</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('anamnez')" class="solution-item"><span class="sol-icon">📋</span><div class="sol-text"><div class="sol-title">Dijital Onam ve Anamnez</div><div class="sol-desc">KVKK onaylı mobil hasta bilgi formu</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('website')" class="solution-item"><span class="sol-icon">🌐</span><div class="sol-text"><div class="sol-title">Diyetisyen Web Sitesi</div><div class="sol-desc">Kişisel alan adı, SEO ve Instagram BioLink</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('calorie')" class="solution-item"><span class="sol-icon">🔢</span><div class="sol-text"><div class="sol-title">Kalori Hesaplama Motoru</div><div class="sol-desc">Mifflin-St Jeor & DSÖ BMR/TDEE hesaplayıcı</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('branches')" class="solution-item"><span class="sol-icon">🩺</span><div class="sol-text"><div class="sol-title">Klinik: Diğer Branşlar</div><div class="sol-desc">Fonksiyonel tıp, sporcu, bariatrik ve pediatri</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('experts')" class="solution-item"><span class="sol-icon">🔍</span><div class="sol-text"><div class="sol-title">Tüm Uzmanlar Ağı</div><div class="sol-desc">Türkiye geneli akredite diyetisyen rehberi</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('blog')" class="solution-item"><span class="sol-icon">📚</span><div class="sol-text"><div class="sol-title">Bilimsel Klinik Blog</div><div class="sol-desc">Kanıta dayalı ESPEN & DSÖ vaka yayınları</div></div></a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('recipes')" class="solution-item"><span class="sol-icon">🍲</span><div class="sol-text"><div class="sol-title">Türkomp Klinik Tarifler</div><div class="sol-desc">Makroları hesaplanmış 100+ diyet reçetesi</div></div></a>
+            <div class="dk-bento-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;">
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#ecfdf5;color:#047857;border-color:#a7f3d0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><span>Diyet Programı Hazırlama</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#f0f9ff;color:#0284c7;border-color:#bae6fd;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span>Akıllı Klinik Asistanı</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span><span>Klinik &amp; Marka Yönetimi</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#ecfdf5;color:#059669;border-color:#a7f3d0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span><span>Danışan Kasası &amp; CRM</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#fffbeb;color:#b45309;border-color:#fde68a;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span>Adisyon &amp; Seans Paketi Kasası</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#f0fdf4;color:#15803d;border-color:#bbf7d0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span><span>Excel Danışan Çizelgesi</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#eef2ff;color:#4338ca;border-color:#c7d2fe;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span>Randevu Takvimi &amp; SMS</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#fff1f2;color:#be123c;border-color:#fecdd3;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/></svg></span><span>Biyokimya &amp; HOMA-IR Analizi</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span>Dijital Anamnez Formu</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#ecfdf5;color:#047857;border-color:#a7f3d0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span>Bio Link &amp; Dijital Vitrin</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#fffbeb;color:#d97706;border-color:#fde68a;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span>InBody &amp; Vücut Analizi</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#fdf4ff;color:#a21caf;border-color:#f5d0fe;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg></span><span>Viral Reels İçerik Stüdyosu</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#eff6ff;color:#1e40af;border-color:#bfdbfe;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span>2.640 Besin &amp; Değişim Cetveli</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#f0fdf4;color:#166534;border-color:#bbf7d0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span><span>Otomatik Pazar &amp; Market Listesi</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#f8fafc;color:#0f172a;border-color:#cbd5e1;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><rect x="6" y="14" width="12" height="8"/></svg></span><span>White-Label Kurumsal PDF Reçete</span></div>
             </div>
           </div>
         </div>
@@ -857,7 +885,7 @@ body {
         <form id="reg-form" onsubmit="handleRegistration(event)">
           <div class="form-group">
             <label>Adınız Soyadınız *</label>
-            <input type="text" id="reg-name" required placeholder="Dyt. Selin Kaya">
+            <input type="text" id="reg-name" required placeholder="Uzm. Dyt. Adınız Soyadınız">
           </div>
 
           <div class="form-group">
@@ -873,12 +901,12 @@ body {
 
           <div class="form-group">
             <label>Kurumsal veya Kişisel E-Posta *</label>
-            <input type="email" id="reg-email" required placeholder="selin@klinik.com">
+            <input type="email" id="reg-email" required placeholder="ornek@klinik.com">
           </div>
 
           <div class="form-group">
-            <label>Telefon Numarası (WhatsApp) *</label>
-            <input type="tel" id="reg-phone" required placeholder="05XX XXX XX XX">
+            <label>Telefon Numarası (Opsiyonel)</label>
+            <input type="tel" id="reg-phone" placeholder="05XX XXX XX XX">
           </div>
 
           <div class="form-group">
@@ -1018,7 +1046,7 @@ body {
         });
       }
 
-      window.location.href = 'panel.html?trial=1&plan=' + encodeURIComponent(pkg);
+      var _lic = (window.DiyetKalfaDB && window.DiyetKalfaDB.getActiveSession) ? window.DiyetKalfaDB.getActiveSession() : null; if (window.DiyetKalfaDB && window.DiyetKalfaDB.launchPanelWithTransition) { window.DiyetKalfaDB.launchPanelWithTransition('trial', _lic); } else { window.location.href = 'panel.html?entry=trial'; }
     }
     /* İLETİŞİM & Online Destek Masası MODALI JS */
     function openContactModal() {
@@ -1093,11 +1121,7 @@ body {
         <span>Klinik Destek</span>
       </button>
 
-      <a href="javascript:void(0)" onclick="toggleAiChat(); return false;" style="background: #25d366; width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45); transition: transform 0.2s, box-shadow 0.2s; color: #ffffff; text-decoration: none;" title="WhatsApp Canlı Klinik Destek Hattı">
-        <svg width="30" height="30" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.669-.699c.969.54 1.77.83 2.791.83 3.184 0 5.77-2.587 5.77-5.766.001-3.182-2.585-5.786-5.77-5.786zm0-1.84c4.204 0 7.609 3.405 7.609 7.608 0 4.204-3.405 7.609-7.609 7.609-1.294 0-2.518-.33-3.593-.912l-5.438 1.424 1.455-5.319c-.66-1.127-1.033-2.434-1.033-3.802 0-4.203 3.405-7.608 7.609-7.608zm3.808 10.639c-.163.465-.814.86-1.326.918-.512.059-1.174.07-3.896-1.047-2.723-1.116-4.47-3.884-4.609-4.07-.14-.188-1.144-1.523-1.144-2.906 0-1.383.725-2.062.981-2.344.256-.282.558-.353.744-.353.186 0 .372.002.535.01.172.008.403-.065.63.48.232.558.79 1.93.86 2.07.07.14.116.303.023.49-.093.186-.14.302-.279.465-.14.163-.294.364-.42.488-.14.14-.286.292-.123.572.163.28.724 1.194 1.554 1.933 1.068.952 1.968 1.248 2.247 1.388.28.14.442.116.605-.07.163-.186.7-1.002.886-1.342.186-.34.372-.284.628-.188.256.096 1.628.767 1.907.907.28.14.465.21.535.326.07.116.07.674-.174 1.36z"/>
-        </svg>
-      </a>
+      
     </div>
   </div>
 
@@ -1115,7 +1139,7 @@ body {
           </div>
           <h3 style="font-size: 22px; font-weight: 900; color: #0f172a; margin: 0 0 6px 0; letter-spacing: -0.02em;">Online Danışma Formu</h3>
           <p style="font-size: 13.5px; color: #64748b; margin: 0 0 22px 0; line-height: 1.5;">
-            İletişim bilgilerinizi bırakın, klinik danışmanımız <b>15 dakika içinde</b> sizi arasın veya WhatsApp'tan yanıtlasın.
+            İletişim bilgilerinizi bırakın, klinik danışmanımız <b>15 dakika içinde</b> e-posta veya Klinik Destek üzerinden size anında dönüş yapsın.
           </p>
 
           <form id="contact-callback-form" onsubmit="handleContactCallbackSubmit(event)" style="display: flex; flex-direction: column; gap: 14px;">
@@ -1166,7 +1190,7 @@ body {
                   💬
                 </div>
                 <div>
-                  <div style="font-size: 11px; color: #94a3b8; font-weight: 700; text-transform: uppercase;">WhatsApp Canlı Destek</div>
+                  <div style="font-size: 11px; color: #94a3b8; font-weight: 700; text-transform: uppercase;">Klinik Destek Masası</div>
                   <div style="font-size: 15px; font-weight: 900; color: #38bdf8;">7/24 Canlı Destek Masası</div>
                 </div>
               </a>
@@ -1590,6 +1614,53 @@ function handleModalLogin(e) {
 function quickDemoLogin() { window.location.href = "kayit.html"; }
 </script>
   <script src="diyetkalfa_legal_modal.js"></script>
+
+<!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-START -->
+<style id="dk-vivid-harmony-css">
+  .dk-service-title-only {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 9px 11px !important;
+    border-radius: 11px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #0f172a !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    cursor: default !important;
+    user-select: none !important;
+    line-height: 1.3 !important;
+  }
+  .dk-srv-ico {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 9px !important;
+    border: 1px solid !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    opacity: 1 !important;
+  }
+  /* Ensure ALL side-by-side icons across cards/lists have vivid color & 100% opacity */
+  .module-icon-wrap, .dk-iso-icon-wrap, .contact-icon-bubble, .trust-icon, .demo-card-icon, .bench-card-icon {
+    opacity: 1 !important;
+    filter: none !important;
+  }
+  .icon-green { background: #ecfdf5 !important; color: #047857 !important; border: 1.5px solid #6ee7b7 !important; }
+  .icon-brown { background: #eff6ff !important; color: #1d4ed8 !important; border: 1.5px solid #93c5fd !important; }
+  .icon-gold { background: #fffbeb !important; color: #b45309 !important; border: 1.5px solid #fcd34d !important; }
+  .icon-espresso { background: #f0fdfa !important; color: #0f766e !important; border: 1.5px solid #5eead4 !important; }
+  /* Light frosted executive modal backdrops instead of murky dark blue */
+  .modal-backdrop {
+    background: rgba(241, 245, 249, 0.92) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+  }
+</style>
+<!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-END -->
+<script src="diyetkalfa_checkout_engine.js"></script>
 </body>
 </html>
 

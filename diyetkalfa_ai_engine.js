@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * DIYETKALFA AKILLI KLİNİK & SELF-SERVİS ASİSTAN MOTORU (v4.0)
+ * DIYETKALFA AKILLI KLİNİK & SELF-SERVİS ASİSTAN MOTORU (v5.0)
  * ============================================================================
  * 1. Skor Tabanlı Çoklu Niyet (Intent) Yönlendirici — Her Soruya Özgün Yanıt
  * 2. Dinamik Sayısal Klinik Hesaplayıcı (BMI, BMR, TDEE, HOMA-IR, Su, Protein)
@@ -137,7 +137,7 @@
           w + ' kg Danışan İçin Kişiselleştirilmiş Klinik Hesaplama',
           steps,
           'Takip sorusu sorabilirsiniz: "Bu danışana örnek akşam öğünü ver" veya "Glukoz 108 insülin 15 HOMA-IR hesapla".',
-          typeof switchAppTab === 'function' ? actionBtn('Diyet Planlayıcıda Uygula →', "switchAppTab('diet');toggleAiChat();", true) : actionBtn('Canlı Panelde Hesapla →', 'panel.html', false)
+          typeof switchAppTab === 'function' ? actionBtn('Diyet Planlayıcıda Uygula →', "switchAppTab('diet');toggleAiChat();", true) : actionBtn('7 Gün Ücretsiz Başla →', 'kayit.html', false)
         );
       }
     }
@@ -191,7 +191,7 @@
           'Kişisel Bio Link & Klinik Vitrini Nasıl Kurulur?',
           [
             '<strong>Bio Link &amp; Vitrin</strong> sekmesini açın.',
-            'Sol taraftaki forma adınızı, uzmanlık alanlarınızı, Instagram hesabınızı ve randevu/WhatsApp bilgilerinizi yazın; sağdaki telefon ekranında anlık önizleyin.',
+            'Sol taraftaki forma adınızı, uzmanlık alanlarınızı, Instagram hesabınızı ve randevu/iletişim bilgilerinizi yazın; sağdaki telefon ekranında anlık önizleyin.',
             '<strong>Bio Link Adresini Kopyala</strong> ile bağlantınızı kopyalayıp Instagram biyografinize yapıştırın veya <strong>HTML Sayfası İndir</strong> ile kendi alan adınıza yükleyin.'
           ],
           'Ekstra web sitesi ücreti ödemeden danışanlarınızın tek tıkla randevu alabileceği modern bir vitrin oluşturursunuz.',
@@ -207,8 +207,8 @@
           'Danışana Gerçek SMS & Randevu Hatırlatması Nasıl Gönderilir?',
           [
             '<strong>Randevu Takvimi &amp; SMS</strong> sekmesine geçin.',
-            'En üstteki <strong>Hızlı Gerçek SMS &amp; WhatsApp Gönder</strong> kartına danışan adını, telefon numarasını (05XX...) ve mesaj metnini yazın.',
-            '<strong>Gerçek SMS Gönder (Cihaz SMS)</strong> ile cihazınızın SMS uygulamasından anında gönderin, <strong>WhatsApp ile Gönder</strong> ile doğrudan WhatsApp açın veya <strong>SMS Ayarları</strong> kısmına kendi SMS API Webhook adresinizi girerek sunucu üzerinden iletin.'
+            'En üstteki <strong>Hızlı Gerçek SMS Gönder</strong> kartına danışan adını, telefon numarasını (05XX...) ve mesaj metnini yazın.',
+            '<strong>Gerçek SMS Gönder (Cihaz SMS)</strong> ile cihazınızın SMS uygulamasından anında iletin veya <strong>SMS Ayarları</strong> kısmına kendi SMS API Webhook adresinizi girerek sunucu üzerinden gönderin.'
           ],
           'Gönderilen her SMS tarih ve alıcı bilgisiyle SMS Gönderim Logları tablosuna kaydedilir.',
           typeof switchAppTab === 'function' ? actionBtn('Randevu & SMS Aç →', "switchAppTab('appointments');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
@@ -299,66 +299,99 @@
     },
     {
       id: 'pricing',
-      keys: ['fiyat', 'paket', 'ucret', 'ne kadar', 'abonelik', 'aylik', 'yillik', 'kurumsal paket', 'taksit'],
+      keys: ['fiyat', 'paket', 'ucret', 'ne kadar', 'abonelik', 'aylik', 'yillik', 'kurumsal paket', 'taksit', 'satin al', 'odeme', 'kac tl', 'fiyatlar'],
       answer: function() {
         return stepList(
-          'DiyetKalfa 2026 Güncel Lisans Paketleri (KDV Dahil)',
+          'DiyetKalfa 2026 Güncel Lisans Paketleri (1 / 3 / 6 / 12 Ay — KDV Dahil)',
           [
-            '<strong>Başlangıç Paketi:</strong> ₺1.570 / Ay — Yeni başlayan ve bireysel çalışan diyetisyenler için temel klinik araçları.',
-            '<strong>Standart Paket:</strong> ₺2.280 / Ay — Büyüyen klinikler için kapsamlı danışan, laboratuvar ve SMS takibi.',
-            '<strong>Profesyonel Paket (En Çok Tercih Edilen):</strong> ₺2.930 / Ay — 10/10 tüm modüller, sınırsız danışan, 2.640 besin, Reels Stüdyosu ve White-Label PDF.',
-            '<strong>Kurumsal Paket:</strong> ₺4.850 / Ay — Çoklu şube, ekip yönetimi ve öncelikli teknik kurulum.'
+            '<strong>Başlangıç Paketi:</strong> 1 Aylık <strong>₺1.570</strong> • 3 Aylık ₺4.475 (%5 indirim) • 6 Aylık ₺8.478 (%10 indirim) • Yıllık <strong>₺15.700</strong> (2 Ay Hediye).',
+            '<strong>Standart Paket:</strong> 1 Aylık <strong>₺2.280</strong> • 3 Aylık ₺6.498 • 6 Aylık ₺12.312 • Yıllık <strong>₺22.800</strong> (2 Ay Hediye).',
+            '<strong>Profesyonel Paket (En Çok Tercih Edilen):</strong> 1 Aylık <strong>₺2.930</strong> • 3 Aylık ₺8.350 • 6 Aylık ₺15.822 • Yıllık <strong>₺29.300</strong> (2 Ay Hediye).',
+            '<strong>Kurumsal Paket (Çoklu Şube):</strong> 1 Aylık <strong>₺4.850</strong> • 3 Aylık ₺13.822 • 6 Aylık ₺26.190 • Yıllık <strong>₺47.400</strong> (2 Ay Hediye).'
           ],
-          'Yıllık ödemelerde 2 Ay Ücretsiz avantajı + kredi kartına 12 taksit imkânı bulunur. Kredi kartı gerekmeden 7 gün ücretsiz deneyebilirsiniz.',
-          actionBtn('Paketleri Karşılaştır →', 'fiyatlar.html', false) + actionBtn('7 Gün Ücretsiz Başla →', 'kayit.html', false)
+          'Fiyatlar sayfasında seçtiğiniz paket ve süre (1, 3, 6 veya 12 ay) satın alma ekranında anında kuruşu kuruşuna hesaplanır; ödeme onaylandığı an klinik paneliniz otomatik açılır.',
+          actionBtn('Paketleri İncele & Satın Al →', 'fiyatlar.html', false) + actionBtn('7 Gün Ücretsiz Başla →', 'kayit.html', false)
         );
       }
     },
     {
       id: 'trial_signup',
-      keys: ['ucretsiz', 'deneme', 'kayit', 'nasil baslarim', 'kredi karti', '7 gun'],
+      keys: ['ucretsiz', 'deneme', 'kayit', 'nasil baslarim', 'kredi karti', '7 gun', 'hesap ac'],
       answer: function() {
         return stepList(
           '7 Gün Kartsız Ücretsiz Deneme Nasıl Başlatılır?',
           [
-            '<strong>Ücretsiz Başla</strong> sayfasına gidin.',
-            'Adınız, e-posta adresiniz, klinik adınız ve giriş şifrenizi yazın (kredi kartı istenmez).',
-            'Anında tam yetkili 7 günlük lisansınız aktif olur ve doğrudan klinik paneline geçersiniz.'
+            '<strong>Ücretsiz Başla</strong> sayfasına gidin ve adınız, e-posta adresiniz, klinik adınız ile şifrenizi girin.',
+            'Kredi kartı bilgisi kesinlikle istenmez; form onaylandığı an 7 günlük ücretsiz lisansınız tanımlanır.',
+            'Sistem deneme lisansınızı otomatik algılar ve özel geçiş ekranıyla doğrudan <strong>Klinik Panelinize</strong> aktarır.'
           ],
-          '7 gün sonunda otomatik çekim yapılmaz; devam etmek istemezseniz hiçbir ücret ödemezsiniz.',
-          actionBtn('Hemen Ücretsiz Başlat →', 'kayit.html', false) + actionBtn('Canlı Demoyu İncele →', 'demo.html', false)
+          '7 gün sonunda otomatik çekim yapılmaz; memnun kalırsanız dilediğiniz aylık veya yıllık pakete geçebilirsiniz.',
+          actionBtn('Hemen Ücretsiz Başlat →', 'kayit.html', false) + actionBtn('Paketleri Gör →', 'fiyatlar.html', false)
         );
       }
     },
     {
       id: 'login_access',
-      keys: ['giris', 'sifre', 'oturum', 'hesap', 'cikis', 'panele gir'],
+      keys: ['giris', 'sifre', 'oturum', 'hesap', 'cikis', 'panele gir', 'sifremi unuttum', 'giremiyorum'],
       answer: function() {
         return stepList(
-          'Klinik Paneline Giriş & Güvenli Çıkış İşlemleri',
+          'Klinik Paneline Giriş, Şifre Yenileme & Güvenli Çıkış',
           [
-            'Üst menüdeki <strong>Giriş Yap</strong> butonuna tıklayarak tam ekran <strong>Klinik Giriş</strong> sayfasını açın.',
-            'Kayıtlı e-posta adresinizi (veya sicil numaranızı) ve şifrenizi girerek doğrudan panelinize bağlanın.',
-            'İşiniz bittiğinde sağ üstteki <strong>Çıkış</strong> butonuna basarak verilerinizi yedekleyip güvenle oturumu kapatabilirsiniz.'
+            'Üst menüdeki <strong>Giriş Yap</strong> butonundan tam ekran <strong>Klinik Giriş</strong> sayfasını açın.',
+            'Kayıtlı e-posta adresiniz ve şifrenizle oturum açın; sistem lisans/deneme durumunuzu otomatik tanıyarak panelinizi açar.',
+            'Şifrenizi unuttuysanız <strong>destek@diyetkalfa.com</strong> adresine kayıtlı e-postanızdan yazın veya yeni deneme hesabınızı anında oluşturun.',
+            'Çalışmanızı bitirdiğinizde sağ üstteki <strong>Çıkış Yap</strong> butonuyla verilerinizi yedekleyerek oturumu güvenle kapatın.'
           ],
-          'Hesabınız henüz yoksa 30 saniyede 7 günlük ücretsiz deneme açabilirsiniz.',
-          actionBtn('Giriş Sayfasına Git →', 'giris.html', false) + actionBtn('Canlı Paneli Aç →', 'panel.html', false)
+          'Henüz hesabınız yoksa 30 saniyede 7 günlük ücretsiz deneme başlatabilirsiniz.',
+          actionBtn('Giriş Sayfasına Git →', 'giris.html', false) + actionBtn('7 Gün Ücretsiz Başla →', 'kayit.html', false)
         );
       }
     },
     {
       id: 'legal_kvkk',
-      keys: ['kvkk', 'guvenlik', 'iade', 'fatura', 'cerez', 'sozlesme', 'iso', 'gizlilik'],
+      keys: ['kvkk', 'guvenlik', 'iade', 'fatura', 'efatura', 'e-fatura', 'cerez', 'sozlesme', 'iso', 'gizlilik', 'iptal'],
       answer: function() {
         return stepList(
-          'KVKK, Veri Güvenliği, Faturalandırma & 14 Gün İade',
+          'KVKK, Resmi e-Fatura, İptal & 14 Gün Koşulsuz İade',
           [
-            '<strong>Veri Güvenliği:</strong> Tüm danışan kayıtları ve kan tahlilleri 256-Bit SSL ve ISO/IEC 27001 standartlarıyla korunur.',
-            '<strong>KVKK Uyumu:</strong> Dijital onam ve aydınlatma metinleri sistem içinde hazırdır.',
-            '<strong>Fatura &amp; İade:</strong> Tüm ödemelerde resmi e-fatura düzenlenir; memnun kalmazsanız ilk 14 gün içinde koşulsuz iade yapılır.'
+            '<strong>Veri Güvenliği &amp; KVKK:</strong> Tüm danışan kayıtları ve biyokimya tahlilleri 256-Bit SSL, ISO/IEC 27001 ve 6698 sayılı KVKK standartlarıyla izole olarak korunur.',
+            '<strong>Resmi e-Fatura:</strong> Satın alma sırasında girdiğiniz e-posta adresine KDV dahil resmi e-faturanız otomatik iletilir.',
+            '<strong>14 Gün Koşulsuz İade &amp; İptal:</strong> İlk 14 gün içinde gerekçe göstermeksizin <strong>destek@diyetkalfa.com</strong> üzerinden iade talep edebilirsiniz; 1–3 iş gününde kesintisiz iade yapılır.'
           ],
-          'Yasal metinlerin tam halini aşağıdan tek tıkla inceleyebilirsiniz.',
-          typeof openLegalModal === 'function' ? actionBtn('KVKK Metnini Oku →', "openLegalModal('kvkk');toggleAiChat();", true) + actionBtn('Sözleşme & İade →', "openLegalModal('terms');toggleAiChat();", true) : actionBtn('SSS Sayfası →', 'sss.html', false)
+          'Tüm yasal belgeleri aydınlık belge okuyucuda tek tıkla inceleyebilirsiniz.',
+          typeof openLegalModal === 'function' ? actionBtn('KVKK Metnini Oku →', "openLegalModal('kvkk');toggleAiChat();", true) + actionBtn('14 Gün İade İlkesi →', "openLegalModal('refund');toggleAiChat();", true) : actionBtn('SSS Sayfası →', 'sss.html', false)
+        );
+      }
+    },
+    {
+      id: 'mobile_backup_support',
+      keys: ['mobil', 'telefon', 'tablet', 'yedek', 'yedekle', 'internet', 'cevrimdisi', 'cihaz', 'kurulum', 'coklu', 'sube', 'ekip', 'iletisim', 'mail', 'eposta'],
+      answer: function() {
+        return stepList(
+          'Çoklu Cihaz, Veri Yedekleme & Kurumsal İletişim',
+          [
+            '<strong>Web, Tablet &amp; Mobil Uyum:</strong> Kurulum veya indirme gerekmez; klinik bilgisayarınızdan, tabletinizden veya telefonunuzdan tarayıcı ile anında tam hızda çalışır.',
+            '<strong>Tek Tıkla Yedekleme:</strong> Danışan Kasası bölümünden tüm danışanlarınızı ve adisyon kayıtlarınızı tek tıkla <strong>JSON</strong> veya <strong>Excel (CSV)</strong> olarak cihazınıza yedekleyebilirsiniz.',
+            '<strong>Çoklu Diyetisyen &amp; Şube:</strong> Kurumsal Paket ile birden fazla uzman ve şube tek çatı altında yönetilir.',
+            '<strong>Yazılı İletişim:</strong> Fatura veya özel kurumsal talepleriniz için <strong>destek@diyetkalfa.com</strong> adresine e-posta gönderebilirsiniz.'
+          ],
+          'Başka bir teknik sorunuz varsa doğrudan yazın, adım adım hemen çözeyim.'
+        );
+      }
+    },
+    {
+      id: 'services_overview',
+      keys: ['cozumler', 'hizmetler', 'neler var', 'ozellikler', 'moduller', 'ne ise yarar', 'ne yapiyor'],
+      answer: function() {
+        return stepList(
+          'DiyetKalfa Platformunda Sunduğumuz 15 Klinik Hizmet',
+          [
+            '<strong>Beslenme &amp; Klinik:</strong> DSÖ 2024 7 Günlük Diyet Planlayıcı, 2.640 Besin &amp; Değişim Cetveli, Biyokimya/HOMA-IR Laboratuvarı, Dijital Anamnez ve InBody/Tanita Analizi.',
+            '<strong>Finans &amp; Yönetim:</strong> Danışan Kasası &amp; CRM, Adisyon &amp; Seans Paketi Kasası, Excel Danışan Çizelgesi, Randevu Takvimi &amp; Gerçek SMS.',
+            '<strong>Marka &amp; Büyüme:</strong> White-Label Kendi Logonuzla PDF Reçete, Kişisel Bio Link Vitrini, Viral Reels İçerik Stüdyosu ve 7/24 Akıllı Klinik Asistanı.'
+          ],
+          'Tüm modülleri kredi kartı gerekmeden 7 gün ücretsiz test edebilirsiniz.',
+          actionBtn('Tüm Özellikleri Gör →', 'ozellikler.html', false) + actionBtn('7 Gün Ücretsiz Başla →', 'kayit.html', false)
         );
       }
     },
