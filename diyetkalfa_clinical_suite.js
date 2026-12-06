@@ -1011,12 +1011,25 @@
     },
 
     addFoodToPlan: function(name, cal) {
-      if (typeof sevenDayPlanData !== 'undefined' && typeof activeDay !== 'undefined' && sevenDayPlanData[activeDay] && typeof showToastNotification === 'function') {
-        showToastNotification(`"${name}" (${cal} kcal) ${activeDay}. Gün planına eklendi.`);
+      var parsedCal = parseInt(cal, 10) || 120;
+      if (typeof sevenDayPlanData !== 'undefined' && typeof activeDay !== 'undefined' && sevenDayPlanData[activeDay] && Array.isArray(sevenDayPlanData[activeDay].meals)) {
+        sevenDayPlanData[activeDay].meals.push({
+          type: '➕ İLAVE BESİN',
+          typeClass: 'snack',
+          title: name,
+          calories: parsedCal,
+          usedPantry: [name],
+          recipe: '2.640 Türkomp & DSÖ Besin Veritabanından günün planına eklendi.',
+          synergy: 'Diyetisyen seçimi • Makro ve porsiyon dengeli ek besin.'
+        });
+        if (typeof renderDayMeals === 'function') renderDayMeals();
+        if (typeof showToastNotification === 'function') {
+          showToastNotification(`➕ "${name}" (${parsedCal} kcal) ${activeDay}. Gün reçetesine eklendi!`);
+        }
       } else if (typeof showToastNotification === 'function') {
-        showToastNotification(`"${name}" (${cal} kcal) reçete listenize eklendi.`);
+        showToastNotification(`"${name}" (${parsedCal} kcal) seçildi.`);
       } else {
-        alert(`"${name}" (${cal} kcal) seçildi!`);
+        alert(`"${name}" (${parsedCal} kcal) seçildi!`);
       }
     }
   };

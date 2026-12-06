@@ -3768,18 +3768,6 @@ body:not(.app-locked) .header-clinical-actions {
               <span>✨ 7 Günlük Kişisel Menüyü Baştan Üret</span>
             </button>
 
-              <div class="calc-stat-item">
-                <h6>TDEE</h6>
-                <div class="val" id="stat-tdee">2,381 kcal</div>
-                <div class="sub">Toplam</div>
-              </div>
-              <div class="calc-stat-item">
-                <h6>Hedef Kalori</h6>
-                <div class="val" style="color: var(--dusty-pink-dark);" id="stat-target-cal">1,600 kcal</div>
-                <div class="sub" id="stat-bmi-text">BMI: 24.6</div>
-              </div>
-            </div>
-
             <div class="form-group">
               <label class="form-label">Kayıtlı Danışan Seç</label>
               <select id="saved-clients-select" class="form-select" onchange="loadSavedClient(this.value)">
@@ -9881,11 +9869,12 @@ function closeDirectCheckout() {
       var phone = document.getElementById('demo-expert-phone').value;
       var city = document.getElementById('demo-expert-city').value || 'Belirtilmedi';
       var time = document.getElementById('demo-expert-time').value;
-      var msg = 'Merhaba DiyetKalfa Ekibi, adım ' + name + '. Diyetisyen yazılımınızı kliniğimde kullanmak için canlı demo randevusu almak istiyorum. Telefon: ' + phone + ', Şehir: ' + city + ', Tercih Edilen Saat: ' + time;
-      if(typeof toggleAiChat === 'function') { toggleAiChat(); }
+      var msg = 'Merhaba DiyetKalfa Ekibi, adım ' + name + '. Canlı demo talep ediyorum. Telefon: ' + phone + ', Şehir: ' + city + ', Tercih: ' + time;
+      if (typeof window.openAiWithPrompt === 'function') { window.openAiWithPrompt(msg); }
+      else if (typeof toggleAiChat === 'function') { toggleAiChat(); }
       closeDemoModal();
-      if (confirm('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nKlinik koordinatörümüz 15 dakika içinde WhatsApp üzerinden sizinle iletişime geçecektir.\n\nBeklemeden hemen şimdi Canlı Klinik Demo Panelini açıp test etmek ister misiniz?')) {
-        
+      if (confirm('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nBeklemeden hemen 7 günlük ücretsiz klinik denemesini başlatmak ister misiniz?')) {
+        window.location.href = 'kayit.html';
       }
     }
     function handleClientMatchingSubmit(e) {
@@ -9894,10 +9883,11 @@ function closeDirectCheckout() {
       var phone = document.getElementById('client-match-phone').value;
       var goal = document.getElementById('client-match-goal').value;
       var city = document.getElementById('client-match-city').value || 'Online Görüşme';
-      var msg = 'Merhaba DiyetKalfa Yapay Zeka Asistanı, adım ' + name + '. \'' + goal + '\' hedefim için ' + city + ' lokasyonunda/online bana en uygun DiyetKalfa lisanslı uzman diyetisyenle eşleşmek ve ücretsiz ön değerlendirme almak istiyorum. Tel: ' + phone;
-      if(typeof toggleAiChat === 'function') { toggleAiChat(); }
+      var msg = 'Adım ' + name + ', hedefim: ' + goal + ' (' + city + ', Tel: ' + phone + '). DSÖ 2024 beslenme ön analizi istiyorum.';
+      if (typeof window.openAiWithPrompt === 'function') { window.openAiWithPrompt(msg); }
+      else if (typeof toggleAiChat === 'function') { toggleAiChat(); }
       closeDemoModal();
-      alert('Talebiniz Hedef ön analiziniz oluşturuldu! Detaylı destek ve 7/24 sorularınız için Klinik Destek asistanımızı kullanabilirsiniz.');
+      alert('Hedef ön analiziniz oluşturuldu! Klinik Destek asistanımız yanıtı hazırladı.');
     }
 
     /* İLETİŞİM & Online Destek Masası MODALI JS */

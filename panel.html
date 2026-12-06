@@ -3721,7 +3721,7 @@ a.dk-brand-pod, .dk-brand-pod {
       <div class="card" style="margin-bottom: 18px; border: 1.5px solid #a7f3d0; background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);">
         <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: #ffffff;">
           <span class="card-title" style="color: #065f46;">
-            <span>Hızlı Gerçek SMS &amp; WhatsApp Gönder</span>
+            <span>Hızlı Gerçek SMS &amp; Mesaj Gönder</span>
           </span>
           <span style="font-size: 11px; font-weight: 700; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 6px;">Doğrudan Numaraya İletim</span>
         </div>
@@ -3736,22 +3736,29 @@ a.dk-brand-pod, .dk-brand-pod {
               <input type="tel" id="quick-sms-phone" class="form-input" placeholder="05XX XXX XX XX">
             </div>
           </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px;">
+            <span style="font-size: 11px; font-weight: 800; color: #065f46; align-self: center;">Hızlı Şablonlar:</span>
+            <button type="button" onclick="applyQuickSmsTemplate('reminder')" class="btn btn-secondary" style="font-size: 11px; padding: 4px 10px; font-weight: 700;">📅 Randevu Hatırlatma</button>
+            <button type="button" onclick="applyQuickSmsTemplate('weighin')" class="btn btn-secondary" style="font-size: 11px; padding: 4px 10px; font-weight: 700;">⚖️ Tartı &amp; Ölçüm Günü</button>
+            <button type="button" onclick="applyQuickSmsTemplate('nutrition')" class="btn btn-secondary" style="font-size: 11px; padding: 4px 10px; font-weight: 700;">🥗 Su &amp; Menü Takibi</button>
+          </div>
           <div class="form-group" style="margin-bottom: 12px;">
-            <label class="form-label">SMS Mesajınız *</label>
+            <label class="form-label">SMS Mesajınız</label>
             <textarea id="quick-sms-body" class="form-input" rows="2" placeholder="Sayın danışanımız, randevunuzu ve günlük beslenme takibinizi hatırlatmak isteriz."></textarea>
           </div>
           <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
-            <button type="button" onclick="sendQuickRealSms('device')" class="btn btn-pastel-green" style="padding: 10px 18px; font-size: 13px; font-weight: 800;">
-              Gerçek SMS Gönder (Cihaz SMS)
-            </button>
-            <button type="button" onclick="sendQuickRealSms('whatsapp')" class="btn btn-secondary" style="padding: 10px 18px; font-size: 13px; font-weight: 800; border-color: #22c55e; color: #15803d;">
-              WhatsApp ile Doğrudan Gönder
+            <button id="btn-send-sms" type="button" onclick="sendQuickRealSms('device')" class="btn btn-pastel-green" style="padding: 10px 18px; font-size: 13px; font-weight: 800;">
+              Mesajı Gönder (SMS)
             </button>
             <button type="button" onclick="sendQuickRealSms('api')" class="btn btn-secondary" style="padding: 10px 16px; font-size: 12.5px; font-weight: 700;">
               SMS API / Gateway ile İlet
             </button>
+            <button type="button" onclick="sendQuickRealSms('whatsapp')" class="btn btn-secondary" style="padding: 10px 16px; font-size: 12.5px; font-weight: 800; border-color: #22c55e; color: #15803d;">
+              WhatsApp ile Doğrudan İlet
+            </button>
           </div>
           <div id="quick-sms-status" style="display: none; margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700;"></div>
+          <div id="quick-sms-dispatch-panel" style="display: none; margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: #ffffff; border: 1.5px solid #93c5fd;"></div>
         </div>
       </div>
 
@@ -3876,6 +3883,28 @@ a.dk-brand-pod, .dk-brand-pod {
           <div id="appointments-container" class="appointment-grid">
             <!-- JS ile doldurulur -->
           </div>
+        </div>
+      </div>
+
+      <!-- Canlı SMS Gönderim Geçmişi (Sayfa İçi Görünür) -->
+      <div class="card" style="margin-top: 18px;">
+        <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+          <span class="card-title"><span>📜 Son Gönderilen SMS Kayıtları</span></span>
+          <button type="button" onclick="clearSmsLogs()" class="btn btn-secondary" style="font-size: 10.5px; padding: 4px 10px;">Geçmişi Temizle</button>
+        </div>
+        <div class="card-body" style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 12px;">
+            <thead>
+              <tr style="background: #f4f7fb; border-bottom: 1.5px solid #cbd5e1; text-align: left;">
+                <th style="padding: 8px 10px; color: #1e3a8a;">Tarih</th>
+                <th style="padding: 8px 10px; color: #1e3a8a;">Alıcı</th>
+                <th style="padding: 8px 10px; color: #1e3a8a;">Numara</th>
+                <th style="padding: 8px 10px; color: #1e3a8a;">Mesaj</th>
+                <th style="padding: 8px 10px; color: #1e3a8a;">Kanal / Durum</th>
+              </tr>
+            </thead>
+            <tbody id="inline-sms-logs-body"></tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -4792,7 +4821,7 @@ a.dk-brand-pod, .dk-brand-pod {
 
     <!-- Hızlı Aksiyon Butonları -->
     <div style="display: flex; flex-direction: column; gap: 10px;">
-      <button type="button" onclick="closeOnboardingModal(true); switchAppTab('pricing');" style="background: linear-gradient(135deg, #1e3a8a 0%, #3d6354 100%); color: #ffffff; border: none; padding: 14px; border-radius: 14px; font-weight: 800; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(5,150,105,0.35);">
+      <button type="button" onclick="closeOnboardingModal(true); if(typeof openCheckoutModal==='function') openCheckoutModal('Profesyonel Paket');" style="background: linear-gradient(135deg, #1e3a8a 0%, #3d6354 100%); color: #ffffff; border: none; padding: 14px; border-radius: 14px; font-weight: 800; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(5,150,105,0.35);">
         <span>💳 Fiyatlandırma Paketlerini & İndirimleri Gör</span>
         <span>→</span>
       </button>
@@ -5235,8 +5264,9 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
     function contactForSalesLicense() {
-      const msg = encodeURIComponent("Merhaba! DiyetKalfa Klinik Diyet & İçerik İşletim Sistemini kliniğime lisanslamak ve satın almak istiyorum. Bilgi alabilir miyim?");
-      if(typeof toggleAiChat === 'function') { toggleAiChat(); }
+      const msg = "DiyetKalfa Klinik Paketleri ve kurumsal lisanslama hakkında bilgi almak istiyorum.";
+      if (typeof window.openAiWithPrompt === 'function') { window.openAiWithPrompt(msg); }
+      else if (typeof toggleAiChat === 'function') { toggleAiChat(); }
     }
 
     // 3. Gelişmiş Nav Switcher (4 Mod)
@@ -5298,15 +5328,20 @@ a.dk-brand-pod, .dk-brand-pod {
       Object.values(mobileButtons).forEach(b => { if (b) b.classList.remove('active'); });
 
       // Activate selected view and button
-      if (views[mode]) views[mode].style.display = 'block';
-      if (desktopButtons[mode]) desktopButtons[mode].classList.add('active');
-      if (mobileButtons[mode]) mobileButtons[mode].classList.add('active');
+      const safeMode = views[mode] ? mode : 'diet';
+      if (views[safeMode]) views[safeMode].style.display = 'block';
+      if (desktopButtons[safeMode]) desktopButtons[safeMode].classList.add('active');
+      if (mobileButtons[safeMode]) mobileButtons[safeMode].classList.add('active');
 
       // Specific initializations
-      if (mode === 'excel') {
+      if (safeMode === 'excel') {
         renderExcelSheet();
-      } else if (mode === 'foods') {
-        renderFoodCards();
+      } else if (safeMode === 'foods') {
+        if (window.FoodDatabaseEngine && typeof window.FoodDatabaseEngine.render === 'function') {
+          window.FoodDatabaseEngine.render();
+        } else {
+          renderFoodCards();
+        }
       } else if (mode === 'lab') {
         recalcLabPanels();
         renderLabHistory();
@@ -5419,9 +5454,9 @@ a.dk-brand-pod, .dk-brand-pod {
       const encoded = encodeURIComponent(msg);
 
       if (phone) {
-        window.open(`https://web.whatsapp.com/send?phone=${phone}&text=${encoded}`, '_blank');
+        window.open(`https://wa.me/${phone}?text=${encoded}`, '_blank', 'noopener,noreferrer');
       } else {
-        window.open(`https://web.whatsapp.com/send?text=${encoded}`, '_blank');
+        window.open(`https://wa.me/?text=${encoded}`, '_blank', 'noopener,noreferrer');
       }
     }
 
@@ -7260,9 +7295,9 @@ a.dk-brand-pod, .dk-brand-pod {
       const phone = rawPhone ? (rawPhone.startsWith('90') ? rawPhone : (rawPhone.startsWith('0') ? '9' + rawPhone : '90' + rawPhone)) : '';
 
       if (phone) {
-        window.open(`https://web.whatsapp.com/send?phone=${phone}&text=${encoded}`, '_blank');
+        window.open(`https://wa.me/${phone}?text=${encoded}`, '_blank', 'noopener,noreferrer');
       } else {
-        window.open(`https://web.whatsapp.com/send?text=${encoded}`, '_blank');
+        window.open(`https://wa.me/?text=${encoded}`, '_blank', 'noopener,noreferrer');
       }
     }
 
@@ -7473,7 +7508,7 @@ a.dk-brand-pod, .dk-brand-pod {
       const newClient = {
         id: "exc_" + Date.now(),
         name: "Yeni Danışan",
-        phone: "05xx xxx xx xx",
+        phone: "",
         ageGender: "28 / K",
         startWeight: 70.0,
         currentWeight: 70.0,
@@ -7704,6 +7739,7 @@ a.dk-brand-pod, .dk-brand-pod {
       localStorage.setItem('diyetkalfa_sms_logs', JSON.stringify(smsLogsList));
       const el = document.getElementById('stat-total-sms-sent');
       if (el) el.innerText = smsLogsList.length + ' SMS';
+      if (typeof renderSmsLogs === 'function') renderSmsLogs();
     }
 
     function buildSmsText(apt) {
@@ -7903,12 +7939,17 @@ a.dk-brand-pod, .dk-brand-pod {
       renderTimeSlots();
 
       // Otomatik SMS Gönderimi ve Loglama
-      if (autoSms && phone) {
+      const cleanPhone = normalizeTrPhone(phone);
+      const canAutoSms = Boolean(autoSms && cleanPhone.length >= 10);
+      if (canAutoSms) {
         const smsText = buildSmsText(newApt);
         sendGatewaySMS(phone, smsText, newApt.id, name);
       }
 
-      showToastNotification(`📅 "${name}" randevusu takvime kaydedildi${autoSms ? ' ve SMS bildirimi oluşturuldu' : ''}.`);
+      showToastNotification(canAutoSms
+        ? `📅 "${name}" randevusu kaydedildi ve SMS bildirimi işlendi.`
+        : `📅 "${name}" randevusu takvime kaydedildi${autoSms ? ' (geçerli cep telefonu girilirse SMS de gönderilir)' : ''}.`
+      );
       document.getElementById('apt-name').value = '';
       document.getElementById('apt-phone').value = '';
       document.getElementById('apt-link').value = '';
@@ -7950,7 +7991,15 @@ a.dk-brand-pod, .dk-brand-pod {
 
       const modal = document.getElementById('modal-sms-sender');
       if (!modal) return;
-      document.getElementById('sms-modal-recipient').innerText = `${target.name} (${target.phone || 'Tel yok'})`;
+      document.getElementById('sms-modal-recipient').innerText = target.name || 'Danışan';
+      const phoneInp = document.getElementById('sms-modal-phone');
+      const rawPhone = String(target.phone || '').trim();
+      const digitsOnly = rawPhone.replace(/\D/g, '');
+      if (phoneInp) phoneInp.value = digitsOnly.length >= 10 ? rawPhone : '';
+      const senderEl = document.getElementById('sms-modal-sender-title');
+      if (senderEl) senderEl.innerText = (smsSettings && smsSettings.senderTitle) ? smsSettings.senderTitle : 'DIYETKALFA';
+      const errEl = document.getElementById('sms-modal-error');
+      if (errEl) errEl.style.display = 'none';
       const text = buildSmsText(target);
       const txtArea = document.getElementById('sms-modal-text');
       if (txtArea) txtArea.value = text;
@@ -7971,29 +8020,85 @@ a.dk-brand-pod, .dk-brand-pod {
       return digits;
     }
 
+    function applyQuickSmsTemplate(tplKey) {
+      const nameEl = document.getElementById('quick-sms-name');
+      const bodyEl = document.getElementById('quick-sms-body');
+      if (!bodyEl) return;
+      const name = (nameEl && nameEl.value.trim()) ? nameEl.value.trim() : 'Danışanımız';
+      const templates = {
+        reminder: `Sayın ${name}, yaklaşan diyetisyen kontrol randevunuzu hatırlatmak isteriz. Sağlıklı günler dileriz.`,
+        weighin: `Merhaba ${name}, haftalık tartı ve vücut ölçümü gününüz geldi. Güncel kilonuzu ve notlarınızı paylaşabilirsiniz.`,
+        nutrition: `Merhaba ${name}, günlük su tüketiminizi ve öğün uyumunuzu takip etmeyi unutmayınız. Her sorunuzda yanınızdayız.`
+      };
+      bodyEl.value = templates[tplKey] || templates.reminder;
+      bodyEl.focus();
+    }
+
+    let lastSmsPayload = { phone: '', text: '' };
+    function copyQuickSmsPayload(btn) {
+      if (!lastSmsPayload.text) return;
+      const txt = `${lastSmsPayload.phone} — ${lastSmsPayload.text}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          if (btn) {
+            const prev = btn.innerText;
+            btn.innerText = '✓ Kopyalandı!';
+            setTimeout(() => { btn.innerText = prev; }, 1800);
+          }
+        }).catch(() => {});
+      }
+    }
+
+    function renderQuickSmsDispatchPanel(intlPhone, normalized, text) {
+      const panel = document.getElementById('quick-sms-dispatch-panel');
+      if (!panel) return;
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      const smsHref = `sms:${intlPhone}${isIOS ? '&' : '?'}body=${encodeURIComponent(text)}`;
+      const waHref = `https://wa.me/${normalized}?text=${encodeURIComponent(text)}`;
+      lastSmsPayload = { phone: intlPhone, text: text };
+      panel.innerHTML = `
+        <div style="font-size:12px;font-weight:800;color:#1e3a8a;margin-bottom:6px;">Alıcı: ${dkEscapeHtml(intlPhone)} • Hazır İletim Seçenekleri</div>
+        <div style="font-size:11.5px;color:#475569;margin-bottom:10px;background:#f8fafc;padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;">${dkEscapeHtml(text)}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <a id="sms-direct-uri-link" href="${smsHref}" style="display:inline-flex;align-items:center;gap:6px;background:#047857;color:#ffffff;padding:8px 13px;border-radius:9px;font-size:12px;font-weight:800;text-decoration:none;">📱 Cihaz SMS Uygulamasını Aç</a>
+          <button type="button" onclick="copyQuickSmsPayload(this)" style="background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe;padding:8px 12px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;">📋 Numara &amp; Mesajı Kopyala</button>
+          <a id="sms-direct-wa-link" href="${waHref}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#16a34a;color:#ffffff;padding:8px 12px;border-radius:9px;font-size:12px;font-weight:800;text-decoration:none;">💬 WhatsApp İle Anında İlet</a>
+        </div>
+      `;
+      panel.style.display = 'block';
+    }
+
     async function dispatchRealSms(phone, text, recipientName, method) {
       const normalized = normalizeTrPhone(phone);
       if (!normalized || normalized.length < 10) {
-        showToastNotification('Lütfen geçerli bir cep telefonu numarası giriniz (Örn: 05XX XXX XX XX).');
-        return { ok: false, reason: 'invalid_phone' };
+        const errMsg = 'Lütfen geçerli en az 10 haneli bir cep telefonu numarası giriniz (Örn: 0532 123 45 67).';
+        showToastNotification(errMsg);
+        return { ok: false, reason: 'invalid_phone', error: errMsg };
       }
       const intlPhone = '+' + normalized;
+      const cleanText = String(text || '').trim();
+      if (!cleanText) {
+        const errMsg = 'Lütfen gönderilecek SMS mesaj metnini giriniz.';
+        showToastNotification(errMsg);
+        return { ok: false, reason: 'empty_text', error: errMsg };
+      }
 
       if (method === 'whatsapp') {
-        const waUrl = `https://wa.me/${normalized}?text=${encodeURIComponent(text)}`;
+        const waUrl = `https://wa.me/${normalized}?text=${encodeURIComponent(cleanText)}`;
         window.open(waUrl, '_blank', 'noopener,noreferrer');
+        renderQuickSmsDispatchPanel(intlPhone, normalized, cleanText);
         smsLogsList.unshift({
           id: 'sms_' + Date.now(),
           date: new Date().toISOString().replace('T', ' ').slice(0, 16),
           recipient: recipientName || 'Danışan',
           phone: intlPhone,
-          text: text,
+          text: cleanText,
           status: 'WhatsApp Açıldı',
           gateway: 'WhatsApp Doğrudan İletim'
         });
         saveSmsLogs();
         showToastNotification(`${intlPhone} için WhatsApp gönderim penceresi açıldı.`);
-        return { ok: true, channel: 'WhatsApp' };
+        return { ok: true, channel: 'WhatsApp', message: `${intlPhone} için WhatsApp penceresi açıldı ve SMS kaydına eklendi.` };
       }
 
       if (method === 'gateway' || method === 'api') {
@@ -8003,107 +8108,145 @@ a.dk-brand-pod, .dk-brand-pod {
             const resp = await fetch(apiKey, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ to: intlPhone, sender: smsSettings.senderTitle || 'DIYETKALFA', message: text })
+              body: JSON.stringify({
+                to: intlPhone,
+                sender: (smsSettings && smsSettings.senderTitle) || 'DIYETKALFA',
+                gateway: (smsSettings && smsSettings.gateway) || 'webhook',
+                message: cleanText
+              })
             });
             const ok = resp.ok;
+            renderQuickSmsDispatchPanel(intlPhone, normalized, cleanText);
             smsLogsList.unshift({
               id: 'sms_' + Date.now(),
               date: new Date().toISOString().replace('T', ' ').slice(0, 16),
               recipient: recipientName || 'Danışan',
               phone: intlPhone,
-              text: text,
+              text: cleanText,
               status: ok ? 'API İletildi' : 'API Hatası (' + resp.status + ')',
               gateway: 'Klinik SMS Webhook API'
             });
             saveSmsLogs();
-            showToastNotification(ok ? `${intlPhone} numarasına SMS API üzerinden iletildi.` : `SMS API yanıtı: ${resp.status}`);
-            return { ok: ok, channel: 'SMS API' };
+            const msgOut = ok ? `${intlPhone} numarasına SMS API üzerinden iletildi.` : `SMS API hata kodu döndürdü (${resp.status}); aşağıdaki cihaz/WhatsApp bağlantısından hemen gönderebilirsiniz.`;
+            showToastNotification(msgOut);
+            return { ok: ok, channel: 'SMS API', message: msgOut, error: ok ? '' : msgOut };
           } catch (err) {
-            showToastNotification('SMS API bağlantısı kurulamadı; cihaz SMS uygulamasına yönlendiriliyor...');
+            renderQuickSmsDispatchPanel(intlPhone, normalized, cleanText);
+            smsLogsList.unshift({
+              id: 'sms_' + Date.now(),
+              date: new Date().toISOString().replace('T', ' ').slice(0, 16),
+              recipient: recipientName || 'Danışan',
+              phone: intlPhone,
+              text: cleanText,
+              status: 'Cihaz SMS Hazırlandı',
+              gateway: 'Webhook Bağlantı Yedeği (sms:)'
+            });
+            saveSmsLogs();
+            const fallbackMsg = `${intlPhone} için API sunucusuna ulaşılamadı; cihaz SMS bağlantısı ve tek tık WhatsApp iletimi aşağıda hazırlandı.`;
+            showToastNotification(fallbackMsg);
+            return { ok: true, channel: 'Cihaz SMS', message: fallbackMsg };
           }
         }
-        // API URL tanımlı değilse gerçek iletim için cihazın yerleşik SMS protokolünü aç
+
         const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-        const smsHref = `sms:${intlPhone}${isIOS ? '&' : '?'}body=${encodeURIComponent(text)}`;
+        const smsHref = `sms:${intlPhone}${isIOS ? '&' : '?'}body=${encodeURIComponent(cleanText)}`;
         const linkEl = document.createElement('a');
         linkEl.href = smsHref;
         linkEl.style.display = 'none';
         document.body.appendChild(linkEl);
-        linkEl.click();
+        try { linkEl.click(); } catch (e) {}
         setTimeout(() => linkEl.remove(), 300);
 
+        renderQuickSmsDispatchPanel(intlPhone, normalized, cleanText);
         smsLogsList.unshift({
           id: 'sms_' + Date.now(),
           date: new Date().toISOString().replace('T', ' ').slice(0, 16),
           recipient: recipientName || 'Danışan',
           phone: intlPhone,
-          text: text,
-          status: 'SMS Uygulamasına Aktarıldı',
-          gateway: 'Cihaz SMS Protokolü (sms:)'
+          text: cleanText,
+          status: 'SMS Hazır / Uygulama Açıldı',
+          gateway: 'Cihaz SMS & Doğrudan İletim'
         });
         saveSmsLogs();
-        showToastNotification(`${intlPhone} için gerçek SMS uygulaması açıldı. Gönder tuşuna basarak iletebilirsiniz.`);
-        return { ok: true, channel: 'Cihaz SMS' };
+        const notice = apiKey
+          ? `Harici Gateway için "SMS Şablon & Gateway Ayarları"ndan HTTP Webhook URL girin veya aşağıdaki Cihaz SMS / WhatsApp butonlarıyla ${intlPhone} numarasına hemen gönderin.`
+          : `${intlPhone} için SMS iletimi hazırlandı ve kayıtlara eklendi. Cihaz SMS uygulaması veya WhatsApp ile tek tıkla tamamlayabilirsiniz.`;
+        showToastNotification(notice);
+        return { ok: true, channel: 'Cihaz SMS', message: notice };
       }
 
-      // Default: 'device' real native SMS protocol
+      // Default: 'device' real native SMS protocol + desktop interactive panel
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-      const smsUrl = `sms:${intlPhone}${isIOS ? '&' : '?'}body=${encodeURIComponent(text)}`;
+      const smsUrl = `sms:${intlPhone}${isIOS ? '&' : '?'}body=${encodeURIComponent(cleanText)}`;
       const a = document.createElement('a');
       a.href = smsUrl;
       a.style.display = 'none';
       document.body.appendChild(a);
-      a.click();
+      try { a.click(); } catch (e) {}
       setTimeout(() => a.remove(), 300);
 
+      renderQuickSmsDispatchPanel(intlPhone, normalized, cleanText);
       smsLogsList.unshift({
         id: 'sms_' + Date.now(),
         date: new Date().toISOString().replace('T', ' ').slice(0, 16),
         recipient: recipientName || 'Danışan',
         phone: intlPhone,
-        text: text,
-        status: 'Cihaz SMS Açıldı',
-        gateway: 'Doğrudan Cihaz SMS'
+        text: cleanText,
+        status: 'SMS Uygulaması Açıldı',
+        gateway: 'Doğrudan Cihaz SMS (sms:)'
       });
       saveSmsLogs();
-      showToastNotification(`${intlPhone} için gerçek SMS ekranı açıldı.`);
-      return { ok: true, channel: 'Cihaz SMS' };
+      const okText = `${intlPhone} için SMS uygulaması tetiklendi ve günlük kaydına eklendi. Masaüstündeyseniz aşağıdaki butonlardan tek tıkla kopyalayabilir veya WhatsApp ile gönderebilirsiniz.`;
+      showToastNotification(okText);
+      return { ok: true, channel: 'Cihaz SMS', message: okText };
     }
 
     async function sendQuickRealSms(method) {
-      const name = (document.getElementById('quick-sms-name') ? document.getElementById('quick-sms-name').value.trim() : '') || 'Danışan';
+      const name = (document.getElementById('quick-sms-name') ? document.getElementById('quick-sms-name').value.trim() : '') || 'Danışanımız';
       const phone = document.getElementById('quick-sms-phone') ? document.getElementById('quick-sms-phone').value.trim() : '';
-      const body = document.getElementById('quick-sms-body') ? document.getElementById('quick-sms-body').value.trim() : '';
+      const bodyEl = document.getElementById('quick-sms-body');
+      let body = bodyEl ? bodyEl.value.trim() : '';
       const statusBox = document.getElementById('quick-sms-status');
+      const dispatchPanel = document.getElementById('quick-sms-dispatch-panel');
 
-      if (!phone || !body) {
-        if (statusBox) {
-          statusBox.style.display = 'block';
-          statusBox.style.background = '#fef2f2';
-          statusBox.style.color = '#b91c1c';
-          statusBox.style.border = '1px solid #fecaca';
-          statusBox.innerText = 'Lütfen alıcı telefon numarası ve SMS mesaj metnini giriniz.';
-        }
-        return;
+      if (!body) {
+        body = `Sayın ${name}, yaklaşan randevunuzu ve günlük beslenme takibinizi hatırlatmak isteriz. Sağlıklı günler dileriz.`;
+        if (bodyEl) bodyEl.value = body;
       }
 
       const res = await dispatchRealSms(phone, body, name, method);
-      if (statusBox && res.ok) {
+      if (statusBox) {
         statusBox.style.display = 'block';
-        statusBox.style.background = '#ecfdf5';
-        statusBox.style.color = '#065f46';
-        statusBox.style.border = '1px solid #a7f3d0';
-        statusBox.innerText = `${normalizeTrPhone(phone)} numarasına ${res.channel} üzerinden gönderim başlatıldı ve SMS günlüğüne kaydedildi.`;
+        if (res.ok) {
+          statusBox.style.background = '#ecfdf5';
+          statusBox.style.color = '#065f46';
+          statusBox.style.border = '1px solid #a7f3d0';
+          statusBox.innerText = res.message || `${normalizeTrPhone(phone)} numarasına ${res.channel} ile gönderim başlatıldı.`;
+        } else {
+          statusBox.style.background = '#fef2f2';
+          statusBox.style.color = '#b91c1c';
+          statusBox.style.border = '1px solid #fecaca';
+          statusBox.innerText = res.error || 'SMS gönderimi başlatılamadı; lütfen telefon numarasını kontrol ediniz.';
+          if (dispatchPanel) dispatchPanel.style.display = 'none';
+        }
       }
     }
 
     async function executeSendSms(method) {
       if (!activeSmsTarget) return;
-      const phone = activeSmsTarget.phone;
+      const phoneInp = document.getElementById('sms-modal-phone');
+      const phone = phoneInp ? phoneInp.value.trim() : activeSmsTarget.phone;
       const txtArea = document.getElementById('sms-modal-text');
-      const text = txtArea ? txtArea.value : buildSmsText(activeSmsTarget);
-      await dispatchRealSms(phone, text, activeSmsTarget.name, method);
-      closeSmsPreviewModal();
+      const text = txtArea ? txtArea.value.trim() : buildSmsText(activeSmsTarget);
+      const errEl = document.getElementById('sms-modal-error');
+      const res = await dispatchRealSms(phone, text, activeSmsTarget.name, method);
+      if (res && res.ok) {
+        if (errEl) errEl.style.display = 'none';
+        closeSmsPreviewModal();
+      } else if (errEl) {
+        errEl.innerText = (res && res.error) || 'Lütfen geçerli bir cep telefonu numarası giriniz.';
+        errEl.style.display = 'block';
+      }
     }
 
     // Telefon Rehberi Entegrasyonu (Randevu Takvimi Tarzı)
@@ -8293,23 +8436,25 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
     function renderSmsLogs() {
-      const body = document.getElementById('sms-logs-table-body');
-      if (!body) return;
-      body.innerHTML = '';
-      if (smsLogsList.length === 0) {
-        body.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 20px; color: #94867e;">Henüz gönderilmiş bir SMS bulunmuyor.</td></tr>';
-        return;
-      }
-      smsLogsList.forEach((log, idx) => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td style="font-size: 11px; color: #64748b;">${log.date || ''}</td>
-          <td style="font-weight: 800; color: #1e3a8a;">${log.recipient || ''}</td>
-          <td>${log.phone || ''}</td>
-          <td style="font-size: 11px; max-width: 280px; word-break: break-word;">${log.text || ''}</td>
-          <td><span style="background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800;">${log.status || 'İletildi'}</span></td>
-        `;
-        body.appendChild(tr);
+      const targets = [document.getElementById('sms-logs-table-body'), document.getElementById('inline-sms-logs-body')];
+      targets.forEach(body => {
+        if (!body) return;
+        body.innerHTML = '';
+        if (smsLogsList.length === 0) {
+          body.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 18px; color: #64748b;">Henüz gönderilmiş bir SMS bulunmuyor.</td></tr>';
+          return;
+        }
+        smsLogsList.forEach(log => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td style="font-size: 11px; color: #64748b; padding: 7px 10px;">${dkEscapeHtml(log.date || '')}</td>
+            <td style="font-weight: 800; color: #1e3a8a; padding: 7px 10px;">${dkEscapeHtml(log.recipient || '')}</td>
+            <td style="padding: 7px 10px;">${dkEscapeHtml(log.phone || '')}</td>
+            <td style="font-size: 11px; max-width: 280px; word-break: break-word; padding: 7px 10px;">${dkEscapeHtml(log.text || '')}</td>
+            <td style="padding: 7px 10px;"><span style="background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800;">${dkEscapeHtml(log.status || 'Hazır')}</span></td>
+          `;
+          body.appendChild(tr);
+        });
       });
     }
 
@@ -8385,9 +8530,9 @@ a.dk-brand-pod, .dk-brand-pod {
 
       const encoded = encodeURIComponent(msg);
       if (phone) {
-        window.open(`https://web.whatsapp.com/send?phone=${phone}&text=${encoded}`, '_blank');
+        window.open(`https://wa.me/${phone}?text=${encoded}`, '_blank', 'noopener,noreferrer');
       } else {
-        window.open(`https://web.whatsapp.com/send?text=${encoded}`, '_blank');
+        window.open(`https://wa.me/?text=${encoded}`, '_blank', 'noopener,noreferrer');
       }
     }
 
@@ -9042,7 +9187,7 @@ a.dk-brand-pod, .dk-brand-pod {
       msg += `Sağlık ve şifa dilerim! 🌸\n_${p.dietitianName}_`;
 
       const encoded = encodeURIComponent(msg);
-      window.open(`https://web.whatsapp.com/send?text=${encoded}`, '_blank');
+      window.open(`https://wa.me/?text=${encoded}`, '_blank', 'noopener,noreferrer');
     }
 
 
@@ -10757,9 +10902,8 @@ function handleCheckoutWhatsAppOrder(e) {
     "📞 İletişim: " + phone + (city ? " / " + city : "") + "\n\n" +
     "Lisansımı aktive etmek ve siparişimi onaylamak istiyorum. Teşekkürler!";
 
-  if (typeof toggleAiChat === 'function') {
-    toggleAiChat();
-  }
+  if (typeof window.openAiWithPrompt === 'function') { window.openAiWithPrompt(waText); }
+  else if (typeof toggleAiChat === 'function') { toggleAiChat(); }
 
   // Başarı ekranını göster
   showCheckoutSuccess(lic);
@@ -10842,9 +10986,8 @@ function openLicenseRenewalWhatsApp() {
     "🔑 Lisans Kodu: " + lic.licenseKey + "\n" +
     "⏳ Kalan Süre: " + daysLeft + " Gün\n\n" +
     "Lütfen yenileme teklifini ve ödeme detaylarını iletir misiniz? Teşekkürler!";
-  if (typeof toggleAiChat === 'function') {
-    toggleAiChat();
-  }
+  if (typeof window.openAiWithPrompt === 'function') { window.openAiWithPrompt(text); }
+  else if (typeof toggleAiChat === 'function') { toggleAiChat(); }
 }
 
 function testAddDays(d) {
@@ -11192,8 +11335,14 @@ setTimeout(initLicenseUI, 300);
 
     <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; font-size: 12.5px;">
       <div><b>Alıcı:</b> <span id="sms-modal-recipient" style="color: #1e3a8a; font-weight: 800;">-</span></div>
-      <div style="margin-top: 2px; font-size: 11px; color: #64748b;">SMS Başlığı: <b>DIYETKALFA</b> • İletim Türü: Doğrudan & API Destekli</div>
+      <div style="margin-top: 8px;">
+        <label for="sms-modal-phone" style="font-size: 11px; font-weight: 800; color: #334155; display: block; margin-bottom: 4px;">Alıcı Cep Telefonu *</label>
+        <input type="tel" id="sms-modal-phone" placeholder="05XX XXX XX XX" style="width: 100%; padding: 8px 10px; border-radius: 8px; border: 1.5px solid #cbd5e1; font-size: 13px; box-sizing: border-box;">
+      </div>
+      <div style="margin-top: 6px; font-size: 11px; color: #64748b;">SMS Başlığı: <b id="sms-modal-sender-title">DIYETKALFA</b> • İletim Türü: Cihaz &amp; API Destekli</div>
     </div>
+
+    <div id="sms-modal-error" style="display: none; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; margin-bottom: 10px;"></div>
 
     <label style="font-size: 12px; font-weight: 800; color: #0f172a;">SMS Mesaj İçeriği:</label>
     <textarea id="sms-modal-text" style="width: 100%; height: 110px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #94a3b8; font-size: 13px; font-family: inherit; margin-top: 6px; box-sizing: border-box;"></textarea>

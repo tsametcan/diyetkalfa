@@ -830,15 +830,25 @@
     if (key !== null) setGeminiApiKey(key);
   }
 
+  function openAiWithPrompt(promptText) {
+    var panel = document.getElementById('diyetkalfa-ai-widget');
+    if (panel) panel.style.display = 'flex';
+    if (promptText && String(promptText).trim()) {
+      sendAiChatMessage(String(promptText).trim());
+    }
+  }
+
   window.DiyetKalfaAI = {
     getAiResponseAsync: getAiResponseAsync,
     getNativeClinicalAiResponse: getNativeClinicalAiResponse,
     callGeminiApi: callGeminiApi,
     getGeminiApiKey: getGeminiApiKey,
     setGeminiApiKey: setGeminiApiKey,
-    promptGeminiKey: promptGeminiKey
+    promptGeminiKey: promptGeminiKey,
+    openAiWithPrompt: openAiWithPrompt
   };
   window.toggleAiChat = toggleAiChat;
+  window.openAiWithPrompt = openAiWithPrompt;
   window.triggerQuickPrompt = triggerQuickPrompt;
   window.handleAiChatSubmit = handleAiChatSubmit;
   window.sendAiChatMessage = sendAiChatMessage;

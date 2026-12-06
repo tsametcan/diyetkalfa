@@ -118,12 +118,12 @@
     /* 2. SSS HERO */
     .faq-hero {
       background: radial-gradient(circle at 75% 20%, #1e1b4b 0%, #0f172a 48%, #020617 100%);
-      padding: 60px 24px 75px;
+      padding: 60px 24px 82px;
       color: #ffffff;
       text-align: center;
       position: relative;
       overflow: hidden;
-      border-bottom: 2px solid #3b82f6;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.18);
     }
     .faq-hero-inner {
       max-width: 860px;
@@ -197,9 +197,9 @@
 
     /* 3. CATEGORY TABS */
     .faq-tabs-container {
-      max-width: 1140px;
-      margin: -25px auto 40px;
-      padding: 0 16px;
+      max-width: 1260px;
+      margin: -24px auto 38px;
+      padding: 0 12px;
       display: flex;
       justify-content: center;
       position: relative;
@@ -211,29 +211,60 @@
       background: #ffffff;
       padding: 6px;
       border-radius: 18px;
-      border: 1.5px solid var(--cream-beige-border);
-      box-shadow: 0 12px 30px rgba(28, 51, 43, 0.08);
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.09);
       gap: 6px;
       justify-content: center;
+      align-items: center;
+      max-width: 100%;
     }
     .faq-cat-btn {
-      padding: 11px 20px;
+      padding: 6px 11px 6px 6px;
       border-radius: 12px;
       font-weight: 800;
-      font-size: 13.5px;
-      border: none;
+      font-size: 12px;
+      border: 1.5px solid #e2e8f0;
       cursor: pointer;
-      transition: all 0.2s;
-      background: transparent;
-      color: #475569;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      background: #f8fafc;
+      color: #0f172a;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
+      white-space: nowrap;
+      line-height: 1.2;
+      outline: none;
+    }
+    .faq-cat-btn > span:not(.dk-faq-ico) {
+      background: transparent !important;
+    }
+    .faq-cat-btn .dk-faq-ico {
+      width: 26px !important;
+      height: 26px !important;
+      border-radius: 8px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .faq-cat-btn:hover {
+      background: #ffffff;
+      border-color: #a7f3d0;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(6, 95, 70, 0.08);
+    }
+    .faq-cat-btn:hover .dk-faq-ico {
+      transform: scale(1.06);
     }
     .faq-cat-btn.active {
-      background: var(--luxury-green);
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(4, 120, 87, 0.28);
+    }
+    .faq-cat-btn.active .dk-faq-ico {
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55), 0 4px 10px rgba(0, 0, 0, 0.2) !important;
     }
 
     /* 4. ACCORDION LIST */
@@ -1221,19 +1252,24 @@ a.dk-brand-pod, .dk-brand-pod {
   <div class="faq-tabs-container">
     <div class="faq-tabs-inner">
       <button type="button" class="faq-cat-btn active" onclick="filterCategory('all', this)">
+        <span class="dk-faq-ico" style="background:linear-gradient(135deg,#10b981,#047857);box-shadow:0 4px 10px rgba(4,120,87,0.28);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
         <span>Tüm Sorular</span>
       </button>
       <button type="button" class="faq-cat-btn" onclick="filterCategory('ai', this)">
-        <span>🧠 Klinik AI & DSÖ 2024</span>
+        <span class="dk-faq-ico" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 4px 10px rgba(29,78,216,0.28);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3 3 3 0 0 1-1 2.24A4 4 0 0 1 16 19h-1v3"/><path d="M12 2a4 4 0 0 0-4 4v1a3 3 0 0 0-3 3 3 3 0 0 0 1 2.24A4 4 0 0 0 8 19h1v3"/><path d="M12 6v13"/></svg></span>
+        <span>Klinik AI &amp; DSÖ 2024</span>
       </button>
       <button type="button" class="faq-cat-btn" onclick="filterCategory('license', this)">
-        <span>💳 Lisans & 7 Gün Kartsız Deneme</span>
+        <span class="dk-faq-ico" style="background:linear-gradient(135deg,#f59e0b,#b45309);box-shadow:0 4px 10px rgba(180,83,9,0.28);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/><path d="M6 15h4"/></svg></span>
+        <span>Lisans &amp; 7 Gün Deneme</span>
       </button>
       <button type="button" class="faq-cat-btn" onclick="filterCategory('compliance', this)">
-        <span>⚖️ Sağlık Bakanlığı, MBYS & KVKK</span>
+        <span class="dk-faq-ico" style="background:linear-gradient(135deg,#8b5cf6,#5b21b6);box-shadow:0 4px 10px rgba(91,33,182,0.28);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span>Mevzuat, MBYS &amp; KVKK</span>
       </button>
       <button type="button" class="faq-cat-btn" onclick="filterCategory('tech', this)">
-        <span>🛠️ White-Label, Kurulum &amp; Destek</span>
+        <span class="dk-faq-ico" style="background:linear-gradient(135deg,#06b6d4,#0e7490);box-shadow:0 4px 10px rgba(14,116,144,0.28);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+        <span>White-Label &amp; Destek</span>
       </button>
     </div>
   </div>
@@ -1620,39 +1656,35 @@ a.dk-brand-pod, .dk-brand-pod {
       item.classList.toggle('open');
     }
 
-    /* FAQ SEARCH FILTER */
-    function filterFaq() {
-      const input = document.getElementById('faqSearchInput');
-      const raw = input.value.trim();
+    /* FAQ SEARCH & CATEGORY COMBINED FILTER */
+    var activeFaqCategory = 'all';
+    function applyFaqFilters() {
+      const inp = document.getElementById('faqSearchInput');
+      const raw = inp ? inp.value.trim() : '';
       const filter1 = raw.toLowerCase();
       const filter2 = raw.toLocaleLowerCase('tr-TR');
       const items = document.querySelectorAll('.faq-item');
 
       items.forEach(function(item) {
+        const matchCat = (activeFaqCategory === 'all' || item.getAttribute('data-category') === activeFaqCategory);
         const text1 = item.textContent.toLowerCase();
         const text2 = item.textContent.toLocaleLowerCase('tr-TR');
-        if (!raw || text1.includes(filter1) || text2.includes(filter2)) {
-          item.style.display = 'block';
-        } else {
-          item.style.display = 'none';
-        }
+        const matchSearch = (!raw || text1.includes(filter1) || text2.includes(filter2));
+        item.style.display = (matchCat && matchSearch) ? 'block' : 'none';
       });
+    }
+
+    function filterFaq() {
+      applyFaqFilters();
     }
 
     /* FAQ CATEGORY TABS */
     function filterCategory(cat, btn) {
+      activeFaqCategory = cat || 'all';
       const tabs = document.querySelectorAll('.faq-cat-btn');
       tabs.forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-
-      const items = document.querySelectorAll('.faq-item');
-      items.forEach(function(item) {
-        if (cat === 'all' || item.getAttribute('data-category') === cat) {
-          item.style.display = 'block';
-        } else {
-          item.style.display = 'none';
-        }
-      });
+      if (btn) btn.classList.add('active');
+      applyFaqFilters();
     }
 
     /* DEMO MODAL CONTROLS */
@@ -1697,11 +1729,12 @@ a.dk-brand-pod, .dk-brand-pod {
       var phone = document.getElementById('demo-expert-phone').value;
       var city = document.getElementById('demo-expert-city').value || 'Belirtilmedi';
       var time = document.getElementById('demo-expert-time').value;
-      var msg = 'Merhaba DiyetKalfa Ekibi, adım ' + name + '. Diyetisyen yazılımınızı kliniğimde kullanmak için canlı demo randevusu almak istiyorum. Telefon: ' + phone + ', Şehir: ' + city + ', Tercih Edilen Saat: ' + time;
-      if(typeof toggleAiChat === 'function') { toggleAiChat(); }
+      var msg = 'Canlı demo talebim var. Adım ' + name + ', Telefon: ' + phone + ', Şehir: ' + city + ', Tercih: ' + time;
+      if (typeof window.openAiWithPrompt === 'function') { window.openAiWithPrompt(msg); }
+      else if (typeof toggleAiChat === 'function') { toggleAiChat(); }
       closeDemoModal();
-      if (confirm('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nKlinik koordinatörümüz 15 dakika içinde WhatsApp üzerinden sizinle iletişime geçecektir.\n\nBeklemeden hemen şimdi Canlı Klinik Demo Panelini açıp test etmek ister misiniz?')) {
-        
+      if (confirm('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nHemen 7 günlük ücretsiz klinik denemesini başlatmak ister misiniz?')) {
+        window.location.href = 'kayit.html';
       }
     }
     function handleClientMatchingSubmit(e) {

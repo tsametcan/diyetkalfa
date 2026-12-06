@@ -314,3 +314,14 @@ document.addEventListener('keydown', function(e) {
     if (m && m.style.display !== 'none') closeCheckoutModal();
   }
 });
+
+document.addEventListener('DOMContentLoaded', function() {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var buyPlan = params.get('buy');
+    var buyCycle = params.get('cycle');
+    if (buyPlan && document.getElementById('modal-checkout')) {
+      setTimeout(function() { openCheckoutModal(buyPlan, buyCycle); }, 60);
+    }
+  } catch (e) {}
+});

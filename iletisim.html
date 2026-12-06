@@ -814,13 +814,17 @@ function handleContactSubmit(e) {
   var alertBox = document.getElementById('contact-alert-box');
 
   if (btn) {
-    btn.innerHTML = '✓ İletildi, Teşekkürler!';
+    btn.innerHTML = '<span>✓ Mesajınız Kaydedildi — Yeni Mesaj Gönder</span>';
     btn.style.background = '#059669';
-    btn.disabled = true;
   }
 
   if (alertBox) {
+    alertBox.innerHTML = '✓ Talebiniz kaydedildi (<strong>' + email.replace(/</g, '&lt;') + '</strong>). E-posta ile göndermek için <a href="mailto:destek@diyetkalfa.com?subject=' + encodeURIComponent('DiyetKalfa Destek: ' + subj) + '&body=' + encodeURIComponent('Ad: ' + name + '\nE-posta: ' + email + '\n\n' + msg) + '" style="color:#047857;text-decoration:underline;font-weight:900;">destek@diyetkalfa.com</a> bağlantısını açabilir veya 7/24 Klinik Destek Asistanından anında yanıt alabilirsiniz.';
     alertBox.style.display = 'block';
+  }
+
+  if (typeof window.openAiWithPrompt === 'function' && msg) {
+    window.openAiWithPrompt(msg);
   }
 }
 </script>

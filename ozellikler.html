@@ -1839,11 +1839,12 @@
       const city = document.getElementById('demo-expert-city').value || 'Belirtilmedi';
       const time = document.getElementById('demo-expert-time').value;
 
-      const msg = `Merhaba DiyetKalfa Ekibi, adım ${name}. Diyetisyen yazılımınızı kliniğimde kullanmak için canlı demo randevusu almak istiyorum. Telefon: ${phone}, Şehir: ${city}, Tercih Edilen Saat: ${time}`;
-      if(typeof toggleAiChat === 'function') { toggleAiChat(); }
+      const msg = `Canlı demo talebi: Adım ${name}, Tel: ${phone}, Şehir: ${city}, Saat: ${time}.`;
+      if (typeof window.openAiWithPrompt === 'function') { window.openAiWithPrompt(msg); }
+      else if (typeof toggleAiChat === 'function') { toggleAiChat(); }
       closeDemoModal();
-      if (confirm('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nKlinik koordinatörümüz 15 dakika içinde WhatsApp üzerinden sizinle iletişime geçecektir.\n\nBeklemeden hemen şimdi Canlı Klinik Demo Panelini açıp test etmek ister misiniz?')) {
-        
+      if (confirm('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nHemen 7 günlük ücretsiz klinik denemesini başlatmak ister misiniz?')) {
+        window.location.href = 'kayit.html';
       }
     }
 

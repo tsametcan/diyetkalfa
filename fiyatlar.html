@@ -1546,7 +1546,7 @@
         <form onsubmit="handleExpertDemoSubmit(event)">
           <div style="margin-bottom: 14px;">
             <label style="font-size: 12px; font-weight: 800; color: var(--text-main); display: block; margin-bottom: 4px;">Adınız Soyadınız *</label>
-            <input type="text" id="demo-expert-name" required placeholder="Uzm. Dyt. Ayşe Yılmaz" style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--cream-beige-border); font-size: 13.5px; font-family: inherit;">
+            <input type="text" id="demo-expert-name" required placeholder="Dyt. Adınız Soyadınız" style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--cream-beige-border); font-size: 13.5px; font-family: inherit;">
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
             <div>
@@ -1996,6 +1996,79 @@ function handleModalLogin(e) {
   }
 }
 
+function openContactModal() {
+  var modal = document.getElementById('modal-contact');
+  if (modal) modal.style.display = 'flex';
+}
+function closeContactModal() {
+  var modal = document.getElementById('modal-contact');
+  if (modal) modal.style.display = 'none';
+}
+function handleContactCallbackSubmit(e) {
+  if (e) e.preventDefault();
+  var name = document.getElementById('cb-name') ? document.getElementById('cb-name').value.trim() : '';
+  var phone = document.getElementById('cb-phone') ? document.getElementById('cb-phone').value.trim() : '';
+  var subject = document.getElementById('cb-subject') ? document.getElementById('cb-subject').value : '';
+  var note = document.getElementById('cb-note') ? document.getElementById('cb-note').value.trim() : '';
+  try {
+    var leads = JSON.parse(localStorage.getItem('diyetkalfa_callback_leads') || '[]');
+    leads.push({ name: name, phone: phone, subject: subject, note: note, date: new Date().toISOString() });
+    localStorage.setItem('diyetkalfa_callback_leads', JSON.stringify(leads));
+  } catch (err) {}
+  closeContactModal();
+  if (typeof window.openAiWithPrompt === 'function') {
+    window.openAiWithPrompt('Geri arama talebi: ' + name + ' (' + phone + '), Konu: ' + subject + (note ? ', Not: ' + note : ''));
+  }
+  alert('Talebiniz alındı Sn. ' + (name || 'Kullanıcımız') + '. Klinik destek asistanımız size anında yanıt verecektir.');
+}
+function openDemoModal() {
+  var modal = document.getElementById('modal-demo');
+  if (modal) modal.style.display = 'flex';
+}
+function closeDemoModal() {
+  var modal = document.getElementById('modal-demo');
+  if (modal) modal.style.display = 'none';
+}
+function switchDemoTab(tab) {
+  var btnExpert = document.getElementById('tab-demo-expert');
+  var btnClient = document.getElementById('tab-demo-client');
+  var contentExpert = document.getElementById('demo-content-expert');
+  var contentClient = document.getElementById('demo-content-client');
+  if (!btnExpert || !btnClient) return;
+  if (tab === 'expert') {
+    btnExpert.style.background = '#f0f9ff';
+    btnExpert.style.color = '#1e3a8a';
+    btnExpert.style.borderBottom = '2.5px solid #1e3a8a';
+    btnClient.style.background = 'transparent';
+    btnClient.style.color = '#64748b';
+    btnClient.style.borderBottom = '2.5px solid transparent';
+    if (contentExpert) contentExpert.style.display = 'block';
+    if (contentClient) contentClient.style.display = 'none';
+  } else {
+    btnClient.style.background = '#fcf7f3';
+    btnClient.style.color = '#6366f1';
+    btnClient.style.borderBottom = '2.5px solid #6366f1';
+    btnExpert.style.background = 'transparent';
+    btnExpert.style.color = '#64748b';
+    btnExpert.style.borderBottom = '2.5px solid transparent';
+    if (contentClient) contentClient.style.display = 'block';
+    if (contentExpert) contentExpert.style.display = 'none';
+  }
+}
+function handleExpertDemoSubmit(e) {
+  if (e) e.preventDefault();
+  var name = document.getElementById('demo-expert-name') ? document.getElementById('demo-expert-name').value.trim() : '';
+  var phone = document.getElementById('demo-expert-phone') ? document.getElementById('demo-expert-phone').value.trim() : '';
+  var city = document.getElementById('demo-expert-city') ? document.getElementById('demo-expert-city').value.trim() : '';
+  var time = document.getElementById('demo-expert-time') ? document.getElementById('demo-expert-time').value : '';
+  closeDemoModal();
+  if (typeof window.openAiWithPrompt === 'function') {
+    window.openAiWithPrompt('Demo talebi: ' + name + ' (' + phone + ', ' + (city || 'Online') + ', ' + time + ')');
+  }
+  if (confirm('Demo talebiniz alındı Sn. ' + (name || 'Kullanıcımız') + '! Hemen 7 günlük ücretsiz denemeyi başlatmak ister misiniz?')) {
+    window.location.href = 'kayit.html';
+  }
+}
 function handleClientMatchingSubmit(e) {
   if (e) e.preventDefault();
   var name = document.getElementById('client-match-name') ? document.getElementById('client-match-name').value.trim() : '';

@@ -1042,6 +1042,9 @@ body {
             } else {
               sel.value = planParam;
             }
+            if (typeof setCustomPackage === 'function') {
+              setCustomPackage(sel.value || planParam);
+            }
           }
         }
       } catch(e) {}
@@ -1060,9 +1063,9 @@ body {
       var pills = document.querySelectorAll('#package-quick-pills .dk-pkg-pill');
       pills.forEach(function(p) {
         if (p.textContent.indexOf(pkgName) >= 0) {
-          p.style.background = '#1e3a8a';
+          p.style.background = '#065f46';
           p.style.color = '#ffffff';
-          p.style.borderColor = '#1e3a8a';
+          p.style.borderColor = '#065f46';
         } else {
           p.style.background = '#f1f5f9';
           p.style.color = '#334155';
