@@ -11340,9 +11340,42 @@ setTimeout(initLicenseUI, 300);
   </div>
 </div>
 
+<style id="dk-sms-modal-contrast-css">
+  #modal-sms-sender .dk-sms-card,
+  #modal-sms-settings .dk-sms-card,
+  #modal-sms-logs .dk-sms-card {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  #modal-sms-sender h3,
+  #modal-sms-settings h3,
+  #modal-sms-logs h3 {
+    color: #1e3a8a !important;
+  }
+  #modal-sms-sender label,
+  #modal-sms-sender .form-label,
+  #modal-sms-settings label,
+  #modal-sms-settings .form-label {
+    color: #0f172a !important;
+  }
+  #modal-sms-sender input,
+  #modal-sms-sender textarea,
+  #modal-sms-settings input,
+  #modal-sms-settings select,
+  #modal-sms-settings textarea {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    border: 1.5px solid #cbd5e1 !important;
+  }
+  #modal-sms-settings select option {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+</style>
+
 <!-- MODAL: KISA SMS GÖNDERME ÖNİZLEME (RANDEVU TAKVİMİ) -->
 <div id="modal-sms-sender" class="modal-backdrop" style="display: none; align-items: center; justify-content: center; z-index: 10007; background: rgba(23, 12, 7, 0.7); backdrop-filter: blur(8px); padding: 16px;">
-  <div style="background: #ffffff; border-radius: 20px; max-width: 560px; width: 100%; padding: 26px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border: 1.5px solid #3b82f6; position: relative;">
+  <div class="dk-sms-card" style="background: #ffffff; border-radius: 20px; max-width: 560px; width: 100%; padding: 26px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border: 1.5px solid #3b82f6; position: relative;">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
       <div style="display: flex; align-items: center; gap: 8px;">
         <span style="font-size: 20px;">💬</span>
@@ -11381,7 +11414,7 @@ setTimeout(initLicenseUI, 300);
 
 <!-- MODAL: SMS ŞABLON & GATEWAY AYARLARI -->
 <div id="modal-sms-settings" class="modal-backdrop" style="display: none; align-items: center; justify-content: center; z-index: 10006; background: rgba(23, 12, 7, 0.7); backdrop-filter: blur(8px); padding: 16px;">
-  <div style="background: #ffffff; border-radius: 20px; max-width: 580px; width: 100%; padding: 26px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border: 1.5px solid #3b82f6; position: relative;">
+  <div class="dk-sms-card" style="background: #ffffff; border-radius: 20px; max-width: 580px; width: 100%; padding: 26px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border: 1.5px solid #3b82f6; position: relative;">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
       <div style="display: flex; align-items: center; gap: 8px;">
         <span style="font-size: 20px;">⚙️</span>
@@ -11438,7 +11471,7 @@ setTimeout(initLicenseUI, 300);
 
 <!-- MODAL: SMS GÖNDERİM GEÇMİŞİ & İLETİM LOGLARI -->
 <div id="modal-sms-logs" class="modal-backdrop" style="display: none; align-items: center; justify-content: center; z-index: 10006; background: rgba(23, 12, 7, 0.7); backdrop-filter: blur(8px); padding: 16px;">
-  <div style="background: #ffffff; border-radius: 20px; max-width: 720px; width: 100%; padding: 26px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border: 1.5px solid #3b82f6; position: relative; max-height: 88vh; overflow-y: auto;">
+  <div class="dk-sms-card" style="background: #ffffff; border-radius: 20px; max-width: 720px; width: 100%; padding: 26px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border: 1.5px solid #3b82f6; position: relative; max-height: 88vh; overflow-y: auto;">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
       <div style="display: flex; align-items: center; gap: 8px;">
         <span style="font-size: 20px;">📜</span>
