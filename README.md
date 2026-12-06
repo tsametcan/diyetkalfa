@@ -1,6 +1,6 @@
-# FitReçete Pro AI - Klinik Beslenme ve Diyetisyen Platformu
+# DiyetKalfa - Klinik Beslenme ve Diyetisyen Platformu
 
-FitReçete Pro AI, diyetisyenler ve beslenme klinikleri için geliştirilmiş kapsamlı bir diyet ve danışan yönetim yazılımıdır.
+DiyetKalfa, diyetisyenler ve beslenme klinikleri için geliştirilmiş kapsamlı bir diyet ve danışan yönetim yazılımıdır.
 
 ## Temel Özellikler
 - Kişiselleştirilebilir Klinik ve Marka Ayarları (White-Label)
@@ -13,4 +13,4 @@ FitReçete Pro AI, diyetisyenler ve beslenme klinikleri için geliştirilmiş ka
 
 ## Kullanım
 `index.html` dosyasını herhangi bir web tarayıcısında açarak doğrudan kullanabilirsiniz.
-Canlı web sürümü: https://tsametcan.github.io/dlarasaglikliyasam/
+Canlı web sürümü: https://tsametcan.github.io/diyetkalfa/
