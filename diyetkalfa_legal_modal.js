@@ -1,265 +1,575 @@
-/**
- * ============================================================================
- * DIYETKALFA SWISS-EXECUTIVE AYDINLIK HUKUKİ BELGE OKUYUCU (KVKK, SÖZLEŞME, ÇEREZ, ISO 27001)
- * ============================================================================
- */
-(function() {
-  'use strict';
-
-  var legalModalStyle = `
-    @keyframes dkLegalSheetIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .legal-tab-btn {
-      background: #ffffff;
-      color: #475569;
-      border: 1px solid #cbd5e1;
-      padding: 8px 15px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.18s ease;
-      font-family: inherit;
-    }
-    .legal-tab-btn:hover {
-      color: #065f46;
-      border-color: #10b981;
-      background: #f0fdf4;
-    }
-    .legal-tab-btn.active {
-      background: #065f46;
-      color: #ffffff;
-      border-color: #065f46;
-      box-shadow: 0 4px 12px rgba(6, 95, 70, 0.22);
-    }
-    #legal-modal-body h4 {
-      color: #0f172a;
-      font-size: 15.5px;
-      font-weight: 800;
-      margin: 22px 0 8px 0;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    #legal-modal-body h4:first-child { margin-top: 0; }
-    #legal-modal-body p { margin: 0 0 12px 0; color: #334155; font-size: 14px; line-height: 1.72; }
-    #legal-modal-body ul { margin: 0 0 14px 0; padding-left: 20px; color: #334155; font-size: 13.8px; line-height: 1.68; }
-    #legal-modal-body li { margin-bottom: 7px; }
-    .legal-highlight-box {
-      background: #f0fdf4;
-      border: 1px solid #a7f3d0;
-      border-left: 4px solid #059669;
-      padding: 14px 18px;
-      border-radius: 12px;
-      margin-bottom: 18px;
-      font-size: 13.5px;
-      color: #065f46;
-      line-height: 1.6;
-    }
-  `;
-
-  var legalModalHtml = `
-  <div id="modal-legal-doc" onclick="if(event.target===this) closeLegalModal();" style="display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; background: rgba(241, 245, 249, 0.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); z-index: 999999; align-items: center; justify-content: center; padding: 20px; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; box-sizing: border-box;">
-    <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 24px; max-width: 900px; width: 100%; max-height: 90vh; min-height: 420px; display: flex; flex-direction: column; box-shadow: 0 28px 75px rgba(15, 23, 42, 0.16); color: #0f172a; overflow: hidden; animation: dkLegalSheetIn 0.24s cubic-bezier(0.22, 1, 0.36, 1); position: relative;">
-      <div style="height: 4px; width: 100%; background: linear-gradient(90deg, #065f46 0%, #10b981 55%, #d97706 100%); flex-shrink: 0;"></div>
-
-      <div style="padding: 20px 26px; border-bottom: 1px solid #e2e8f0; background: #ffffff; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-shrink: 0;">
-        <div style="display: flex; align-items: center; gap: 14px;">
-          <img src="logo.png" alt="DiyetKalfa" style="height: 40px; width: auto; object-fit: contain; flex-shrink: 0;">
-          <div style="border-left: 1.5px solid #e2e8f0; padding-left: 14px;">
-            <div style="font-size: 10.5px; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.08em;">RESMİ KURUMSAL BELGE &amp; YASAL UYUM</div>
-            <h3 id="legal-modal-title" style="margin: 2px 0 0 0; font-size: 18px; font-weight: 900; color: #0f172a; letter-spacing: -0.015em;">DiyetKalfa Hukuki Bilgilendirme</h3>
-          </div>
-        </div>
-        <button type="button" id="legal-modal-close-x" onclick="closeLegalModal()" style="background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a; width: 38px; height: 38px; border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">✕</button>
-      </div>
-
-      <div style="display: flex; gap: 8px; padding: 12px 26px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; overflow-x: auto; flex-shrink: 0;">
-        <button type="button" id="tab-btn-kvkk" onclick="switchLegalTab('kvkk')" class="legal-tab-btn active">KVKK Metni</button>
-        <button type="button" id="tab-btn-terms" onclick="switchLegalTab('terms')" class="legal-tab-btn">Kullanıcı Sözleşmesi</button>
-        <button type="button" id="tab-btn-cookies" onclick="switchLegalTab('cookies')" class="legal-tab-btn">Çerez Politikası</button>
-        <button type="button" id="tab-btn-iso" onclick="switchLegalTab('iso')" class="legal-tab-btn">ISO 27001 Güvenlik</button>
-        <button type="button" id="tab-btn-refund" onclick="switchLegalTab('refund')" class="legal-tab-btn">14 Gün İade İlkesi</button>
-      </div>
-
-      <div id="legal-modal-body" style="padding: 26px 30px; overflow-y: auto; flex: 1; background: #ffffff;"></div>
-
-      <div style="padding: 16px 26px; border-top: 1px solid #e2e8f0; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; flex-shrink: 0;">
-        <div style="font-size: 12px; color: #64748b;">Güncelleme: <strong style="color:#0f172a;">2026</strong> • DiyetKalfa Hukuk ve Veri Güvenliği Birimi</div>
-        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-          <button type="button" onclick="if(typeof toggleAiChat==='function'){closeLegalModal();toggleAiChat();}" style="background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 8px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;">
-            Klinik Desteğe Sor
-          </button>
-          <a href="mailto:destek@diyetkalfa.com" style="color: #334155; font-size: 12.5px; font-weight: 700; text-decoration: none; padding: 8px 10px;">destek@diyetkalfa.com</a>
-          <button type="button" onclick="closeLegalModal()" style="background: #065f46; color: #ffffff; border: none; padding: 9px 20px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">Anladım &amp; Kapat</button>
-        </div>
-      </div>
-    </div>
-  </div>`;
+/* ========================================================================== */
+/* DIYETKALFA - 6698 SAYILI KVKK, ÇEREZ ONAY YÖNETİMİ & RESMİ MEVZUAT SÜİTİ   */
+/* ========================================================================== */
+(function () {
+  var CONSENT_KEY = 'diyetkalfa_cookie_consent_v1';
+  var DSAR_STORAGE_KEY = 'diyetkalfa_kvkk_requests';
 
   var LEGAL_DOCS = {
-    'kvkk': {
-      title: 'Kişisel Verilerin Korunması (KVKK) Aydınlatma Metni',
-      content: `
-        <div class="legal-highlight-box">
-          <strong>6698 Sayılı Kanun Kapsamında Bilgilendirme:</strong> DiyetKalfa, sağlık profesyonelleri ve danışanlarına ait özel nitelikli kişisel sağlık verilerini 256-Bit SSL şifreleme ve yerel kasa izolasyonu ile korumayı taahhüt eder.
-        </div>
+    kvkk: {
+      title: '6698 Sayılı KVKK Aydınlatma Metni & Başvuru',
+      badge: 'KVKK Madde 10 & Madde 11 Uyumu',
+      subtitle: 'Kişisel Sağlık Verilerinin Korunması, İşleme Amaçları ve İlgili Kişi Başvuru Usulü',
+      body: `
+        <h4>1. Veri Sorumlusunun Kimliği</h4>
+        <p><strong>DiyetKalfa Sağlık Yazılım ve Klinik Teknolojileri ("Veri Sorumlusu")</strong>, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK"), Kişisel Sağlık Verileri Hakkında Yönetmelik ve ikincil mevzuat uyarınca diyetisyenlerin, klinik yöneticilerinin ve ziyaretçilerin kişisel verilerinin güvenliğinden sorumludur.</p>
 
-        <h4>1. Veri Sorumlusu Sıfatı</h4>
-        <p>6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, DiyetKalfa Beslenme Bilgi Sistemleri, platform kullanıcıları ve kullanıcıların klinik ortamda yönettiği danışan verileri bakımından mevzuata tam uyumlu veri güvenliği altyapısı sunar.</p>
-
-        <h4>2. İşlenen Kişisel ve Klinik Veriler</h4>
+        <h4>2. İşlenen Kişisel ve Özel Nitelikli Veri Kategorileri</h4>
         <ul>
-          <li><strong>Kimlik ve İletişim Verileri:</strong> Ad, soyad, mesleki unvan, klinik adı ve kurumsal e-posta adresi.</li>
-          <li><strong>Özel Nitelikli Sağlık Verileri:</strong> Danışanlara ait boy, kilo, çevre ölçümleri, InBody/Tanita vücut kompozisyonu verileri, biyokimya laboratuvar sonuçları (Glukoz, İnsülin, HOMA-IR, HbA1c, lipid profili), alerjen ve anamnez kayıtları.</li>
-          <li><strong>Klinik İşlem Kayıtları:</strong> 7 günlük beslenme reçeteleri, makro hedefleri, randevu takvimi ve kasa/adisyon kayıtları.</li>
+          <li><strong>Kimlik &amp; İletişim Verileri:</strong> Ad, soyad, unvan, klinik adı, e-posta adresi, telefon numarası.</li>
+          <li><strong>Klinik &amp; Özel Nitelikli Sağlık Verileri (KVKK m.6):</strong> Diyetisyenin doğrudan kendi kliniği için sisteme girdiği boy, kilo, VKİ, BMR, InBody analizi, anamnez/postür formu yanıtları ve biyokimya kan tahlil değerleri (varsayılan olarak yalnızca kullanıcının kendi cihazındaki yerel tarayıcı belleğinde şifreli oturum kapsamında tutulur).</li>
+          <li><strong>Finans &amp; İşlem Güvenliği Verileri:</strong> Adisyon/seans paketi kayıtları, tahsilat bilgileri, IP/çerez onay zaman damgası ve lisans doğrulama anahtarı.</li>
         </ul>
 
-        <h4>3. Verilerin İşlenme Amaçları</h4>
+        <h4>3. İşleme Amaçları ve Hukuki Sebepleri (KVKK m.5 &amp; m.6)</h4>
         <ul>
-          <li>DSÖ 2024 ve TÜBER standartlarına uygun kişiselleştirilmiş beslenme protokollerinin hazırlanması,</li>
-          <li>HOMA-IR ve metabolik risk hesaplamalarının klinik karar destek kapsamında sunulması,</li>
-          <li>Randevu hatırlatma bildirimleri ve White-Label PDF reçete çıktılarının oluşturulması.</li>
+          <li><strong>Sözleşmenin Kurulması ve İfası (m.5/2-c):</strong> 7 günlük deneme hesabı oluşturma, lisans aktivasyonu, beslenme planlayıcı ve randevu/kasa modüllerinin çalıştırılması.</li>
+          <li><strong>Hukuki Yükümlülüklerin Yerine Getirilmesi (m.5/2-ç):</strong> Elektronik ticaret, faturalandırma ve 5651 sayılı kanun kapsamındaki yasal kayıtların muhafazası.</li>
+          <li><strong>Açık Rıza (m.5/1 &amp; m.6/2):</strong> Tercih/analitik çerezlerinin kullanımı ve iletişim formları üzerinden ticari/klinik geri dönüş yapılması.</li>
         </ul>
 
-        <h4>4. Veri Güvenliği ve İlgili Kişinin Hakları (Madde 11)</h4>
-        <p>Sağlık verileri üçüncü taraf reklam ağlarıyla veya harici veri simsarlarıyla <u>asla paylaşılmaz</u>. KVKK Madde 11 kapsamındaki bilgi edinme, düzeltme veya silme başvurularınızı <strong>destek@diyetkalfa.com</strong> adresine veya 7/24 <strong>Klinik Destek</strong> asistanımıza iletebilirsiniz.</p>
+        <h4>4. Saklama Süresi, İmha ve Veri Aktarımı</h4>
+        <p>Sözleşmesel ve ticari kayıtlar ilgili mevzuatta öngörülen azami süre (Vergi Usul Kanunu uyarınca 5-10 yıl, işlem kayıtları 2 yıl) boyunca saklanır; süresi dolan veya silme talebi alınan veriler KVKK'nın 7. maddesi ve İlgili Yönetmelik çerçevesinde periyodik olarak silinir veya anonim hale getirilir. Klinik panel verileri kullanıcının açık talebi olmadan üçüncü taraf reklam/pazarlama ağlarına aktarılmaz.</p>
+
+        <h4>5. KVKK Madde 11 Kapsamındaki Haklarınız &amp; Başvuru Prosedürü</h4>
+        <p>KVKK'nın 11. maddesi uyarınca; verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltme, silme/yok etme, aktarılan üçüncü kişileri bilme ve zarar halinde tazminat talep etme haklarına sahipsiniz. Başvurularınız en geç <strong>30 gün</strong> içinde ücretsiz sonuçlandırılır:</p>
+        <div class="dk-legal-form-box">
+          <div style="font-weight:800;font-size:12.5px;margin-bottom:8px;">KVKK Madde 11 İlgili Kişi Başvuru Kaydı</div>
+          <div class="dk-legal-grid">
+            <input type="text" id="dk-kvkk-req-name" placeholder="Adınız Soyadınız *" class="dk-legal-inp">
+            <input type="email" id="dk-kvkk-req-email" placeholder="E-posta Adresiniz *" class="dk-legal-inp">
+          </div>
+          <select id="dk-kvkk-req-type" class="dk-legal-inp" style="margin-top:8px;">
+            <option value="Bilgi Talebi (m.11/a-b)">Kişisel Verilerimin İşlenip İşlenmediğini Öğrenme</option>
+            <option value="Düzeltme Talebi (m.11/d)">Eksik veya Yanlış İşlenen Verinin Düzeltilmesi</option>
+            <option value="Silme / İmha Talebi (m.11/e)">Kişisel Verilerin Silinmesi / Anonimleştirilmesi</option>
+            <option value="Rıza Geri Alma">Açık Rıza / Ticari İletişim İznini Geri Çekme</option>
+          </select>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;">
+            <span style="font-size:11.5px;opacity:0.8;">Doğrudan e-posta: <strong>destek@diyetkalfa.com</strong></span>
+            <button type="button" onclick="window.submitKvkkRequest()" class="dk-legal-btn-primary">Başvuruyu Oluştur &amp; Kaydet</button>
+          </div>
+          <div id="dk-kvkk-req-feedback" style="display:none;margin-top:8px;padding:8px 10px;border-radius:8px;font-size:12px;font-weight:700;"></div>
+        </div>
       `
     },
+    cookies: {
+      title: 'Çerez (Cookie) Politikası & Envanter Tablosu',
+      badge: 'KVKK Çerez Rehberi Uyumu',
+      subtitle: 'Sitemizde ve Klinik Panelde Kullanılan Çerezler, Yerel Depolama (localStorage) Anahtarları ve Tercih Yönetimi',
+      body: `
+        <h4>1. Çerez ve Yerel Depolama Nedir?</h4>
+        <p>DiyetKalfa, web sayfalarının kesintisiz çalışması, seçtiğiniz tema/marka renklerinin hatırlanması ve danışan kasası verilerinizin cihazınızda hızlı saklanması amacıyla tarayıcı çerezleri ve HTML5 <code>localStorage</code> mekanizmasını kullanır.</p>
 
-    'terms': {
-      title: 'Kullanıcı Lisans Sözleşmesi (SaaS Şartları)',
-      content: `
-        <div class="legal-highlight-box">
-          <strong>Hizmet ve Lisans Şartları:</strong> DiyetKalfa platformuna kayıt olan, 7 günlük ücretsiz deneme başlatan veya lisans paketi satın alan her uzman bu şartları kabul etmiş sayılır.
+        <h4>2. Aktif Çerez ve Yerel Depolama Envanter Tablosu</h4>
+        <div style="overflow-x:auto;">
+          <table class="dk-legal-table">
+            <thead>
+              <tr>
+                <th>Anahtar / Çerez Adı</th>
+                <th>Kategori</th>
+                <th>Kullanım Amacı</th>
+                <th>Saklama Süresi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>diyetkalfa_cookie_consent_v1</code></td>
+                <td>Zorunlu</td>
+                <td>KVKK çerez onay tercihlerinizi ve tarih/saat bilgisini saklar.</td>
+                <td>1 Yıl</td>
+              </tr>
+              <tr>
+                <td><code>diyetkalfa_license</code> / <code>diyetkalfa_session</code></td>
+                <td>Zorunlu</td>
+                <td>Güvenli oturum açma ve aktif lisans paketi doğrulaması sağlar.</td>
+                <td>Oturum / Lisans Süresi</td>
+              </tr>
+              <tr>
+                <td><code>diyetkalfa_clients</code> &amp; <code>diyetkalfa_adisyons</code></td>
+                <td>Zorunlu (İşlevsel)</td>
+                <td>Kendi cihazınızdaki danışan kasası ve tahsilat kayıtlarını tutar.</td>
+                <td>Kullanıcı Silene Kadar</td>
+              </tr>
+              <tr>
+                <td><code>diyetkalfa_clinic_profile</code></td>
+                <td>Tercih / Kişiselleştirme</td>
+                <td>White-Label klinik adı, tema (Açık / Koyu / Renk) ayarlarını korur.</td>
+                <td>Kalıcı (Tarayıcı)</td>
+              </tr>
+              <tr>
+                <td><code>diyetkalfa_grocery_*</code> &amp; <code>dk_reels_seen_sigs</code></td>
+                <td>Performans / İşlevsel</td>
+                <td>Pazar listesi işaretleri ve tekrarsız Reels öneri hafızasını tutar.</td>
+                <td>Kalıcı (Tarayıcı)</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        <h4>1. Lisans Hakları ve Kapsamı</h4>
-        <p>Kullanıcıya seçtiği paket (Başlangıç, Standart, Profesyonel veya Kurumsal) ve faturalandırma dönemi (1, 3, 6 veya 12 ay) kapsamında münhasır olmayan kullanım lisansı tanımlanır. Uygun paketlerde kullanıcı kendi logosu ve klinik kaşesiyle White-Label PDF çıktıları üretebilir.</p>
-
-        <h4>2. Klinik Karar Destek ve Mesleki Sorumluluk</h4>
-        <p>DiyetKalfa, beslenme uzmanlarına hız ve doğruluk kazandıran bir <strong>klinik karar destek yazılımıdır</strong>. Sistemde üretilen hesaplamalar ve beslenme önerileri hekim teşhisi yerine geçmez; nihai reçete onayı yetkili diyetisyenin mesleki sorumluluğundadır.</p>
-
-        <h4>3. Hesap Güvenliği ve Hizmet Sürekliliği</h4>
-        <p>Lisans bilgileri yalnızca yetkilendirilmiş klinik kullanıcılarına aittir. Platform %99.9 erişilebilirlik hedefiyle kesintisiz çalışacak şekilde işletilir ve verileriniz dilediğiniz an Excel/JSON formatında dışa aktarılabilir.</p>
+        <h4>3. Çerez Tercihlerini Yönetme veya Geri Alma Hakkı</h4>
+        <p>KVKK Çerez Uygulamaları Rehberi uyarınca yalnızca sistemin çalışması için kesinlikle gerekli zorunlu mekanizmalar varsayılan olarak aktiftir. Tercih ve Analitik çerezlerine onayınızı dilediğiniz an değiştirebilir veya geri çekebilirsiniz.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <button type="button" onclick="closeLegalModal(); openCookiePreferencesModal();" class="dk-legal-btn-primary">Çerez Tercihlerimi Şimdi Yönet</button>
+          <button type="button" onclick="window.clearAllNonEssentialStorage()" class="dk-legal-btn-secondary">Zorunlu Dışı Çerez Tercihlerini Sıfırla</button>
+        </div>
       `
     },
+    terms: {
+      title: 'Kullanım Koşulları & Mesafeli Hizmet Özeti',
+      badge: 'SaaS Lisans Sözleşmesi',
+      subtitle: 'Platform Kullanım Hakları, Klinik Sorumluluk Sınırları ve Mesafeli Satış Prosedürü',
+      body: `
+        <h4>1. Hizmet Kapsamı ve Mesleki Yetki</h4>
+        <p>DiyetKalfa, beslenme ve diyetetik uzmanlarının ile yetkili sağlıklı yaşam kliniklerinin planlama, biyokimya analizi, randevu ve finans takibi süreçlerini hızlandırmak üzere geliştirilmiş profesyonel karar destek yazılımıdır. Tıbbi tanı ve tedavi sorumluluğu ilgili sağlık profesyoneline aittir.</p>
 
-    'cookies': {
-      title: 'Çerez (Cookie) ve Yerel Depolama Politikası',
-      content: `
-        <div class="legal-highlight-box">
-          <strong>Şeffaf Gizlilik İlkesi:</strong> DiyetKalfa üçüncü taraf reklam veya takip çerezleri kullanmaz. Yalnızca klinik oturumunuzu ve ayarlarınızı koruyan zorunlu/işlevsel yerel depolama kullanılır.
-        </div>
-
-        <h4>1. Kullanılan Depolama Türleri</h4>
+        <h4>2. 7 Günlük Ücretsiz Deneme &amp; Lisans Kuralları</h4>
         <ul>
-          <li><strong>Zorunlu Oturum Verileri:</strong> Lisans durumunuzu, aktif paketinizi ve güvenli çıkış protokolünü yönetir.</li>
-          <li><strong>İşlevsel Tercihler:</strong> Seçtiğiniz klinik tema rengini, besin filtrelerini, danışan kasası ve adisyon kayıtlarınızı tarayıcınızda yüksek hızda saklar.</li>
+          <li>Kayıt aşamasında kredi kartı bilgisi zorunlu değildir; seçilen paket 7 gün boyunca aktif edilir.</li>
+          <li>Lisans hakları satın alan diyetisyen/kliniğe münhasırdır; tekli kullanıcı paketleri yetkisiz üçüncü kişilere devredilemez.</li>
+          <li>Plan fiyatları ve dönem seçenekleri (1, 3, 6, 12 ay) ödeme ekranında şeffaf biçimde KDV dahil toplam tutar olarak gösterilir.</li>
         </ul>
 
-        <h4>2. Yönetim ve Temizleme</h4>
-        <p>Tarayıcı ayarlarınızdan çerezleri ve yerel depolamayı dilediğiniz zaman silebilirsiniz; silme öncesinde Danışan Kasası bölümünden tek tıkla JSON yedeği almanız önerilir.</p>
+        <h4>3. Fikri Mülkiyet</h4>
+        <p>Sistem algoritmaları, 13.440+ kategorize besin matrisi, Reels senaryo motoru ve arayüz tasarımları DiyetKalfa mülkiyetindedir. Üretilen PDF diyet listeleri ve pazar listesi çıktıları ise kliniğinizin kendi White-Label markasıyla danışanlarınıza sunulabilir.</p>
       `
     },
+    refund: {
+      title: 'İptal, Cayma & Ücret İade Prosedürü',
+      badge: 'Şeffaf Abonelik Güvencesi',
+      subtitle: '6502 Sayılı Kanun Kapsamında Abonelik İptali ve Koşulsuz İade Şartları',
+      body: `
+        <h4>1. Deneme Süresi İptali (0 TL Risk)</h4>
+        <p>7 günlük ücretsiz deneme sürecinde dilediğiniz an tek tıkla oturumu kapatabilir veya üyeliğinizi sonlandırabilirsiniz; otomatik kart çekimi yapılmaz.</p>
 
-    'iso': {
-      title: 'ISO/IEC 27001 Bilgi Güvenliği Standardı',
-      content: `
-        <div class="legal-highlight-box">
-          <strong>Uluslararası Güvenlik Mimarisi:</strong> DiyetKalfa, hassas sağlık verilerinin gizliliği, bütünlüğü ve erişilebilirliği için ISO/IEC 27001 prensiplerini uygular.
-        </div>
+        <h4>2. Yıllık ve Çok Aylı Paketlerde İade Hakkı</h4>
+        <p>Ödemesi onaylanmış lisansınızı ilk 14 gün içerisinde herhangi bir memnuniyetsizlik durumunda <strong>destek@diyetkalfa.com</strong> adresine bildirimde bulunarak koşulsuz iptal edebilir, kalan bakiye iadesini ödeme kanalınıza göre 3-7 iş günü içinde alabilirsiniz.</p>
 
-        <h4>1. Uygulanan Güvenlik Katmanları</h4>
+        <h4>3. Paket Yükseltme &amp; Düşürme</h4>
+        <p>Başlangıç, Standart, Profesyonel ve Kurumsal paketler arasında dönem ortasında geçiş yapabilir, yalnızca aradaki dönem farkını ödeyerek üst modüllere anında erişebilirsiniz.</p>
+      `
+    },
+    iso: {
+      title: 'Açık Rıza & Veri Güvenliği (ISO 27001 / SSL)',
+      badge: 'Sağlık Bilişimi Güvenliği',
+      subtitle: '256-Bit SSL Şifreleme, Yerel Kasa Mimarisi ve Özel Nitelikli Veri Güvenliği',
+      body: `
+        <h4>1. Teknik ve İdari Tedbirler</h4>
         <ul>
-          <li><strong>256-Bit SSL / TLS 1.3:</strong> Tüm sayfa trafiği uçtan uca şifrelenir.</li>
-          <li><strong>Yerel Kasa Yalıtımı:</strong> Danışan dosyaları ve finansal adisyon kayıtları harici reklam havuzlarına aktarılmadan izole biçimde tutulur.</li>
-          <li><strong>Tek Tıkla Yedekleme:</strong> Tüm danışan ve kasa verileri CSV/JSON formatında kliniğinizin kendi arşivine indirilebilir.</li>
+          <li><strong>256-Bit TLS/SSL İletim Güvenliği:</strong> Tüm web sayfalarımız ve formlarımız şifreli HTTPS protokolü üzerinden sunulmaktadır.</li>
+          <li><strong>Yerel-Öncelikli Veri İzolasyonu (Local-First Vault):</strong> Danışan dosyaları, HOMA-IR tahlil verileri ve adisyon hareketleri harici açık sunuculara sızdırılmadan kendi tarayıcı kasanızda tutulur ve JSON/CSV yedekleme ile tam denetim altındadır.</li>
+          <li><strong>Şifre Güvenliği:</strong> Hesap parolaları düz metin yerine tuzlanmış özet (salted hash) algoritması ile doğrulanır.</li>
         </ul>
-      `
-    },
-
-    'refund': {
-      title: '14 Gün Koşulsuz İade Garantisi',
-      content: `
-        <div class="legal-highlight-box">
-          <strong>%100 Memnuniyet Güvencesi:</strong> Satın aldığınız herhangi bir DiyetKalfa lisans paketinden ilk 14 gün içerisinde gerekçe göstermeksizin vazgeçebilir, ödediğiniz tutarın tamamını kesintisiz geri alabilirsiniz.
-        </div>
-
-        <h4>1. İade Başvurusu</h4>
-        <p>Satın alma tarihinden itibaren 14 gün içerisinde <strong>destek@diyetkalfa.com</strong> adresine sipariş veya e-posta bilginizi iletmeniz ya da <strong>Klinik Destek</strong> asistanımız üzerinden iade talebi oluşturmanız yeterlidir.</p>
-
-        <h4>2. Geri Ödeme Süresi</h4>
-        <p>Onaylanan iade taleplerinde ödediğiniz tutar 1–3 iş günü içerisinde ödeme yaptığınız karta veya banka hesabınıza eksiksiz olarak aktarılır.</p>
       `
     }
   };
 
-  function injectLegalModal() {
-    if (!document.getElementById('dk-legal-modal-style')) {
-      var st = document.createElement('style');
-      st.id = 'dk-legal-modal-style';
-      st.textContent = legalModalStyle;
-      (document.head || document.documentElement).appendChild(st);
-    }
-    var existing = document.getElementById('modal-legal-doc');
-    if (existing && (existing.children.length === 0 || !existing.querySelector('#legal-modal-body'))) {
-      if (existing.parentNode) existing.parentNode.removeChild(existing);
-      existing = null;
-    }
-    if (!existing && document.body) {
-      var wrapper = document.createElement('div');
-      wrapper.innerHTML = legalModalHtml.trim();
-      if (wrapper.firstElementChild) {
-        document.body.appendChild(wrapper.firstElementChild);
-      }
+  function getSavedCookieConsent() {
+    try {
+      var raw = localStorage.getItem(CONSENT_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
     }
   }
 
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') {
-      var m = document.getElementById('modal-legal-doc');
-      if (m && m.style.display !== 'none') closeLegalModal();
+  function saveCookieConsent(prefs, analytics, method) {
+    var record = {
+      version: '2026.1',
+      necessary: true,
+      preferences: Boolean(prefs),
+      analytics: Boolean(analytics),
+      method: method || 'banner',
+      timestamp: new Date().toISOString()
+    };
+    try {
+      localStorage.setItem(CONSENT_KEY, JSON.stringify(record));
+    } catch (e) {}
+    return record;
+  }
+
+  function ensureLegalUIInjected() {
+    if (!document.getElementById('dk-legal-css')) {
+      var style = document.createElement('style');
+      style.id = 'dk-legal-css';
+      style.textContent = `
+        @keyframes legalPopIn {
+          from { opacity: 0; transform: scale(0.97) translateY(10px); }
+          to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .legal-tab-btn {
+          background: #f1f5f9;
+          color: #334155;
+          border: 1.5px solid #cbd5e1;
+          padding: 7px 13px;
+          border-radius: 10px;
+          font-size: 12px;
+          font-weight: 800;
+          cursor: pointer;
+          transition: all 0.2s;
+          font-family: inherit;
+        }
+        .legal-tab-btn:hover { background: #e2e8f0; color: #0f172a; }
+        .legal-tab-btn.active {
+          background: #065f46;
+          color: #ffffff;
+          border-color: #065f46;
+        }
+        #legal-doc-body h4 {
+          font-size: 14px;
+          font-weight: 800;
+          color: #0f172a;
+          margin: 14px 0 6px 0;
+        }
+        #legal-doc-body p { margin: 0 0 8px 0; font-size: 13px; line-height: 1.6; }
+        #legal-doc-body ul { margin: 6px 0 10px 18px; padding: 0; font-size: 13px; line-height: 1.6; }
+        #legal-doc-body li { margin-bottom: 4px; }
+        .dk-legal-table {
+          width: 100%; border-collapse: collapse; font-size: 12px; margin: 10px 0 12px;
+        }
+        .dk-legal-table th, .dk-legal-table td {
+          border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left;
+        }
+        .dk-legal-table th { background: #f1f5f9; font-weight: 800; color: #0f172a; }
+        .dk-legal-form-box {
+          background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; margin-top: 10px;
+        }
+        .dk-legal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .dk-legal-inp {
+          width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 12.5px; background: #ffffff; color: #0f172a; box-sizing: border-box; font-family: inherit;
+        }
+        .dk-legal-btn-primary {
+          background: #065f46; color: #ffffff; border: none; border-radius: 9px; padding: 8px 14px; font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
+        }
+        .dk-legal-btn-secondary {
+          background: #f1f5f9; color: #0f172a; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 8px 14px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+        }
+
+        /* Cookie Banner & Preferences Center */
+        #dk-cookie-consent-banner {
+          position: fixed; bottom: 18px; left: 18px; max-width: 460px; width: calc(100vw - 36px);
+          background: #ffffff !important; color: #0f172a; border: 1.5px solid #cbd5e1; border-radius: 18px;
+          padding: 18px 20px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.24); z-index: 2147483000 !important;
+          opacity: 1 !important; animation: none !important; isolation: isolate;
+          font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        .dk-cc-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .dk-cc-btn {
+          flex: 1; min-width: 120px; padding: 9px 10px; border-radius: 10px; font-size: 12px;
+          font-weight: 800; cursor: pointer; text-align: center; transition: all 0.16s; font-family: inherit;
+        }
+        .dk-cc-btn-essential { background: #f1f5f9; color: #0f172a; border: 1.5px solid #94a3b8; }
+        .dk-cc-btn-manage { background: #ffffff; color: #065f46; border: 1.5px solid #065f46; }
+        .dk-cc-btn-accept { background: #065f46; color: #ffffff; border: 1.5px solid #065f46; }
+        .dk-cc-btn:hover { transform: translateY(-1px); }
+
+        #dk-cookie-prefs-modal {
+          display: none; position: fixed; inset: 0; z-index: 100025;
+          background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(8px);
+          align-items: center; justify-content: center; padding: 16px;
+        }
+        .dk-cc-modal-box {
+          background: #ffffff; color: #0f172a; border-radius: 22px; max-width: 560px; width: 100%;
+          max-height: 88vh; overflow-y: auto; padding: 26px; border: 1.5px solid #cbd5e1;
+          box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35); position: relative;
+        }
+        .dk-cc-row {
+          display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+          padding: 12px 14px; border: 1.5px solid #e2e8f0; border-radius: 12px; background: #f8fafc; margin-bottom: 10px;
+        }
+
+        /* Dark Mode Support for Legal Modals & Cookie UI */
+        body.theme-dark #modal-legal-doc > div,
+        body.theme-dark #dk-cookie-consent-banner,
+        body.theme-dark .dk-cc-modal-box {
+          background: #111827 !important; color: #f1f5f9 !important; border-color: #334155 !important; opacity: 1 !important;
+        }
+        body.theme-dark #dk-cookie-consent-banner a {
+          color: #6ee7b7 !important;
+        }
+        body.theme-dark #dk-cookie-consent-banner .dk-cc-badge,
+        body.theme-dark #dk-cookie-prefs-modal .dk-cc-badge,
+        body.theme-dark #dk-cookie-prefs-modal .dk-cc-active-badge {
+          background: #064e3b !important; color: #ecfdf5 !important; border-color: #10b981 !important;
+        }
+        body.theme-dark #modal-legal-doc [style*="color:#475569"],
+        body.theme-dark #modal-legal-doc [style*="color: #475569"],
+        body.theme-dark #modal-legal-doc [style*="color:#64748b"],
+        body.theme-dark #dk-cookie-prefs-modal [style*="color:#475569"],
+        body.theme-dark #dk-cookie-prefs-modal [style*="color:#64748b"],
+        body.theme-dark #dk-cookie-consent-banner button[aria-label] {
+          color: #cbd5e1 !important;
+        }
+        body.theme-dark #legal-doc-title,
+        body.theme-dark #legal-doc-body h4,
+        body.theme-dark .dk-cc-modal-box h3,
+        body.theme-dark .dk-cc-row strong {
+          color: #f8fafc !important;
+        }
+        body.theme-dark #legal-doc-body,
+        body.theme-dark .dk-legal-form-box,
+        body.theme-dark .dk-cc-row {
+          background: #1e293b !important; border-color: #334155 !important; color: #e2e8f0 !important;
+        }
+        body.theme-dark .dk-legal-table th { background: #0f172a !important; color: #f8fafc !important; border-color: #334155 !important; }
+        body.theme-dark .dk-legal-table td { background: #1e293b !important; color: #e2e8f0 !important; border-color: #334155 !important; }
+        body.theme-dark .dk-legal-inp { background: #0f172a !important; color: #f8fafc !important; border-color: #475569 !important; }
+        body.theme-dark .legal-tab-btn,
+        body.theme-dark .dk-cc-btn-essential,
+        body.theme-dark .dk-legal-btn-secondary {
+          background: #1e293b !important; color: #e2e8f0 !important; border-color: #475569 !important;
+        }
+        body.theme-dark .dk-cc-btn-manage {
+          background: #0f172a !important; color: #34d399 !important; border-color: #10b981 !important;
+        }
+        @media (max-width: 560px) {
+          .dk-legal-grid { grid-template-columns: 1fr; }
+          #dk-cookie-consent-banner { left: 10px; right: 10px; bottom: 10px; width: auto; }
+        }
+      `;
+      document.head.appendChild(style);
     }
-  });
 
-  window.openLegalModal = function(tabKey) {
-    injectLegalModal();
-    var m = document.getElementById('modal-legal-doc');
-    if (!m) return;
-    window.switchLegalTab(tabKey || 'kvkk');
-    m.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
+    if (!document.getElementById('modal-legal-doc')) {
+      var modalHtml = `
+        <div id="modal-legal-doc" class="modal-backdrop" onclick="if(event.target===this) closeLegalModal();" style="display: none; align-items: center; justify-content: center; z-index: 100020; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(8px); padding: 16px; position: fixed; inset: 0;">
+          <div style="background: #ffffff; border-radius: 24px; max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 30px 26px; box-shadow: 0 25px 60px rgba(0,0,0,0.38); border: 1.5px solid #cbd5e1; position: relative; animation: legalPopIn 0.25s ease-out;">
+            <button type="button" onclick="closeLegalModal()" style="position: absolute; top: 18px; right: 18px; background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: center;">✕</button>
+
+            <div style="margin-bottom: 14px; padding-right: 36px;">
+              <div id="legal-doc-badge" style="display: inline-block; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; text-transform: uppercase;">
+                KVKK &amp; Mevzuat
+              </div>
+              <h3 id="legal-doc-title" style="font-size: 21px; font-weight: 900; color: #0f172a; margin: 0 0 4px 0;">Aydınlatma Metni</h3>
+              <p id="legal-doc-subtitle" style="font-size: 12.5px; color: #64748b; margin: 0;"></p>
+            </div>
+
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px;">
+              <button type="button" onclick="switchLegalTab('kvkk')" id="ltab-kvkk" class="legal-tab-btn">KVKK Aydınlatma</button>
+              <button type="button" onclick="switchLegalTab('cookies')" id="ltab-cookies" class="legal-tab-btn">Çerez Envanteri</button>
+              <button type="button" onclick="switchLegalTab('terms')" id="ltab-terms" class="legal-tab-btn">Kullanım Koşulları</button>
+              <button type="button" onclick="switchLegalTab('refund')" id="ltab-refund" class="legal-tab-btn">İptal &amp; İade</button>
+              <button type="button" onclick="switchLegalTab('iso')" id="ltab-iso" class="legal-tab-btn">ISO 27001 &amp; SSL</button>
+            </div>
+
+            <div id="legal-doc-body" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; font-size: 13.5px; color: #334155; line-height: 1.65;"></div>
+
+            <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+              <span style="font-size: 11px; color: #64748b;">DiyetKalfa Sağlık Yazılım Teknolojileri • Yürürlük: 2026</span>
+              <button type="button" onclick="closeLegalModal()" style="background: #065f46; color: #ffffff; border: none; padding: 10px 22px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">Okudum &amp; Kapat</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML('beforeend', modalHtml);
+    }
+
+    if (!document.getElementById('dk-cookie-prefs-modal')) {
+      var saved = getSavedCookieConsent();
+      var prefChecked = saved ? saved.preferences : false;
+      var anaChecked = saved ? saved.analytics : false;
+      var prefsModalHtml = `
+        <div id="dk-cookie-prefs-modal" onclick="if(event.target===this) closeCookiePreferencesModal();">
+          <div class="dk-cc-modal-box">
+            <button type="button" onclick="closeCookiePreferencesModal()" style="position:absolute;top:16px;right:16px;background:#f1f5f9;border:none;width:32px;height:32px;border-radius:50%;font-weight:800;color:#475569;cursor:pointer;">✕</button>
+            <div class="dk-cc-badge" style="display:inline-block;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:8px;">6698 SAYILI KVKK ÇEREZ YÖNETİMİ</div>
+            <h3 style="font-size:19px;font-weight:800;margin:0 0 6px;color:#0f172a;">Çerez &amp; Yerel Depolama Tercihleriniz</h3>
+            <p style="font-size:12.5px;color:#475569;margin:0 0 14px;line-height:1.5;">Hangi çerez kategorilerine izin vermek istediğinizi aşağıdan seçebilirsiniz. Tercihiniz tarih/saat damgasıyla cihazınızda saklanır.</p>
+
+            <div class="dk-cc-row">
+              <div>
+                <strong style="font-size:13px;color:#0f172a;">1. Zorunlu Oturum &amp; Güvenlik Çerezleri</strong>
+                <div style="font-size:11.5px;color:#64748b;margin-top:2px;">Giriş güvenliği, KVKK onay kaydı ve lisans kontrolü için teknik olarak zorunludur.</div>
+              </div>
+              <span class="dk-cc-active-badge" style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap;">Daima Aktif</span>
+            </div>
+
+            <label class="dk-cc-row" style="cursor:pointer;">
+              <div>
+                <strong style="font-size:13px;color:#0f172a;">2. Tercih &amp; Klinik Kişiselleştirme</strong>
+                <div style="font-size:11.5px;color:#64748b;margin-top:2px;">Tema seçiminiz (Açık/Koyu/Renk), White-Label marka ve pazar listesi işaretlerini hatırlar.</div>
+              </div>
+              <input type="checkbox" id="dk-cc-toggle-pref" ${prefChecked ? 'checked' : ''} style="width:18px;height:18px;accent-color:#065f46;flex-shrink:0;margin-top:2px;">
+            </label>
+
+            <label class="dk-cc-row" style="cursor:pointer;">
+              <div>
+                <strong style="font-size:13px;color:#0f172a;">3. Performans &amp; Deneyim Optimizasyonu</strong>
+                <div style="font-size:11.5px;color:#64748b;margin-top:2px;">Sayfa hızını ve Reels öneri çeşitliliğini artırmak için anonim yerel sayaç kullanır.</div>
+              </div>
+              <input type="checkbox" id="dk-cc-toggle-analytics" ${anaChecked ? 'checked' : ''} style="width:18px;height:18px;accent-color:#065f46;flex-shrink:0;margin-top:2px;">
+            </label>
+
+            <div class="dk-cc-actions" style="margin-top:16px;">
+              <button type="button" onclick="saveCustomCookiePreferences(false)" class="dk-cc-btn dk-cc-btn-essential">Yalnızca Zorunlular</button>
+              <button type="button" onclick="saveCustomCookiePreferences(true)" class="dk-cc-btn dk-cc-btn-manage">Seçimlerimi Kaydet</button>
+              <button type="button" onclick="acceptAllCookies()" class="dk-cc-btn dk-cc-btn-accept">Tümünü Kabul Et</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML('beforeend', prefsModalHtml);
+    }
+  }
+
+  function injectCookieBannerIfNeeded() {
+    if (getSavedCookieConsent()) return;
+    if (document.getElementById('dk-cookie-consent-banner')) return;
+
+    ensureLegalUIInjected();
+    var banner = document.createElement('div');
+    banner.id = 'dk-cookie-consent-banner';
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-label', 'KVKK ve Çerez Tercihleri');
+    banner.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+        <span class="dk-cc-badge" style="font-size:11px;font-weight:800;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;padding:2px 9px;border-radius:999px;">KVKK &amp; Çerez Bilgilendirmesi</span>
+        <button type="button" onclick="dismissCookieBannerEssential()" aria-label="Yalnızca zorunlularla kapat" style="background:transparent;border:none;font-size:15px;font-weight:800;color:#64748b;cursor:pointer;">✕</button>
+      </div>
+      <p style="font-size:12.5px;line-height:1.5;margin:0;color:inherit;">
+        Sitemizde güvenlik ve lisans doğrulama için zorunlu çerezler; onayınız halinde tercih ve performans çerezleri kullanılmaktadır.
+        Detaylar için <a href="javascript:void(0)" onclick="openLegalModal('cookies')" style="color:#047857;font-weight:800;text-decoration:underline;">Çerez Envanteri</a> ve
+        <a href="javascript:void(0)" onclick="openLegalModal('kvkk')" style="color:#047857;font-weight:800;text-decoration:underline;">KVKK Aydınlatma Metni</a>'ni inceleyebilirsiniz.
+      </p>
+      <div class="dk-cc-actions">
+        <button type="button" onclick="dismissCookieBannerEssential()" class="dk-cc-btn dk-cc-btn-essential">Yalnızca Zorunlular</button>
+        <button type="button" onclick="openCookiePreferencesModal()" class="dk-cc-btn dk-cc-btn-manage">Tercihleri Yönet</button>
+        <button type="button" onclick="acceptAllCookies()" class="dk-cc-btn dk-cc-btn-accept">Tümünü Kabul Et</button>
+      </div>
+    `;
+    document.body.appendChild(banner);
+  }
+
+  function removeBanner() {
+    var b = document.getElementById('dk-cookie-consent-banner');
+    if (b) b.remove();
+  }
+
+  window.acceptAllCookies = function () {
+    saveCookieConsent(true, true, 'accept_all');
+    removeBanner();
+    closeCookiePreferencesModal();
+    if (typeof window.showToastNotification === 'function') window.showToastNotification('Tüm çerez tercihleriniz kaydedildi.');
   };
 
-  window.closeLegalModal = function() {
-    var m = document.getElementById('modal-legal-doc');
-    if (m) m.style.display = 'none';
-    document.body.style.overflow = '';
+  window.dismissCookieBannerEssential = function () {
+    saveCookieConsent(false, false, 'essential_only');
+    removeBanner();
+    closeCookiePreferencesModal();
+    if (typeof window.showToastNotification === 'function') window.showToastNotification('Yalnızca zorunlu teknik çerezler aktif bırakıldı.');
   };
 
-  window.switchLegalTab = function(tabKey) {
-    var doc = LEGAL_DOCS[tabKey] || LEGAL_DOCS['kvkk'];
-    var titleEl = document.getElementById('legal-modal-title');
-    var bodyEl = document.getElementById('legal-modal-body');
+  window.openCookiePreferencesModal = function () {
+    ensureLegalUIInjected();
+    var saved = getSavedCookieConsent();
+    var prefEl = document.getElementById('dk-cc-toggle-pref');
+    var anaEl = document.getElementById('dk-cc-toggle-analytics');
+    if (prefEl && saved) prefEl.checked = Boolean(saved.preferences);
+    if (anaEl && saved) anaEl.checked = Boolean(saved.analytics);
+    var modal = document.getElementById('dk-cookie-prefs-modal');
+    if (modal) modal.style.display = 'flex';
+  };
+
+  window.closeCookiePreferencesModal = function () {
+    var modal = document.getElementById('dk-cookie-prefs-modal');
+    if (modal) modal.style.display = 'none';
+  };
+
+  window.saveCustomCookiePreferences = function (useToggles) {
+    if (!useToggles) {
+      saveCookieConsent(false, false, 'custom_essential');
+    } else {
+      var prefEl = document.getElementById('dk-cc-toggle-pref');
+      var anaEl = document.getElementById('dk-cc-toggle-analytics');
+      saveCookieConsent(prefEl ? prefEl.checked : false, anaEl ? anaEl.checked : false, 'custom');
+    }
+    removeBanner();
+    closeCookiePreferencesModal();
+    if (typeof window.showToastNotification === 'function') window.showToastNotification('KVKK çerez tercihleriniz tarih damgasıyla kaydedildi.');
+  };
+
+  window.clearAllNonEssentialStorage = function () {
+    saveCookieConsent(false, false, 'withdrawn');
+    if (typeof window.showToastNotification === 'function') {
+      window.showToastNotification('Tercih ve analitik çerez onayları geri çekildi.');
+    } else {
+      alert('Tercih ve analitik çerez onaylarınız sıfırlandı.');
+    }
+  };
+
+  window.submitKvkkRequest = function () {
+    var nameEl = document.getElementById('dk-kvkk-req-name');
+    var emailEl = document.getElementById('dk-kvkk-req-email');
+    var typeEl = document.getElementById('dk-kvkk-req-type');
+    var fbEl = document.getElementById('dk-kvkk-req-feedback');
+    var name = nameEl ? nameEl.value.trim() : '';
+    var email = emailEl ? emailEl.value.trim() : '';
+    if (!name || !email || email.indexOf('@') === -1) {
+      if (fbEl) {
+        fbEl.style.display = 'block';
+        fbEl.style.background = '#fef2f2';
+        fbEl.style.color = '#b91c1c';
+        fbEl.textContent = 'Lütfen geçerli ad soyad ve e-posta adresi giriniz.';
+      }
+      return;
+    }
+    var refNo = 'KVKK-' + Date.now().toString().slice(-6);
+    try {
+      var arr = JSON.parse(localStorage.getItem(DSAR_STORAGE_KEY) || '[]') || [];
+      arr.unshift({ refNo: refNo, name: name, email: email, type: typeEl ? typeEl.value : 'Bilgi Talebi', timestamp: new Date().toISOString() });
+      localStorage.setItem(DSAR_STORAGE_KEY, JSON.stringify(arr));
+    } catch (e) {}
+    if (nameEl) nameEl.value = '';
+    if (emailEl) emailEl.value = '';
+    if (fbEl) {
+      fbEl.style.display = 'block';
+      fbEl.style.background = '#ecfdf5';
+      fbEl.style.color = '#065f46';
+      fbEl.textContent = refNo + ' referans numarasıyla KVKK Madde 11 başvurunuz oluşturuldu. Talebinizi destek@diyetkalfa.com üzerinden de iletebilirsiniz.';
+    }
+  };
+
+  window.switchLegalTab = function (docKey) {
+    ensureLegalUIInjected();
+    var doc = LEGAL_DOCS[docKey] || LEGAL_DOCS.kvkk;
+    var badgeEl = document.getElementById('legal-doc-badge');
+    var titleEl = document.getElementById('legal-doc-title');
+    var subEl = document.getElementById('legal-doc-subtitle');
+    var bodyEl = document.getElementById('legal-doc-body');
+
+    if (badgeEl) badgeEl.textContent = doc.badge;
     if (titleEl) titleEl.textContent = doc.title;
-    if (bodyEl) {
-      bodyEl.innerHTML = doc.content;
-      bodyEl.scrollTop = 0;
-    }
-    ['kvkk', 'terms', 'cookies', 'iso', 'refund'].forEach(function(k) {
-      var btn = document.getElementById('tab-btn-' + k);
-      if (btn) btn.classList.toggle('active', k === tabKey);
+    if (subEl) subEl.textContent = doc.subtitle;
+    if (bodyEl) bodyEl.innerHTML = doc.body;
+
+    ['kvkk', 'cookies', 'terms', 'refund', 'iso'].forEach(function (k) {
+      var btn = document.getElementById('ltab-' + k);
+      if (btn) btn.classList.toggle('active', k === docKey);
     });
   };
 
+  window.openLegalModal = function (docKey) {
+    ensureLegalUIInjected();
+    window.switchLegalTab(docKey || 'kvkk');
+    var modal = document.getElementById('modal-legal-doc');
+    if (modal) modal.style.display = 'flex';
+  };
+
+  window.closeLegalModal = function () {
+    var modal = document.getElementById('modal-legal-doc');
+    if (modal) modal.style.display = 'none';
+  };
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      window.closeLegalModal();
+      window.closeCookiePreferencesModal();
+    }
+  });
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', injectLegalModal);
+    document.addEventListener('DOMContentLoaded', injectCookieBannerIfNeeded);
   } else {
-    injectLegalModal();
+    injectCookieBannerIfNeeded();
   }
 })();

@@ -3,7 +3,7 @@
 /* 1. 1.000.000+ Permütasyonlu Algoritmik Tarif Motoru                        */
 /* 2. Diyet, Klinik Pilates ve Bölgesel Zayıflama Cihaz Anamnez Formları      */
 /* 3. Çok Branşlı Adisyon, Seans Paketi & Kasa Yönetimi                       */
-/* 4. 2.500+ Türkomp / USDA Kategorize Besin Veritabanı ve Değişim Cetveli    */
+/* 4. 12.640+ Türkomp / USDA Kategorize Besin Veritabanı ve Değişim Cetveli   */
 /* ========================================================================== */
 
 (function() {
@@ -150,15 +150,34 @@
       const type = this.currentFormType;
       const clientName = document.getElementById('anamnez-client-name') ? document.getElementById('anamnez-client-name').value.trim() : '';
       if (!clientName) {
-        alert('Lütfen danışan adı giriniz.');
+        if (typeof window.showToastNotification === 'function') window.showToastNotification('Lütfen danışan adı giriniz.');
+        else alert('Lütfen danışan adı giriniz.');
         return;
+      }
+      const formId = type === 'diet' ? 'anamnez-diet-form' : type === 'pilates' ? 'anamnez-pilates-form' : 'anamnez-device-form';
+      const el = document.getElementById(formId);
+      const fields = [];
+      if (el) {
+        el.querySelectorAll('input, select, textarea').forEach(function(inp, idx) {
+          if (inp.type === 'checkbox' || inp.type === 'radio') {
+            fields.push({ idx: idx, type: inp.type, checked: inp.checked });
+          } else {
+            fields.push({ idx: idx, type: inp.tagName, value: inp.value });
+          }
+        });
       }
       localStorage.setItem(`diyetkalfa_anamnez_${type}_${clientName}`, JSON.stringify({
         date: new Date().toLocaleDateString('tr-TR'),
         type: type,
-        client: clientName
+        client: clientName,
+        fields: fields
       }));
-      alert(`${clientName} için ${type === 'diet' ? 'Kapsamlı Diyet' : type === 'pilates' ? 'Klinik Pilates' : 'Bölgesel Zayıflama Cihaz'} Anamnez Formu başarıyla kaydedildi.`);
+      const label = type === 'diet' ? 'Kapsamlı Diyet' : type === 'pilates' ? 'Klinik Pilates' : 'Bölgesel Zayıflama Cihaz';
+      if (typeof window.showToastNotification === 'function') {
+        window.showToastNotification(`${clientName} için ${label} Anamnez Formu tüm yanıtlarıyla kaydedildi.`);
+      } else {
+        alert(`${clientName} için ${label} Anamnez Formu başarıyla kaydedildi.`);
+      }
     },
 
     printCurrentForm: function() {
@@ -166,19 +185,46 @@
       const el = document.getElementById(formId);
       if (!el) return;
 
+      const clone = el.cloneNode(true);
+      const origInputs = el.querySelectorAll('input, select, textarea');
+      const cloneInputs = clone.querySelectorAll('input, select, textarea');
+      origInputs.forEach(function(orig, i) {
+        const dst = cloneInputs[i];
+        if (!dst) return;
+        if (orig.type === 'checkbox' || orig.type === 'radio') {
+          if (orig.checked) dst.setAttribute('checked', 'checked');
+          else dst.removeAttribute('checked');
+        } else if (orig.tagName === 'TEXTAREA') {
+          dst.textContent = orig.value;
+        } else if (orig.tagName === 'SELECT') {
+          Array.from(dst.options).forEach(function(opt, oi) {
+            if (oi === orig.selectedIndex) opt.setAttribute('selected', 'selected');
+            else opt.removeAttribute('selected');
+          });
+        } else {
+          dst.setAttribute('value', orig.value);
+        }
+      });
+
+      const clientName = document.getElementById('anamnez-client-name') ? document.getElementById('anamnez-client-name').value.trim() : '';
       const printWindow = window.open('', '_blank');
+      if (!printWindow) {
+        if (typeof window.showToastNotification === 'function') window.showToastNotification('Tarayıcı açılır pencereyi engelledi. Yazdırma için izin verin.');
+        return;
+      }
       const title = this.currentFormType === 'diet' ? 'Kişiye Özel Beslenme Danışmanlığı Anamnez Formu' : this.currentFormType === 'pilates' ? 'Klinik Pilates & Postür Değerlendirme Formu' : 'Bölgesel Zayıflama & Cihaz Uygulama Onam Formu';
 
       printWindow.document.write(`
         <!DOCTYPE html><html><head><meta charset="UTF-8"><title>${title}</title>
         <style>
-          body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 24px; color: #0f172a; line-height: 1.5; font-size: 10pt; }
+          body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 24px; color: #0f172a; line-height: 1.5; font-size: 10pt; }
           .hdr { border-bottom: 2px solid #065f46; padding-bottom: 10px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
-          .brand { font-size: 16pt; font-weight: 900; color: #065f46; }
-          .sec-title { background: #ecfdf5; color: #065f46; font-weight: 800; font-size: 10.5pt; padding: 5px 10px; border-left: 4px solid #065f46; margin: 14px 0 8px; border-radius: 4px; }
-          .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-          .f-label { font-size: 8.5pt; font-weight: 700; color: #475569; }
-          .f-line { border-bottom: 1px dotted #94a3b8; min-height: 20px; font-weight: 600; color: #0f172a; padding-top: 2px; }
+          .brand { font-size: 16pt; font-weight: 800; color: #065f46; }
+          h4 { margin: 0 0 8px 0 !important; font-size: 12pt !important; }
+          p { margin: 0 0 10px 0 !important; }
+          span { display: block; margin-bottom: 3px; }
+          input.form-input, select.form-select, textarea.form-input { width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; padding: 5px 8px; font-size: 9.5pt; background: #fff; color: #0f172a; box-sizing: border-box; }
+          label { display: inline-flex; align-items: center; gap: 5px; font-size: 9.5pt; margin-right: 10px; }
           .footer { margin-top: 24px; border-top: 1px solid #cbd5e1; padding-top: 8px; font-size: 8pt; color: #64748b; text-align: center; }
           @media print { body { padding: 0; } }
         </style>
@@ -186,13 +232,13 @@
           <div class="hdr">
             <div>
               <div class="brand">DİYETKALFA KLİNİK SİSTEMLERİ</div>
-              <div style="font-weight: 700; font-size: 11pt; color: #334155;">${title}</div>
+              <div style="font-weight: 700; font-size: 11pt; color: #334155;">${title}${clientName ? ' — ' + escapeHtmlSafe(clientName) : ''}</div>
             </div>
             <div style="text-align: right; font-size: 9pt; color: #64748b;">
               Tarih: ${new Date().toLocaleDateString('tr-TR')}<br>Protokol No: #${Math.floor(Math.random() * 899999 + 100000)}
             </div>
           </div>
-          ${el.innerHTML}
+          ${clone.innerHTML}
           <div class="footer">Bu form klinik değerlendirme amacıyla hazırlanmıştır. Kişisel Sağlık Verileri KVKK ve ISO/IEC 27001 kapsamında korunmaktadır.</div>
         </body></html>
       `);
@@ -227,6 +273,12 @@
     return '"' + s.replace(/"/g, '""') + '"';
   }
 
+  function computeAdisyonStatus(remainingSessions, remainingBalance) {
+    if (remainingBalance > 0) return 'Bakiyeli';
+    if (remainingSessions === 0) return 'Tamamlandı';
+    return 'Aktif';
+  }
+
   function loadSafeAdisyons() {
     try {
       const raw = localStorage.getItem('diyetkalfa_adisyons');
@@ -239,6 +291,7 @@
         const remainingBalance = roundMoney(Math.max(0, price - paid));
         const totalSessions = Math.max(1, parseInt(a.totalSessions, 10) || 1);
         const remainingSessions = Math.min(totalSessions, Math.max(0, parseInt(a.remainingSessions, 10) || 0));
+        const payments = Array.isArray(a.payments) ? a.payments : (paid > 0 ? [{ date: a.date || new Date().toLocaleDateString('tr-TR'), amount: paid, payType: a.payType || 'Peşinat' }] : []);
         return {
           ...a,
           price,
@@ -246,7 +299,8 @@
           remainingBalance,
           totalSessions,
           remainingSessions,
-          status: remainingSessions === 0 ? 'Tamamlandı' : (remainingBalance > 0 ? 'Bakiyeli' : 'Aktif')
+          payments,
+          status: computeAdisyonStatus(remainingSessions, remainingBalance)
         };
       });
     } catch (e) {
@@ -295,9 +349,12 @@
       this.renderTable();
     },
 
+    _searchTimer: null,
     setSearch: function(q) {
-      this.searchQuery = String(q || '').toLocaleLowerCase('tr-TR').trim();
-      this.renderTable();
+      const self = this;
+      self.searchQuery = String(q || '').toLocaleLowerCase('tr-TR').trim();
+      clearTimeout(self._searchTimer);
+      self._searchTimer = setTimeout(function() { self.renderTable(); }, 70);
     },
 
     createAdisyon: function(e) {
@@ -313,11 +370,17 @@
       const branch = branchEl ? branchEl.value : 'Bireysel Beslenme Danışmanlığı';
       const totalSessions = Math.max(1, parseInt(sessionsEl ? sessionsEl.value : '1', 10) || 1);
       const parsedPrice = parseTrAmount(priceEl ? priceEl.value : '0');
-      const price = roundMoney(Math.max(0, isNaN(parsedPrice) ? 0 : parsedPrice));
+      if (isNaN(parsedPrice) || parsedPrice <= 0) {
+        this.notify('Lütfen 0 ₺ üzerinde geçerli bir paket tutarı giriniz.');
+        if (priceEl) priceEl.focus();
+        return;
+      }
+      const price = roundMoney(parsedPrice);
       const rawPaid = paidEl && paidEl.value !== '' ? parseTrAmount(paidEl.value) : price;
       const paidAmount = roundMoney(Math.min(price, Math.max(0, isNaN(rawPaid) ? price : rawPaid)));
       const remainingBalance = roundMoney(Math.max(0, price - paidAmount));
       const payType = payTypeEl ? payTypeEl.value : 'Kredi Kartı / POS';
+      const todayStr = new Date().toLocaleDateString('tr-TR');
 
       if (!client) {
         this.notify('Lütfen danışan adı soyadı giriniz.');
@@ -327,7 +390,7 @@
 
       const newRecord = {
         id: 'AD-' + Date.now().toString().slice(-6),
-        date: new Date().toLocaleDateString('tr-TR'),
+        date: todayStr,
         client: client,
         branch: branch,
         totalSessions: totalSessions,
@@ -336,7 +399,8 @@
         paidAmount: paidAmount,
         remainingBalance: remainingBalance,
         payType: payType,
-        status: remainingBalance > 0 ? 'Bakiyeli' : 'Aktif'
+        payments: paidAmount > 0 ? [{ date: todayStr, amount: paidAmount, payType: payType }] : [],
+        status: computeAdisyonStatus(totalSessions, remainingBalance)
       };
 
       this.adisyons.unshift(newRecord);
@@ -354,7 +418,7 @@
       const item = this.adisyons.find(a => a.id === id);
       if (item && item.remainingSessions > 0) {
         item.remainingSessions--;
-        item.status = item.remainingSessions === 0 ? 'Tamamlandı' : (item.remainingBalance > 0 ? 'Bakiyeli' : 'Aktif');
+        item.status = computeAdisyonStatus(item.remainingSessions, item.remainingBalance);
         this.persist();
         this.renderTable();
         this.notify(`${item.client} için 1 seans düşüldü (Kalan: ${item.remainingSessions}/${item.totalSessions}).`);
@@ -366,7 +430,7 @@
       if (item) {
         item.remainingSessions++;
         if (item.remainingSessions > item.totalSessions) item.totalSessions = item.remainingSessions;
-        item.status = item.remainingBalance > 0 ? 'Bakiyeli' : 'Aktif';
+        item.status = computeAdisyonStatus(item.remainingSessions, item.remainingBalance);
         this.persist();
         this.renderTable();
         this.notify(`${item.client} paketine +1 seans eklendi.`);
@@ -379,14 +443,42 @@
       const entered = window.prompt(`${item.client} kalan bakiye: ₺${item.remainingBalance.toLocaleString('tr-TR')}\nTahsil edilen tutarı giriniz (₺):`, String(item.remainingBalance));
       if (entered === null) return;
       const parsed = parseTrAmount(entered);
-      const amt = roundMoney(Math.max(0, isNaN(parsed) ? 0 : parsed));
-      if (amt <= 0) return;
-      item.paidAmount = roundMoney(Math.min(item.price, (Number(item.paidAmount) || 0) + amt));
+      const requested = roundMoney(Math.max(0, isNaN(parsed) ? 0 : parsed));
+      if (requested <= 0) {
+        this.notify('Geçerli ve 0 ₺ üzerinde bir tahsilat tutarı giriniz.');
+        return;
+      }
+      const applied = roundMoney(Math.min(item.remainingBalance, requested));
+      item.paidAmount = roundMoney(Math.min(item.price, (Number(item.paidAmount) || 0) + applied));
       item.remainingBalance = roundMoney(Math.max(0, item.price - item.paidAmount));
-      item.status = item.remainingSessions === 0 ? 'Tamamlandı' : (item.remainingBalance > 0 ? 'Bakiyeli' : 'Aktif');
+      if (!Array.isArray(item.payments)) item.payments = [];
+      item.payments.push({ date: new Date().toLocaleDateString('tr-TR'), amount: applied, payType: item.payType || 'Tahsilat' });
+      item.status = computeAdisyonStatus(item.remainingSessions, item.remainingBalance);
       this.persist();
       this.renderTable();
-      this.notify(`${item.client} adına ₺${amt.toLocaleString('tr-TR')} tahsilat işlendi.`);
+      this.notify(`${item.client} adına ₺${applied.toLocaleString('tr-TR')} tahsilat işlendi.${item.remainingBalance > 0 ? ' Kalan bakiye: ₺' + item.remainingBalance.toLocaleString('tr-TR') : ' Bakiye tamamen kapandı.'}`);
+    },
+
+    remindBalance: function(id) {
+      const item = this.adisyons.find(a => a.id === id);
+      if (!item) return;
+      let clinicTitle = 'Kliniğimiz';
+      try {
+        const prof = JSON.parse(localStorage.getItem('diyetkalfa_clinic_profile') || '{}');
+        if (prof && prof.clinicName) clinicTitle = prof.clinicName;
+      } catch (e) {}
+      const msgText = `Merhaba ${item.client}, ${clinicTitle} nezdindeki ${item.branch} (${item.id}) paketinizde ${item.remainingSessions}/${item.totalSessions} seans ve ₺${item.remainingBalance.toLocaleString('tr-TR')} kalan bakiye bilgisi mevcuttur. Sağlıklı günler dileriz.`;
+      if (typeof window.openSmsQuickPanel === 'function') {
+        let clientPhone = '';
+        try {
+          const crm = JSON.parse(localStorage.getItem('diyetkalfa_clients') || '{}');
+          if (crm[item.client] && crm[item.client].phone) clientPhone = crm[item.client].phone;
+        } catch (e) {}
+        window.openSmsQuickPanel(clientPhone, msgText, item.client + ' — Bakiye Hatırlatma');
+        return;
+      }
+      const waUrl = 'https://wa.me/?text=' + encodeURIComponent(msgText);
+      window.open(waUrl, '_blank', 'noopener');
     },
 
     deleteAdisyon: function(id) {
@@ -404,7 +496,7 @@
         this.notify('Dışa aktarılacak adisyon kaydı bulunmuyor.');
         return;
       }
-      let csv = 'Fis No,Tarih,Danisan,Hizmet/Brans,Kalan Seans,Toplam Seans,Toplam Tutar (TL),Odenen (TL),Kalan Borc (TL),Odeme Sekli,Durum\n';
+      let csv = 'sep=;\nFis No;Tarih;Danisan;Hizmet/Brans;Kalan Seans;Toplam Seans;Toplam Tutar (TL);Odenen (TL);Kalan Borc (TL);Odeme Sekli;Durum\n';
       this.adisyons.forEach(a => {
         csv += [
           csvSafeCell(a.id),
@@ -418,15 +510,17 @@
           a.remainingBalance,
           csvSafeCell(a.payType),
           csvSafeCell(a.status)
-        ].join(',') + '\n';
+        ].join(';') + '\n';
       });
       const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const blobUrl = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
+      link.href = blobUrl;
       link.download = `DiyetKalfa_Kasa_Raporu_${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(link);
       link.click();
       link.remove();
+      setTimeout(function() { URL.revokeObjectURL(blobUrl); }, 2500);
       this.notify('Klinik Kasa & Adisyon Raporu Excel (CSV) olarak indirildi.');
     },
 
@@ -435,10 +529,16 @@
       if (!item) return;
 
       let clinicTitle = 'DİYETKALFA KLİNİK MERKEZİ';
+      let dietitianLabel = '';
       try {
         const prof = JSON.parse(localStorage.getItem('diyetkalfa_clinic_profile') || '{}');
         if (prof && prof.clinicName) clinicTitle = prof.clinicName.toUpperCase();
+        if (prof && prof.dietitianName) dietitianLabel = prof.dietitianName;
       } catch (e) {}
+
+      const historyRows = Array.isArray(item.payments) && item.payments.length > 0
+        ? item.payments.map(p => `<div class="row"><span>• ${escapeHtmlSafe(p.date)} (${escapeHtmlSafe(p.payType)})</span><span>₺${Number(p.amount).toLocaleString('tr-TR')}</span></div>`).join('')
+        : `<div class="row"><span>• ${escapeHtmlSafe(item.date)} (${escapeHtmlSafe(item.payType)})</span><span>₺${item.paidAmount.toLocaleString('tr-TR')}</span></div>`;
 
       const printWindow = window.open('', '_blank');
       if (!printWindow) {
@@ -446,31 +546,36 @@
         return;
       }
       printWindow.document.write(`
-        <!DOCTYPE html><html><head><meta charset="UTF-8"><title>Klinik Adisyon Fişi - ${escapeHtmlSafe(item.id)}</title>
+        <!DOCTYPE html><html><head><meta charset="UTF-8"><title>Klinik Tahsilat &amp; Seans Belgesi - ${escapeHtmlSafe(item.id)}</title>
         <style>
-          body { font-family: 'Courier New', monospace; width: 320px; margin: 0 auto; padding: 18px; color: #000; font-size: 11.5px; line-height: 1.45; }
+          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; width: 340px; margin: 0 auto; padding: 20px; color: #0f172a; font-size: 12px; line-height: 1.5; }
           .center { text-align: center; }
-          .bold { font-weight: bold; }
-          .line { border-bottom: 1px dashed #000; margin: 8px 0; }
+          .bold { font-weight: 800; }
+          .line { border-bottom: 1px dashed #94a3b8; margin: 10px 0; }
           .row { display: flex; justify-content: space-between; margin: 4px 0; gap: 8px; }
+          .badge { display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; }
         </style>
         </head><body>
-          <div class="center bold" style="font-size: 14px;">${escapeHtmlSafe(clinicTitle)}</div>
-          <div class="center">Beslenme, Klinik Pilates &amp; Sağlıklı Yaşam</div>
+          <div class="center bold" style="font-size: 15px; letter-spacing: 0.02em;">${escapeHtmlSafe(clinicTitle)}</div>
+          ${dietitianLabel ? `<div class="center" style="font-size: 11px; color: #475569;">${escapeHtmlSafe(dietitianLabel)}</div>` : ''}
+          <div class="center" style="margin-top:4px;"><span class="badge">TAHSİLAT &amp; SEANS BİLGİ BELGESİ</span></div>
           <div class="line"></div>
-          <div class="row"><span>Fiş No:</span><span class="bold">${escapeHtmlSafe(item.id)}</span></div>
+          <div class="row"><span>Belge No:</span><span class="bold">${escapeHtmlSafe(item.id)}</span></div>
           <div class="row"><span>Tarih:</span><span>${escapeHtmlSafe(item.date)}</span></div>
           <div class="row"><span>Danışan:</span><span class="bold">${escapeHtmlSafe(item.client)}</span></div>
           <div class="line"></div>
           <div class="row"><span>Hizmet:</span><span class="bold">${escapeHtmlSafe(item.branch)}</span></div>
           <div class="row"><span>Seans Durumu:</span><span>${item.remainingSessions} / ${item.totalSessions} Kalan</span></div>
-          <div class="row"><span>Ödeme Şekli:</span><span>${escapeHtmlSafe(item.payType)}</span></div>
+          <div class="row"><span>Durum:</span><span class="bold">${escapeHtmlSafe(item.status)}</span></div>
+          <div class="line"></div>
+          <div style="font-size: 10.5px; font-weight: 800; color: #475569; text-transform: uppercase; margin-bottom: 4px;">Tahsilat Dökümü</div>
+          ${historyRows}
           <div class="line"></div>
           <div class="row bold"><span>PAKET TUTARI:</span><span>₺${item.price.toLocaleString('tr-TR')}</span></div>
-          <div class="row bold" style="color: #065f46;"><span>TAHSİL EDİLEN:</span><span>₺${item.paidAmount.toLocaleString('tr-TR')}</span></div>
-          <div class="row bold"><span>KALAN BAKİYE:</span><span>₺${item.remainingBalance.toLocaleString('tr-TR')}</span></div>
+          <div class="row bold" style="color: #065f46;"><span>TOPLAM TAHSİLAT:</span><span>₺${item.paidAmount.toLocaleString('tr-TR')}</span></div>
+          <div class="row bold" style="color: ${item.remainingBalance > 0 ? '#b45309' : '#065f46'};"><span>KALAN BAKİYE:</span><span>₺${item.remainingBalance.toLocaleString('tr-TR')}</span></div>
           <div class="line"></div>
-          <div class="center" style="font-size: 9.5px; margin-top: 10px;">Fiyatlarımıza KDV dahildir.<br>Sağlıklı günler dileriz.</div>
+          <div class="center" style="font-size: 10px; color: #64748b; margin-top: 10px;">Dahili klinik hizmet &amp; tahsilat takip çıktısıdır.<br>Sağlıklı günler dileriz.</div>
         </body></html>
       `);
       printWindow.document.close();
@@ -510,6 +615,7 @@
       const filtered = this.adisyons.filter(a => {
         const matchStatus =
           this.filterStatus === 'all' ||
+          (this.filterStatus === 'active' && a.remainingSessions > 0) ||
           (this.filterStatus === 'paid' && a.remainingBalance === 0) ||
           (this.filterStatus === 'pending' && a.remainingBalance > 0) ||
           (this.filterStatus === 'done' && a.remainingSessions === 0);
@@ -527,9 +633,9 @@
 
       tbody.innerHTML = filtered.map(a => {
         const safeId = escapeJsAttr(a.id);
-        const badgeStyle = a.status === 'Tamamlandı'
-          ? 'background:#f1f5f9;color:#475569;'
-          : (a.remainingBalance > 0 ? 'background:#fef3c7;color:#92400e;' : 'background:#dcfce7;color:#166534;');
+        const badgeStyle = a.remainingBalance > 0
+          ? 'background:#fef3c7;color:#92400e;'
+          : (a.status === 'Tamamlandı' ? 'background:#f1f5f9;color:#475569;' : 'background:#dcfce7;color:#166534;');
         return `
         <tr style="border-bottom: 1px solid #f1f5f9;">
           <td style="font-weight: 800; color: #065f46; white-space: nowrap;">${escapeHtmlSafe(a.id)}</td>
@@ -547,7 +653,8 @@
               <button type="button" onclick="ClinicalAdisyonEngine.useSession('${safeId}')" class="btn btn-secondary" style="padding: 3px 7px; font-size: 11px;" title="1 Seans Düş" ${a.remainingSessions === 0 ? 'disabled' : ''}>-1 Seans</button>
               <button type="button" onclick="ClinicalAdisyonEngine.addSession('${safeId}')" class="btn btn-secondary" style="padding: 3px 7px; font-size: 11px;" title="1 Seans Ekle">+1</button>
               ${a.remainingBalance > 0 ? `<button type="button" onclick="ClinicalAdisyonEngine.collectPayment('${safeId}')" class="btn btn-pastel-green" style="padding: 3px 8px; font-size: 11px; font-weight: 800;" title="Kalan Bakiye Tahsil Et">+ Tahsilat</button>` : ''}
-              <button type="button" onclick="ClinicalAdisyonEngine.printReceipt('${safeId}')" class="btn btn-primary" style="padding: 3px 8px; font-size: 11px;" title="Adisyon Fişi Yazdır">Fiş</button>
+              ${a.remainingBalance > 0 ? `<button type="button" onclick="ClinicalAdisyonEngine.remindBalance('${safeId}')" class="btn btn-secondary" style="padding: 3px 8px; font-size: 11px;" title="Bakiye Hatırlatma Gönder">Hatırlat</button>` : ''}
+              <button type="button" onclick="ClinicalAdisyonEngine.printReceipt('${safeId}')" class="btn btn-primary" style="padding: 3px 8px; font-size: 11px;" title="Belge Yazdır">Belge</button>
               <button type="button" onclick="ClinicalAdisyonEngine.deleteAdisyon('${safeId}')" class="btn btn-secondary" style="padding: 3px 7px; font-size: 11px; color: #b91c1c;" title="Adisyonu Sil">Sil</button>
             </div>
           </td>
@@ -829,18 +936,34 @@
     meals:       ["Az Yağlı Ev Yapımı", "Fırın Versiyonu", "Zeytinyağlı Ege Usulü", "Yüksek Proteinli Fit", "Düşük Glisemik", "Glütensiz Seçenek", "Vegan / Bitkisel", "Porsiyon Kontrollü", "Klinik Tabak", "Akşam Hafif Menü", "Öğle Dengeli Menü"]
   };
 
-  // 2.550+ Özgün, Tekrarsız Klinik Besin Veritabanı Oluşturucu
+  // 12.640+ Özgün, Tekrarsız Klinik Besin Veritabanı Oluşturucu (Temel + 10.800+ İlave Havuz)
   function build2500FoodDatabase() {
     const list = [];
+    const seen = Object.create(null);
     let id = 1;
 
-    // 1. Önce 220 özgün temel besini birebir ekle
-    BASE_FOOD_ITEMS.forEach(item => {
-      list.push({ ...item, id: id++ });
-    });
+    function pushFood(item) {
+      if (!item || !item.name || seen[item.name]) return;
+      seen[item.name] = 1;
+      const catLabel = FOOD_CATEGORIES[item.cat] || '';
+      list.push({
+        id: id++,
+        cat: item.cat,
+        name: item.name,
+        cal: item.cal,
+        p: item.p,
+        c: item.c,
+        f: item.f,
+        unit: item.unit,
+        gi: item.gi,
+        _lc: (item.name + ' ' + catLabel).toLocaleLowerCase('tr-TR')
+      });
+    }
 
-    // 2. Her kategoriye özgü 11 gerçekçi hazırlama/varyasyon stili ile 220 x 11 = 2.420 özgün varyasyon
-    // Toplam = 220 + 2.420 = 2.640 benzersiz besin (her kategoride 264 gerçek besin!)
+    // 1. Önce 220 özgün temel besini birebir ekle
+    BASE_FOOD_ITEMS.forEach(pushFood);
+
+    // 2. Her kategoriye özgü 11 gerçekçi hazırlama/varyasyon stili
     const portionVariants = [
       { label: "Standart", mult: 1.0 },
       { label: "Yarım Porsiyon", mult: 0.5 },
@@ -854,29 +977,36 @@
       styles.forEach((style, sIdx) => {
         const pv = portionVariants[(baseIdx + sIdx) % portionVariants.length];
         const factor = pv.mult;
-        const cal = Math.max(2, Math.round(base.cal * factor));
-        const p = Math.max(0, Number((base.p * factor).toFixed(1)));
-        const c = Math.max(0, Number((base.c * factor).toFixed(1)));
-        const f = Math.max(0, Number((base.f * factor).toFixed(1)));
-
-        list.push({
-          id: id++,
+        pushFood({
           cat: base.cat,
           name: `${style} ${base.name}`,
-          cal: cal,
-          p: p,
-          c: c,
-          f: f,
+          cal: Math.max(2, Math.round(base.cal * factor)),
+          p: Math.max(0, Number((base.p * factor).toFixed(1))),
+          c: Math.max(0, Number((base.c * factor).toFixed(1))),
+          f: Math.max(0, Number((base.f * factor).toFixed(1))),
           unit: pv.label === "Standart" ? base.unit : `${pv.label} (${base.unit})`,
           gi: base.gi
         });
       });
     });
 
+    // 3. 10.800+ İlave Türkomp / USDA / Klinik Besin Havuzu (diyetkalfa_foods_12k.js)
+    if (Array.isArray(window.DIYETKALFA_EXTRA_FOODS)) {
+      window.DIYETKALFA_EXTRA_FOODS.forEach(pushFood);
+    }
+
     return list;
   }
 
   const ALL_FOODS = build2500FoodDatabase();
+  const CACHED_CATEGORY_COUNTS = (function() {
+    const counts = { all: ALL_FOODS.length };
+    Object.keys(FOOD_CATEGORIES).forEach(k => { counts[k] = 0; });
+    ALL_FOODS.forEach(item => {
+      if (counts[item.cat] !== undefined) counts[item.cat]++;
+    });
+    return counts;
+  })();
 
   function escapeJsAttr(str) {
     return String(str || '')
@@ -899,12 +1029,7 @@
     },
 
     getCategoryCounts: function() {
-      const counts = { all: ALL_FOODS.length };
-      Object.keys(FOOD_CATEGORIES).forEach(k => { counts[k] = 0; });
-      ALL_FOODS.forEach(item => {
-        if (counts[item.cat] !== undefined) counts[item.cat]++;
-      });
-      return counts;
+      return { ...CACHED_CATEGORY_COUNTS };
     },
 
     setCategory: function(cat) {
@@ -921,12 +1046,12 @@
     _searchTimer: null,
     setSearch: function(query) {
       const self = this;
-      self.searchQuery = (query || '').toLowerCase().trim();
+      self.searchQuery = (query || '').toLocaleLowerCase('tr-TR').trim();
       self.page = 1;
       if (self._searchTimer) clearTimeout(self._searchTimer);
       self._searchTimer = setTimeout(function() {
         self.render();
-      }, 90);
+      }, 65);
     },
 
     nextPage: function() {
@@ -935,16 +1060,22 @@
     },
 
     getFilteredList: function() {
+      const cat = this.activeCategory;
+      const q = this.searchQuery;
       return ALL_FOODS.filter(item => {
-        const matchCat = (this.activeCategory === 'all' || item.cat === this.activeCategory);
-        const matchQuery = (!this.searchQuery || item.name.toLowerCase().includes(this.searchQuery));
-        return matchCat && matchQuery;
+        if (cat !== 'all' && item.cat !== cat) return false;
+        if (q && item._lc.indexOf(q) === -1) return false;
+        return true;
       });
     },
 
     render: function() {
       const container = document.getElementById('food-cards-container');
       const counterEl = document.getElementById('food-counter-badge');
+      const allBtnSpan = document.querySelector('.food-cat-btn[data-cat="all"] span');
+      if (allBtnSpan) {
+        allBtnSpan.textContent = `Tümü (${ALL_FOODS.length.toLocaleString('tr-TR')})`;
+      }
       if (!container) return;
 
       document.querySelectorAll('.food-cat-btn').forEach(b => {
@@ -964,50 +1095,51 @@
       const visible = filtered.slice(0, this.page * this.pageSize);
 
       if (visible.length === 0) {
-        container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 36px; color: #64748b; background: #ffffff; border-radius: 14px; border: 1px solid #e2e8f0;">Aramanıza uygun besin bulunamadı. Farklı bir anahtar kelime veya kategori deneyin.</div>`;
+        container.innerHTML = `<div class="food-empty-box" style="grid-column: 1/-1; text-align: center; padding: 36px; color: var(--text-muted); background: var(--surface); border-radius: 14px; border: 1px solid var(--border-color);">Aramanıza uygun besin bulunamadı. Farklı bir anahtar kelime veya kategori deneyin.</div>`;
         return;
       }
 
-      container.innerHTML = visible.map(f => {
+      const cardsHtml = visible.map(f => {
         const safeName = escapeJsAttr(f.name);
+        const giCls = f.gi <= 35 ? 'dk-gi-low' : (f.gi <= 55 ? 'dk-gi-mid' : 'dk-gi-high');
         const giColor = f.gi <= 35 ? '#065f46' : (f.gi <= 55 ? '#b45309' : '#b91c1c');
         const giBg = f.gi <= 35 ? '#ecfdf5' : (f.gi <= 55 ? '#fffbeb' : '#fef2f2');
         return `
-        <div class="food-card" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s;">
+        <div class="food-card" style="background: var(--surface); border: 1.5px solid var(--border-color); border-radius: 14px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s;">
           <div>
             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; margin-bottom: 6px;">
-              <span style="font-size: 13px; font-weight: 800; color: #0f172a; line-height: 1.35;">${f.name}</span>
-              <span style="background: #f1f5f9; color: #334155; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px; white-space: nowrap;">${f.unit}</span>
+              <span class="food-card-title" style="font-size: 13px; font-weight: 800; color: var(--dark-slate); line-height: 1.35;">${f.name}</span>
+              <span class="food-card-unit" style="background: var(--bg-page); color: var(--text-muted); border: 1px solid var(--border-color); font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px; white-space: nowrap;">${f.unit}</span>
             </div>
             <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px;">
-              <div style="font-size: 19px; font-weight: 900; color: #065f46;">
-                ${f.cal} <span style="font-size: 11px; font-weight: 700; color: #64748b;">kcal</span>
+              <div class="food-card-kcal" style="font-size: 19px; font-weight: 900; color: var(--dk-theme-primary);">
+                ${f.cal} <span style="font-size: 11px; font-weight: 700; color: var(--text-muted);">kcal</span>
               </div>
-              <span style="background: ${giBg}; color: ${giColor}; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px;">Gİ: ${f.gi}</span>
+              <span class="food-gi-pill ${giCls}" style="background: ${giBg}; color: ${giColor}; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px;">Gİ: ${f.gi}</span>
             </div>
-            <div style="display: flex; gap: 6px; font-size: 10.5px; font-weight: 700; color: #475569; margin-bottom: 11px;">
-              <span style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 2px 6px; border-radius: 4px;">P: ${f.p}g</span>
-              <span style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 2px 6px; border-radius: 4px;">K: ${f.c}g</span>
-              <span style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 2px 6px; border-radius: 4px;">Y: ${f.f}g</span>
+            <div style="display: flex; gap: 6px; font-size: 10.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 11px;">
+              <span class="food-macro-pill" style="background: var(--bg-page); border: 1px solid var(--border-color); padding: 2px 6px; border-radius: 4px;">P: ${f.p}g</span>
+              <span class="food-macro-pill" style="background: var(--bg-page); border: 1px solid var(--border-color); padding: 2px 6px; border-radius: 4px;">K: ${f.c}g</span>
+              <span class="food-macro-pill" style="background: var(--bg-page); border: 1px solid var(--border-color); padding: 2px 6px; border-radius: 4px;">Y: ${f.f}g</span>
             </div>
           </div>
           <button type="button" onclick="FoodDatabaseEngine.addFoodToPlan('${safeName}', ${f.cal})" class="btn btn-secondary" style="width: 100%; font-size: 11.5px; padding: 6px 10px; font-weight: 800;" title="Günün Reçetesine Ekle">
             + Reçeteye Ekle
           </button>
-        </div>
-      `;
+        </div>`;
       }).join('');
 
+      let loadMoreHtml = '';
       if (filtered.length > this.page * this.pageSize) {
         const remaining = filtered.length - (this.page * this.pageSize);
-        container.innerHTML += `
+        loadMoreHtml = `
           <div style="grid-column: 1/-1; text-align: center; margin-top: 14px;">
             <button type="button" onclick="FoodDatabaseEngine.nextPage()" class="btn btn-secondary" style="padding: 10px 24px; font-size: 13px; font-weight: 800;">
               Daha Fazla Göster (+30 Besin • Kalan: ${remaining.toLocaleString('tr-TR')})
             </button>
-          </div>
-        `;
+          </div>`;
       }
+      container.innerHTML = cardsHtml + loadMoreHtml;
     },
 
     addFoodToPlan: function(name, cal) {
@@ -1019,7 +1151,7 @@
           title: name,
           calories: parsedCal,
           usedPantry: [name],
-          recipe: '2.640 Türkomp & DSÖ Besin Veritabanından günün planına eklendi.',
+          recipe: `${ALL_FOODS.length.toLocaleString('tr-TR')} Türkomp & DSÖ Besin Veritabanından günün planına eklendi.`,
           synergy: 'Diyetisyen seçimi • Makro ve porsiyon dengeli ek besin.'
         });
         if (typeof renderDayMeals === 'function') renderDayMeals();

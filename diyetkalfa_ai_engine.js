@@ -50,7 +50,7 @@
       return '<li style="margin-bottom:5px;"><strong>Adım ' + (i + 1) + ':</strong> ' + s + '</li>';
     }).join('');
     return '<div><strong>' + title + '</strong></div>' +
-      '<ol style="margin:7px 0 6px 18px;padding:0;color:#334155;line-height:1.55;">' + li + '</ol>' +
+      '<ol style="margin:7px 0 6px 18px;padding:0;color:inherit;line-height:1.55;">' + li + '</ol>' +
       (note ? '<div style="font-size:12px;color:#047857;font-weight:700;background:#ecfdf5;border:1px solid #a7f3d0;padding:7px 10px;border-radius:8px;margin-top:6px;">' + note + '</div>' : '') +
       (actionsHtml ? '<div>' + actionsHtml + '</div>' : '');
   }
@@ -234,17 +234,17 @@
     },
     {
       id: 'foods_db',
-      keys: ['besin', 'turkomp', 'baklagil', 'degisim cetveli', '2640', '2500', 'kalori listesi', 'gidalar'],
+      keys: ['besin', 'turkomp', 'baklagil', 'degisim cetveli', '13440', '12640', '10000', '2640', '2500', 'kalori listesi', 'gidalar'],
       answer: function() {
         return stepList(
-          '2.640 Besin Veritabanı & Değişim Cetveli Kullanımı',
+          '13.440+ Besin Veritabanı & Değişim Cetveli Kullanımı',
           [
             '<strong>Besin Veritabanı &amp; Değişim</strong> sekmesine geçin.',
             '10 ikonlu kategoriden (Süt/Yoğurt, Ekmek/Tahıl, Et/Balık, <strong>Baklagiller &amp; Çorbalar</strong>, Sebze, Meyve, Yağ, Fonksiyonel, Sporcu, Ev Yemekleri) birine tıklayın veya arama kutusuna besin adını yazın.',
             'Her kartta porsiyon kalorisi, Protein/Karb/Yağ (P/K/Y) ve Glisemik İndeks (Gİ) değeri görünür.',
             '<strong>+ Reçeteye Ekle</strong> butonuyla seçtiğiniz besini aktif günün planına ekleyin.'
           ],
-          'Her kategoride 264 özgün besin olmak üzere toplam 2.640 bilimsel besin kaydı hazırdır.',
+          '10 temel gıda grubunda toplam 13.440+ özgün bilimsel besin kaydı anlık arama ile hazırdır.',
           typeof switchAppTab === 'function' ? actionBtn('Besin Veritabanını Aç →', "switchAppTab('foods');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
         );
       }
@@ -386,7 +386,7 @@
         return stepList(
           'DiyetKalfa Platformunda Sunduğumuz 15 Klinik Hizmet',
           [
-            '<strong>Beslenme &amp; Klinik:</strong> DSÖ 2024 7 Günlük Diyet Planlayıcı, 2.640 Besin &amp; Değişim Cetveli, Biyokimya/HOMA-IR Laboratuvarı, Dijital Anamnez ve InBody/Tanita Analizi.',
+            '<strong>Beslenme &amp; Klinik:</strong> DSÖ 2024 7 Günlük Diyet Planlayıcı, 13.440+ Besin &amp; Değişim Cetveli, Biyokimya/HOMA-IR Laboratuvarı, Dijital Anamnez ve InBody/Tanita Analizi.',
             '<strong>Finans &amp; Yönetim:</strong> Danışan Kasası &amp; CRM, Adisyon &amp; Seans Paketi Kasası, Excel Danışan Çizelgesi, Randevu Takvimi &amp; Gerçek SMS.',
             '<strong>Marka &amp; Büyüme:</strong> White-Label Kendi Logonuzla PDF Reçete, Kişisel Bio Link Vitrini, Viral Reels İçerik Stüdyosu ve 7/24 Akıllı Klinik Asistanı.'
           ],
@@ -648,8 +648,8 @@
     // Selamlama
     if (/^(merhaba|selam|slm|gunaydin|iyi aksamlar|iyi gunler|hey|hi|hello)[\!\.\?]?$/.test(qNorm)) {
       return '<div><strong>Merhaba! DiyetKalfa Akıllı Klinik Asistanınız hazır.</strong></div>' +
-        '<div style="margin-top:6px;color:#334155;line-height:1.55;">Bana doğrudan şu konularda soru sorabilirsiniz:</div>' +
-        '<ul style="margin:6px 0 0 16px;padding:0;color:#334155;line-height:1.55;">' +
+        '<div style="margin-top:6px;color:inherit;line-height:1.55;">Bana doğrudan şu konularda soru sorabilirsiniz:</div>' +
+        '<ul style="margin:6px 0 0 16px;padding:0;color:inherit;line-height:1.55;">' +
           '<li><strong>Canlı Hesaplama:</strong> <em>"68 kg 165 cm 30 yaş kadın günlük kalori ve su"</em> veya <em>"Glukoz 112 insülin 17 HOMA-IR"</em></li>' +
           '<li><strong>Klinik Protokol:</strong> PCOS, Hashimoto, İnsülin Direnci, Sporcu, Aralıklı Oruç, Gebelik, Ödem</li>' +
           '<li><strong>Panel İşlemleri:</strong> Adisyon/Kasa, Reels Üretimi, Gerçek SMS, Bio Link, Tema Renkleri, Fiyatlar</li>' +
@@ -700,7 +700,7 @@
       return stepList(
         '"' + safeQ + '" — Adım Adım Uygulama Rehberi',
         [
-          'Öncelikle ilgili işlemi başlatmak için üst sekmeden uygun modülü (Diyet Planlayıcı, Tahlil, 2.640 Besin, Adisyon/Kasa, SMS veya Reels) seçin.',
+          'Öncelikle ilgili işlemi başlatmak için üst sekmeden uygun modülü (Diyet Planlayıcı, Tahlil, 13.440+ Besin, Adisyon/Kasa, SMS veya Reels) seçin.',
           'Gerekli danışan veya klinik bilgilerini doldurduktan sonra işlem butonuna (Kaydet, Üret, Gönder veya PDF Yazdır) tıklayın.',
           'Konu spesifik bir teknik işlemse (ör. "adisyon nasıl kesilir", "SMS nasıl gider", "renk nasıl değişir") kısa anahtar kelimeyle yazın, doğrudan o ekrana yönlendireyim.'
         ],
@@ -713,7 +713,7 @@
       '"' + safeQ + '" — Klinik Değerlendirme Adımları',
       [
         '<strong>1. Bireysel Ölçüm:</strong> Danışanın boy, kilo, yaş ve aktivite verilerini (veya son 3 aylık kan tahlillerini) değerlendirerek hedef kaloriyi belirleyin.',
-        '<strong>2. Besin Seçimi:</strong> "' + safeQ + '" özelinde yüksek posalı, düşük glisemik yüklü ve 2.640 besinlik Türkomp cetvelinden dengeli porsiyon değişimleri oluşturun.',
+        '<strong>2. Besin Seçimi:</strong> "' + safeQ + '" özelinde yüksek posalı, düşük glisemik yüklü ve 13.440+ besinlik Türkomp cetvelinden dengeli porsiyon değişimleri oluşturun.',
         '<strong>3. Takip &amp; Uyum:</strong> Günlük su (Kilo × 35 ml) ve haftalık kilo/çevre ölçümünü kaydederek protokolü gerektiğinde güncelleyin.'
       ],
       'Daha net sayısal analiz için kilo/boy veya tahlil değerlerini (ör. "74 kg 168 cm kadın" veya "glukoz 106 insülin 15") yazabilirsiniz.'

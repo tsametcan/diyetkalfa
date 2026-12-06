@@ -104,7 +104,7 @@ var SOL_INFINITE_MEAL_POOLS = {
     "Fırında Somon & Kuşkonmazlı Roka Salatası (Hafif akşam sindirimi, yüksek Omega-3)",
     "8 yemek kaşığı zeytinyağlı kabak kalye (dereotlu), 1 kase sarımsaklı-cevizli probiyotik yoğurt",
     "140g ızgara hindi bonfile, buharda pişmiş brokoli & karnabahar (zeytinyağı-limon-sarımsak soslu)",
-    "1 büyük kase zerdeçallı & kemik sulu sebze çorbası + 120g ızgara tavuk dilimlerili Akdeniz salatası",
+    "1 büyük kase zerdeçallı & kemik sulu sebze çorbası + 120g ızgara tavuk dilimli Akdeniz salatası",
     "8 yemek kaşığı zeytinyağlı enginar veya kereviz yemeği, 1 kase naneli cacık, mevsim yeşillikleri",
     "150g fırında sarımsaklı & biberiyeli alabalık veya levrek, közlenmiş kırmızı biberli semizotu salatası",
     "8 yemek kaşığı zeytinyağlı pırasa veya taze fasulye, 1 kase kefir, 2 tam cevizli roka salatası",
@@ -202,7 +202,7 @@ function getProtocolLabelAndMacros(protoKey, totalCal) {
     'kilo': { name: 'Yağ Yakımı & Metabolik Defisit Menüsü', pPct: 0.30, cPct: 0.40, fPct: 0.30, fiber: '32g' },
     'sporcu': { name: 'Sporcu Hipertrofi & Yüksek Protein Menüsü', pPct: 0.35, cPct: 0.45, fPct: 0.20, fiber: '30g' },
     'pcos': { name: 'PCOS Anti-İnflamatuar Hormon Protokolü', pPct: 0.26, cPct: 0.38, fPct: 0.36, fiber: '35g' },
-    'if': { name: 'Aralıklı Oruç (IF 16:8) Otofaik Beslenme', pPct: 0.28, cPct: 0.37, fPct: 0.35, fiber: '29g' },
+    'if': { name: 'Aralıklı Oruç (IF 16:8) Otofajik Beslenme', pPct: 0.28, cPct: 0.37, fPct: 0.35, fiber: '29g' },
     'hashimoto': { name: 'Hashimoto Tiroid Selenyum/Çinko Menüsü', pPct: 0.26, cPct: 0.42, fPct: 0.32, fiber: '31g' },
     'keto': { name: 'Klinik Ketojenik & Lipödem Menüsü', pPct: 0.23, cPct: 0.07, fPct: 0.70, fiber: '26g' },
     'akdeniz': { name: 'Akdeniz Longevity & Kardiyovasküler Menü', pPct: 0.22, cPct: 0.45, fPct: 0.33, fiber: '36g' }
