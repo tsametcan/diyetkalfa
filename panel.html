@@ -7947,8 +7947,8 @@ a.dk-brand-pod, .dk-brand-pod {
       }
 
       showToastNotification(canAutoSms
-        ? `📅 "${name}" randevusu kaydedildi ve SMS bildirimi işlendi.`
-        : `📅 "${name}" randevusu takvime kaydedildi${autoSms ? ' (geçerli cep telefonu girilirse SMS de gönderilir)' : ''}.`
+        ? `📅 "${name}" randevusu kaydedildi; SMS gönderim seçenekleri açıldı.`
+        : `📅 "${name}" randevusu takvime kaydedildi${autoSms ? ' (geçerli cep telefonu girilirse SMS hazırlanır)' : ''}.`
       );
       document.getElementById('apt-name').value = '';
       document.getElementById('apt-phone').value = '';
@@ -7957,18 +7957,8 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
     function sendGatewaySMS(phone, text, aptId, recipientName) {
-      const newLog = {
-        id: "sms_" + Date.now(),
-        date: new Date().toISOString().replace('T', ' ').slice(0, 16),
-        recipient: recipientName || "Danışan",
-        phone: phone,
-        text: text,
-        status: "İletildi (✓)",
-        gateway: "Randevu SMS Gateway (Netgsm/Twilio)"
-      };
-      smsLogsList.unshift(newLog);
-      saveSmsLogs();
-      showToastNotification(`📱 "${phone}" numarasına randevu SMS'i iletildi.`);
+      const hasWebhook = Boolean(smsSettings && smsSettings.apiKey && /^https?:\/\//i.test(smsSettings.apiKey.trim()));
+      return dispatchRealSms(phone, text, recipientName, hasWebhook ? 'api' : 'device');
     }
 
     let activeSmsTarget = null;
@@ -8055,14 +8045,25 @@ a.dk-brand-pod, .dk-brand-pod {
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
       const smsHref = `sms:${intlPhone}${isIOS ? '&' : '?'}body=${encodeURIComponent(text)}`;
       const waHref = `https://wa.me/${normalized}?text=${encodeURIComponent(text)}`;
+      const smstoPayload = `SMSTO:${intlPhone}:${text}`;
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=136x136&margin=6&data=${encodeURIComponent(smstoPayload)}`;
       lastSmsPayload = { phone: intlPhone, text: text };
       panel.innerHTML = `
-        <div style="font-size:12px;font-weight:800;color:#1e3a8a;margin-bottom:6px;">Alıcı: ${dkEscapeHtml(intlPhone)} • Hazır İletim Seçenekleri</div>
-        <div style="font-size:11.5px;color:#475569;margin-bottom:10px;background:#f8fafc;padding:8px 10px;border-radius:8px;border:1px solid #e2e8f0;">${dkEscapeHtml(text)}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <a id="sms-direct-uri-link" href="${smsHref}" style="display:inline-flex;align-items:center;gap:6px;background:#047857;color:#ffffff;padding:8px 13px;border-radius:9px;font-size:12px;font-weight:800;text-decoration:none;">📱 Cihaz SMS Uygulamasını Aç</a>
-          <button type="button" onclick="copyQuickSmsPayload(this)" style="background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe;padding:8px 12px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;">📋 Numara &amp; Mesajı Kopyala</button>
-          <a id="sms-direct-wa-link" href="${waHref}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#16a34a;color:#ffffff;padding:8px 12px;border-radius:9px;font-size:12px;font-weight:800;text-decoration:none;">💬 WhatsApp İle Anında İlet</a>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;">
+          <div style="flex:1;min-width:240px;">
+            <div style="font-size:12.5px;font-weight:900;color:#1e3a8a;margin-bottom:6px;">Alıcı: ${dkEscapeHtml(intlPhone)} • Gerçek İletim Kanalları</div>
+            <div style="font-size:11.5px;color:#334155;margin-bottom:10px;background:#f8fafc;padding:9px 11px;border-radius:8px;border:1px solid #e2e8f0;line-height:1.45;">${dkEscapeHtml(text)}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <a id="sms-direct-uri-link" href="${smsHref}" style="display:inline-flex;align-items:center;gap:6px;background:#047857;color:#ffffff;padding:8px 13px;border-radius:9px;font-size:12px;font-weight:800;text-decoration:none;">📱 Cihaz SMS Uygulamasını Aç</a>
+              <button type="button" onclick="copyQuickSmsPayload(this)" style="background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe;padding:8px 12px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;">📋 Numara &amp; Mesajı Kopyala</button>
+              <a id="sms-direct-wa-link" href="${waHref}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#16a34a;color:#ffffff;padding:8px 12px;border-radius:9px;font-size:12px;font-weight:800;text-decoration:none;">💬 WhatsApp İle Anında İlet</a>
+              <button type="button" onclick="openSmsSettingsModal()" style="background:#f8fafc;color:#334155;border:1px solid #cbd5e1;padding:8px 11px;border-radius:9px;font-size:11.5px;font-weight:800;cursor:pointer;">⚙️ SMS Gateway Bağla</button>
+            </div>
+          </div>
+          <div style="text-align:center;background:#ffffff;border:1.5px solid #cbd5e1;border-radius:12px;padding:8px;flex-shrink:0;">
+            <img src="${qrSrc}" alt="SMS QR Kodu" width="124" height="124" style="display:block;border-radius:6px;" onerror="this.parentElement.style.display='none'">
+            <div style="font-size:10px;font-weight:800;color:#0f172a;margin-top:4px;max-width:128px;line-height:1.25;">Kamerayla Okut<br><span style="color:#047857;">Telefondan SMS At</span></div>
+          </div>
         </div>
       `;
       panel.style.display = 'block';
@@ -8097,22 +8098,28 @@ a.dk-brand-pod, .dk-brand-pod {
           gateway: 'WhatsApp Doğrudan İletim'
         });
         saveSmsLogs();
-        showToastNotification(`${intlPhone} için WhatsApp gönderim penceresi açıldı.`);
-        return { ok: true, channel: 'WhatsApp', message: `${intlPhone} için WhatsApp penceresi açıldı ve SMS kaydına eklendi.` };
+        const waMsg = `${intlPhone} için WhatsApp gönderim penceresi açıldı ve SMS kaydına eklendi.`;
+        showToastNotification(waMsg);
+        return { ok: true, delivered: true, channel: 'WhatsApp', message: waMsg };
       }
 
       if (method === 'gateway' || method === 'api') {
-        const apiKey = (smsSettings && smsSettings.apiKey) ? smsSettings.apiKey.trim() : '';
-        if (apiKey && (apiKey.startsWith('http://') || apiKey.startsWith('https://'))) {
+        const apiUrl = (smsSettings && smsSettings.apiKey) ? smsSettings.apiKey.trim() : '';
+        const apiToken = (smsSettings && smsSettings.apiToken) ? smsSettings.apiToken.trim() : '';
+        if (apiUrl && /^https?:\/\//i.test(apiUrl)) {
           try {
-            const resp = await fetch(apiKey, {
+            const headers = { 'Content-Type': 'application/json' };
+            if (apiToken) headers['Authorization'] = apiToken.indexOf('Bearer ') === 0 ? apiToken : ('Bearer ' + apiToken);
+            const resp = await fetch(apiUrl, {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
+              headers: headers,
               body: JSON.stringify({
                 to: intlPhone,
+                phone: intlPhone,
                 sender: (smsSettings && smsSettings.senderTitle) || 'DIYETKALFA',
                 gateway: (smsSettings && smsSettings.gateway) || 'webhook',
-                message: cleanText
+                message: cleanText,
+                text: cleanText
               })
             });
             const ok = resp.ok;
@@ -8123,13 +8130,15 @@ a.dk-brand-pod, .dk-brand-pod {
               recipient: recipientName || 'Danışan',
               phone: intlPhone,
               text: cleanText,
-              status: ok ? 'API İletildi' : 'API Hatası (' + resp.status + ')',
-              gateway: 'Klinik SMS Webhook API'
+              status: ok ? 'API İletildi (✓)' : 'API Hatası (' + resp.status + ')',
+              gateway: 'SMS Webhook API'
             });
             saveSmsLogs();
-            const msgOut = ok ? `${intlPhone} numarasına SMS API üzerinden iletildi.` : `SMS API hata kodu döndürdü (${resp.status}); aşağıdaki cihaz/WhatsApp bağlantısından hemen gönderebilirsiniz.`;
+            const msgOut = ok
+              ? `✓ ${intlPhone} numarasına SMS Gateway üzerinden gönderim onaylandı (HTTP ${resp.status}).`
+              : `SMS API sunucusu hata döndürdü (HTTP ${resp.status}). Aşağıdaki QR kod veya WhatsApp ile hemen gönderebilirsiniz.`;
             showToastNotification(msgOut);
-            return { ok: ok, channel: 'SMS API', message: msgOut, error: ok ? '' : msgOut };
+            return { ok: ok, delivered: ok, channel: 'SMS API', message: msgOut, error: ok ? '' : msgOut };
           } catch (err) {
             renderQuickSmsDispatchPanel(intlPhone, normalized, cleanText);
             smsLogsList.unshift({
@@ -8138,24 +8147,15 @@ a.dk-brand-pod, .dk-brand-pod {
               recipient: recipientName || 'Danışan',
               phone: intlPhone,
               text: cleanText,
-              status: 'Cihaz SMS Hazırlandı',
-              gateway: 'Webhook Bağlantı Yedeği (sms:)'
+              status: 'API Erişim Hatası',
+              gateway: 'Webhook CORS/Ağ Hatası'
             });
             saveSmsLogs();
-            const fallbackMsg = `${intlPhone} için API sunucusuna ulaşılamadı; cihaz SMS bağlantısı ve tek tık WhatsApp iletimi aşağıda hazırlandı.`;
+            const fallbackMsg = `SMS API sunucusuna tarayıcıdan ulaşılamadı (CORS/ağ hatası). Aşağıdaki QR kodu telefonunuzla okutarak hemen SMS gönderebilirsiniz.`;
             showToastNotification(fallbackMsg);
-            return { ok: true, channel: 'Cihaz SMS', message: fallbackMsg };
+            return { ok: true, delivered: false, channel: 'QR / Cihaz SMS', message: fallbackMsg };
           }
         }
-
-        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-        const smsHref = `sms:${intlPhone}${isIOS ? '&' : '?'}body=${encodeURIComponent(cleanText)}`;
-        const linkEl = document.createElement('a');
-        linkEl.href = smsHref;
-        linkEl.style.display = 'none';
-        document.body.appendChild(linkEl);
-        try { linkEl.click(); } catch (e) {}
-        setTimeout(() => linkEl.remove(), 300);
 
         renderQuickSmsDispatchPanel(intlPhone, normalized, cleanText);
         smsLogsList.unshift({
@@ -8164,26 +8164,27 @@ a.dk-brand-pod, .dk-brand-pod {
           recipient: recipientName || 'Danışan',
           phone: intlPhone,
           text: cleanText,
-          status: 'SMS Hazır / Uygulama Açıldı',
-          gateway: 'Cihaz SMS & Doğrudan İletim'
+          status: 'Gateway Bekliyor (QR/Cihaz Hazır)',
+          gateway: 'Tarayıcı Doğrudan Çıkış'
         });
         saveSmsLogs();
-        const notice = apiKey
-          ? `Harici Gateway için "SMS Şablon & Gateway Ayarları"ndan HTTP Webhook URL girin veya aşağıdaki Cihaz SMS / WhatsApp butonlarıyla ${intlPhone} numarasına hemen gönderin.`
-          : `${intlPhone} için SMS iletimi hazırlandı ve kayıtlara eklendi. Cihaz SMS uygulaması veya WhatsApp ile tek tıkla tamamlayabilirsiniz.`;
+        const notice = `Otomatik GSM SMS için "⚙️ SMS Gateway Bağla" üzerinden Webhook URL (NetGSM Proxy veya Android SIM Gateway) tanımlanmalıdır. Aşağıdaki QR kodu telefon kameranızla okutarak ${intlPhone} numarasına anında SMS gönderebilirsiniz.`;
         showToastNotification(notice);
-        return { ok: true, channel: 'Cihaz SMS', message: notice };
+        return { ok: true, delivered: false, channel: 'QR / Cihaz SMS', message: notice };
       }
 
-      // Default: 'device' real native SMS protocol + desktop interactive panel
+      // Default: 'device' real native SMS protocol + scannable QR code for desktop
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
       const smsUrl = `sms:${intlPhone}${isIOS ? '&' : '?'}body=${encodeURIComponent(cleanText)}`;
-      const a = document.createElement('a');
-      a.href = smsUrl;
-      a.style.display = 'none';
-      document.body.appendChild(a);
-      try { a.click(); } catch (e) {}
-      setTimeout(() => a.remove(), 300);
+      if (isMobile) {
+        const a = document.createElement('a');
+        a.href = smsUrl;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        try { a.click(); } catch (e) {}
+        setTimeout(() => a.remove(), 300);
+      }
 
       renderQuickSmsDispatchPanel(intlPhone, normalized, cleanText);
       smsLogsList.unshift({
@@ -8192,13 +8193,15 @@ a.dk-brand-pod, .dk-brand-pod {
         recipient: recipientName || 'Danışan',
         phone: intlPhone,
         text: cleanText,
-        status: 'SMS Uygulaması Açıldı',
-        gateway: 'Doğrudan Cihaz SMS (sms:)'
+        status: isMobile ? 'Telefon SMS Açıldı' : 'QR / Cihaz Hazırlandı',
+        gateway: isMobile ? 'Mobil Cihaz SMS' : 'Masaüstü QR / Phone Link'
       });
       saveSmsLogs();
-      const okText = `${intlPhone} için SMS uygulaması tetiklendi ve günlük kaydına eklendi. Masaüstündeyseniz aşağıdaki butonlardan tek tıkla kopyalayabilir veya WhatsApp ile gönderebilirsiniz.`;
-      showToastNotification(okText);
-      return { ok: true, channel: 'Cihaz SMS', message: okText };
+      const infoText = isMobile
+        ? `${intlPhone} için telefonunuzun SMS uygulaması açıldı. Gönder tuşuna basarak iletebilirsiniz.`
+        : `Bilgisayardan doğrudan operatör SMS'i atmak için telefon kameranızla aşağıdaki QR kodu okutun, "Cihaz SMS Uygulamasını Aç" (Telefon Bağlantısı) kullanın veya "⚙️ SMS Gateway Bağla" ile otomatik API tanımlayın.`;
+      showToastNotification(infoText);
+      return { ok: true, delivered: isMobile, channel: isMobile ? 'Mobil SMS' : 'QR / Cihaz SMS', message: infoText };
     }
 
     async function sendQuickRealSms(method) {
@@ -8217,11 +8220,16 @@ a.dk-brand-pod, .dk-brand-pod {
       const res = await dispatchRealSms(phone, body, name, method);
       if (statusBox) {
         statusBox.style.display = 'block';
-        if (res.ok) {
+        if (res.ok && res.delivered) {
           statusBox.style.background = '#ecfdf5';
           statusBox.style.color = '#065f46';
           statusBox.style.border = '1px solid #a7f3d0';
-          statusBox.innerText = res.message || `${normalizeTrPhone(phone)} numarasına ${res.channel} ile gönderim başlatıldı.`;
+          statusBox.innerText = res.message;
+        } else if (res.ok) {
+          statusBox.style.background = '#eff6ff';
+          statusBox.style.color = '#1e3a8a';
+          statusBox.style.border = '1px solid #93c5fd';
+          statusBox.innerText = res.message;
         } else {
           statusBox.style.background = '#fef2f2';
           statusBox.style.color = '#b91c1c';
@@ -8470,9 +8478,15 @@ a.dk-brand-pod, .dk-brand-pod {
     function openSmsSettingsModal() {
       const modal = document.getElementById('modal-sms-settings');
       if (!modal) return;
+      const gwEl = document.getElementById('cfg-sms-gateway');
+      if (gwEl) gwEl.value = smsSettings.gateway || 'webhook';
       document.getElementById('cfg-sms-sender').value = smsSettings.senderTitle || 'DIYETKALFA';
       document.getElementById('cfg-sms-apikey').value = smsSettings.apiKey || '';
+      const tokEl = document.getElementById('cfg-sms-token');
+      if (tokEl) tokEl.value = smsSettings.apiToken || '';
       document.getElementById('cfg-sms-tpl').value = smsSettings.template || '';
+      const testRes = document.getElementById('cfg-sms-test-result');
+      if (testRes) testRes.style.display = 'none';
       modal.style.display = 'flex';
     }
 
@@ -8482,8 +8496,12 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
     function saveSmsSettings() {
+      const gwEl = document.getElementById('cfg-sms-gateway');
+      const tokEl = document.getElementById('cfg-sms-token');
+      smsSettings.gateway = gwEl ? gwEl.value : 'webhook';
       smsSettings.senderTitle = (document.getElementById('cfg-sms-sender').value || 'DIYETKALFA').trim();
       smsSettings.apiKey = (document.getElementById('cfg-sms-apikey').value || '').trim();
+      smsSettings.apiToken = tokEl ? tokEl.value.trim() : '';
       smsSettings.template = (document.getElementById('cfg-sms-tpl').value || '').trim();
       localStorage.setItem('diyetkalfa_sms_settings', JSON.stringify(smsSettings));
       closeSmsSettingsModal();
@@ -11373,20 +11391,41 @@ setTimeout(initLicenseUI, 300);
     </div>
 
     <div class="form-group" style="margin-bottom: 12px;">
+      <label class="form-label">SMS İletim Yöntemi</label>
+      <select id="cfg-sms-gateway" class="form-input">
+        <option value="webhook">HTTP Webhook / NetGSM &amp; İletiMerkezi Proxy</option>
+        <option value="android">Android Telefon HTTP SMS Gateway (0 TL SIM)</option>
+      </select>
+    </div>
+
+    <div class="form-group" style="margin-bottom: 12px;">
       <label class="form-label">SMS Başlığı (Sender ID)</label>
       <input type="text" id="cfg-sms-sender" class="form-input" value="DIYETKALFA" maxlength="11">
       <small style="font-size: 11px; color: #64748b;">Maksimum 11 karakter (DIYETKALFA, DRKLINIK)</small>
     </div>
 
     <div class="form-group" style="margin-bottom: 12px;">
-      <label class="form-label">SMS Gateway API Anahtarı (Netgsm / İletiMerkezi / Twilio)</label>
-      <input type="text" id="cfg-sms-apikey" class="form-input" placeholder="Opsiyonel: Kendi SMS servis sağlayıcınızın anahtarı">
-      <small style="font-size: 11px; color: #64748b;">Boş bırakıldığında DiyetKalfa'nın yerleşik SMS motoru simülasyonu kullanılır.</small>
+      <label class="form-label">SMS Gateway Webhook URL (https://...)</label>
+      <input type="url" id="cfg-sms-apikey" class="form-input" placeholder="https://sms-proxy.alanadiniz.com/send">
+      <small style="font-size: 11px; color: #64748b;">Otomatik arka plan SMS gönderimi için NetGSM/Twilio Proxy veya Android HTTP SMS Gateway URL'nizi girin.</small>
     </div>
+
+    <div class="form-group" style="margin-bottom: 12px;">
+      <label class="form-label">API Token / Bearer Anahtarı (İsteğe Bağlı)</label>
+      <input type="password" id="cfg-sms-token" class="form-input" placeholder="Opsiyonel güvenlik anahtarı">
+    </div>
+
+    <details style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:11.5px;color:#334155;">
+      <summary style="font-weight:800;color:#1e3a8a;cursor:pointer;">Ücretsiz Gerçek SMS Nasıl Bağlanır? (Android SIM veya NetGSM)</summary>
+      <div style="margin-top:6px;line-height:1.5;">
+        1) <strong>0 TL QR Kod (Anında):</strong> Hiç ayar yapmadan numarayı yazıp <em>Mesajı Gönder (SMS)</em> butonuna basın; çıkan QR kodu telefon kamerasıyla okutarak kendi hattınızdan anında gönderin.<br>
+        2) <strong>Otomatik API (Webhook):</strong> Sunucu / Cloudflare Worker / Android HTTP SMS Gateway adresinizi yukarıya yazın; panel her gönderimde <code>POST JSON { to, sender, message }</code> isteği atar.
+      </div>
+    </details>
 
     <div class="form-group" style="margin-bottom: 14px;">
       <label class="form-label">Varsayılan SMS Şablonu</label>
-      <textarea id="cfg-sms-tpl" class="form-input" style="height: 90px; font-size: 12px;">Sayın {name}, Diyetisyen {dietitian} ile {date} saat {time}'de {type} randevunuz oluşturulmuştur. Görüşme/Konum: {link}. İletişim: 7/24 Canlı Destek Masası. Sağlıklı günler dileriz.</textarea>
+      <textarea id="cfg-sms-tpl" class="form-input" style="height: 82px; font-size: 12px;">Sayın {name}, Diyetisyen {dietitian} ile {date} saat {time}'de {type} randevunuz oluşturulmuştur. Görüşme/Konum: {link}. Sağlıklı günler dileriz.</textarea>
       <small style="font-size: 11px; color: #64748b;">Kullanılabilir etiketler: {name}, {dietitian}, {date}, {time}, {type}, {link}</small>
     </div>
 
