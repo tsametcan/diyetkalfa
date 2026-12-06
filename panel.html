@@ -8479,7 +8479,7 @@ a.dk-brand-pod, .dk-brand-pod {
       const modal = document.getElementById('modal-sms-settings');
       if (!modal) return;
       const gwEl = document.getElementById('cfg-sms-gateway');
-      if (gwEl) gwEl.value = smsSettings.gateway || 'webhook';
+      if (gwEl) gwEl.value = (smsSettings.gateway === 'android') ? 'android' : 'webhook';
       document.getElementById('cfg-sms-sender').value = smsSettings.senderTitle || 'DIYETKALFA';
       document.getElementById('cfg-sms-apikey').value = smsSettings.apiKey || '';
       const tokEl = document.getElementById('cfg-sms-token');
