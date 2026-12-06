@@ -289,7 +289,7 @@ function handleCheckoutKeyActivation(e) {
   else if (key.indexOf('CORE') >= 0) activeCheckoutPlanKey = 'core';
   else if (key.indexOf('ENT') >= 0 || key === 'VIP365') activeCheckoutPlanKey = 'enterprise';
   else activeCheckoutPlanKey = 'pro';
-  completePurchaseAndLaunchPanel('Uzman Diyetisyen', 'Lisanslı Klinik', '', key);
+  completePurchaseAndLaunchPanel('', '', '', key);
 }
 
 function copyIban(btn) {

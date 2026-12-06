@@ -547,6 +547,45 @@ body {
   opacity: 1 !important;
 }
 </style>
+
+<style id="dk-vivid-service-icons-css">
+.dk-service-title-only {
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  padding: 9px 12px !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  border: 1.5px solid #e2e8f0 !important;
+  color: #0f172a !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  cursor: default !important;
+  user-select: none !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03) !important;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important;
+}
+.dk-service-title-only:hover {
+  transform: translateY(-1px) !important;
+  border-color: #a7f3d0 !important;
+  box-shadow: 0 6px 14px rgba(6, 95, 70, 0.08) !important;
+}
+.dk-service-title-only .dk-srv-ico {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+  border: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  opacity: 1 !important;
+}
+.dk-service-title-only .dk-srv-ico svg {
+  stroke: #ffffff !important;
+  opacity: 1 !important;
+}
+</style>
 </head>
 <body>
 
@@ -790,27 +829,27 @@ body {
             <span>Çözümler</span>
             <span id="solutions-chevron" style="font-size: 8px; opacity: 0.7; transition: transform 0.2s ease;">▾</span>
           </button>
-          <div id="solutions-dropdown-panel" class="solutions-dropdown-box dk-bento-mega-menu" style="padding: 16px 18px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 10px; border-bottom: 1.5px solid #e2e8f0; margin-bottom: 10px;">
+          <div id="solutions-dropdown-panel" class="solutions-dropdown-box dk-bento-mega-menu" style="padding: 18px 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 12px; border-bottom: 1.5px solid #e2e8f0; margin-bottom: 12px;">
               <div style="font-size: 11.5px; font-weight: 900; color: #065f46; text-transform: uppercase; letter-spacing: 0.07em;">SUNDUĞUMUZ HİZMETLER &amp; KLİNİK MODÜLLER</div>
               <span style="background: #ecfdf5; color: #065f46; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid #a7f3d0;">15 Hizmet</span>
             </div>
-            <div class="dk-bento-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;">
-              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#ecfdf5;color:#047857;border-color:#a7f3d0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><span>Diyet Programı Hazırlama</span></div>
-              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#f0f9ff;color:#0284c7;border-color:#bae6fd;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><span>Akıllı Klinik Asistanı</span></div>
-              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span><span>Klinik &amp; Marka Yönetimi</span></div>
-              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#ecfdf5;color:#059669;border-color:#a7f3d0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span><span>Danışan Kasası &amp; CRM</span></div>
-              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#fffbeb;color:#b45309;border-color:#fde68a;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span>Adisyon &amp; Seans Paketi Kasası</span></div>
-              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#f0fdf4;color:#15803d;border-color:#bbf7d0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span><span>Excel Danışan Çizelgesi</span></div>
-              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#eef2ff;color:#4338ca;border-color:#c7d2fe;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span>Randevu Takvimi &amp; SMS</span></div>
-              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#fff1f2;color:#be123c;border-color:#fecdd3;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/></svg></span><span>Biyokimya &amp; HOMA-IR Analizi</span></div>
-              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#f0fdfa;color:#0f766e;border-color:#99f6e4;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span>Dijital Anamnez Formu</span></div>
-              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#ecfdf5;color:#047857;border-color:#a7f3d0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span>Bio Link &amp; Dijital Vitrin</span></div>
-              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#fffbeb;color:#d97706;border-color:#fde68a;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span>InBody &amp; Vücut Analizi</span></div>
-              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#fdf4ff;color:#a21caf;border-color:#f5d0fe;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg></span><span>Viral Reels İçerik Stüdyosu</span></div>
-              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#eff6ff;color:#1e40af;border-color:#bfdbfe;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span>2.640 Besin &amp; Değişim Cetveli</span></div>
-              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#f0fdf4;color:#166534;border-color:#bbf7d0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span><span>Otomatik Pazar &amp; Market Listesi</span></div>
-              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:#f8fafc;color:#0f172a;border-color:#cbd5e1;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><rect x="6" y="14" width="12" height="8"/></svg></span><span>White-Label Kurumsal PDF Reçete</span></div>
+            <div class="dk-bento-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;">
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:linear-gradient(135deg,#10b981,#047857);color:#ffffff;box-shadow:0 4px 10px rgba(16,185,129,0.28);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span><span>Diyet Programı Hazırlama</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:linear-gradient(135deg,#0ea5e9,#0369a1);color:#ffffff;box-shadow:0 4px 10px rgba(14,165,233,0.28);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg></span><span>Akıllı Klinik Asistanı</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#ffffff;box-shadow:0 4px 10px rgba(59,130,246,0.28);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span><span>Klinik &amp; Marka Yönetimi</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:linear-gradient(135deg,#059669,#065f46);color:#ffffff;box-shadow:0 4px 10px rgba(5,150,105,0.28);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Danışan Kasası &amp; CRM</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:linear-gradient(135deg,#f59e0b,#b45309);color:#ffffff;box-shadow:0 4px 10px rgba(245,158,11,0.30);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span><span>Adisyon &amp; Seans Paketi Kasası</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:linear-gradient(135deg,#22c55e,#15803d);color:#ffffff;box-shadow:0 4px 10px rgba(34,197,94,0.28);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span><span>Excel Danışan Çizelgesi</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:linear-gradient(135deg,#6366f1,#4338ca);color:#ffffff;box-shadow:0 4px 10px rgba(99,102,241,0.28);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span>Randevu Takvimi &amp; SMS</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:linear-gradient(135deg,#f43f5e,#be123c);color:#ffffff;box-shadow:0 4px 10px rgba(244,63,94,0.28);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/></svg></span><span>Biyokimya &amp; HOMA-IR Analizi</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:linear-gradient(135deg,#14b8a6,#0f766e);color:#ffffff;box-shadow:0 4px 10px rgba(20,184,166,0.28);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span>Dijital Anamnez Formu</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:linear-gradient(135deg,#06b6d4,#0e7490);color:#ffffff;box-shadow:0 4px 10px rgba(6,182,212,0.28);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span>Bio Link &amp; Dijital Vitrin</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:linear-gradient(135deg,#f97316,#c2410c);color:#ffffff;box-shadow:0 4px 10px rgba(249,115,22,0.28);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span>InBody &amp; Vücut Analizi</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:linear-gradient(135deg,#d946ef,#a21caf);color:#ffffff;box-shadow:0 4px 10px rgba(217,70,239,0.28);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span><span>Viral Reels İçerik Stüdyosu</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:linear-gradient(135deg,#2563eb,#1e40af);color:#ffffff;box-shadow:0 4px 10px rgba(37,99,235,0.28);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span>2.640 Besin &amp; Değişim Cetveli</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:linear-gradient(135deg,#84cc16,#4d7c0f);color:#ffffff;box-shadow:0 4px 10px rgba(132,204,22,0.28);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span><span>Otomatik Pazar &amp; Market Listesi</span></div>
+              <div class="dk-service-title-only"><span class="dk-srv-ico" style="background:linear-gradient(135deg,#475569,#0f172a);color:#ffffff;box-shadow:0 4px 10px rgba(15,23,42,0.26);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><rect x="6" y="14" width="12" height="8"/></svg></span><span>White-Label Kurumsal PDF Reçete</span></div>
             </div>
           </div>
         </div>
@@ -928,37 +967,43 @@ body {
                      style="width: 100%; box-sizing: border-box; padding: 13px 16px; border-radius: 12px; border: 1.5px solid #38bdf8; font-size: 14px; font-weight: 700; color: #0f172a; background: #ffffff; box-shadow: 0 2px 8px rgba(56, 189, 248, 0.15); outline: none;">
               
               <datalist id="all-packages-datalist">
-                <option value="Profesyonel Paket">⭐ En Çok Tercih Edilen - Sınırsız Danışan & AI Asistan (3.000 TL/ay)</option>
-                <option value="Giriş Paketi">📦 Bireysel / 10 Danışan Kapasiteli Başlangıç (1.500 TL/ay)</option>
-                <option value="Temel Paket">🌿 Tek Diyetisyen • Sınırsız Danışan & Ölçüm (2.200 TL/ay)</option>
-                <option value="Sınırsız Paket">👑 Çoklu Diyetisyen & Şube • Sınırsız SMS & Özel Destek (4.500 TL/ay)</option>
-                <option value="Kurumsal Poliklinik Planı">🏥 Kurumsal Entegrasyon & Çoklu Sekreterya</option>
-                <option value="VIP Özel Klinik Lisansı">💎 Özel White-Label Domain & 7/24 Öncelikli Hat</option>
-                <option value="Online Diyet & Danışan Takip Paketi">🌍 Uzaktan Danışan & Dijital Beslenme Reçetesi</option>
-                <option value="Yeni Mezun Diyetisyen Destek Paketi">🎓 Kariyer Başlangıç İndirimli Lisans</option>
-                <option value="Fonksiyonel Tıp & Bariatrik Beslenme Paketi">🔬 İleri Biyokimya & Detaylı Anamnez Çözümü</option>
-                <option value="Özel Klinik Paketi">Kendi Belirlediğiniz Özel Anlaşma</option>
+                <option value="Profesyonel Paket">En Çok Tercih Edilen - Sınırsız Danışan &amp; Tüm Modüller (₺2.930/ay)</option>
+                <option value="Başlangıç Paketi">Bireysel / 15 Danışan Kapasiteli Başlangıç (₺1.570/ay)</option>
+                <option value="Standart Paket">Tahlil Labı, SMS &amp; White-Label PDF (₺2.280/ay)</option>
+                <option value="Kurumsal Paket">Çoklu Diyetisyen &amp; Şube Yönetimi (₺4.850/ay)</option>
               </datalist>
             </div>
 
             <!-- Hızlı Seçim Hapları (One-Click Quick Pills) -->
             <div style="margin-top: 9px;">
-              <div style="font-size: 11.5px; font-weight: 700; color: #64748b; margin-bottom: 6px;">Hızlı Öneriler (Tıklayarak Seçebilir veya Yukarıya Kendiniz Yazabilirsiniz):</div>
+              <div style="font-size: 11.5px; font-weight: 700; color: #64748b; margin-bottom: 6px;">Hızlı Paket Seçimi:</div>
               <div style="display: flex; flex-wrap: wrap; gap: 6px;" id="package-quick-pills">
-                <button type="button" onclick="setCustomPackage('Profesyonel Paket')" class="dk-pkg-pill" style="background: #1e3a8a; color: #ffffff; border: 1px solid #1e3a8a; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.2s;">⭐ Profesyonel Paket</button>
-                <button type="button" onclick="setCustomPackage('Giriş Paketi')" class="dk-pkg-pill" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.2s;">📦 Giriş Paketi</button>
-                <button type="button" onclick="setCustomPackage('Temel Paket')" class="dk-pkg-pill" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.2s;">🌿 Temel Paket</button>
-                <button type="button" onclick="setCustomPackage('Sınırsız Paket')" class="dk-pkg-pill" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.2s;">👑 Sınırsız Paket</button>
-                <button type="button" onclick="setCustomPackage('Kurumsal Poliklinik Planı')" class="dk-pkg-pill" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.2s;">🏥 Kurumsal Plan</button>
-                <button type="button" onclick="setCustomPackage('Özel Klinik Paketi')" class="dk-pkg-pill" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.2s;">✨ Kendi Özel Paketim</button>
+                <button type="button" onclick="setCustomPackage('Profesyonel Paket')" class="dk-pkg-pill" style="background: #065f46; color: #ffffff; border: 1px solid #065f46; padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.2s;">Profesyonel Paket (₺2.930/ay)</button>
+                <button type="button" onclick="setCustomPackage('Başlangıç Paketi')" class="dk-pkg-pill" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.2s;">Başlangıç Paketi (₺1.570/ay)</button>
+                <button type="button" onclick="setCustomPackage('Standart Paket')" class="dk-pkg-pill" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.2s;">Standart Paket (₺2.280/ay)</button>
+                <button type="button" onclick="setCustomPackage('Kurumsal Paket')" class="dk-pkg-pill" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; transition: all 0.2s;">Kurumsal Paket (₺4.850/ay)</button>
               </div>
             </div>
           </div>
 
-          <div class="form-group">
-            <label>Giriş Şifresi Belirleyin *</label>
-            <input type="password" id="reg-password" required minlength="6" placeholder="En az 6 karakter">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 8px;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="reg-password">Giriş Şifresi Belirleyin *</label>
+              <div style="position: relative;">
+                <input type="password" id="reg-password" required minlength="6" placeholder="En az 6 karakter" oninput="checkRegPasswordsMatch()" style="padding-right: 40px;">
+                <button type="button" onclick="toggleRegPasswordVis('reg-password', this)" aria-label="Şifreyi göster" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #64748b; cursor: pointer; font-size: 11px; font-weight: 800; padding: 4px;">Göster</button>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="reg-password-confirm">Şifre Tekrar (Doğrulama) *</label>
+              <div style="position: relative;">
+                <input type="password" id="reg-password-confirm" required minlength="6" placeholder="Şifrenizi tekrar girin" oninput="checkRegPasswordsMatch()" style="padding-right: 40px;">
+                <button type="button" onclick="toggleRegPasswordVis('reg-password-confirm', this)" aria-label="Şifreyi göster" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #64748b; cursor: pointer; font-size: 11px; font-weight: 800; padding: 4px;">Göster</button>
+              </div>
+            </div>
           </div>
+          <div id="reg-pass-match-indicator" style="font-size: 11.5px; font-weight: 700; min-height: 18px; margin-bottom: 10px; color: #64748b;"></div>
+          <div id="reg-inline-error" style="display: none; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px;"></div>
 
           <div style="background: #eff6ff; border: 1.5px solid #7dd3fc; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; font-size: 11.5px; color: #1e3a8a; line-height: 1.45;">
             <strong>🛡️ 7 Gün Ücretsiz & Otomatik Lisans Koruması:</strong> Kayıt olduğunuz an seçtiğiniz paket özellikleriyle paneliniz açılır. <strong>7. günün sonunda</strong> devam etmek için ödeme/para çekim onayı talep edilir; ödeme yapılmazsa erişim otomatik durdurulur.
@@ -1026,27 +1071,107 @@ body {
       });
     }
 
+    function toggleRegPasswordVis(inputId, btn) {
+      var inp = document.getElementById(inputId);
+      if (!inp) return;
+      var isPw = inp.type === 'password';
+      inp.type = isPw ? 'text' : 'password';
+      if (btn) btn.textContent = isPw ? 'Gizle' : 'Göster';
+    }
+
+    function checkRegPasswordsMatch() {
+      var p1El = document.getElementById('reg-password');
+      var p2El = document.getElementById('reg-password-confirm');
+      var ind = document.getElementById('reg-pass-match-indicator');
+      var err = document.getElementById('reg-inline-error');
+      if (err) err.style.display = 'none';
+      if (!p1El || !p2El || !ind) return true;
+      var p1 = p1El.value;
+      var p2 = p2El.value;
+      if (!p1 && !p2) {
+        ind.textContent = '';
+        return false;
+      }
+      if (p1.length > 0 && p1.length < 6) {
+        ind.style.color = '#b45309';
+        ind.textContent = 'Şifreniz en az 6 karakter olmalıdır.';
+        return false;
+      }
+      if (!p2) {
+        ind.style.color = '#64748b';
+        ind.textContent = 'Lütfen ikinci kutuya şifrenizi tekrar yazın.';
+        return false;
+      }
+      if (p1 !== p2) {
+        ind.style.color = '#dc2626';
+        ind.textContent = 'Girdiğiniz şifreler henüz eşleşmiyor.';
+        return false;
+      }
+      ind.style.color = '#047857';
+      ind.textContent = '✓ Şifreler eşleşti, hesap güvenliği doğrulandı.';
+      return true;
+    }
+
     function handleRegistration(e) {
-      e.preventDefault();
+      if (e) e.preventDefault();
+      var errEl = document.getElementById('reg-inline-error');
+      var showErr = function(msg) {
+        if (errEl) {
+          errEl.textContent = msg;
+          errEl.style.display = 'block';
+        }
+      };
+      if (errEl) errEl.style.display = 'none';
+
       var name = document.getElementById('reg-name').value.trim();
       var title = document.getElementById('reg-title').value;
       var email = document.getElementById('reg-email').value.trim();
       var phone = document.getElementById('reg-phone').value.trim();
-      var clinic = document.getElementById('reg-clinic').value.trim() || (name + ' Beslenme Kliniği');
-      var pkg = document.getElementById('reg-package') ? document.getElementById('reg-package').value : 'Profesyonel Paket';
+      var clinic = document.getElementById('reg-clinic').value.trim() || (name ? (name + ' Kliniği') : 'DiyetKalfa Klinik');
+      var pkg = document.getElementById('reg-package') ? document.getElementById('reg-package').value.trim() : 'Profesyonel Paket';
+      var pass = document.getElementById('reg-password') ? document.getElementById('reg-password').value : '';
+      var pass2 = document.getElementById('reg-password-confirm') ? document.getElementById('reg-password-confirm').value : '';
 
+      if (!name) {
+        showErr('Lütfen Adınız ve Soyadınızı giriniz.');
+        document.getElementById('reg-name').focus();
+        return;
+      }
+      if (!email || email.indexOf('@') < 1) {
+        showErr('Lütfen geçerli bir e-posta adresi giriniz.');
+        document.getElementById('reg-email').focus();
+        return;
+      }
+      if (pass.length < 6) {
+        showErr('Şifreniz en az 6 karakter uzunluğunda olmalıdır.');
+        document.getElementById('reg-password').focus();
+        return;
+      }
+      if (pass !== pass2) {
+        showErr('Girdiğiniz iki şifre birbiriyle eşleşmiyor. Lütfen kontrol edip tekrar deneyin.');
+        var p2El = document.getElementById('reg-password-confirm');
+        if (p2El) { p2El.focus(); p2El.select(); }
+        return;
+      }
+
+      var lic = null;
       if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.registerTrialUser === 'function') {
-        window.DiyetKalfaDB.registerTrialUser({
+        lic = window.DiyetKalfaDB.registerTrialUser({
           name: name,
           title: title,
           email: email,
           phone: phone,
           clinic: clinic,
-          planName: pkg
+          planName: pkg || 'Profesyonel Paket',
+          password: pass
         });
       }
 
-      var _lic = (window.DiyetKalfaDB && window.DiyetKalfaDB.getActiveSession) ? window.DiyetKalfaDB.getActiveSession() : null; if (window.DiyetKalfaDB && window.DiyetKalfaDB.launchPanelWithTransition) { window.DiyetKalfaDB.launchPanelWithTransition('trial', _lic); } else { window.location.href = 'panel.html?entry=trial'; }
+      if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.launchPanelWithTransition === 'function') {
+        window.DiyetKalfaDB.launchPanelWithTransition('trial', lic);
+      } else {
+        window.location.href = 'panel.html?entry=trial';
+      }
     }
     /* İLETİŞİM & Online Destek Masası MODALI JS */
     function openContactModal() {
@@ -1434,10 +1559,10 @@ body {
       <div id="demo-content-client" style="padding: 24px; display: none;">
         <div style="background: #eff6ff; border: 1px solid #bae6fd; border-radius: 14px; padding: 14px; margin-bottom: 18px;">
           <div style="display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--luxury-green); font-size: 13.5px;">
-            <span>🤝</span> <span>DiyetKalfa Akıllı Danışan Yönlendirme Ağı</span>
+            <span>🤝</span> <span>Yapay Zeka Destekli Beslenme Ön Analizi</span>
           </div>
           <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.45;">
-            DiyetKalfa altyapısıyla çalışan 1.200+ onaylı uzman diyetisyenimiz arasından hedefinize en uygun klinik uzmanıyla sizi ücretsiz eşleştiriyoruz.
+            Yapay zeka destekli DSÖ 2024 ve Türkomp altyapımızla kişiselleştirilmiş bilimsel beslenme programınızı saniyeler içinde simüle edin.
           </p>
         </div>
 
@@ -1467,7 +1592,7 @@ body {
             </div>
           </div>
           <button type="submit" style="width: 100%; background: linear-gradient(135deg, #6366f1 0%, #85461e 100%); color: #ffffff; border: none; padding: 13px; border-radius: 12px; font-weight: 900; font-size: 14.5px; cursor: pointer; box-shadow: 0 4px 15px rgba(184, 107, 59, 0.3);">
-            Ücretsiz Diyetisyen Eşleştirmesi Al
+            🔍 Yapay Zeka ile Hedef Analizimi Oluştur
           </button>
         </form>
       </div>
@@ -1582,7 +1707,7 @@ function handleExpertDemoSubmit(e) {
 function handleClientMatchingSubmit(e) {
   if (e) e.preventDefault();
   var name = document.getElementById('client-match-name') ? document.getElementById('client-match-name').value.trim() : '';
-  alert((name ? name + ', ' : '') + 'talebiniz alındı. Uzman diyetisyen eşleştirme ekibimiz en kısa sürede sizinle iletişime geçecektir.');
+  alert((name ? name + ', ' : '') + 'yapay zeka ön analiziniz oluşturuldu. Detaylı beslenme programı sorularınız için 7/24 Klinik Destek asistanımızı kullanabilirsiniz.');
   if (typeof closeDemoModal === 'function') closeDemoModal();
 }
 function openLoginModal() { window.location.href = "giris.html"; }

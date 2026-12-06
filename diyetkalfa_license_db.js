@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * DIYETKALFA LICENSE, USER DATABASE, PANEL TRANSITION & FEATURE GATING (2026)
+ * DIYETKALFA LICENSE, USER DATABASE, AUTH VERIFICATION & PANEL TRANSITION (2026)
  * ============================================================================
  */
 (function(window) {
@@ -92,6 +92,33 @@
     }
   };
 
+  function hashPassword(pw) {
+    var s = 'DK2026_SALT::' + String(pw || '');
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h += (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24);
+    }
+    return 'dkh_' + (h >>> 0).toString(16) + '_' + s.length;
+  }
+
+  function isGenericPlaceholderName(name) {
+    var v = String(name || '').trim().replace(/İ/g, 'i').toLowerCase();
+    if (!v) return true;
+    return (
+      v === 'uzman diyetisyen' ||
+      v === 'uzm. diyetisyen' ||
+      v === 'uzm. dyt.' ||
+      v === 'klinik hesabı' ||
+      v === 'klinik hesabi' ||
+      v === 'diyetkalfa klinik' ||
+      v === 'diyetkalfa kliniği' ||
+      v === 'diyetkalfa lisanslı klinik' ||
+      v === 'lisanslı klinik' ||
+      v === 'lisansli klinik'
+    );
+  }
+
   function resolveTierCode(tierName) {
     if (!tierName) return 'pro';
     var t = String(tierName).replace(/İ/g, 'i').toLowerCase();
@@ -119,16 +146,42 @@
   function saveUserToDb(userObj) {
     try {
       var db = getUsersDb();
-      var found = false;
+      var foundIdx = -1;
       for (var i = 0; i < db.length; i++) {
         if (db[i].email && userObj.email && db[i].email.toLowerCase() === userObj.email.toLowerCase()) {
-          db[i] = userObj;
-          found = true;
+          foundIdx = i;
           break;
         }
       }
-      if (!found) db.push(userObj);
+      if (foundIdx >= 0) {
+        if (!userObj.passwordHash && db[foundIdx].passwordHash) {
+          userObj.passwordHash = db[foundIdx].passwordHash;
+        }
+        db[foundIdx] = userObj;
+      } else {
+        db.push(userObj);
+      }
       localStorage.setItem('diyetkalfa_users_db', JSON.stringify(db));
+    } catch (e) {}
+  }
+
+  function syncClinicProfileFromLicense(licObj) {
+    if (!licObj) return;
+    try {
+      var existingProf = {};
+      try { existingProf = JSON.parse(localStorage.getItem('diyetkalfa_clinic_profile') || '{}') || {}; } catch (e) {}
+      var nextProf = {
+        version: '4.0_COMMERCIAL',
+        dietitianName: licObj.dietitianName || existingProf.dietitianName || '',
+        clinicName: licObj.clinicName || existingProf.clinicName || 'DiyetKalfa Klinik',
+        title: licObj.title || existingProf.title || 'Uzman Klinik Diyetisyen',
+        phone: (licObj.phone && String(licObj.phone).indexOf('@') < 0) ? licObj.phone : (existingProf.phone || ''),
+        instagram: existingProf.instagram || '@diyetkalfaklinik',
+        slogan: existingProf.slogan || 'Kişiye Özel Bilimsel Beslenme & Sağlıklı Yaşam Protokolü',
+        theme: existingProf.theme || 'default',
+        customColor: existingProf.customColor || null
+      };
+      localStorage.setItem('diyetkalfa_clinic_profile', JSON.stringify(nextProf));
     } catch (e) {}
   }
 
@@ -149,6 +202,10 @@
     var now = new Date();
     var expiry = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
     var key = 'DK-TRIAL-7G-' + Math.floor(1000 + Math.random() * 9000);
+    var rawName = String(info.name || '').trim();
+    var hasRealName = Boolean(rawName && !isGenericPlaceholderName(rawName));
+    var cleanName = hasRealName ? rawName : '';
+    var displayName = cleanName || 'Uzman Diyetisyen';
 
     var licObj = {
       userId: 'USR-' + Date.now(),
@@ -156,6 +213,7 @@
       accessType: 'trial',
       isTrial: true,
       isPaid: false,
+      hasCustomUserName: hasRealName,
       tier: info.planName || cfg.name,
       tierCode: cfg.code,
       cycleMonths: 0,
@@ -164,16 +222,12 @@
       startDate: now.toISOString(),
       expiryDate: expiry.toISOString(),
       licenseKey: key,
-      dietitianName: (function() {
-        var nm = (info.name || 'Uzman Diyetisyen').trim();
-        if (info.title && !/^(uzm\.?|dyt\.?|dr\.?|prof\.?)/i.test(nm)) {
-          return info.title + ' ' + nm;
-        }
-        return nm;
-      })(),
-      clinicName: info.clinic || ((info.name || 'DiyetKalfa') + ' Beslenme Kliniği'),
-      email: info.email || '',
-      phone: info.phone || '',
+      dietitianName: displayName,
+      title: info.title || 'Uzman Diyetisyen',
+      clinicName: info.clinic || (cleanName ? (cleanName + ' Kliniği') : 'DiyetKalfa Klinik'),
+      email: String(info.email || '').trim().toLowerCase(),
+      phone: String(info.phone || '').trim(),
+      passwordHash: info.password ? hashPassword(info.password) : '',
       justPaidWelcome: false,
       justRegisteredTrial: true
     };
@@ -189,13 +243,15 @@
       localStorage.setItem('diyetkalfa_license_key', key);
       localStorage.setItem('diyetkalfa_clinic_name', licObj.clinicName);
       localStorage.setItem('diyetkalfa_dietitian_name', licObj.dietitianName);
+      if (licObj.email) localStorage.setItem('diyetkalfa_user_email', licObj.email);
       saveUserToDb(licObj);
+      syncClinicProfileFromLicense(licObj);
     } catch (e) {}
 
     return licObj;
   }
 
-  function activatePaidLicense(tierName, cycleMonths, dietitianName, clinicName, emailOrPhone, customKey, autoRedirectToPanel, exactTotalText) {
+  function activatePaidLicense(tierName, cycleMonths, dietitianName, clinicName, emailOrPhone, customKey, autoRedirectToPanel, exactTotal) {
     var cfg = getPackageConfig(tierName || 'Profesyonel Paket');
     var months = parseInt(cycleMonths, 10) || 1;
     var days = (months === 12) ? 365 : (months === 6) ? 180 : (months === 3) ? 90 : 30;
@@ -206,6 +262,14 @@
     var now = new Date();
     var expiry = new Date(now.getTime() + days * 24 * 60 * 60 * 1000);
     var isEmail = emailOrPhone && String(emailOrPhone).indexOf('@') >= 0;
+    var cleanBuyer = String(dietitianName || '').trim();
+    if (isGenericPlaceholderName(cleanBuyer)) cleanBuyer = '';
+    var existingName = (existing && existing.hasCustomUserName && !isGenericPlaceholderName(existing.dietitianName))
+      ? String(existing.dietitianName).trim()
+      : '';
+    var resolvedBuyer = cleanBuyer || existingName;
+    var cleanClinic = String(clinicName || '').trim();
+    if (isGenericPlaceholderName(cleanClinic)) cleanClinic = '';
 
     var licObj = {
       userId: (existing && existing.userId) ? existing.userId : ('USR-' + Date.now()),
@@ -213,6 +277,7 @@
       accessType: 'paid',
       isTrial: false,
       isPaid: true,
+      hasCustomUserName: Boolean(resolvedBuyer),
       tier: cfg.name,
       tierCode: cfg.code,
       cycleMonths: months,
@@ -220,11 +285,13 @@
       startDate: now.toISOString(),
       expiryDate: expiry.toISOString(),
       licenseKey: key,
-      dietitianName: dietitianName || (existing && existing.dietitianName) || 'Uzman Diyetisyen',
-      clinicName: clinicName || (existing && existing.clinicName) || 'DiyetKalfa Beslenme Kliniği',
-      email: isEmail ? emailOrPhone : ((existing && existing.email) || ''),
-      phone: !isEmail ? (emailOrPhone || '') : ((existing && existing.phone) || ''),
-      paidAmount: exactTotalText || ((months === 12) ? cfg.yearlyTotal : cfg.monthlyPrice),
+      dietitianName: resolvedBuyer || 'Uzman Diyetisyen',
+      title: (existing && existing.title) || 'Uzman Klinik Diyetisyen',
+      clinicName: cleanClinic || (existing && existing.clinicName) || (resolvedBuyer ? (resolvedBuyer + ' Kliniği') : 'DiyetKalfa Klinik'),
+      email: isEmail ? String(emailOrPhone).trim().toLowerCase() : ((existing && existing.email) || ''),
+      phone: !isEmail ? String(emailOrPhone || '').trim() : ((existing && existing.phone) || ''),
+      passwordHash: (existing && existing.passwordHash) || '',
+      paidAmount: exactTotal || ((months === 12) ? cfg.yearlyTotal : cfg.monthlyPrice),
       justPaidWelcome: true,
       justRegisteredTrial: false
     };
@@ -240,7 +307,9 @@
       localStorage.setItem('diyetkalfa_license_key', key);
       localStorage.setItem('diyetkalfa_clinic_name', licObj.clinicName);
       localStorage.setItem('diyetkalfa_dietitian_name', licObj.dietitianName);
+      if (licObj.email) localStorage.setItem('diyetkalfa_user_email', licObj.email);
       saveUserToDb(licObj);
+      syncClinicProfileFromLicense(licObj);
     } catch (e) {}
 
     if (autoRedirectToPanel) {
@@ -255,23 +324,92 @@
     return licObj;
   }
 
+  function loginExistingOrAuthorizedUser(emailOrKey, password) {
+    var cleanId = String(emailOrKey || '').trim().toLowerCase();
+    var cleanPass = String(password || '');
+    if (!cleanId) {
+      return { ok: false, error: 'Lütfen kayıtlı e-posta adresinizi veya lisans anahtarınızı giriniz.' };
+    }
+    var db = getUsersDb();
+    var found = null;
+
+    for (var i = 0; i < db.length; i++) {
+      var u = db[i];
+      var matchEmail = u.email && u.email.toLowerCase() === cleanId;
+      var matchKey = u.licenseKey && u.licenseKey.toLowerCase() === cleanId;
+      if (matchEmail || matchKey) {
+        found = u;
+        break;
+      }
+    }
+
+    if (!found) {
+      var cur = getActiveSession();
+      if (cur && ((cur.email && cur.email.toLowerCase() === cleanId) || (cur.licenseKey && cur.licenseKey.toLowerCase() === cleanId))) {
+        found = cur;
+      }
+    }
+
+    if (found) {
+      if (found.passwordHash) {
+        var okPass = Boolean(cleanPass) && ((hashPassword(cleanPass) === found.passwordHash) || (found.licenseKey && cleanPass.toUpperCase() === found.licenseKey.toUpperCase()));
+        if (!okPass) {
+          return { ok: false, error: 'Girdiğiniz şifre veya lisans anahtarı hatalı. Lütfen kontrol edip tekrar deneyin.' };
+        }
+      } else {
+        var matchedKeyLogin = Boolean(found.licenseKey && cleanPass && cleanPass.toUpperCase() === found.licenseKey.toUpperCase());
+        if (!matchedKeyLogin) {
+          return { ok: false, error: 'Bu hesap için lisans anahtarınızı giriniz veya kayıt olurken belirlediğiniz şifreyi kullanın.' };
+        }
+      }
+    } else {
+      var keyPattern = /^(dk-[a-z0-9-]+|demo30|vip365)$/i;
+      var keyCandidate = keyPattern.test(cleanId) ? cleanId.toUpperCase() : (keyPattern.test(cleanPass.trim()) ? cleanPass.trim().toUpperCase() : '');
+      if (keyCandidate) {
+        var keyTier = 'Profesyonel Paket';
+        var keyMonths = 12;
+        if (keyCandidate.indexOf('START') >= 0 || keyCandidate === 'DEMO30') { keyTier = 'Başlangıç Paketi'; keyMonths = 1; }
+        else if (keyCandidate.indexOf('CORE') >= 0) { keyTier = 'Standart Paket'; keyMonths = 3; }
+        else if (keyCandidate.indexOf('ENT') >= 0 || keyCandidate === 'VIP365') { keyTier = 'Kurumsal Paket'; keyMonths = 12; }
+        found = activatePaidLicense(keyTier, keyMonths, '', '', '', keyCandidate, false);
+      } else {
+        return { ok: false, error: 'Bu e-posta adresiyle kayıtlı klinik hesabı bulunamadı. Lütfen önce Ücretsiz Başla ekranından kayıt olun.' };
+      }
+    }
+
+    try {
+      localStorage.setItem('diyetkalfa_license', JSON.stringify(found));
+      localStorage.setItem('diyetkalfa_user', JSON.stringify(found));
+      localStorage.setItem('diyetkalfa_access_type', found.accessType || (found.isPaid ? 'paid' : 'trial'));
+      localStorage.setItem('diyetkalfa_licensed', 'true');
+      localStorage.setItem('diyetkalfa_unlocked', 'true');
+      localStorage.setItem('diyetkalfa_plan', found.tier || 'Profesyonel Paket');
+      localStorage.setItem('diyetkalfa_tier', found.tier || 'Profesyonel Paket');
+      if (found.licenseKey) localStorage.setItem('diyetkalfa_license_key', found.licenseKey);
+      localStorage.setItem('diyetkalfa_dietitian_name', found.dietitianName || 'Uzman Diyetisyen');
+      localStorage.setItem('diyetkalfa_clinic_name', found.clinicName || 'DiyetKalfa Klinik');
+      if (found.email) localStorage.setItem('diyetkalfa_user_email', found.email);
+      syncClinicProfileFromLicense(found);
+    } catch (e) {}
+
+    return { ok: true, user: found };
+  }
+
   function esc(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  /**
-   * 3. Lüks Klinik Paneli Geçiş Ekranı (Satın Alma veya 7 Gün Ücretsiz Deneme Sonrası)
-   */
   function launchPanelWithTransition(mode, licObj) {
     var lic = licObj || getActiveSession() || {};
     var isPaid = (mode === 'paid' || lic.isPaid);
     var tierName = lic.tier || 'Profesyonel Paket';
-    var dietitian = lic.dietitianName || 'Uzman Diyetisyen';
+    var hasName = Boolean(lic.hasCustomUserName && lic.dietitianName && lic.dietitianName !== 'Uzman Diyetisyen' && lic.dietitianName !== 'Uzm. Diyetisyen');
+    var headingText = hasName ? ('Hoş Geldiniz, ' + lic.dietitianName) : 'Klinik Çalışma Alanına Hoş Geldiniz';
     var cycleText = isPaid
       ? ((lic.cycleMonths === 12 ? '12 Aylık Yıllık' : (lic.cycleMonths || 1) + ' Aylık') + ' Lisans • ' + (lic.paidAmount || ''))
       : '7 Günlük Ücretsiz Deneme (0 TL)';
-    var badgeLabel = isPaid ? 'SATIN ALMA ONAYLANDI • LİSANS AKTİF' : '7 GÜNLÜK ÜCRETSİZ DENEME BAŞLATILDI';
-    var targetUrl = 'panel.html?entry=' + (isPaid ? 'paid' : 'trial') + '&plan=' + encodeURIComponent(lic.tierCode || 'pro');
+    var badgeLabel = isPaid ? 'SATIN ALMA ONAYLANDI • LİSANS AKTİF' : (mode === 'login' ? 'OTURUM DOĞRULANDI • HOŞ GELDİNİZ' : '7 GÜNLÜK ÜCRETSİZ DENEME BAŞLATILDI');
+    var targetUrl = 'panel.html?entry=' + encodeURIComponent(mode || (isPaid ? 'paid' : 'trial')) + '&plan=' + encodeURIComponent(lic.tierCode || 'pro');
 
     var old = document.getElementById('dk-panel-launch-overlay');
     if (old) old.remove();
@@ -311,10 +449,10 @@
             '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' +
           '</div>' +
         '</div>' +
-        '<h2 style="font-size:22px;font-weight:900;color:#0f172a;margin:0 0 4px;">Hoş Geldiniz, ' + esc(dietitian) + '</h2>' +
+        '<h2 style="font-size:22px;font-weight:900;color:#0f172a;margin:0 0 4px;">' + esc(headingText) + '</h2>' +
         '<div style="font-size:13px;font-weight:800;color:#047857;margin-bottom:14px;">' + esc(tierName) + ' • ' + esc(cycleText) + '</div>' +
         '<div style="display:flex;flex-direction:column;gap:8px;text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin-bottom:16px;">' +
-          '<div class="dk-launch-step active" id="dk-ls-1"><span class="dk-launch-dot"></span><span>' + (isPaid ? 'Ödeme ve kurumsal lisans anahtarınız doğrulandı' : '7 günlük ücretsiz deneme lisansınız tanımlandı') + '</span></div>' +
+          '<div class="dk-launch-step active" id="dk-ls-1"><span class="dk-launch-dot"></span><span>' + (isPaid ? 'Ödeme ve kurumsal lisans anahtarınız doğrulandı' : 'Kullanıcı bilgileriniz ve lisansınız sisteme işlendi') + '</span></div>' +
           '<div class="dk-launch-step" id="dk-ls-2"><span class="dk-launch-dot"></span><span>DSÖ 2024 reçete, 2.640 besin ve kasa modülleri açılıyor</span></div>' +
           '<div class="dk-launch-step" id="dk-ls-3"><span class="dk-launch-dot"></span><span>Klinik çalışma alanınız hazırlanıyor...</span></div>' +
         '</div>' +
@@ -355,7 +493,7 @@
   }
 
   function triggerSeventhDayExpiration() {
-    var lic = getActiveSession() || registerTrialUser({ name: 'Uzman Diyetisyen', planName: 'Profesyonel Paket' });
+    var lic = getActiveSession() || registerTrialUser({ name: '', planName: 'Profesyonel Paket' });
     lic.isTrial = true;
     lic.isPaid = false;
     lic.status = 'trial_expired_payment_due';
@@ -380,36 +518,6 @@
       localStorage.removeItem('diyetkalfa_unlocked');
     } catch (e) {}
     window.location.href = 'fiyatlar.html?expired=1';
-  }
-
-  function loginExistingOrAuthorizedUser(email) {
-    var cleanEmail = String(email || '').trim().toLowerCase();
-    var db = getUsersDb();
-    var found = null;
-    for (var i = 0; i < db.length; i++) {
-      if (db[i].email && db[i].email.toLowerCase() === cleanEmail) {
-        found = db[i];
-        break;
-      }
-    }
-    if (!found) {
-      found = getActiveSession();
-    }
-    if (!found) {
-      found = registerTrialUser({
-        name: cleanEmail ? cleanEmail.split('@')[0] : 'Uzman Diyetisyen',
-        email: cleanEmail || 'diyetisyen@klinik.com',
-        clinic: 'DiyetKalfa Klinik',
-        planName: 'Profesyonel Paket'
-      });
-    } else {
-      try {
-        localStorage.setItem('diyetkalfa_license', JSON.stringify(found));
-        localStorage.setItem('diyetkalfa_licensed', 'true');
-        localStorage.setItem('diyetkalfa_unlocked', 'true');
-      } catch (e) {}
-    }
-    return found;
   }
 
   window.DiyetKalfaDB = {

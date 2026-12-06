@@ -580,7 +580,7 @@ var SOLUTIONS_DATA = {
                 <th style="padding: 6px 10px;">Protokol</th>
               </tr>
               <tr style="border-bottom: 1px solid #e2e8f0;">
-                <td style="padding: 6px 10px; font-weight: 800; color: #1e3a8a;">Zehra Bölük</td>
+                <td style="padding: 6px 10px; font-weight: 800; color: #1e3a8a;">Danışan Dosyası #101</td>
                 <td style="padding: 6px 10px;">0555 123 45 67</td>
                 <td style="padding: 6px 10px;">78.5 kg</td>
                 <td style="padding: 6px 10px; font-weight: 800;">72.8 kg</td>
@@ -588,7 +588,7 @@ var SOLUTIONS_DATA = {
                 <td style="padding: 6px 10px;">HOMA-IR / Düşük GI</td>
               </tr>
               <tr>
-                <td style="padding: 6px 10px; font-weight: 800; color: #1e3a8a;">Murat Korkmaz</td>
+                <td style="padding: 6px 10px; font-weight: 800; color: #1e3a8a;">Danışan Dosyası #102</td>
                 <td style="padding: 6px 10px;">0555 987 65 43</td>
                 <td style="padding: 6px 10px;">96.0 kg</td>
                 <td style="padding: 6px 10px; font-weight: 800;">91.2 kg</td>
@@ -857,8 +857,8 @@ var SOLUTIONS_DATA = {
 
   'experts': {
     icon: '🔍',
-    title: 'Tüm Uzmanlar & Diyetisyen Ağı',
-    desc: 'Türkiye geneli akredite diyetisyenler ve klinik dizini',
+    title: 'Akıllı Klinik Karar & AI Protokolü',
+    desc: 'DSÖ 2024 ve Türkomp destekli klinik karar motoru',
     render: function() {
       return `
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 16px;">
@@ -881,7 +881,7 @@ var SOLUTIONS_DATA = {
             </div>
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
               <div>
-                <strong style="font-size: 13px; color: #0f172a;">Dyt. Mert Çelik</strong>
+                <strong style="font-size: 13px; color: #0f172a;">Sporcu Performans Protokolü</strong>
                 <div style="font-size: 11.5px; color: #475569;">Ankara • Sporcu Beslenmesi & Vücut Geliştirme</div>
               </div>
               <span style="background: #eff6ff; color: #1e3a8a; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 6px;">Doğrulanmış Klinik</span>

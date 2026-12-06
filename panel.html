@@ -16,8 +16,8 @@
       try {
         localStorage.setItem('diyetkalfa_licensed', 'true');
         localStorage.setItem('diyetkalfa_unlocked', 'true');
-        if (!localStorage.getItem('diyetkalfa_dietitian_name')) {
-          localStorage.setItem('diyetkalfa_dietitian_name', 'Uzm. Dyt. Klinik Danışan Dosyası #101');
+        if (localStorage.getItem('diyetkalfa_dietitian_name') === 'Uzm. Dyt. Klinik Danışan Dosyası #101') {
+          localStorage.removeItem('diyetkalfa_dietitian_name');
         }
       } catch(e) {}
     })();
@@ -2617,8 +2617,8 @@ a.dk-brand-pod, .dk-brand-pod {
             <span class="dk-exec-sep">•</span>
             <span id="cockpit-live-date">Aktif Klinik Oturumu</span>
           </div>
-          <h1 class="dk-exec-hero-title">
-            Hoş geldiniz, <span id="cockpit-dietitian-greeting" class="dynamic-dietitian-name">Uzman Diyetisyen</span>
+          <h1 class="dk-exec-hero-title" id="cockpit-hero-heading">
+            Klinik Çalışma Alanına Hoş Geldiniz
           </h1>
           <p class="dk-exec-hero-sub">
             DSÖ 2024 &amp; TÜBER protokolleriyle kişiye özel 7 günlük reçeteler oluşturun, kasa ve danışan süreçlerini tek ekrandan yönetin.
@@ -10146,14 +10146,26 @@ function unlockWithTrial(planName) {
 function lockApplication() {
   let dietitian = 'Değerli Uzmanımız';
   try {
-    if (typeof clinicProfile !== 'undefined' && clinicProfile && clinicProfile.dietitianName) {
-      dietitian = clinicProfile.dietitianName;
-    } else if (localStorage.getItem('diyetkalfa_dietitian_name')) {
-      dietitian = localStorage.getItem('diyetkalfa_dietitian_name');
+    var activeSess = (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.getActiveSession === 'function')
+      ? window.DiyetKalfaDB.getActiveSession()
+      : null;
+    if (activeSess && activeSess.hasCustomUserName && activeSess.dietitianName) {
+      dietitian = activeSess.dietitianName;
     }
-    localStorage.removeItem('diyetkalfa_unlocked');
-    localStorage.removeItem('diyetkalfa_licensed');
-    localStorage.removeItem('diyetkalfa_logged_in');
+    [
+      'diyetkalfa_unlocked',
+      'diyetkalfa_licensed',
+      'diyetkalfa_logged_in',
+      'diyetkalfa_license',
+      'diyetkalfa_user',
+      'diyetkalfa_access_type',
+      'diyetkalfa_dietitian_name',
+      'diyetkalfa_clinic_name',
+      'diyetkalfa_plan',
+      'diyetkalfa_tier',
+      'diyetkalfa_license_key',
+      'diyetkalfa_user_email'
+    ].forEach(function(k) { localStorage.removeItem(k); });
   } catch(e) {}
 
   let overlay = document.getElementById('dk-logout-overlay');
@@ -10571,7 +10583,7 @@ var DiyetKalfaLicenseEngine = {
     // Fallback: Eğer diyetkalfa_licensed veya diyetkalfa_unlocked varsa otomatik 30 günlük aktif lisans başlat
     var isOldLicensed = (localStorage.getItem('diyetkalfa_licensed') === 'true' || localStorage.getItem('diyetkalfa_unlocked') === 'true');
     if (isOldLicensed) {
-      return this.activateLicense('Profesyonel Paket', 1, 'Uzm. Dyt. Klinik Danışan Dosyası #101', 'DiyetKalfa Klinik', 'destek@diyetkalfa.com');
+      return this.activateLicense('Profesyonel Paket', 1, '', 'DiyetKalfa Klinik', '');
     }
     return null;
   },
@@ -10781,7 +10793,8 @@ function handleCheckoutKeyActivation(e) {
   else if (key.indexOf('CORE') >= 0) { plan = 'Temel Paket'; months = 3; }
   else if (key.indexOf('ENT') >= 0 || key === 'VIP365') { plan = 'Sınırsız Paket'; months = 12; }
 
-  var lic = DiyetKalfaLicenseEngine.activateLicense(plan, months, 'Uzm. Diyetisyen', 'DiyetKalfa Lisanslı Klinik', '7/24 Canlı Destek Masası', key);
+  var lic = DiyetKalfaLicenseEngine.activateLicense(plan, months, '', '', '', key);
+  if (typeof window.syncHeaderSessionBadge === 'function') window.syncHeaderSessionBadge();
   showCheckoutSuccess(lic);
 }
 
@@ -10847,15 +10860,32 @@ function testSetDays(d) {
 }
 
 function testSwitchTier(tierName, months) {
-  DiyetKalfaLicenseEngine.activateLicense(tierName, months, 'Uzm. Dyt. Klinik Danışan Dosyası #101', 'DiyetKalfa Klinik', '7/24 Canlı Destek Masası');
+  var cur = (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.getActiveSession === 'function')
+    ? window.DiyetKalfaDB.getActiveSession()
+    : DiyetKalfaLicenseEngine.getLicense();
+  var buyerArg = (cur && cur.hasCustomUserName) ? cur.dietitianName : '';
+  DiyetKalfaLicenseEngine.activateLicense(tierName, months, buyerArg, (cur && cur.clinicName) || 'DiyetKalfa Klinik', '');
   initLicenseUI();
-  alert('👑 Paketiniz \"' + tierName + '\" olarak güncellendi!');
+  if (typeof applyPackagePermissionsToPanel === 'function') applyPackagePermissionsToPanel();
+  if (typeof window.syncHeaderSessionBadge === 'function') window.syncHeaderSessionBadge();
+  alert('👑 Paketiniz "' + tierName + '" olarak güncellendi!');
 }
 
 function initLicenseUI() {
-  var lic = DiyetKalfaLicenseEngine.getLicense();
+  var lic = (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.getActiveSession === 'function')
+    ? window.DiyetKalfaDB.getActiveSession()
+    : DiyetKalfaLicenseEngine.getLicense();
   if (!lic) {
-    lic = DiyetKalfaLicenseEngine.activateLicense('Profesyonel Paket', 1, 'Uzm. Dyt. Klinik Danışan Dosyası #101', 'DiyetKalfa Klinik', '7/24 Canlı Destek Masası');
+    lic = {
+      status: 'guest_preview',
+      isTrial: false,
+      isPaid: false,
+      tier: 'Profesyonel Paket',
+      tierCode: 'pro',
+      cycleDays: 7,
+      expiryDate: new Date(Date.now() + 7 * 86400000).toISOString(),
+      licenseKey: 'DK-TRIAL-PREVIEW'
+    };
   }
 
   var daysLeft = DiyetKalfaLicenseEngine.calculateDaysLeft(lic);
@@ -10978,7 +11008,7 @@ setTimeout(initLicenseUI, 300);
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
           <div>
             <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 3px;">Ad Soyad *</label>
-            <input type="text" id="co-name" placeholder="Uzm. Dyt. Klinik Danışan Dosyası #101" value="Uzm. Dyt. Klinik Danışan Dosyası #101" required style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1.5px solid #cbd5e1; font-size: 13px; font-family: inherit; box-sizing: border-box;">
+            <input type="text" id="co-name" placeholder="Adınız Soyadınız" value="" required style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1.5px solid #cbd5e1; font-size: 13px; font-family: inherit; box-sizing: border-box;">
           </div>
           <div>
             <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 3px;">Klinik / Merkez Adı</label>
@@ -11500,9 +11530,21 @@ window.addEventListener('DOMContentLoaded', function() {
 window._pendingRequiredUpgradePlan = 'Profesyonel Paket';
 
 function getActivePanelLicense() {
-  var lic = DiyetKalfaLicenseEngine.getLicense();
+  var lic = (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.getActiveSession === 'function')
+    ? window.DiyetKalfaDB.getActiveSession()
+    : DiyetKalfaLicenseEngine.getLicense();
   if (!lic) {
-    lic = window.DiyetKalfaDB.activatePaidLicense('Profesyonel Paket', 12, 'Uzm. Dyt. Klinik Danışan Dosyası #101', 'DiyetKalfa Klinik', '7/24 Canlı Destek Masası', null, false);
+    return {
+      status: 'guest_preview',
+      isTrial: false,
+      isPaid: false,
+      hasCustomUserName: false,
+      tier: 'Profesyonel Paket',
+      tierCode: 'pro',
+      cycleDays: 7,
+      dietitianName: '',
+      clinicName: 'DiyetKalfa Klinik'
+    };
   }
   return lic;
 }
@@ -11575,7 +11617,7 @@ function applyPackagePermissionsToPanel() {
   }
 
   var openCount = cfg.allowedTabs.length;
-  var capText = cfg.maxClients <= 10 ? 'Max 10 Danışan Limiti' : (cfg.allowMultiDietitian ? 'Sınırsız Danışan + Çoklu Diyetisyen + 1.000 SMS' : 'Sınırsız Danışan Kapasitesi');
+  var capText = cfg.maxClients <= 15 ? 'Max 15 Danışan Limiti' : (cfg.allowMultiDietitian ? 'Sınırsız Danışan + Çoklu Diyetisyen + 1.000 SMS' : 'Sınırsız Danışan Kapasitesi');
 
   if (titleEl) {
     if (daysLeft <= 0 && !lic.isPaid) {
@@ -11655,11 +11697,25 @@ function showPaidWelcomeModal() {
   var excList = document.getElementById('welcome-excluded-list');
 
   if (greetEl) {
-    greetEl.innerHTML = 'Hoş geldiniz <strong>' + (lic.dietitianName || 'Uzm. Diyetisyen') + '</strong> (' + (lic.clinicName || 'DiyetKalfa Kliniği') + ')! Ödemeniz onaylandı ve sisteminiz <strong>' + cfg.name + '</strong> yetkileriyle açıldı.';
+    var escTxt = function(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    };
+    var hasWelcomeBuyer = Boolean(
+      lic &&
+      lic.hasCustomUserName &&
+      lic.dietitianName &&
+      lic.dietitianName !== 'Uzman Diyetisyen' &&
+      lic.dietitianName !== 'Uzm. Diyetisyen'
+    );
+    var clinicTxt = (lic && lic.clinicName) ? (' (' + escTxt(lic.clinicName) + ')') : '';
+    var prefixHtml = hasWelcomeBuyer
+      ? ('Hoş geldiniz <strong>' + escTxt(lic.dietitianName) + '</strong>' + clinicTxt + '! ')
+      : ('<strong>Klinik Çalışma Alanına Hoş Geldiniz</strong>' + clinicTxt + '! ');
+    greetEl.innerHTML = prefixHtml + 'Ödemeniz onaylandı ve sisteminiz <strong>' + escTxt(cfg.name) + '</strong> yetkileriyle açıldı.';
   }
   if (nameEl) nameEl.textContent = cfg.name + ' (' + cfg.monthlyPrice + ' / ay)';
   if (metaEl) {
-    var cap = cfg.maxClients <= 10 ? '10 Danışana Kadar Aktif Takip' : 'Sınırsız Danışan Kapasitesi';
+    var cap = cfg.maxClients <= 15 ? '15 Danışana Kadar Aktif Takip' : 'Sınırsız Danışan Kapasitesi';
     metaEl.textContent = cap + ' • ' + (lic.cycleDays || 365) + ' Gün Tam Lisans';
   }
   if (keyEl) keyEl.textContent = lic.licenseKey || 'DK-2026-PRO';
@@ -11711,22 +11767,26 @@ function confirmTrialEndPayment() {
   var months = cycleEl ? parseInt(cycleEl.value) : 12;
 
   var lic = getActivePanelLicense();
-  window.DiyetKalfaDB.activatePaidLicense(chosenPlan, months, lic.dietitianName, lic.clinicName, lic.phone, null, false);
+  var buyerArg = lic.hasCustomUserName ? lic.dietitianName : '';
+  window.DiyetKalfaDB.activatePaidLicense(chosenPlan, months, buyerArg, lic.clinicName, lic.phone, null, false);
 
   var gateModal = document.getElementById('modal-trial-expired-gate');
   if (gateModal) gateModal.style.display = 'none';
 
   initLicenseUI();
   applyPackagePermissionsToPanel();
+  if (typeof window.syncHeaderSessionBadge === 'function') window.syncHeaderSessionBadge();
   showPaidWelcomeModal();
 }
 
 function simulatePaidPackageSwitch(tierNameOrCode) {
   var lic = getActivePanelLicense();
   var cfg = window.DiyetKalfaDB.getPackageConfig(tierNameOrCode);
-  window.DiyetKalfaDB.activatePaidLicense(cfg.name, 12, lic.dietitianName, lic.clinicName, lic.phone, null, false);
+  var buyerArg = lic.hasCustomUserName ? lic.dietitianName : '';
+  window.DiyetKalfaDB.activatePaidLicense(cfg.name, 12, buyerArg, lic.clinicName, lic.phone, null, false);
   initLicenseUI();
   applyPackagePermissionsToPanel();
+  if (typeof window.syncHeaderSessionBadge === 'function') window.syncHeaderSessionBadge();
   showPaidWelcomeModal();
 }
 
@@ -11756,7 +11816,7 @@ window.addNewExcelRow = function() {
   if (window.DiyetKalfaDB && typeof excelClientsList !== 'undefined') {
     var lic = getActivePanelLicense();
     var cfg = window.DiyetKalfaDB.getPackageConfig(lic.tierCode || lic.tier);
-    if (cfg && cfg.maxClients <= 10 && excelClientsList.length >= 10) {
+    if (cfg && cfg.maxClients <= 15 && excelClientsList.length >= 15) {
       openFeatureLockedModal('Sınırsız Danışan Kapasitesi (Giriş Paketi 10 Danışan Limiti Doldu)', cfg.name, 'Temel Paket', '2.200 TL/ay');
       return;
     }
@@ -11768,11 +11828,13 @@ window.addNewExcelRow = function() {
 var _origShowCheckoutSuccess = window.showCheckoutSuccess;
 window.showCheckoutSuccess = function(lic) {
   if (window.DiyetKalfaDB && lic) {
-    lic = window.DiyetKalfaDB.activatePaidLicense(lic.tier, lic.cycleMonths, lic.dietitianName, lic.clinicName, lic.phone, lic.licenseKey, false);
+    var buyerArg = (lic.hasCustomUserName === false) ? '' : lic.dietitianName;
+    lic = window.DiyetKalfaDB.activatePaidLicense(lic.tier, lic.cycleMonths, buyerArg, lic.clinicName, lic.phone, lic.licenseKey, false);
   }
   closeCheckoutModal();
   initLicenseUI();
   applyPackagePermissionsToPanel();
+  if (typeof window.syncHeaderSessionBadge === 'function') window.syncHeaderSessionBadge();
   showPaidWelcomeModal();
 };
 
@@ -11780,7 +11842,7 @@ window.addEventListener('DOMContentLoaded', function() {
   setTimeout(function() {
     var params = new URLSearchParams(window.location.search);
     var planParam = params.get('plan');
-    var isWelcome = params.get('welcome') === '1';
+    var isWelcome = (params.get('welcome') === '1' || params.get('entry') === 'paid');
     var isTrialParam = params.get('trial') === '1';
 
     if (planParam && isWelcome) {
@@ -12788,14 +12850,25 @@ body.theme-dark #ai-chat-messages > div {
       if (!lic) return;
       var daysLeft = 7;
       if (lic.expiryDate) {
-        daysLeft = Math.max(1, Math.ceil((new Date(lic.expiryDate).getTime() - Date.now()) / 86400000));
+        daysLeft = Math.max(0, Math.ceil((new Date(lic.expiryDate).getTime() - Date.now()) / 86400000));
       }
       if (lic.isPaid) {
         btn.innerHTML = '<span id="header-license-tier">' + (lic.tier || 'Profesyonel Paket') + '</span> • <span id="header-license-days">' + daysLeft + ' gün aktif</span>';
       } else if (lic.isTrial) {
-        btn.innerHTML = '<span id="header-license-tier">7 Günlük Deneme</span> • <span id="header-license-days">' + daysLeft + ' gün kaldı</span>';
+        btn.innerHTML = '<span id="header-license-tier">7 Günlük Deneme</span> • <span id="header-license-days">' + (daysLeft > 0 ? (daysLeft + ' gün kaldı') : 'Süre doldu') + '</span>';
       }
-      if (lic.dietitianName) {
+      var hasRealBuyer = Boolean(
+        (lic.isPaid || lic.isTrial) &&
+        lic.hasCustomUserName &&
+        lic.dietitianName &&
+        lic.dietitianName !== 'Uzman Diyetisyen' &&
+        lic.dietitianName !== 'Uzm. Diyetisyen'
+      );
+      var heroH1 = document.getElementById('cockpit-hero-heading');
+      if (heroH1) {
+        heroH1.textContent = hasRealBuyer ? ('Hoş geldiniz, ' + lic.dietitianName) : 'Klinik Çalışma Alanına Hoş Geldiniz';
+      }
+      if (hasRealBuyer) {
         document.querySelectorAll('.dynamic-dietitian-name').forEach(function(el) { el.textContent = lic.dietitianName; });
       }
       if (lic.clinicName) {
@@ -12803,6 +12876,7 @@ body.theme-dark #ai-chat-messages > div {
       }
     } catch (e) {}
   }
+  window.syncHeaderSessionBadge = syncHeaderSessionBadge;
   window.addEventListener('DOMContentLoaded', syncHeaderSessionBadge);
   setTimeout(syncHeaderSessionBadge, 350);
 })();
