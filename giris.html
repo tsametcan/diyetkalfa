@@ -455,6 +455,10 @@
         <p>Lisanslı diyetisyen ve klinik hesabınızla devam edin.</p>
       </div>
 
+      <div id="dk-login-redirect-banner" style="display: none; background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #065f46; border-radius: 12px; padding: 11px 14px; margin-bottom: 16px; font-size: 12.5px; font-weight: 700; line-height: 1.45;">
+        Giriş yaptıktan sonra seçtiğiniz canlı panel modülüne otomatik yönlendirileceksiniz.
+      </div>
+
       <form id="fullpage-login-form" onsubmit="handleFullPageLogin(event)">
         <div class="fld-group">
           <label class="fld-label" for="login-page-email">
@@ -609,11 +613,30 @@ function handleFullPageLogin(e) {
       }
       return;
     }
-    window.DiyetKalfaDB.launchPanelWithTransition('login', (res && res.user) ? res.user : res);
+    var redirectTab = '';
+    try { redirectTab = new URLSearchParams(window.location.search).get('redirect_tab') || ''; } catch(ex) {}
+    window.DiyetKalfaDB.launchPanelWithTransition('login', (res && res.user) ? res.user : res, redirectTab);
   } else {
-    window.location.href = 'panel.html?entry=login';
+    var rt = '';
+    try { rt = new URLSearchParams(window.location.search).get('redirect_tab') || ''; } catch(ex) {}
+    window.location.href = 'panel.html?entry=login' + (rt ? ('&tab=' + encodeURIComponent(rt)) : '');
   }
 }
+window.addEventListener('DOMContentLoaded', function() {
+  try {
+    var p = new URLSearchParams(window.location.search);
+    var rt = p.get('redirect_tab') || '';
+    var banner = document.getElementById('dk-login-redirect-banner');
+    if (banner && (rt || p.get('auth_required') === '1')) {
+      banner.style.display = 'block';
+    }
+    if (rt) {
+      document.querySelectorAll('a[href="kayit.html"]').forEach(function(a) {
+        a.href = 'kayit.html?trial=1&redirect_tab=' + encodeURIComponent(rt);
+      });
+    }
+  } catch(e) {}
+});
 function openLoginModal() {
   window.location.href = 'giris.html';
 }

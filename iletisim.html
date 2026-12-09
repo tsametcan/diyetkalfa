@@ -818,16 +818,19 @@ function closeLoginModal() {
 function handleModalLogin(e) {
   if (e) e.preventDefault();
   var email = document.getElementById('modal-login-email') ? document.getElementById('modal-login-email').value.trim() : '';
-  if (email) {
-    try {
-      localStorage.setItem('diyetkalfa_licensed', 'true');
-      localStorage.setItem('diyetkalfa_unlocked', 'true');
-      localStorage.setItem('diyetkalfa_dietitian_name', email.split('@')[0]);
-    } catch(err) {}
-    window.location.href = 'panel.html';
-  } else {
-    alert('Lütfen e-posta adresinizi girin.');
+  var pass = document.getElementById('modal-login-password') ? document.getElementById('modal-login-password').value.trim() : '';
+  if (email || pass) {
+    if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.loginExistingOrAuthorizedUser === 'function') {
+      var res = window.DiyetKalfaDB.loginExistingOrAuthorizedUser(email || pass, pass);
+      if (res && res.ok === false) {
+        alert(res.error || 'Giriş bilgileri doğrulanamadı.');
+        return;
+      }
+      window.DiyetKalfaDB.launchPanelWithTransition('login', (res && res.user) ? res.user : res);
+      return;
+    }
   }
+  alert('Lütfen geçerli e-posta ve şifrenizi (veya lisans kodunuzu) girin.');
 }
 
 function handleContactSubmit(e) {

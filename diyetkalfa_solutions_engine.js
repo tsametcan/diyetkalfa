@@ -345,15 +345,52 @@ function swapSingleSolMeal(slotIndex) {
 // ============================================================================
 // KLİNİĞİMDE BAŞLAT (0 TL) -> KAYIT OLMA & 7 GÜNLÜK DENEME YÖNLENDİRİCİSİ
 // ============================================================================
-function startClinicTrialOrRegister(planName) {
+var SOLUTION_TO_PANEL_TAB = {
+  'diet_program': 'diet',
+  'ai_assistant': 'diet',
+  'clinic_mgmt': 'diet',
+  'client_tracking': 'inbody',
+  'excel_tracking': 'excel',
+  'online_diet': 'diet',
+  'appointments': 'appointments',
+  'randevu': 'appointments',
+  'sms': 'appointments',
+  'enabiz': 'lab',
+  'anamnez': 'lab',
+  'website': 'biolink',
+  'calorie': 'diet',
+  'branches': 'crm',
+  'experts': 'crm',
+  'blog': 'reels',
+  'recipes': 'foods',
+  'adisyon': 'crm',
+  'stok': 'crm',
+  'muhasebe': 'crm',
+  'mobil': 'diet'
+};
+
+function startClinicTrialOrRegister(planName, explicitTab) {
   try {
     closeSolutionModal();
   } catch(e) {}
 
   var selectedPlan = planName || 'Profesyonel Paket';
+  var targetTab = explicitTab || window.__dkActiveSolutionTab || '';
   try {
     localStorage.setItem('diyetkalfa_selected_trial_plan', selectedPlan);
   } catch(e) {}
+
+  if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.getPanelAccessState === 'function') {
+    var st = window.DiyetKalfaDB.getPanelAccessState();
+    if (st.allowed) {
+      window.location.href = targetTab ? ('panel.html?tab=' + encodeURIComponent(targetTab)) : 'panel.html';
+      return;
+    }
+    if (st.reason === 'expired') {
+      window.location.href = 'fiyatlar.html?expired=1';
+      return;
+    }
+  }
 
   // Eğer zaten kayit.html sayfasındaysak doğrudan kayıt formuna kaydır ve odakla
   if (window.location.pathname.toLowerCase().indexOf('kayit.html') >= 0) {
@@ -361,11 +398,15 @@ function startClinicTrialOrRegister(planName) {
     var regName = document.getElementById('reg-name');
     var planSelect = document.getElementById('reg-package');
     if (planSelect) {
-      for (var i = 0; i < planSelect.options.length; i++) {
-        if (planSelect.options[i].value.indexOf(selectedPlan) >= 0) {
-          planSelect.selectedIndex = i;
-          break;
+      if (planSelect.tagName === 'SELECT' && planSelect.options) {
+        for (var i = 0; i < planSelect.options.length; i++) {
+          if (planSelect.options[i].value.indexOf(selectedPlan) >= 0) {
+            planSelect.selectedIndex = i;
+            break;
+          }
         }
+      } else {
+        planSelect.value = selectedPlan;
       }
     }
     if (regForm) regForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -374,7 +415,8 @@ function startClinicTrialOrRegister(planName) {
   }
 
   // Diğer tüm sayfalardan kayit.html sayfasına yönlendir
-  window.location.href = 'kayit.html?trial=1&plan=' + encodeURIComponent(selectedPlan);
+  window.location.href = 'kayit.html?trial=1&plan=' + encodeURIComponent(selectedPlan) +
+    (targetTab ? ('&redirect_tab=' + encodeURIComponent(targetTab)) : '');
 }
 
 var SOLUTIONS_DATA = {
@@ -1007,16 +1049,16 @@ var SOLUTIONS_DATA = {
             <div style="background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: 12px; padding: 12px;">
               <div style="font-size: 11px; font-weight: 800; color: #15803d;">11:00 • REFORMER PİLATES</div>
               <div style="font-size: 13px; font-weight: 900; color: #0f172a; margin-top: 3px;">Dosya #208 • 6/12 Seans</div>
-              <div style="font-size: 11px; color: #475569; margin-top: 2px;">Postür & Core Protokolü</div>
+              <div style="font-size: 11px; color: #475569; margin-top: 2px;">Postür &amp; Egzersiz Programı</div>
             </div>
             <div style="background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 12px; padding: 12px;">
-              <div style="font-size: 11px; font-weight: 800; color: #b45309;">14:00 • CİHAZ / G5</div>
+              <div style="font-size: 11px; font-weight: 800; color: #b45309;">14:00 • VÜCUT ANALİZİ</div>
               <div style="font-size: 13px; font-weight: 900; color: #0f172a; margin-top: 3px;">Dosya #312 • 3/8 Seans</div>
-              <div style="font-size: 11px; color: #475569; margin-top: 2px;">Bölgesel İncelme Seansı</div>
+              <div style="font-size: 11px; color: #475569; margin-top: 2px;">Vücut Analizi &amp; Ölçüm Seansı</div>
             </div>
           </div>
           <p style="font-size: 12.5px; color: #334155; margin: 0 0 12px;">Google Takvim senkronizasyonu, otomatik çakışma engelleme ve seans paketi düşümü tek tıkla çalışır.</p>
-          <a href="panel.html" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">📅 Canlı Randevu Takvimini Panelde Gör →</a>
+          <a href="kayit.html?trial=1&amp;redirect_tab=appointments" onclick="if(window.dkNavigateToPanel){window.dkNavigateToPanel('appointments');return false;}" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">📅 Canlı Randevu Takvimini Panelde Gör →</a>
         </div>
       `;
     }
@@ -1047,7 +1089,7 @@ var SOLUTIONS_DATA = {
             </div>
           </div>
           <p style="font-size: 12.5px; color: #334155; margin: 0 0 12px;">Her danışan için ödenen tutar, kalan bakiye ve seans hareketleri KVKK uyumlu kasa defterinde anlık saklanır.</p>
-          <a href="panel.html" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">🧾 Tahsilat &amp; Seans Takibini Aç →</a>
+          <a href="kayit.html?trial=1&amp;redirect_tab=crm" onclick="if(window.dkNavigateToPanel){window.dkNavigateToPanel('crm');return false;}" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">🧾 Tahsilat &amp; Seans Takibini Aç →</a>
         </div>
       `;
     }
@@ -1075,7 +1117,7 @@ var SOLUTIONS_DATA = {
             </div>
           </div>
           <p style="font-size: 12.5px; color: #334155; margin: 0 0 12px;">Diyet danışmanlığı, ölçüm analizi ve çoklu seans paketlerinizi tanımlayın; her görüşmede kalan seanslar tek tıkla güncellensin.</p>
-          <a href="panel.html" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">📦 Hizmet &amp; Seans Kataloğunu Aç →</a>
+          <a href="kayit.html?trial=1&amp;redirect_tab=crm" onclick="if(window.dkNavigateToPanel){window.dkNavigateToPanel('crm');return false;}" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">📦 Hizmet &amp; Seans Kataloğunu Aç →</a>
         </div>
       `;
     }
@@ -1103,7 +1145,7 @@ var SOLUTIONS_DATA = {
             </div>
           </div>
           <p style="font-size: 12.5px; color: #334155; margin: 0 0 12px;">Nakit, kredi kartı ve havale kırılımlarıyla tüm klinik cironuzu Excel/PDF olarak dışa aktarın.</p>
-          <a href="panel.html" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">📊 Finans & Kasa Raporunu Aç →</a>
+          <a href="kayit.html?trial=1&amp;redirect_tab=crm" onclick="if(window.dkNavigateToPanel){window.dkNavigateToPanel('crm');return false;}" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">📊 Finans & Kasa Raporunu Aç →</a>
         </div>
       `;
     }
@@ -1158,6 +1200,7 @@ function openSolutionModal(key) {
   if (key === 'clinic_management') key = 'clinic_mgmt';
   var data = SOLUTIONS_DATA[key];
   if (!data) return;
+  window.__dkActiveSolutionTab = SOLUTION_TO_PANEL_TAB[key] || 'diet';
 
   var modal = document.getElementById('modal-solution-viewer');
   if (!modal) return;

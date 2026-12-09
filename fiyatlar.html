@@ -985,6 +985,10 @@
 <!-- ============================================================== -->
 <section class="dk-pricing-suite-section" id="section-saas-pricing">
   
+  <div id="dk-expired-license-banner" style="display: none; max-width: 960px; margin: 0 auto 18px; background: linear-gradient(135deg, #fffbeb 0%, #fef2f2 100%); border: 1.5px solid #f59e0b; color: #92400e; border-radius: 14px; padding: 14px 18px; font-size: 13.5px; line-height: 1.5; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.12);">
+    <strong>⏳ Deneme veya Lisans Süreniz Sona Erdi:</strong> Danışan kayıtlarınıza kesintisiz devam etmek için aşağıdan size uygun paketi seçerek lisansınızı anında yenileyebilirsiniz.
+  </div>
+
   <!-- Üst Bilgi Bandı -->
   <div class="dk-pricing-top-banner">
     Fiyatlarımıza KDV dahildir. <strong>7 gün boyunca Ücretsiz deneyin!</strong> Kredi kartı gerekmez ve devam etmek zorunda değilsiniz. Üstelik yıllık planlarda anlaşmalı kredi kartlarına taksit imkanı!
@@ -2354,18 +2358,31 @@ function handleModalLogin(e) {
   var pass = document.getElementById('modal-login-password') ? document.getElementById('modal-login-password').value.trim() : '';
 
   if (email || pass) {
-    try {
-      localStorage.setItem('diyetkalfa_licensed', 'true');
-      localStorage.setItem('diyetkalfa_unlocked', 'true');
-      localStorage.setItem('diyetkalfa_dietitian_name', (email ? email.split('@')[0] : 'Klinik Uzmanı'));
-      if (email) localStorage.setItem('diyetkalfa_user_email', email);
-    } catch(err) {}
-
-    window.location.href = 'panel.html';
-  } else {
-    alert('Lütfen e-posta adresinizi veya lisans şifrenizi girin (veya Demo Panelini Aç butonuna tıklayın).');
+    if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.loginExistingOrAuthorizedUser === 'function') {
+      var res = window.DiyetKalfaDB.loginExistingOrAuthorizedUser(email || pass, pass);
+      if (res && res.ok === false) {
+        alert(res.error || 'Giriş bilgileri doğrulanamadı.');
+        return;
+      }
+      window.DiyetKalfaDB.launchPanelWithTransition('login', (res && res.user) ? res.user : res);
+      return;
+    }
   }
+  alert('Lütfen geçerli e-posta ve şifrenizi (veya lisans kodunuzu) girin.');
 }
+
+window.addEventListener('DOMContentLoaded', function() {
+  try {
+    var p = new URLSearchParams(window.location.search);
+    if (p.get('expired') === '1') {
+      var b = document.getElementById('dk-expired-license-banner');
+      if (b) {
+        b.style.display = 'block';
+        setTimeout(function() { b.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 150);
+      }
+    }
+  } catch(e) {}
+});
 
 function openContactModal() {
   var modal = document.getElementById('modal-contact');

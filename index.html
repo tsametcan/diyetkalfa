@@ -8954,18 +8954,17 @@ function handlePortalLogin(e) {
   var license = document.getElementById('portal-user-license') ? document.getElementById('portal-user-license').value.trim() : '';
 
   if (email || license) {
-    try {
-      localStorage.setItem('diyetkalfa_licensed', 'true');
-      localStorage.setItem('diyetkalfa_unlocked', 'true');
-      localStorage.setItem('diyetkalfa_dietitian_name', email.split('@')[0] || 'Klinik Yetkilisi');
-      if (email) localStorage.setItem('diyetkalfa_user_email', email);
-    } catch(err) {}
-
-    alert('✅ Giriş Başarılı!\n\nHoş geldiniz. DiyetKalfa Klinik çalışma alanınıza yönlendiriliyorsunuz...');
-    window.location.href = 'panel.html';
-  } else {
-    alert('Lütfen e-posta adresinizi veya lisans şifrenizi girin.');
+    if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.loginExistingOrAuthorizedUser === 'function') {
+      var res = window.DiyetKalfaDB.loginExistingOrAuthorizedUser(email || license, license);
+      if (res && res.ok === false) {
+        alert(res.error || 'Giriş bilgileri doğrulanamadı.');
+        return;
+      }
+      window.DiyetKalfaDB.launchPanelWithTransition('login', (res && res.user) ? res.user : res);
+      return;
+    }
   }
+  alert('Lütfen e-posta adresinizi ve en az 6 haneli şifrenizi (veya lisans anahtarınızı) girin.');
 }
 
 function launchLiveDemo() {
@@ -10118,7 +10117,7 @@ function closeDirectCheckout() {
         </div>
       </div>
 
-      <a href="panel.html" style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff; padding: 16px 32px; border-radius: 14px; font-weight: 900; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 4px 18px rgba(30, 58, 138, 0.4);">
+      <a href="kayit.html?trial=1&amp;redirect_tab=diet" onclick="if(window.dkNavigateToPanel){window.dkNavigateToPanel('diet');return false;}" style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff; padding: 16px 32px; border-radius: 14px; font-weight: 900; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 4px 18px rgba(30, 58, 138, 0.4);">
         <span>🚀</span> Klinik Paneline Giriş Yap →
       </a>
     </div>
@@ -10337,17 +10336,17 @@ function handleModalLogin(e) {
   var pass = document.getElementById('modal-login-password') ? document.getElementById('modal-login-password').value.trim() : '';
 
   if (email || pass) {
-    try {
-      localStorage.setItem('diyetkalfa_licensed', 'true');
-      localStorage.setItem('diyetkalfa_unlocked', 'true');
-      localStorage.setItem('diyetkalfa_dietitian_name', (email ? email.split('@')[0] : 'Klinik Uzmanı'));
-      if (email) localStorage.setItem('diyetkalfa_user_email', email);
-    } catch(err) {}
-
-    window.location.href = 'panel.html';
-  } else {
-    alert('Lütfen e-posta adresinizi veya lisans şifrenizi girin (veya Demo Panelini Aç butonuna tıklayın).');
+    if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.loginExistingOrAuthorizedUser === 'function') {
+      var res = window.DiyetKalfaDB.loginExistingOrAuthorizedUser(email || pass, pass);
+      if (res && res.ok === false) {
+        alert(res.error || 'Giriş bilgileri doğrulanamadı.');
+        return;
+      }
+      window.DiyetKalfaDB.launchPanelWithTransition('login', (res && res.user) ? res.user : res);
+      return;
+    }
   }
+  alert('Lütfen geçerli e-posta ve şifrenizi (veya lisans kodunuzu) girin.');
 }
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }

@@ -162,7 +162,7 @@
             '<strong>Fiş</strong> butonu ile kliniğinizin adıyla makbuz yazdırın veya <strong>Kasa Raporu (Excel/CSV)</strong> ile tüm cironuzu dışa aktarın.'
           ],
           'Tüm gelir, bekleyen bakiye ve kalan seans KPI kartları anlık olarak güncellenir.',
-          typeof switchAppTab === 'function' ? actionBtn('Danışan Kasasını Aç →', "switchAppTab('crm');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
+          typeof switchAppTab === 'function' ? actionBtn('Danışan Kasasını Aç →', "switchAppTab('crm');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', "if(window.dkNavigateToPanel){window.dkNavigateToPanel('crm');}else{window.location.href='kayit.html?trial=1&redirect_tab=crm';}", true)
         );
       }
     },
@@ -179,7 +179,7 @@
             '<strong>Açıklamayı Kopyala</strong>, <strong>Senaryoyu Kopyala</strong>, <strong>TXT İndir</strong> veya <strong>Ajandaya Ekle</strong> butonlarıyla çekim planınızı kaydedin.'
           ],
           'Her üretimde ilk 3 saniye kancası (Hook), B-Roll çekim planı, konuşma metni, hashtag açıklaması ve fit tarif birlikte gelir.',
-          typeof switchAppTab === 'function' ? actionBtn('Reels Stüdyosunu Aç →', "switchAppTab('reels');toggleAiChat();", true) : actionBtn('Panelde Dene →', 'panel.html', false)
+          typeof switchAppTab === 'function' ? actionBtn('Reels Stüdyosunu Aç →', "switchAppTab('reels');toggleAiChat();", true) : actionBtn('Panelde Dene →', "if(window.dkNavigateToPanel){window.dkNavigateToPanel('reels');}else{window.location.href='kayit.html?trial=1&redirect_tab=reels';}", true)
         );
       }
     },
@@ -195,7 +195,7 @@
             '<strong>Bio Link Adresini Kopyala</strong> ile bağlantınızı kopyalayıp Instagram biyografinize yapıştırın veya <strong>HTML Sayfası İndir</strong> ile kendi alan adınıza yükleyin.'
           ],
           'Ekstra web sitesi ücreti ödemeden danışanlarınızın tek tıkla randevu alabileceği modern bir vitrin oluşturursunuz.',
-          typeof switchAppTab === 'function' ? actionBtn('Bio Link Sayfasını Aç →', "switchAppTab('biolink');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
+          typeof switchAppTab === 'function' ? actionBtn('Bio Link Sayfasını Aç →', "switchAppTab('biolink');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', "if(window.dkNavigateToPanel){window.dkNavigateToPanel('biolink');}else{window.location.href='kayit.html?trial=1&redirect_tab=biolink';}", true)
         );
       }
     },
@@ -211,7 +211,7 @@
             '<strong>Gerçek SMS Gönder (Cihaz SMS)</strong> ile cihazınızın SMS uygulamasından anında iletin veya <strong>SMS Ayarları</strong> kısmına kendi SMS API Webhook adresinizi girerek sunucu üzerinden gönderin.'
           ],
           'Gönderilen her SMS tarih ve alıcı bilgisiyle SMS Gönderim Logları tablosuna kaydedilir.',
-          typeof switchAppTab === 'function' ? actionBtn('Randevu & SMS Aç →', "switchAppTab('appointments');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
+          typeof switchAppTab === 'function' ? actionBtn('Randevu & SMS Aç →', "switchAppTab('appointments');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', "if(window.dkNavigateToPanel){window.dkNavigateToPanel('appointments');}else{window.location.href='kayit.html?trial=1&redirect_tab=appointments';}", true)
         );
       }
     },
@@ -228,7 +228,7 @@
             '<strong>Ayarları Kaydet &amp; Uygula</strong> butonuna bastığınızda tüm panel, butonlar ve PDF başlıklarınız anında güncellenir ve tarayıcıda kalıcı kaydedilir.'
           ],
           'İstediğiniz zaman "Varsayılana Sıfırla" ile orijinal Zümrüt & Altın temasına dönebilirsiniz.',
-          typeof openClinicModal === 'function' ? actionBtn('Klinik Ayarlarını Aç →', 'openClinicModal();toggleAiChat();', true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
+          typeof openClinicModal === 'function' ? actionBtn('Klinik Ayarlarını Aç →', 'openClinicModal();toggleAiChat();', true) : actionBtn('Klinik Panelini Aç →', "if(window.dkNavigateToPanel){window.dkNavigateToPanel('diet');}else{window.location.href='kayit.html?trial=1&redirect_tab=diet';}", true)
         );
       }
     },
@@ -245,7 +245,7 @@
             '<strong>+ Plana Ekle</strong> butonuyla seçtiğiniz besini aktif günün planına ekleyin.'
           ],
           '10 temel gıda grubunda toplam 13.440+ özgün bilimsel besin kaydı anlık arama ile hazırdır.',
-          typeof switchAppTab === 'function' ? actionBtn('Besin Veritabanını Aç →', "switchAppTab('foods');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
+          typeof switchAppTab === 'function' ? actionBtn('Besin Veritabanını Aç →', "switchAppTab('foods');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', "if(window.dkNavigateToPanel){window.dkNavigateToPanel('foods');}else{window.location.href='kayit.html?trial=1&redirect_tab=foods';}", true)
         );
       }
     },
@@ -261,7 +261,7 @@
             'Sağ üstteki <strong>PDF / Yazdır</strong> butonuna bastığınızda kliniğinizin kendi adıyla 7 günlük liste + danışanın boyayabileceği <strong>12 bardaklık Günlük Su Takip Çizelgesi</strong> tek belgede çıkar.'
           ],
           'Danışan verilerini Kaydet butonuyla Danışan Kasasına arşivleyebilirsiniz.',
-          typeof switchAppTab === 'function' ? actionBtn('Diyet Planlayıcıya Git →', "switchAppTab('diet');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
+          typeof switchAppTab === 'function' ? actionBtn('Diyet Planlayıcıya Git →', "switchAppTab('diet');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', "if(window.dkNavigateToPanel){window.dkNavigateToPanel('diet');}else{window.location.href='kayit.html?trial=1&redirect_tab=diet';}", true)
         );
       }
     },
@@ -277,7 +277,7 @@
             'Sayfanın alt bölümündeki <strong>Örnek Klinik Anamnez, Postür &amp; Onam Formları</strong> alanından Diyet (14 Bölüm), Klinik Pilates &amp; Postür veya Zayıflama Cihazı formunu seçip kaydedebilir veya yazdırabilirsiniz.'
           ],
           'Anamnez şablonları yalnızca Tahlil & Biyokimya sekmesinde düzenli tek bir alanda bulunur.',
-          typeof switchAppTab === 'function' ? actionBtn('Tahlil & Anamnezi Aç →', "switchAppTab('lab');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
+          typeof switchAppTab === 'function' ? actionBtn('Tahlil & Anamnezi Aç →', "switchAppTab('lab');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', "if(window.dkNavigateToPanel){window.dkNavigateToPanel('lab');}else{window.location.href='kayit.html?trial=1&redirect_tab=lab';}", true)
         );
       }
     },
@@ -293,7 +293,7 @@
             'Kilo farkı (net değişim) otomatik hesaplanır; satırdan tek tıkla <strong>Takvim</strong> seansı oluşturabilir veya <strong>SMS</strong> gönderebilirsiniz.'
           ],
           'Tablo tamamen temiz başlar; yalnızca kendi gerçek danışanlarınızı barındırır.',
-          typeof switchAppTab === 'function' ? actionBtn('Excel Tablosunu Aç →', "switchAppTab('excel');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
+          typeof switchAppTab === 'function' ? actionBtn('Excel Tablosunu Aç →', "switchAppTab('excel');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', "if(window.dkNavigateToPanel){window.dkNavigateToPanel('excel');}else{window.location.href='kayit.html?trial=1&redirect_tab=excel';}", true)
         );
       }
     },
@@ -705,7 +705,7 @@
           'Konu spesifik bir teknik işlemse (ör. "adisyon nasıl kesilir", "SMS nasıl gider", "renk nasıl değişir") kısa anahtar kelimeyle yazın, doğrudan o ekrana yönlendireyim.'
         ],
         'Tüm klinik modülleri tek panelden ek kurulum gerekmeden çalışır.',
-        actionBtn('Klinik Panelini Aç →', 'panel.html', false) + actionBtn('SSS Rehberi →', 'sss.html', false)
+        actionBtn('Klinik Panelini Aç →', "if(window.dkNavigateToPanel){window.dkNavigateToPanel('diet');}else{window.location.href='kayit.html?trial=1&redirect_tab=diet';}", true) + actionBtn('SSS Rehberi →', 'sss.html', false)
       );
     }
 

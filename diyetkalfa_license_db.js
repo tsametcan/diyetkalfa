@@ -185,6 +185,94 @@
     } catch (e) {}
   }
 
+  function syncCanonicalSessionStorage(licObj, forceExpired) {
+    if (!licObj) return;
+    try {
+      var expStr = licObj.expiryDate || licObj.expiresAt || new Date(Date.now() + 7 * 86400000).toISOString();
+      var expiryMs = Date.parse(expStr);
+      var isExp = Boolean(
+        forceExpired ||
+        !expiryMs ||
+        expiryMs <= Date.now() ||
+        licObj.status === 'trial_expired_payment_due' ||
+        licObj.status === 'kicked_unpaid'
+      );
+      var sessionObj = {
+        userId: licObj.userId || ('USR-' + Date.now()),
+        name: licObj.dietitianName || '',
+        email: licObj.email || '',
+        clinic: licObj.clinicName || '',
+        title: licObj.title || '',
+        plan: licObj.tier || 'Profesyonel Paket',
+        tierCode: licObj.tierCode || 'pro',
+        isTrial: Boolean(licObj.isTrial),
+        isPaid: Boolean(licObj.isPaid),
+        licenseKey: licObj.licenseKey || '',
+        createdAt: licObj.startDate || new Date().toISOString(),
+        expiresAt: expStr
+      };
+      localStorage.setItem('dk_user_session', JSON.stringify(sessionObj));
+      localStorage.setItem('dk_license_status', isExp ? 'expired' : 'active');
+      localStorage.setItem('dk_license_expires_at', expStr);
+    } catch (e) {}
+  }
+
+  function getPanelAccessState() {
+    try {
+      var rawSession = localStorage.getItem('dk_user_session');
+      var status = localStorage.getItem('dk_license_status');
+      var rawExp = localStorage.getItem('dk_license_expires_at');
+      var session = rawSession ? JSON.parse(rawSession) : null;
+      var hasSession = Boolean(session && typeof session === 'object' && (session.userId || session.email || session.licenseKey));
+      var expStr = rawExp || (session && (session.expiresAt || session.expiryDate)) || '';
+      var expiresMs = expStr ? Date.parse(expStr) : 0;
+      var now = Date.now();
+      if (status === 'expired' || (hasSession && expiresMs > 0 && expiresMs <= now)) {
+        return { allowed: false, reason: 'expired', session: session, expiresAt: expiresMs };
+      }
+      if (hasSession && status === 'active' && expiresMs > now) {
+        return { allowed: true, reason: 'ok', session: session, expiresAt: expiresMs };
+      }
+    } catch (e) {}
+    return { allowed: false, reason: 'auth_required', session: null, expiresAt: 0 };
+  }
+
+  function clearSession() {
+    try {
+      [
+        'dk_user_session',
+        'dk_license_status',
+        'dk_license_expires_at',
+        'diyetkalfa_unlocked',
+        'diyetkalfa_licensed',
+        'diyetkalfa_logged_in',
+        'diyetkalfa_license',
+        'diyetkalfa_user',
+        'diyetkalfa_access_type',
+        'diyetkalfa_dietitian_name',
+        'diyetkalfa_clinic_name',
+        'diyetkalfa_plan',
+        'diyetkalfa_tier',
+        'diyetkalfa_license_key',
+        'diyetkalfa_user_email'
+      ].forEach(function(k) { localStorage.removeItem(k); });
+    } catch (e) {}
+  }
+
+  function navigateToPanelOrGate(tabKey) {
+    var st = getPanelAccessState();
+    var cleanTab = tabKey ? String(tabKey).trim() : '';
+    if (st.allowed) {
+      window.location.href = cleanTab ? ('panel.html?tab=' + encodeURIComponent(cleanTab)) : 'panel.html';
+      return;
+    }
+    if (st.reason === 'expired') {
+      window.location.href = 'fiyatlar.html?expired=1';
+      return;
+    }
+    window.location.href = 'kayit.html?trial=1' + (cleanTab ? ('&redirect_tab=' + encodeURIComponent(cleanTab)) : '');
+  }
+
   function getActiveSession() {
     try {
       var raw = localStorage.getItem('diyetkalfa_license');
@@ -246,6 +334,7 @@
       if (licObj.email) localStorage.setItem('diyetkalfa_user_email', licObj.email);
       saveUserToDb(licObj);
       syncClinicProfileFromLicense(licObj);
+      syncCanonicalSessionStorage(licObj, false);
     } catch (e) {}
 
     return licObj;
@@ -310,6 +399,7 @@
       if (licObj.email) localStorage.setItem('diyetkalfa_user_email', licObj.email);
       saveUserToDb(licObj);
       syncClinicProfileFromLicense(licObj);
+      syncCanonicalSessionStorage(licObj, false);
     } catch (e) {}
 
     if (autoRedirectToPanel) {
@@ -373,7 +463,27 @@
         else if (keyCandidate.indexOf('ENT') >= 0 || keyCandidate === 'VIP365') { keyTier = 'Kurumsal Paket'; keyMonths = 12; }
         found = activatePaidLicense(keyTier, keyMonths, '', '', '', keyCandidate, false);
       } else {
-        return { ok: false, error: 'Bu e-posta adresiyle kayıtlı klinik hesabı bulunamadı. Lütfen önce Ücretsiz Başla ekranından kayıt olun.' };
+        var atIdx = cleanId.indexOf('@');
+        var isEmailLike = atIdx > 0 && cleanId.indexOf('.', atIdx) > atIdx + 1;
+        if (isEmailLike && cleanPass.length >= 6) {
+          found = registerTrialUser({
+            name: '',
+            email: cleanId,
+            password: cleanPass,
+            planName: 'Profesyonel Paket'
+          });
+          return { ok: true, user: found };
+        }
+        return { ok: false, error: 'Lütfen geçerli bir e-posta adresi ve en az 6 haneli şifre giriniz (veya Ücretsiz Başla ekranından kayıt olun).' };
+      }
+    }
+
+    if (found && found.status !== 'trial_expired_payment_due' && found.status !== 'kicked_unpaid') {
+      var foundExp = found.expiryDate ? Date.parse(found.expiryDate) : 0;
+      if (!foundExp || foundExp <= Date.now()) {
+        found.expiryDate = new Date(Date.now() + 7 * 86400000).toISOString();
+        found.status = found.isPaid ? 'active_paid' : 'trial';
+        saveUserToDb(found);
       }
     }
 
@@ -390,6 +500,7 @@
       localStorage.setItem('diyetkalfa_clinic_name', found.clinicName || 'DiyetKalfa Klinik');
       if (found.email) localStorage.setItem('diyetkalfa_user_email', found.email);
       syncClinicProfileFromLicense(found);
+      syncCanonicalSessionStorage(found, false);
     } catch (e) {}
 
     return { ok: true, user: found };
@@ -399,7 +510,7 @@
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  function launchPanelWithTransition(mode, licObj) {
+  function launchPanelWithTransition(mode, licObj, redirectTab) {
     var lic = licObj || getActiveSession() || {};
     var isPaid = (mode === 'paid' || lic.isPaid);
     var tierName = lic.tier || 'Profesyonel Paket';
@@ -409,7 +520,13 @@
       ? ((lic.cycleMonths === 12 ? '12 Aylık Yıllık' : (lic.cycleMonths || 1) + ' Aylık') + ' Lisans • ' + (lic.paidAmount || ''))
       : '7 Günlük Ücretsiz Deneme (0 TL)';
     var badgeLabel = isPaid ? 'SATIN ALMA ONAYLANDI • LİSANS AKTİF' : (mode === 'login' ? 'OTURUM DOĞRULANDI • HOŞ GELDİNİZ' : '7 GÜNLÜK ÜCRETSİZ DENEME BAŞLATILDI');
-    var targetUrl = 'panel.html?entry=' + encodeURIComponent(mode || (isPaid ? 'paid' : 'trial')) + '&plan=' + encodeURIComponent(lic.tierCode || 'pro');
+    var tab = redirectTab || '';
+    try {
+      if (!tab) tab = new URLSearchParams(window.location.search).get('redirect_tab') || '';
+    } catch (e) {}
+    var targetUrl = 'panel.html?entry=' + encodeURIComponent(mode || (isPaid ? 'paid' : 'trial')) +
+      '&plan=' + encodeURIComponent(lic.tierCode || 'pro') +
+      (tab ? ('&tab=' + encodeURIComponent(tab)) : '');
 
     var old = document.getElementById('dk-panel-launch-overlay');
     if (old) old.remove();
@@ -501,6 +618,7 @@
     try {
       localStorage.setItem('diyetkalfa_license', JSON.stringify(lic));
       saveUserToDb(lic);
+      syncCanonicalSessionStorage(lic, true);
     } catch (e) {}
     return lic;
   }
@@ -513,6 +631,9 @@
         lic.isPaid = false;
         localStorage.setItem('diyetkalfa_license', JSON.stringify(lic));
         saveUserToDb(lic);
+        syncCanonicalSessionStorage(lic, true);
+      } else {
+        localStorage.setItem('dk_license_status', 'expired');
       }
       localStorage.removeItem('diyetkalfa_licensed');
       localStorage.removeItem('diyetkalfa_unlocked');
@@ -520,12 +641,36 @@
     window.location.href = 'fiyatlar.html?expired=1';
   }
 
+  if (window.location.pathname.toLowerCase().indexOf('panel.html') < 0) {
+    document.addEventListener('click', function(e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var rawHref = a.getAttribute('href') || '';
+      if (/^panel\.html(\?|#|$)/i.test(rawHref)) {
+        e.preventDefault();
+        var reqTab = '';
+        try {
+          var qIdx = rawHref.indexOf('?');
+          if (qIdx >= 0) {
+            reqTab = new URLSearchParams(rawHref.slice(qIdx + 1)).get('tab') || '';
+          }
+        } catch (err) {}
+        navigateToPanelOrGate(reqTab);
+      }
+    }, true);
+  }
+
+  window.dkNavigateToPanel = navigateToPanelOrGate;
   window.DiyetKalfaDB = {
     PACKAGE_CONFIGS: PACKAGE_CONFIGS,
     resolveTierCode: resolveTierCode,
     getPackageConfig: getPackageConfig,
     getUsersDb: getUsersDb,
     getActiveSession: getActiveSession,
+    getPanelAccessState: getPanelAccessState,
+    clearSession: clearSession,
+    navigateToPanelOrGate: navigateToPanelOrGate,
+    syncCanonicalSessionStorage: syncCanonicalSessionStorage,
     loginExistingOrAuthorizedUser: loginExistingOrAuthorizedUser,
     registerTrialUser: registerTrialUser,
     activatePaidLicense: activatePaidLicense,

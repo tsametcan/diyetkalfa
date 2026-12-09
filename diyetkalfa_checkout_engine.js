@@ -166,6 +166,20 @@ var DiyetKalfaLicenseEngine = {
       localStorage.setItem('diyetkalfa_license', JSON.stringify(lic));
       localStorage.setItem('diyetkalfa_licensed', 'true');
       localStorage.setItem('diyetkalfa_unlocked', 'true');
+      localStorage.setItem('dk_user_session', JSON.stringify({
+        userId: 'USR-' + Date.now(),
+        name: lic.dietitianName,
+        clinic: lic.clinicName,
+        plan: lic.tier,
+        tierCode: lic.tierCode,
+        isPaid: true,
+        isTrial: false,
+        licenseKey: lic.licenseKey,
+        createdAt: lic.startDate,
+        expiresAt: lic.expiryDate
+      }));
+      localStorage.setItem('dk_license_status', 'active');
+      localStorage.setItem('dk_license_expires_at', lic.expiryDate);
     } catch (e) {}
     return lic;
   }

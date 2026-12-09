@@ -929,6 +929,16 @@ body {
 
       <!-- SAĞ: KAYIT FORMU -->
       <div class="register-right">
+        <div id="dk-auth-gate-banner" style="display: none; background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%); border: 1.5px solid #34d399; color: #065f46; border-radius: 14px; padding: 13px 15px; margin-bottom: 18px; font-size: 13px; line-height: 1.5; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.08);">
+          <div style="display: flex; align-items: flex-start; gap: 10px;">
+            <span style="font-size: 18px; line-height: 1.2;">🔐</span>
+            <div>
+              <div style="font-weight: 800; color: #064e3b; margin-bottom: 2px;">7 Günlük Ücretsiz Deneme İle Anında Erişin</div>
+              <div id="dk-auth-gate-banner-text">Bu modülü canlı panelde kullanmak için 7 günlük ücretsiz deneme hesabınızı 15 saniyede oluşturun (Kredi kartı gerekmez).</div>
+              <div id="dk-auth-gate-module" style="display: none; margin-top: 6px; font-size: 11.5px; font-weight: 800; color: #047857; background: #ffffff; border: 1px solid #a7f3d0; padding: 3px 10px; border-radius: 999px;"></div>
+            </div>
+          </div>
+        </div>
         <h1 class="form-title">Hesabınızı Oluşturun</h1>
         <p class="form-subtitle">7 gün ücretsiz denemeniz form sonrasında anında aktifleşir.</p>
 
@@ -1066,6 +1076,36 @@ body {
     window.addEventListener('DOMContentLoaded', function() {
       try {
         var params = new URLSearchParams(window.location.search);
+        var authRequired = params.get('auth_required') === '1';
+        var isTrialReq = params.get('trial') === '1';
+        var redirectTab = params.get('redirect_tab') || '';
+        var banner = document.getElementById('dk-auth-gate-banner');
+        if (banner && (authRequired || isTrialReq || redirectTab)) {
+          banner.style.display = 'block';
+          var tabNames = {
+            appointments: 'Akıllı Randevu Takvimi & SMS',
+            crm: 'Tahsilat, Kasa & Seans Takibi',
+            lab: 'Biyokimya & Dijital Anamnez',
+            diet: '7 Günlük Diyet Planlayıcı',
+            foods: '13.440+ Besin Veritabanı',
+            inbody: 'InBody & Vücut Analizi',
+            excel: 'Excel Danışan Çizelgesi',
+            reels: 'Viral Reels Stüdyosu',
+            grocery: 'Akıllı Pazar Listesi',
+            biolink: 'Bio Link & Vitrin'
+          };
+          var modEl = document.getElementById('dk-auth-gate-module');
+          var modLabel = tabNames[redirectTab.toLowerCase()] || '';
+          if (modEl && modLabel) {
+            modEl.textContent = 'Kayıt sonrası açılacak modül: ' + modLabel;
+            modEl.style.display = 'inline-block';
+          }
+        }
+        if (redirectTab) {
+          document.querySelectorAll('a[href="giris.html"]').forEach(function(a) {
+            a.href = 'giris.html?redirect_tab=' + encodeURIComponent(redirectTab);
+          });
+        }
         var planParam = params.get('plan') || localStorage.getItem('diyetkalfa_selected_trial_plan');
         if (planParam) {
           var sel = document.getElementById('reg-package');
@@ -1208,10 +1248,15 @@ body {
         });
       }
 
+      var redirectTab = '';
+      try {
+        redirectTab = new URLSearchParams(window.location.search).get('redirect_tab') || '';
+      } catch(ex) {}
+
       if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.launchPanelWithTransition === 'function') {
-        window.DiyetKalfaDB.launchPanelWithTransition('trial', lic);
+        window.DiyetKalfaDB.launchPanelWithTransition('trial', lic, redirectTab);
       } else {
-        window.location.href = 'panel.html?entry=trial';
+        window.location.href = 'panel.html?entry=trial' + (redirectTab ? ('&tab=' + encodeURIComponent(redirectTab)) : '');
       }
     }
     /* İLETİŞİM & Online Destek Masası MODALI JS */
@@ -1763,19 +1808,21 @@ function handleModalLogin(e) {
   if (e) e.preventDefault();
   var email = document.getElementById('modal-login-email') ? document.getElementById('modal-login-email').value.trim() : '';
   var pass = document.getElementById('modal-login-password') ? document.getElementById('modal-login-password').value.trim() : '';
+  var redirectTab = '';
+  try { redirectTab = new URLSearchParams(window.location.search).get('redirect_tab') || ''; } catch(ex) {}
 
   if (email || pass) {
-    try {
-      localStorage.setItem('diyetkalfa_licensed', 'true');
-      localStorage.setItem('diyetkalfa_unlocked', 'true');
-      localStorage.setItem('diyetkalfa_dietitian_name', (email ? email.split('@')[0] : 'Klinik Uzmanı'));
-      if (email) localStorage.setItem('diyetkalfa_user_email', email);
-    } catch(err) {}
-
-    window.location.href = 'panel.html';
-  } else {
-    alert('Lütfen e-posta adresinizi veya lisans şifrenizi girin (veya Demo Panelini Aç butonuna tıklayın).');
+    if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.loginExistingOrAuthorizedUser === 'function') {
+      var res = window.DiyetKalfaDB.loginExistingOrAuthorizedUser(email || pass, pass);
+      if (res && res.ok === false) {
+        alert(res.error || 'Giriş bilgileri doğrulanamadı.');
+        return;
+      }
+      window.DiyetKalfaDB.launchPanelWithTransition('login', (res && res.user) ? res.user : res, redirectTab);
+      return;
+    }
   }
+  alert('Lütfen geçerli e-posta ve şifrenizi (veya lisans kodunuzu) girin.');
 }
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }

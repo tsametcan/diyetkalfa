@@ -17,7 +17,7 @@ function getAiResponse(rawQuery) {
       '<div style="margin-top: 6px; line-height: 1.5; color: #475569;">' +
         'DiyetKalfa klinik paneline geçiş yapmak çok kolay ve anında gerçekleşir:' +
         '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-          '<li><strong>Anında Canlı Demo:</strong> Kurulum veya şifre gerekmeden tek tıkla canlı paneli açabilirsiniz.</li>' +
+          '<li><strong>Anında Ücretsiz Deneme:</strong> Kredi kartı gerekmeden 15 saniyede ücretsiz deneme hesabınızı oluşturup tüm modülleri canlı deneyebilirsiniz.</li>' +
           '<li><strong>Satın Alma / Lisans:</strong> Lisansınızı başlattığınızda sisteminiz anında tam yetkiyle açılır ve danışan verileriniz güvenle saklanır.</li>' +
           '<li><strong>Birebir Canlı Sunum:</strong> 7/24 Canlı Destek Masası WhatsApp hattımızdan danışmanlarımızla 15 dakikalık rehberli canlı tur yapabilirsiniz.</li>' +
         '</ul>' +

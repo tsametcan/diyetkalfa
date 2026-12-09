@@ -6,6 +6,40 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <meta charset="UTF-8">
+  <script>
+    (function dkPanelRouteGuard() {
+      try {
+        var rawSession = localStorage.getItem('dk_user_session');
+        var licStatus = localStorage.getItem('dk_license_status');
+        var rawExp = localStorage.getItem('dk_license_expires_at');
+        var session = rawSession ? JSON.parse(rawSession) : null;
+        var expStr = rawExp || (session && (session.expiresAt || session.expiryDate)) || '';
+        var expMs = expStr ? Date.parse(expStr) : 0;
+        var now = Date.now();
+        var hasValidSession = Boolean(session && typeof session === 'object' && (session.userId || session.email || session.licenseKey));
+        var isExpired = (licStatus === 'expired') || (hasValidSession && expMs > 0 && expMs <= now);
+        if (isExpired) {
+          document.documentElement.style.display = 'none';
+          window.location.replace('fiyatlar.html?expired=1');
+          return;
+        }
+        if (!hasValidSession || licStatus !== 'active' || !(expMs > now)) {
+          document.documentElement.style.display = 'none';
+          var q = new URLSearchParams(window.location.search);
+          var reqTab = q.get('tab') || q.get('redirect_tab') || '';
+          var dest = 'kayit.html?auth_required=1' + (reqTab ? '&redirect_tab=' + encodeURIComponent(reqTab) : '');
+          window.location.replace(dest);
+          return;
+        }
+        if (localStorage.getItem('diyetkalfa_dietitian_name') === 'Uzm. Dyt. Klinik Danışan Dosyası #101') {
+          localStorage.removeItem('diyetkalfa_dietitian_name');
+        }
+      } catch (e) {
+        document.documentElement.style.display = 'none';
+        window.location.replace('kayit.html?auth_required=1');
+      }
+    })();
+  </script>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -23,17 +57,6 @@
   <meta name="twitter:description" content="Diyetisyen ve beslenme merkezleri için bütünleşik çalışma paneli.">
   <meta name="twitter:image" content="https://tsametcan.github.io/diyetkalfa/logo.png">
   <link rel="canonical" href="https://tsametcan.github.io/diyetkalfa/panel.html">
-  <script>
-    (function enforceClinicalGate() {
-      try {
-        localStorage.setItem('diyetkalfa_licensed', 'true');
-        localStorage.setItem('diyetkalfa_unlocked', 'true');
-        if (localStorage.getItem('diyetkalfa_dietitian_name') === 'Uzm. Dyt. Klinik Danışan Dosyası #101') {
-          localStorage.removeItem('diyetkalfa_dietitian_name');
-        }
-      } catch(e) {}
-    })();
-  </script>
   <style>
     /* ============================================================ */
     /* DiyetKalfa - ULTRA AKICI, SIFIR KAYMA MOBİL & PC CSS */
@@ -5142,21 +5165,29 @@ a.dk-brand-pod, .dk-brand-pod {
 </div>
 
 <script>
-    // GÜVENLİK & LİSANS DENETİMİ: Yalnızca satın almış veya 7 günlük ücretsiz deneme kaydı oluşturmuş kullanıcılar girebilir.
+    // GÜVENLİK & LİSANS DENETİMİ: Yalnızca geçerli oturumu ve aktif lisansı olan kullanıcılar girebilir.
     (function enforceClinicalLicense() {
       try {
-        var isLicensed = localStorage.getItem('diyetkalfa_licensed') === 'true' || localStorage.getItem('diyetkalfa_unlocked') === 'true';
-        var params = new URLSearchParams(window.location.search);
-        if (params.get('unlock') === 'true' || params.get('demo') === 'true') {
-          localStorage.setItem('diyetkalfa_licensed', 'true');
-          localStorage.setItem('diyetkalfa_unlocked', 'true');
-          isLicensed = true;
+        var rawSession = localStorage.getItem('dk_user_session');
+        var licStatus = localStorage.getItem('dk_license_status');
+        var rawExp = localStorage.getItem('dk_license_expires_at');
+        var session = rawSession ? JSON.parse(rawSession) : null;
+        var expStr = rawExp || (session && (session.expiresAt || session.expiryDate)) || '';
+        var expMs = expStr ? Date.parse(expStr) : 0;
+        var now = Date.now();
+        var hasValidSession = Boolean(session && typeof session === 'object' && (session.userId || session.email || session.licenseKey));
+        if (licStatus === 'expired' || (hasValidSession && expMs > 0 && expMs <= now)) {
+          window.location.replace('fiyatlar.html?expired=1');
+          return;
         }
-        if (!isLicensed) {
-          alert('🔒 Klinik Paneli Girişi Korumalıdır.\n\nKlinik çalışma alanına erişebilmek için lütfen 7 günlük ücretsiz denemenizi başlatın veya bir lisans paketi satın alın.');
-          window.location.replace('kayit.html');
+        if (!hasValidSession || licStatus !== 'active' || !(expMs > now)) {
+          var q = new URLSearchParams(window.location.search);
+          var reqTab = q.get('tab') || q.get('redirect_tab') || '';
+          window.location.replace('kayit.html?auth_required=1' + (reqTab ? '&redirect_tab=' + encodeURIComponent(reqTab) : ''));
         }
-      } catch(e) {}
+      } catch(e) {
+        window.location.replace('kayit.html?auth_required=1');
+      }
     })();
 
     /* ============================================================ */
@@ -10850,7 +10881,13 @@ function scrollToPricingSection() {
 
 function isAppUnlocked() {
   try {
-    return localStorage.getItem('diyetkalfa_unlocked') === 'true' || localStorage.getItem('diyetkalfa_licensed') === 'true';
+    var rawSess = localStorage.getItem('dk_user_session');
+    var status = localStorage.getItem('dk_license_status');
+    var expStr = localStorage.getItem('dk_license_expires_at');
+    if (rawSess && status === 'active' && expStr && Date.parse(expStr) > Date.now()) {
+      return true;
+    }
+    return false;
   } catch(e) {
     return false;
   }
@@ -10892,6 +10929,9 @@ function lockApplication() {
       dietitian = activeSess.dietitianName;
     }
     [
+      'dk_user_session',
+      'dk_license_status',
+      'dk_license_expires_at',
       'diyetkalfa_unlocked',
       'diyetkalfa_licensed',
       'diyetkalfa_logged_in',
@@ -11364,6 +11404,20 @@ var DiyetKalfaLicenseEngine = {
       localStorage.setItem('diyetkalfa_plan', licObj.tier);
       localStorage.setItem('diyetkalfa_tier', licObj.tier);
       localStorage.setItem('diyetkalfa_license_key', key);
+      localStorage.setItem('dk_user_session', JSON.stringify({
+        userId: licObj.userId || ('USR-' + Date.now()),
+        name: licObj.dietitianName || '',
+        clinic: licObj.clinicName || '',
+        plan: licObj.tier,
+        tierCode: licObj.tierCode,
+        isPaid: true,
+        isTrial: false,
+        licenseKey: key,
+        createdAt: licObj.startDate,
+        expiresAt: licObj.expiryDate
+      }));
+      localStorage.setItem('dk_license_status', 'active');
+      localStorage.setItem('dk_license_expires_at', licObj.expiryDate);
     } catch(err) {}
 
     return licObj;
@@ -11383,6 +11437,8 @@ var DiyetKalfaLicenseEngine = {
     lic.status = 'active';
     try {
       localStorage.setItem('diyetkalfa_license', JSON.stringify(lic));
+      localStorage.setItem('dk_license_status', 'active');
+      localStorage.setItem('dk_license_expires_at', lic.expiryDate);
     } catch(e) {}
     return lic;
   },
@@ -12098,17 +12154,25 @@ function quickSwitchCockpitClient(val) {
 
 window.addEventListener('DOMContentLoaded', function() {
   document.body.classList.remove('app-locked');
+  const p = new URLSearchParams(window.location.search);
+  const rawTab = (p.get('tab') || p.get('redirect_tab') || '').replace(/İ/g, 'i').toLowerCase().trim();
+  const tabMap = {
+    randevu: 'appointments', appointments: 'appointments', takvim: 'appointments', sms: 'appointments',
+    biyokimya: 'lab', tahlil: 'lab', lab: 'lab', enabiz: 'lab', anamnez: 'lab',
+    diyet: 'diet', diet: 'diet', plan: 'diet', planlayici: 'diet',
+    kasa: 'crm', crm: 'crm', tahsilat: 'crm', adisyon: 'crm', finans: 'crm', muhasebe: 'crm', stok: 'crm',
+    besin: 'foods', besinler: 'foods', foods: 'foods', turkomp: 'foods',
+    inbody: 'inbody', olcum: 'inbody', vucut: 'inbody',
+    excel: 'excel', cizelge: 'excel',
+    reels: 'reels', sosyal: 'reels',
+    pazar: 'grocery', grocery: 'grocery', market: 'grocery',
+    biolink: 'biolink', vitrin: 'biolink'
+  };
+  const resolvedTab = tabMap[rawTab] || 'diet';
   if (typeof switchAppTab === 'function') {
-    switchAppTab('diet');
+    switchAppTab(resolvedTab);
   }
   document.title = "DiyetKalfa - Klinik İşletim Sistemi & Diyetisyen Paneli";
-
-  // Demo modu kontrolü ve banner gösterimi
-  const p = new URLSearchParams(window.location.search);
-  if (p.get('demo') === 'true' || p.get('unlock') === 'true') {
-    const banner = document.getElementById('demo-mode-banner');
-    if (banner) banner.style.display = 'flex';
-  }
 });
 </script>
 <!-- ========================================================================== -->
