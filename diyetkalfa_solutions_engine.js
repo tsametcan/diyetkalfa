@@ -466,27 +466,27 @@ var SOLUTIONS_DATA = {
   'ai_assistant': {
     icon: '',
     title: 'Yapay Zeka Asistanı',
-    desc: 'Klinik vaka analizi, besin etkileşimleri ve kanıta dayalı diyetisyen sohbet botu',
+    desc: 'Beslenme planlama, besin etkileşimleri ve bilimsel literatür temelli diyetisyen destek asistanı',
     render: function() {
       return `
-        <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 16px;">
+        <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 16px;">
           <div style="margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px;">
-            <span style="font-size: 11px; font-weight: 800; color: #475569; width: 100%; margin-bottom: 2px;">ÖNERİLEN KLİNİK SORULAR (Tıklayın veya Aşağıya Manuel Sorunuzu Yazın):</span>
-            <button type="button" onclick="askAiAssistant('HOMA-IR 3.2 olan 34 yaş kadın danışana ara öğün ne yazmalıyım?')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>HOMA-IR 3.2 Ara Öğün</button>
-            <button type="button" onclick="askAiAssistant('Hashimoto tiroiditi olan danışanda brokoli ve karnabahar tüketimi nasıl olmalı?')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;">🥑 Hashimoto Guatrojenler</button>
-            <button type="button" onclick="askAiAssistant('80 kg maraton sporcusu için yarış öncesi glikojen yükleme makroları')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;">Maratoncu Makroları</button>
-            <button type="button" onclick="askAiAssistant('PCOS için en iyi inositol dozu ve kullanımı nasıldır?')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;">🌸 PCOS İnositol Dozu</button>
-            <button type="button" onclick="askAiAssistant('Demir eksikliği ve ferritin düşüklüğünde beslenme nasıl olmalı?')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>Ferritin & Demir</button>
+            <span style="font-size: 11px; font-weight: 800; color: #475569; width: 100%; margin-bottom: 2px;">ÖRNEK BESLENME SORULARI (Tıklayın veya Aşağıya Manuel Sorunuzu Yazın):</span>
+            <button type="button" onclick="askAiAssistant('HOMA-IR 3.2 olan 34 yaş kadın danışana ara öğün ne yazmalıyım?')" style="background: #ffffff; border: 1px solid #cbd5e1; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg><span>HOMA-IR 3.2 Ara Öğün</span></button>
+            <button type="button" onclick="askAiAssistant('Hashimoto tiroiditi olan danışanda brokoli ve karnabahar tüketimi nasıl olmalı?')" style="background: #ffffff; border: 1px solid #cbd5e1; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg><span>Hashimoto Guatrojenler</span></button>
+            <button type="button" onclick="askAiAssistant('80 kg maraton sporcusu için yarış öncesi glikojen yükleme makroları')" style="background: #ffffff; border: 1px solid #cbd5e1; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span>Maratoncu Makroları</span></button>
+            <button type="button" onclick="askAiAssistant('PCOS için en iyi inositol dozu ve kullanımı nasıldır?')" style="background: #ffffff; border: 1px solid #cbd5e1; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l2 2"/></svg><span>PCOS İnositol Dozu</span></button>
+            <button type="button" onclick="askAiAssistant('Demir eksikliği ve ferritin düşüklüğünde beslenme nasıl olmalı?')" style="background: #ffffff; border: 1px solid #cbd5e1; padding: 5px 11px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg><span>Ferritin & Demir</span></button>
           </div>
 
           <div id="ai-chat-history" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; min-height: 170px; max-height: 260px; overflow-y: auto; font-size: 13px; margin-bottom: 12px;">
-            <div style="background: #ecfdf5; border: 1px solid #059669; border-radius: 10px; padding: 10px 12px; color: #059669; margin-bottom: 8px;">
-              <strong>DiyetKalfa AI:</strong> Merhaba Meslektaşım! Danışanlarınızın tahlil değerleri, kronik hastalık protokolleri, kalori/makro hesapları veya özel besin etkileşimleri hakkında bana dilediğiniz soruyu manuel olarak yazabilirsiniz. Her sorunuzu ayrı ayrı analiz ederek yanıtlıyorum.
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid #059669; border-radius: 10px; padding: 12px 14px; color: #1e293b; line-height: 1.65; margin-bottom: 8px;">
+              <strong style="color: #059669;">DiyetKalfa Asistanı:</strong> Merhaba Meslektaşım! Beslenme planlama, besin etkileşimleri, kalori/makro hesaplamaları ve özel danışan senaryolarıyla ilgili sorularınızı yazabilirsiniz.
             </div>
           </div>
 
           <div style="display: flex; gap: 8px;">
-            <input type="text" id="ai-sim-input" placeholder="Herhangi bir klinik soru yazın (Gut tanılı danışan ne yememeli, 75 kg su ihtiyacı...)" style="flex: 1; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #94a3b8; font-size: 13px; outline: none;" onkeydown="if(event.key==='Enter') sendLegacyAiSimulationMessage();">
+            <input type="text" id="ai-sim-input" placeholder="Beslenme planlama ile ilgili bir soru yazın (Örn: İnsülin direncinde ara öğün planlaması)..." style="flex: 1; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13px; outline: none; color: #0f172a;" onkeydown="if(event.key==='Enter') sendLegacyAiSimulationMessage();">
             <button type="button" onclick="sendLegacyAiSimulationMessage()" style="background: #059669; color: #ffffff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">Gönder</button>
           </div>
         </div>
@@ -1385,8 +1385,8 @@ async function sendLegacyAiSimulationMessage() {
   hist.appendChild(userMsg);
 
   var aiThinking = document.createElement('div');
-  aiThinking.style.cssText = "background: #ecfdf5; border: 1px solid #059669; border-radius: 10px; padding: 10px 12px; color: #059669; margin-bottom: 8px;";
-  aiThinking.innerHTML = "<strong>DiyetKalfa AI:</strong> <em>Sorunuz klinik olarak analiz ediliyor...</em>";
+  aiThinking.style.cssText = "background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid #059669; border-radius: 10px; padding: 12px 14px; color: #1e293b; line-height: 1.65; margin-bottom: 8px;";
+  aiThinking.innerHTML = "<strong style='color:#059669;'>DiyetKalfa Asistanı:</strong> <em>Sorunuz analiz ediliyor...</em>";
   hist.appendChild(aiThinking);
   hist.scrollTop = hist.scrollHeight;
 
@@ -1397,11 +1397,11 @@ async function sendLegacyAiSimulationMessage() {
     } else if (typeof window.getAiResponse === 'function') {
       replyHtml = window.getAiResponse(q);
     }
-    aiThinking.innerHTML = '<div style="margin-bottom:4px;"><strong>DiyetKalfa AI:</strong></div>' + replyHtml;
+    aiThinking.innerHTML = '<div style="margin-bottom:4px;color:#059669;"><strong>DiyetKalfa Asistanı:</strong></div><div style="color:#1e293b;line-height:1.65;">' + replyHtml + '</div>';
     hist.scrollTop = hist.scrollHeight;
   } catch (err) {
     var fallback = (window.DiyetKalfaAI && window.DiyetKalfaAI.getNativeClinicalAiResponse) ? window.DiyetKalfaAI.getNativeClinicalAiResponse(q) : 'Sorunuz analiz edildi.';
-    aiThinking.innerHTML = '<div style="margin-bottom:4px;"><strong>DiyetKalfa AI:</strong></div>' + fallback;
+    aiThinking.innerHTML = '<div style="margin-bottom:4px;color:#059669;"><strong>DiyetKalfa Asistanı:</strong></div><div style="color:#1e293b;line-height:1.65;">' + fallback + '</div>';
     hist.scrollTop = hist.scrollHeight;
   }
 }

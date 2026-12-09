@@ -47,12 +47,14 @@
 
   function stepList(title, steps, note, actionsHtml) {
     var li = steps.map(function(s, i) {
-      return '<li style="margin-bottom:5px;"><strong>Adım ' + (i + 1) + ':</strong> ' + s + '</li>';
+      return '<li style="margin-bottom:6px;"><strong style="color:#059669;">Adım ' + (i + 1) + ':</strong> ' + s + '</li>';
     }).join('');
-    return '<div><strong>' + title + '</strong></div>' +
-      '<ol style="margin:7px 0 6px 18px;padding:0;color:inherit;line-height:1.55;">' + li + '</ol>' +
-      (note ? '<div style="font-size:12px;color:#047857;font-weight:700;background:#ecfdf5;border:1px solid #a7f3d0;padding:7px 10px;border-radius:8px;margin-top:6px;">' + note + '</div>' : '') +
-      (actionsHtml ? '<div>' + actionsHtml + '</div>' : '');
+    return '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:3px solid #059669;border-radius:10px;padding:12px 14px;color:#1e293b;line-height:1.65;">' +
+      '<div style="color:#0f172a;font-weight:800;"><strong>' + title + '</strong></div>' +
+      '<ol style="margin:7px 0 6px 18px;padding:0;color:#1e293b;line-height:1.65;">' + li + '</ol>' +
+      (note ? '<div style="font-size:12px;color:#065f46;font-weight:700;background:#ecfdf5;border:1px solid #a7f3d0;padding:8px 10px;border-radius:8px;margin-top:8px;">' + note + '</div>' : '') +
+      (actionsHtml ? '<div>' + actionsHtml + '</div>' : '') +
+      '</div>';
   }
 
   // ==========================================================================
@@ -424,8 +426,8 @@
           [
             '<strong>Anti-İnflamatuar &amp; Düşük Gİ Tabak:</strong> Beyaz un, rafine şeker ve işlenmiş gıdaları çıkarın; siyez, kinoa, karabuğday ve baklagilleri tercih edin.',
             '<strong>Omega-3 &amp; Sağlıklı Yağlar:</strong> Haftada 2–3 kez yağlı deniz balığı (somon/sardalya), günlük 1 yemek kaşığı öğütülmüş keten tohumu veya 2 tam ceviz ekleyin.',
-            '<strong>Androjen Desteği:</strong> Günde 2 fincan taze/kuru nane çayı (Mentha spicata) hafif androjenik semptomlarda klinik destek sağlar.',
-            '<strong>Mikro Besin Kontrolü:</strong> D vitamini, B12, folat ve inositol düzeylerini laboratuvar panelinde mutlaka değerlendirin.'
+            '<strong>Androjen Desteği:</strong> Günde 2 fincan taze/kuru nane çayı (Mentha spicata) beslenme rutinine destekleyici olarak eklenebilir.',
+            '<strong>Mikro Besin Kontrolü:</strong> D vitamini, B12, folat ve inositol düzeylerini hekimin değerlendirdiği biyokimya sonuçlarına göre beslenme planında dikkate alın.'
           ],
           'PCOS vakalarında %5–10 kilo kaybı bile ovülasyon ve hormonal dengede belirgin iyileşme sağlar.'
         );

@@ -2525,11 +2525,17 @@ a.dk-brand-pod, .dk-brand-pod {
       <!-- AÇILMIŞ / LİSANSLI DURUMDA GÖRÜNEN BUTONLAR (Modernize Edilmiş Klinik Paneli Kontrolleri) -->
       <div class="header-clinical-actions" style="display: inline-flex; gap: 8px; flex-wrap: nowrap; align-items: center;">
         
-        <button id="btn-header-clinic" onclick="openClinicModal()" style="background: #f8fafc; color: #1e293b; border: 1px solid #cbd5e1; padding: 7px 13px; border-radius: 9px; font-weight: 600; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; transition: all 0.2s ease;">
-          <span>Klinik Ayarları</span>
+        <button id="btn-header-clinic" onclick="openClinicModal()" style="background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; padding: 7px 13px; border-radius: 10px; font-weight: 700; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="13.5" cy="6.5" r=".5" fill="#059669"/><circle cx="17.5" cy="10.5" r=".5" fill="#059669"/><circle cx="8.5" cy="7.5" r=".5" fill="#059669"/><circle cx="6.5" cy="12.5" r=".5" fill="#059669"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          <span>Merkez &amp; Marka Ayarları</span>
         </button>
-        <button id="header-license-btn" onclick="openLicenseModal()" style="background: #fffbeb; color: #92400e; border: 1px solid #fde68a; padding: 7px 14px; border-radius: 9px; font-weight: 700; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease;">
-          <span id="header-license-tier">Profesyonel Paket</span><span style="opacity: 0.5;">•</span><span id="header-license-days">30 Gün Kaldı</span>
+        <button id="header-license-btn" onclick="openLicenseModal()" title="Kurumsal Lisans ve Paket Bitiş Tarihi Detayları" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; border: 1px solid rgba(16, 185, 129, 0.45); padding: 4px 6px 4px 12px; border-radius: 999px; font-weight: 700; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16); transition: all 0.2s ease;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+          <span id="header-license-tier" style="color:#ffffff;font-weight:700;">Kurumsal Lisans</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;background:rgba(16, 185, 129, 0.16);border:1px solid rgba(16, 185, 129, 0.35);color:#6ee7b7;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;">
+            <span style="width:6px;height:6px;border-radius:50%;background:#10b981;display:inline-block;"></span>
+            <span id="header-license-days">365 Gün Kaldı</span>
+          </span>
         </button>
         <button onclick="printClinicalDossier()" style="background: #059669; color: #ffffff !important; border: 1px solid rgba(125, 211, 252, 0.35); padding: 7px 14px; border-radius: 9px; font-weight: 600; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 10px rgba(2, 132, 199, 0.3); transition: all 0.2s ease;">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
@@ -2665,20 +2671,20 @@ a.dk-brand-pod, .dk-brand-pod {
         <div class="dk-exec-hero-brand">
           <div class="dk-exec-hero-kicker">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span>KLİNİK KOMUTA MERKEZİ</span>
+            <span>BESLENME PLANLAMA MERKEZİ</span>
             <span class="dk-exec-sep">•</span>
-            <span id="cockpit-live-date">Aktif Klinik Oturumu</span>
+            <span id="cockpit-live-date">Aktif Çalışma Oturumu</span>
           </div>
           <h1 class="dk-exec-hero-title" id="cockpit-hero-heading">
-            Klinik Çalışma Alanına Hoş Geldiniz
+            Diyetisyen Çalışma Alanına Hoş Geldiniz
           </h1>
           <p class="dk-exec-hero-sub">
-            DSÖ 2024 &amp; TÜBER referanslı kişiye özel 7 günlük beslenme planları oluşturun, kasa ve danışan süreçlerini tek ekrandan yönetin.
+            DSÖ 2024 &amp; TÜBER referanslı kişiye özel 7 günlük beslenme planları oluşturun, tahsilat ve danışan süreçlerini tek ekrandan yönetin.
           </p>
           <div class="dk-exec-quick-links">
             <button type="button" onclick="switchAppTab('crm')" class="dk-exec-pill dk-exec-pill-emerald">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-              <span>Danışan Kasası &amp; Adisyon</span>
+              <span>Tahsilat &amp; Seans Kasası</span>
             </button>
             <button type="button" onclick="switchAppTab('foods')" class="dk-exec-pill">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -2694,14 +2700,14 @@ a.dk-brand-pod, .dk-brand-pod {
         <div class="dk-exec-protocol-card">
           <label for="quick-cockpit-client" class="dk-exec-protocol-label">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2.3"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            <span>Aktif Klinik Protokol / Dosya</span>
+            <span>HAZIR BESLENME PLANI ŞABLONU</span>
           </label>
           <select id="quick-cockpit-client" onchange="quickSwitchCockpitClient(this.value)" class="dk-exec-select">
-            <option value="insulin">Protokol A: İnsülin Direnci &amp; Glisemik İndeks (HOMA-IR &gt; 2.5)</option>
-            <option value="kilo_verme">Protokol B: Metabolik Hızlandırma &amp; Yağ Kaybı Programı</option>
-            <option value="sporcu">Protokol C: Sporcu Yüksek Performans &amp; Hipertrofi</option>
-            <option value="pcos">Protokol D: Hormonal Denge &amp; PCOS Beslenme Planı</option>
-            <option value="keto">Protokol E: Sirkadiyen Beslenme &amp; Aralıklı Oruç (IF 16:8)</option>
+            <option value="insulin">Şablon A: İnsülin Direnci &amp; Düşük Glisemik İndeks Planı</option>
+            <option value="kilo_verme">Şablon B: Metabolik Denge &amp; Yağ Kaybı Programı</option>
+            <option value="sporcu">Şablon C: Sporcu Yüksek Performans &amp; Toparlanma</option>
+            <option value="pcos">Şablon D: Hormonal Denge &amp; PCOS Beslenme Planı</option>
+            <option value="keto">Şablon E: Sirkadiyen Beslenme &amp; Aralıklı Oruç (IF 16:8)</option>
           </select>
           <div class="dk-exec-protocol-foot">Seçim yapıldığında kalori, makro ve 7 günlük menü anında güncellenir.</div>
         </div>
@@ -2715,7 +2721,7 @@ a.dk-brand-pod, .dk-brand-pod {
           <div class="dk-exec-kpi-body">
             <div class="dk-exec-kpi-label">GÜNLÜK HEDEF</div>
             <div id="cockpit-target-cal" class="num-font dk-exec-kpi-val" style="color:#065f46;">1.680 <span style="font-size:12px;font-weight:700;color:#64748b;">kcal</span></div>
-            <div class="dk-exec-kpi-sub">Metabolik Protokol</div>
+            <div class="dk-exec-kpi-sub">Günlük Enerji Hedefi</div>
           </div>
         </div>
 
@@ -2799,7 +2805,7 @@ a.dk-brand-pod, .dk-brand-pod {
           <div class="card-header">
             <span class="card-title">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              <span>1. Danışan Klinik Parametreleri</span>
+              <span>1. Danışan Ölçüm &amp; Hedef Parametreleri</span>
             </span>
             <button onclick="resetClientForm()" class="btn btn-secondary" style="padding: 3px 8px; font-size: 10px;">Sıfırla</button>
           </div>
@@ -2811,7 +2817,7 @@ a.dk-brand-pod, .dk-brand-pod {
                 <input type="text" id="inp-name" value="" class="form-input" placeholder="Danışan Adı Soyadı yazınız..." oninput="recalcAndRefresh()">
               </div>
               <div class="form-group">
-                <label class="form-label">WhatsApp No</label>
+                <label class="form-label">İLETİŞİM TELEFONU</label>
                 <input type="text" id="inp-phone" value="" class="form-input" placeholder="05xx xxx xx xx">
               </div>
             </div>
@@ -2986,11 +2992,11 @@ a.dk-brand-pod, .dk-brand-pod {
               </div>
             </div>
 
-            <div style="background: #eef2ff; border: 1px solid #e6d3c9; border-radius: var(--radius-sm); padding: 6px 10px; font-size: 10px; display: flex; justify-content: space-between; font-weight: 700; color: #743f29;">
-              <span>Toplam: <b id="ex-total-cal">1,510 kcal</b></span>
-              <span>Pro: <b>91g (%24)</b></span>
-              <span>Karb: <b>148g (%48)</b></span>
-              <span>Yağ: <b>48g (%28)</b></span>
+            <div style="background: #0f172a; border: 1px solid #1e293b; border-radius: var(--radius-sm); padding: 7px 12px; font-size: 10.5px; display: flex; justify-content: space-between; font-weight: 700; color: #f8fafc;">
+              <span>Toplam: <b id="ex-total-cal" style="color:#34d399;">1,510 kcal</b></span>
+              <span>Pro: <b style="color:#e2e8f0;">91g (%24)</b></span>
+              <span>Karb: <b style="color:#e2e8f0;">148g (%48)</b></span>
+              <span>Yağ: <b style="color:#e2e8f0;">48g (%28)</b></span>
             </div>
           </div>
         </div>
@@ -3039,17 +3045,17 @@ a.dk-brand-pod, .dk-brand-pod {
           <div class="card-header" style="background: #ffffff;">
             <div>
               <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-                <span style="font-size: 15px; font-weight: 900; color: var(--dark-slate);" id="active-day-heading">1. Gün Beslenme Planı (Pazartesi)</span>
-                <span class="logo-badge dynamic-clinic-name">DiyetKalfa Klinik Paneli</span>
+                <span style="font-size: 15px; font-weight: 900; color: var(--dark-slate);" id="active-day-heading">1. Gün (Pazartesi) Beslenme Planı</span>
+                <span class="logo-badge dynamic-clinic-name">Beslenme ve Diyet Merkezi</span>
               </div>
               <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;" id="active-day-subheading">
-                <span class="dynamic-clinic-sub">Klinik Beslenme & Diyet Menüsü</span>
+                <span class="dynamic-clinic-sub">Kişiselleştirilmiş 7 Günlük Liste • 1.940 kcal • 6 Öğün</span>
               </div>
             </div>
 
                         <!-- BUTONLAR (MOBİLDE TAM UYUMLU) -->
             <div class="action-button-group">
-              <button onclick="changeCurrentDayDiet()" class="btn btn-pastel-green" style="background: #059669 !important; color: #ffffff !important; border: 1px solid #059669 !important; box-shadow: 0 3px 10px rgba(30, 58, 138, 0.3) !important;" title="Bu gün için farklı bir alternatif menü üret">
+              <button onclick="changeCurrentDayDiet()" class="btn btn-pastel-green" style="background: #059669 !important; color: #ffffff !important; border: 1px solid #059669 !important; box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25) !important;" title="Bu gün için farklı bir alternatif menü üret">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
                 <span>Menüyü Değiştir</span>
               </button>
@@ -3059,9 +3065,9 @@ a.dk-brand-pod, .dk-brand-pod {
                 <span>7 Günü Yenile</span>
               </button>
 
-              <button onclick="shareActiveDayWhatsApp()" class="btn btn-whatsapp-pastel" style="background: #25d366 !important; color: #ffffff !important; border: 1px solid #1ebe5d !important; font-weight: 700 !important;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                <span>WhatsApp'a Gönder</span>
+              <button onclick="shareActiveDayWhatsApp()" class="btn btn-whatsapp-pastel" style="background: #0f172a !important; color: #ffffff !important; border: 1px solid #1e293b !important; font-weight: 700 !important;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Metin Olarak Kopyala</span>
               </button>
               
               <button onclick="downloadOrShareDayPDF()" class="btn btn-pastel-green">
@@ -3158,10 +3164,10 @@ a.dk-brand-pod, .dk-brand-pod {
             </div>
 
 
-            <!-- Klinik Diyetisyen İmzası -->
-            <div style="background: #eef2ff; border: 1px solid #e6d3c9; border-radius: var(--radius-sm); padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 10px; color: #743f29; flex-wrap: wrap; gap: 4px;">
-              <span><b class="dynamic-clinic-name">DiyetKalfa Klinik:</b> <b class="dynamic-dietitian-name">Uzman Diyetisyen</b> referanslı kişiye özel beslenme planıdır.</span>
-              <span class="clinic-signature dynamic-dietitian-name">Uzman Diyetisyen</span>
+            <!-- Diyetisyen İmza Şeridi -->
+            <div style="background: #0f172a; border: 1px solid #1e293b; border-radius: var(--radius-sm); padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; color: #cbd5e1; flex-wrap: wrap; gap: 4px;">
+              <span><b class="dynamic-clinic-name" style="color:#34d399;">Beslenme ve Diyet Merkezi:</b> <b class="dynamic-dietitian-name" style="color:#ffffff;">Dyt. Adınız Soyadınız</b> referanslı kişiye özel beslenme planıdır.</span>
+              <span class="clinic-signature dynamic-dietitian-name" style="color:#6ee7b7;font-weight:800;">Dyt. Adınız Soyadınız</span>
             </div>
 
           </div>
@@ -4793,69 +4799,149 @@ a.dk-brand-pod, .dk-brand-pod {
 
     <!-- MODAL 1: KLİNİK & MARKA KİŞİSELLEŞTİRME (WHITE-LABEL)       -->
   <!-- ============================================================ -->
-  <div id="modal-clinic-settings" class="modal-backdrop" style="display: none; align-items: center; justify-content: center; z-index: 10000;">
-    <div class="commercial-modal-box">
-      <button onclick="closeClinicModal()" class="modal-close-btn">✕</button>
-      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px;">
-        <span style="font-size: 22px;"></span>
-        <div>
-          <h3 style="font-size: 16px; font-weight: 900; color: var(--dark-slate);">Klinik & Marka Ayarları</h3>
-          <p style="font-size: 11px; color: var(--text-muted);">Tüm beslenme planlarını, WhatsApp ve PDF çıktılarını kendi kliniğinizin adıyla markalayın.</p>
+  <div id="modal-clinic-settings" class="modal-backdrop" style="display: none; align-items: center; justify-content: center; z-index: 10000; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 16px;">
+    <div style="background: #ffffff; border-radius: 22px; max-width: 920px; width: 95vw; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.32); border: 1px solid rgba(255,255,255,0.6); position: relative;">
+      <!-- Üst Sabit Başlık -->
+      <div style="padding: 18px 24px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; background: #ffffff; flex-shrink: 0;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div style="width: 40px; height: 40px; border-radius: 11px; background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="#059669"/><circle cx="17.5" cy="10.5" r=".5" fill="#059669"/><circle cx="8.5" cy="7.5" r=".5" fill="#059669"/><circle cx="6.5" cy="12.5" r=".5" fill="#059669"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </div>
+          <div>
+            <h3 style="font-size: 16.5px; font-weight: 900; color: #0f172a; margin: 0;">Merkez &amp; Marka Ayarları</h3>
+            <p style="font-size: 12px; color: #64748b; margin: 2px 0 0 0;">A4 PDF beslenme planlarınızı, ölçüm özetlerinizi ve dijital vitrininizi kendi merkezinizin kurumsal kimliğiyle özelleştirin.</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeClinicModal()" style="background: #f1f5f9; border: 1px solid #e2e8f0; width: 34px; height: 34px; border-radius: 50%; color: #475569; font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center;">✕</button>
+      </div>
+
+      <!-- Ortadaki 2 Sütunlu Kaydırılabilir Alan -->
+      <div style="flex: 1; overflow-y: auto; padding: 22px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; background: #f8fafc;">
+        <!-- SOL SÜTUN: KURUMSAL BİLGİLER & MARKA KİMLİĞİ -->
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <!-- Logo & Monogram Kutusu -->
+          <div style="background: #ffffff; border: 1.5px dashed #cbd5e1; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px;">
+            <div id="studio-logo-preview-box" style="width: 48px; height: 48px; border-radius: 12px; background: #059669; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; overflow: hidden; flex-shrink: 0;">BM</div>
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-size: 12px; font-weight: 800; color: #0f172a;">Merkez Logosu &amp; Otomatik Monogram</div>
+              <div style="font-size: 11px; color: #64748b;">PNG, JPG veya SVG yükleyin; yüklenmezse baş harfler kullanılır.</div>
+            </div>
+            <div style="display: flex; gap: 6px; flex-shrink: 0;">
+              <label for="setting-logo-file" style="background: #ecfdf5; color: #059669; border: 1px solid rgba(5,150,105,0.25); padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; margin: 0;">Logo Seç</label>
+              <input type="file" id="setting-logo-file" accept="image/png,image/jpeg,image/svg+xml" onchange="handleClinicLogoUpload(event)" style="display: none;">
+              <button type="button" id="btn-remove-clinic-logo" onclick="removeClinicLogo()" style="display: none; background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 6px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;">Sil</button>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px;">
+            <div class="form-group">
+              <label class="form-label" style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;">DİYETİSYEN ADI SOYADI</label>
+              <input type="text" id="setting-dietitian-name" class="form-input" placeholder="Dyt. Adınız Soyadınız" oninput="updateStudioLivePreview()">
+            </div>
+            <div class="form-group">
+              <label class="form-label" style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;">MESLEKİ UNVAN</label>
+              <input type="text" id="setting-title" class="form-input" placeholder="Diyetisyen" oninput="updateStudioLivePreview()">
+            </div>
+            <div class="form-group" style="grid-column: span 2;">
+              <label class="form-label" style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;">MERKEZ / OFİS ADI</label>
+              <input type="text" id="setting-clinic-name" class="form-input" placeholder="Beslenme ve Diyet Merkezi" oninput="updateStudioLivePreview()">
+            </div>
+            <div class="form-group">
+              <label class="form-label" style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;">İLETİŞİM TELEFONU</label>
+              <input type="text" id="setting-phone" class="form-input" placeholder="05XX XXX XX XX" oninput="updateStudioLivePreview()">
+            </div>
+            <div class="form-group">
+              <label class="form-label" style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;">ADRES / ŞEHİR (PDF ANTET İÇİN)</label>
+              <input type="text" id="setting-address" class="form-input" placeholder="İstanbul, Türkiye" oninput="updateStudioLivePreview()">
+            </div>
+            <div class="form-group">
+              <label class="form-label" style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;">INSTAGRAM KULLANICI ADI</label>
+              <input type="text" id="setting-instagram" class="form-input" placeholder="@beslenmemerkezi" oninput="updateStudioLivePreview()">
+            </div>
+            <div class="form-group">
+              <label class="form-label" style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;">PLAN İMZASI / DİPNOT</label>
+              <input type="text" id="setting-slogan" class="form-input" placeholder="Kişiye Özel Dengeli Beslenme ve Sağlıklı Yaşam Planı" oninput="updateStudioLivePreview()">
+            </div>
+
+            <div class="form-group" style="grid-column: span 2; margin-top: 2px;">
+              <label class="form-label" style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;">Tema Renk Paleti (Canlı Önizleme)</label>
+              <select id="setting-theme" class="form-select" onchange="previewTheme(this.value); updateStudioLivePreview();" style="margin-bottom: 8px;">
+                <option value="default">Zümrüt &amp; Altın (Kurumsal Merkez)</option>
+                <option value="sapphire">Safir &amp; Lacivert (Modern Ofis)</option>
+                <option value="rose">Toz Pembe &amp; Mercan (Estetik &amp; Butik)</option>
+                <option value="emerald">Organik Adaçayı &amp; Orman (Doğal)</option>
+                <option value="dark">Koyu Arduvaz (Gece Modu)</option>
+              </select>
+              <div id="theme-swatch-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px;">
+                <button type="button" onclick="selectClinicThemePreset('default')" data-theme="default" class="dk-theme-swatch" style="background: #ecfdf5; border: 2px solid #059669; border-radius: 9px; padding: 7px 4px; cursor: pointer; font-size: 10.5px; font-weight: 800; color: #065f46;">Zümrüt</button>
+                <button type="button" onclick="selectClinicThemePreset('sapphire')" data-theme="sapphire" class="dk-theme-swatch" style="background: #eff6ff; border: 2px solid #1d4ed8; border-radius: 9px; padding: 7px 4px; cursor: pointer; font-size: 10.5px; font-weight: 800; color: #1e40af;">Safir</button>
+                <button type="button" onclick="selectClinicThemePreset('rose')" data-theme="rose" class="dk-theme-swatch" style="background: #fff1f2; border: 2px solid #be123c; border-radius: 9px; padding: 7px 4px; cursor: pointer; font-size: 10.5px; font-weight: 800; color: #be123c;">Gül</button>
+                <button type="button" onclick="selectClinicThemePreset('emerald')" data-theme="emerald" class="dk-theme-swatch" style="background: #f0fdfa; border: 2px solid #0f766e; border-radius: 9px; padding: 7px 4px; cursor: pointer; font-size: 10.5px; font-weight: 800; color: #0f766e;">Adaçayı</button>
+                <button type="button" onclick="selectClinicThemePreset('dark')" data-theme="dark" class="dk-theme-swatch" style="background: #0f172a; border: 2px solid #10b981; border-radius: 9px; padding: 7px 4px; cursor: pointer; font-size: 10.5px; font-weight: 800; color: #f8fafc;">Koyu Arduvaz</button>
+              </div>
+              <div style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 7px 10px;">
+                <label for="setting-custom-color" style="font-size: 11px; font-weight: 700; color: #334155; margin: 0;">Özel Marka Rengi:</label>
+                <input type="color" id="setting-custom-color" value="#059669" oninput="applyCustomAccentColor(this.value); updateStudioLivePreview();" style="width: 32px; height: 24px; border: none; background: transparent; cursor: pointer;">
+                <span id="setting-custom-color-hex" style="font-size: 11px; font-weight: 800; color: #0f172a; font-family: monospace;">#059669</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SAĞ SÜTUN: CANLI A4 PDF ANTET & İMZA ÖNİZLEMESİ -->
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="font-size: 11px; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.05em;">CANLI A4 PDF ANTET &amp; İMZA ÖNİZLEMESİ</div>
+          <div id="studio-a4-preview" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07); display: flex; flex-direction: column; justify-content: space-between; min-height: 390px;">
+            <div>
+              <!-- PDF Üst Antet -->
+              <div id="prev-a4-header" style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 2.5px solid #059669; gap: 10px;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <div id="prev-a4-logo" style="width: 38px; height: 38px; border-radius: 9px; background: #059669; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; overflow: hidden; flex-shrink: 0;">BM</div>
+                  <div>
+                    <div id="prev-a4-clinic" style="font-size: 13.5px; font-weight: 900; color: #0f172a;">Beslenme ve Diyet Merkezi</div>
+                    <div id="prev-a4-dietitian" style="font-size: 11px; font-weight: 700; color: #059669;">Dyt. Adınız Soyadınız • Diyetisyen</div>
+                  </div>
+                </div>
+                <div style="text-align: right; font-size: 10px; color: #64748b; line-height: 1.4;">
+                  <div id="prev-a4-phone">05XX XXX XX XX</div>
+                  <div id="prev-a4-address">İstanbul, Türkiye</div>
+                  <div id="prev-a4-insta">@beslenmemerkezi</div>
+                </div>
+              </div>
+
+              <!-- Örnek Mini A4 İçerik İskeleti -->
+              <div style="margin-top: 16px;">
+                <div style="font-size: 11.5px; font-weight: 800; color: #0f172a; margin-bottom: 8px;">7 Günlük Kişiselleştirilmiş Beslenme Planı</div>
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid #059669; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;" id="prev-a4-card">
+                  <div style="font-size: 10.5px; font-weight: 800; color: #059669;" id="prev-a4-meal-title">Kahvaltı • 08:30</div>
+                  <div style="font-size: 10.5px; color: #334155; margin-top: 3px;">1 adet haşlanmış yumurta, 30g az tuzlu peynir, 1 dilim tam tahıllı ekmek, bol mevsim yeşilliği</div>
+                </div>
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px;">
+                  <div style="font-size: 10.5px; font-weight: 800; color: #0f172a;">Günlük Makro &amp; Su Hedefi</div>
+                  <div style="font-size: 10px; color: #64748b; margin-top: 3px;">1.680 kcal • Karb %40 • Protein %28 • Yağ %32 • 2.700 ml Su</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PDF Alt İmza / Dipnot -->
+            <div id="prev-a4-footer" style="margin-top: 18px; padding-top: 10px; border-top: 1.5px solid #e2e8f0; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;">
+              <div id="prev-a4-slogan" style="font-size: 10px; color: #64748b; font-style: italic; max-width: 65%;">Kişiye Özel Dengeli Beslenme ve Sağlıklı Yaşam Planı</div>
+              <div style="text-align: right;">
+                <div id="prev-a4-sign-name" style="font-size: 11px; font-weight: 800; color: #0f172a;">Dyt. Adınız Soyadınız</div>
+                <div id="prev-a4-sign-title" style="font-size: 9.5px; color: #64748b;">Diyetisyen</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-        <div class="form-group">
-          <label class="form-label">Diyetisyen Adı Soyadı</label>
-          <input type="text" id="setting-dietitian-name" class="form-input" placeholder="Dyt. Adınız Soyadınız">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Klinik / Merkez Adı</label>
-          <input type="text" id="setting-clinic-name" class="form-input" placeholder="DiyetKalfa Yaşam Kliniği">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Unvan / Uzmanlık</label>
-          <input type="text" id="setting-title" class="form-input" placeholder="Uzman Klinik Diyetisyen">
-        </div>
-        <div class="form-group">
-          <label class="form-label">İletişim / WhatsApp Hattı</label>
-          <input type="text" id="setting-phone" class="form-input" placeholder="905551234567">
-        </div>
-        <div class="form-group" style="grid-column: span 2;">
-          <label class="form-label">Instagram Kullanıcı Adı (Reels & İçerik İçin)</label>
-          <input type="text" id="setting-instagram" class="form-input" placeholder="@diyetisyenhesabiniz">
-        </div>
-        <div class="form-group" style="grid-column: span 2;">
-          <label class="form-label">Plan İmzası / Dipnot</label>
-          <input type="text" id="setting-slogan" class="form-input" placeholder="Sağlıklı ve dengeli bir yaşam için sevgiyle hazırlandı. ">
-        </div>
-                <div class="form-group" style="grid-column: span 2;">
-          <label class="form-label">Tema Renk Paleti (Anında Canlı Önizleme)</label>
-          <select id="setting-theme" class="form-select" onchange="previewTheme(this.value)" style="margin-bottom: 10px;">
-            <option value="default">Zümrüt &amp; Altın (Kurumsal Klinik)</option>
-            <option value="sapphire">Medikal Safir &amp; Mavi (Klinik &amp; Hastane)</option>
-            <option value="rose">Toz Pembe &amp; Mercan (Estetik &amp; Butik)</option>
-            <option value="emerald">Organik Adaçayı &amp; Orman (Fonksiyonel Tıp)</option>
-            <option value="dark">Gece Modu &amp; Antrasit (Koyu Tema)</option>
-          </select>
-          <div id="theme-swatch-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 10px;">
-            <button type="button" onclick="selectClinicThemePreset('default')" data-theme="default" class="dk-theme-swatch" style="background: #ecfdf5; border: 2px solid #065f46; border-radius: 10px; padding: 8px 4px; cursor: pointer; font-size: 10.5px; font-weight: 800; color: #065f46;">Zümrüt</button>
-            <button type="button" onclick="selectClinicThemePreset('sapphire')" data-theme="sapphire" class="dk-theme-swatch" style="background: #ecfdf5; border: 2px solid #1d4ed8; border-radius: 10px; padding: 8px 4px; cursor: pointer; font-size: 10.5px; font-weight: 800; color: #047857;">Safir</button>
-            <button type="button" onclick="selectClinicThemePreset('rose')" data-theme="rose" class="dk-theme-swatch" style="background: #fff1f2; border: 2px solid #be123c; border-radius: 10px; padding: 8px 4px; cursor: pointer; font-size: 10.5px; font-weight: 800; color: #be123c;">Gül</button>
-            <button type="button" onclick="selectClinicThemePreset('emerald')" data-theme="emerald" class="dk-theme-swatch" style="background: #f0fdfa; border: 2px solid #0f766e; border-radius: 10px; padding: 8px 4px; cursor: pointer; font-size: 10.5px; font-weight: 800; color: #0f766e;">Adaçayı</button>
-            <button type="button" onclick="selectClinicThemePreset('dark')" data-theme="dark" class="dk-theme-swatch" style="background: #0f172a; border: 2px solid #10b981; border-radius: 10px; padding: 8px 4px; cursor: pointer; font-size: 10.5px; font-weight: 800; color: #f8fafc;">Koyu</button>
-          </div>
-          <div style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 12px;">
-            <label for="setting-custom-color" style="font-size: 11.5px; font-weight: 700; color: #334155; margin: 0;">Özel Marka Rengi:</label>
-            <input type="color" id="setting-custom-color" value="#065f46" oninput="applyCustomAccentColor(this.value)" style="width: 36px; height: 28px; border: none; background: transparent; cursor: pointer;">
-            <span id="setting-custom-color-hex" style="font-size: 11.5px; font-weight: 800; color: #0f172a; font-family: monospace;">#065f46</span>
-          </div>
-        </div>
-      </div>
-
-      <div style="display: flex; gap: 8px; margin-top: 16px; justify-content: flex-end;">
-        <button onclick="resetClinicProfileToDefault()" class="btn btn-secondary" style="font-size: 11px;">Varsayılana Sıfırla</button>
-        <button onclick="saveClinicProfile()" class="btn btn-pastel-green" style="font-size: 12px; font-weight: 800;">Ayarları Kaydet & Uygula</button>
+      <!-- Alt Sabit Aksiyon Çubuğu -->
+      <div style="padding: 14px 24px; border-top: 1px solid #e2e8f0; background: #ffffff; display: flex; gap: 10px; justify-content: flex-end; flex-shrink: 0;">
+        <button type="button" onclick="resetClinicProfileToDefault()" class="btn btn-secondary" style="font-size: 12px; padding: 9px 16px; border-radius: 10px;">Varsayılana Sıfırla</button>
+        <button type="button" onclick="saveClinicProfile()" style="background: #059669; color: #ffffff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Ayarları Kaydet &amp; Uygula</span>
+        </button>
       </div>
     </div>
   </div>
@@ -5194,15 +5280,17 @@ a.dk-brand-pod, .dk-brand-pod {
     /* DiyetKalfa - TİCARİ İŞLETİM SİSTEMİ MOTORU             */
     /* ============================================================ */
 
-    // 1. Klinik & Marka Profili (White-Label State)
+    // 1. Merkez & Marka Profili (White-Label State)
     const DEFAULT_CLINIC_PROFILE = {
-      dietitianName: "Uzman Diyetisyen",
-      clinicName: "DiyetKalfa Klinik",
-      title: "Uzman Klinik Diyetisyen",
-      phone: "",
-      instagram: "@diyetkalfaklinik",
-      slogan: "Kişiye Özel Bilimsel Beslenme & Sağlıklı Yaşam Protokolü ",
-      theme: "default"
+      dietitianName: "Dyt. Adınız Soyadınız",
+      clinicName: "Beslenme ve Diyet Merkezi",
+      title: "Diyetisyen",
+      phone: "05XX XXX XX XX",
+      address: "İstanbul, Türkiye",
+      instagram: "@beslenmemerkezi",
+      slogan: "Kişiye Özel Dengeli Beslenme ve Sağlıklı Yaşam Planı",
+      theme: "default",
+      logoDataUrl: ""
     };
 
     let clinicProfile = null;
@@ -5214,7 +5302,14 @@ a.dk-brand-pod, .dk-brand-pod {
       }
     } catch (e) { clinicProfile = null; }
     if (!clinicProfile || clinicProfile.version !== "4.0_COMMERCIAL" || !clinicProfile.dietitianName) {
-      clinicProfile = { ...DEFAULT_CLINIC_PROFILE, version: "4.0_COMMERCIAL" };
+      let sess = null;
+      try { sess = JSON.parse(localStorage.getItem('dk_user_session') || 'null'); } catch(e) {}
+      clinicProfile = {
+        ...DEFAULT_CLINIC_PROFILE,
+        dietitianName: (sess && sess.name) ? sess.name : DEFAULT_CLINIC_PROFILE.dietitianName,
+        clinicName: (sess && sess.clinic) ? sess.clinic : DEFAULT_CLINIC_PROFILE.clinicName,
+        version: "4.0_COMMERCIAL"
+      };
       try { localStorage.setItem('diyetkalfa_clinic_profile', JSON.stringify(clinicProfile)); } catch (e) {}
     } else if (typeof clinicProfile.phone === 'string' && clinicProfile.phone.includes('@')) {
       clinicProfile.phone = "";
@@ -5346,6 +5441,8 @@ a.dk-brand-pod, .dk-brand-pod {
       if (inTitle) inTitle.value = p.title || '';
       const inPhone = document.getElementById('setting-phone');
       if (inPhone) inPhone.value = (p.phone && p.phone.indexOf('@') < 0) ? p.phone : '';
+      const inAddress = document.getElementById('setting-address');
+      if (inAddress) inAddress.value = p.address || DEFAULT_CLINIC_PROFILE.address;
       const inInsta = document.getElementById('setting-instagram');
       if (inInsta) inInsta.value = p.instagram || '';
       const inSlogan = document.getElementById('setting-slogan');
@@ -5354,11 +5451,100 @@ a.dk-brand-pod, .dk-brand-pod {
       if (inTheme) inTheme.value = p.theme || 'default';
       const inColor = document.getElementById('setting-custom-color');
       if (inColor && p.customColor) inColor.value = p.customColor;
+      if (typeof updateStudioLivePreview === 'function') updateStudioLivePreview();
+    }
+
+    function getClinicMonogram(name) {
+      const clean = (name || 'BM').trim().split(/\s+/).filter(Boolean);
+      if (!clean.length) return 'BM';
+      if (clean.length === 1) return clean[0].slice(0, 2).toUpperCase();
+      return (clean[0][0] + clean[1][0]).toUpperCase();
+    }
+
+    function handleClinicLogoUpload(evt) {
+      const file = evt && evt.target && evt.target.files ? evt.target.files[0] : null;
+      if (!file) return;
+      if (file.size > 1024 * 1024) {
+        if (typeof showToastNotification === 'function') showToastNotification("Logo boyutu 1 MB'dan küçük olmalıdır.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        clinicProfile.logoDataUrl = e.target.result || '';
+        updateStudioLivePreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeClinicLogo() {
+      clinicProfile.logoDataUrl = '';
+      const fileInp = document.getElementById('setting-logo-file');
+      if (fileInp) fileInp.value = '';
+      updateStudioLivePreview();
+    }
+
+    function updateStudioLivePreview() {
+      const dName = (document.getElementById('setting-dietitian-name') && document.getElementById('setting-dietitian-name').value.trim()) || DEFAULT_CLINIC_PROFILE.dietitianName;
+      const cName = (document.getElementById('setting-clinic-name') && document.getElementById('setting-clinic-name').value.trim()) || DEFAULT_CLINIC_PROFILE.clinicName;
+      const title = (document.getElementById('setting-title') && document.getElementById('setting-title').value.trim()) || DEFAULT_CLINIC_PROFILE.title;
+      const phone = (document.getElementById('setting-phone') && document.getElementById('setting-phone').value.trim()) || DEFAULT_CLINIC_PROFILE.phone;
+      const addr = (document.getElementById('setting-address') && document.getElementById('setting-address').value.trim()) || DEFAULT_CLINIC_PROFILE.address;
+      const insta = (document.getElementById('setting-instagram') && document.getElementById('setting-instagram').value.trim()) || DEFAULT_CLINIC_PROFILE.instagram;
+      const slogan = (document.getElementById('setting-slogan') && document.getElementById('setting-slogan').value.trim()) || DEFAULT_CLINIC_PROFILE.slogan;
+      const themeKey = (document.getElementById('setting-theme') && document.getElementById('setting-theme').value) || 'default';
+      const customColorEl = document.getElementById('setting-custom-color');
+      const pal = DK_THEME_PALETTES[themeKey] || DK_THEME_PALETTES.default;
+      const accent = (customColorEl && customColorEl.value) ? customColorEl.value : pal.primary;
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('prev-a4-clinic', cName);
+      setTxt('prev-a4-dietitian', dName + ' • ' + title);
+      setTxt('prev-a4-phone', phone);
+      setTxt('prev-a4-address', addr);
+      setTxt('prev-a4-insta', insta);
+      setTxt('prev-a4-slogan', slogan);
+      setTxt('prev-a4-sign-name', dName);
+      setTxt('prev-a4-sign-title', title);
+
+      const hdr = document.getElementById('prev-a4-header');
+      if (hdr) hdr.style.borderBottomColor = accent;
+      const dEl = document.getElementById('prev-a4-dietitian');
+      if (dEl) dEl.style.color = accent;
+      const cardEl = document.getElementById('prev-a4-card');
+      if (cardEl) cardEl.style.borderLeftColor = accent;
+      const mealEl = document.getElementById('prev-a4-meal-title');
+      if (mealEl) mealEl.style.color = accent;
+
+      const monogram = getClinicMonogram(cName);
+      const logoUrl = clinicProfile && clinicProfile.logoDataUrl ? clinicProfile.logoDataUrl : '';
+      const rmBtn = document.getElementById('btn-remove-clinic-logo');
+      if (rmBtn) rmBtn.style.display = logoUrl ? 'inline-block' : 'none';
+
+      ['studio-logo-preview-box', 'prev-a4-logo'].forEach(boxId => {
+        const box = document.getElementById(boxId);
+        if (!box) return;
+        box.style.background = logoUrl ? '#ffffff' : accent;
+        box.style.border = logoUrl ? '1px solid #e2e8f0' : 'none';
+        box.innerHTML = logoUrl
+          ? '<img src="' + logoUrl + '" alt="Logo" style="width:100%;height:100%;object-fit:contain;">'
+          : monogram;
+      });
     }
 
     function openClinicModal() {
       document.getElementById('modal-clinic-settings').style.display = 'flex';
+      let sess = null;
+      try { sess = JSON.parse(localStorage.getItem('dk_user_session') || 'null'); } catch(e) {}
+      if (sess) {
+        if (sess.name && (!clinicProfile.dietitianName || clinicProfile.dietitianName === DEFAULT_CLINIC_PROFILE.dietitianName || clinicProfile.dietitianName === 'Uzman Diyetisyen')) {
+          clinicProfile.dietitianName = sess.name;
+        }
+        if (sess.clinic && (!clinicProfile.clinicName || clinicProfile.clinicName === DEFAULT_CLINIC_PROFILE.clinicName || clinicProfile.clinicName === 'DiyetKalfa Klinik')) {
+          clinicProfile.clinicName = sess.clinic;
+        }
+      }
       applyClinicProfile(clinicProfile);
+      updateStudioLivePreview();
     }
 
     function closeClinicModal() {
@@ -5367,6 +5553,7 @@ a.dk-brand-pod, .dk-brand-pod {
 
     function previewTheme(themeVal) {
       applyThemeVariables(themeVal, null);
+      updateStudioLivePreview();
     }
 
     function saveClinicProfile() {
@@ -5381,23 +5568,25 @@ a.dk-brand-pod, .dk-brand-pod {
         clinicName: document.getElementById('setting-clinic-name').value.trim() || DEFAULT_CLINIC_PROFILE.clinicName,
         title: document.getElementById('setting-title').value.trim() || DEFAULT_CLINIC_PROFILE.title,
         phone: document.getElementById('setting-phone').value.trim(),
+        address: document.getElementById('setting-address') ? (document.getElementById('setting-address').value.trim() || DEFAULT_CLINIC_PROFILE.address) : DEFAULT_CLINIC_PROFILE.address,
         instagram: document.getElementById('setting-instagram').value.trim() || DEFAULT_CLINIC_PROFILE.instagram,
         slogan: document.getElementById('setting-slogan').value.trim() || DEFAULT_CLINIC_PROFILE.slogan,
         theme: selTheme,
-        customColor: customHex
+        customColor: customHex,
+        logoDataUrl: (clinicProfile && clinicProfile.logoDataUrl) ? clinicProfile.logoDataUrl : ''
       };
       localStorage.setItem('diyetkalfa_clinic_profile', JSON.stringify(clinicProfile));
       applyClinicProfile(clinicProfile);
       closeClinicModal();
-      showToastNotification("Klinik renk teması ve marka ayarları başarıyla uygulandı.");
+      showToastNotification("Merkez renk teması ve marka ayarları başarıyla uygulandı.");
     }
 
     function resetClinicProfileToDefault() {
-      clinicProfile = { ...DEFAULT_CLINIC_PROFILE, version: "4.0_COMMERCIAL", customColor: null };
+      clinicProfile = { ...DEFAULT_CLINIC_PROFILE, version: "4.0_COMMERCIAL", customColor: null, logoDataUrl: "" };
       localStorage.setItem('diyetkalfa_clinic_profile', JSON.stringify(clinicProfile));
       applyClinicProfile(clinicProfile);
       closeClinicModal();
-      showToastNotification("Klinik ayarları varsayılan renklere sıfırlandı.");
+      showToastNotification("Merkez ayarları varsayılan renklere sıfırlandı.");
     }
 
     // 2. Ticari Lisans Modalı
@@ -7374,7 +7563,7 @@ a.dk-brand-pod, .dk-brand-pod {
 
         function renderDayMeals() {
       const clientName = document.getElementById('inp-name').value.trim();
-      const clientHeading = clientName ? `Danışan: ${clientName}` : `${clinicProfile.clinicName} Klinik Menüsü`;
+      const clientHeading = clientName ? `Danışan: ${clientName}` : 'Kişiselleştirilmiş 7 Günlük Liste';
       const targetCal = document.getElementById('stat-target-cal').innerText;
       const dayData = sevenDayPlanData[activeDay];
 
@@ -14006,30 +14195,38 @@ body.theme-dark .food-gi-pill.dk-gi-high { background: rgba(239,68,68,0.16) !imp
         if (lic.expiryDate) {
           daysLeft = Math.max(0, Math.ceil((new Date(lic.expiryDate).getTime() - Date.now()) / 86400000));
         }
+        var tierSpan = document.getElementById('header-license-tier');
+        var daysSpan = document.getElementById('header-license-days');
         if (lic.isPaid) {
-          btn.innerHTML = '<span id="header-license-tier">' + (lic.tier || 'Profesyonel Paket') + '</span> • <span id="header-license-days">' + daysLeft + ' gün aktif</span>';
+          var tierLbl = (lic.tier && lic.tier.indexOf('Kurumsal') >= 0) ? 'Kurumsal Lisans' : (lic.tier || 'Kurumsal Lisans');
+          if (tierSpan) tierSpan.textContent = tierLbl;
+          if (daysSpan) daysSpan.textContent = daysLeft + ' Gün Kaldı';
+          btn.title = tierLbl + ' • ' + daysLeft + ' Gün Kaldı' + (lic.expiryDate ? (' (Bitiş: ' + new Date(lic.expiryDate).toLocaleDateString('tr-TR') + ')') : '');
         } else if (lic.isTrial) {
-          btn.innerHTML = '<span id="header-license-tier">7 Günlük Deneme</span> • <span id="header-license-days">' + (daysLeft > 0 ? (daysLeft + ' gün kaldı') : 'Süre doldu') + '</span>';
+          if (tierSpan) tierSpan.textContent = '7 Günlük Deneme';
+          if (daysSpan) daysSpan.textContent = (daysLeft > 0 ? (daysLeft + ' Gün Kaldı') : 'Süre doldu');
+          btn.title = '7 Günlük Deneme • ' + daysLeft + ' Gün Kaldı';
         }
         hasRealBuyer = Boolean(
           (lic.isPaid || lic.isTrial) &&
           lic.hasCustomUserName &&
           lic.dietitianName &&
           lic.dietitianName !== 'Uzman Diyetisyen' &&
-          lic.dietitianName !== 'Uzm. Diyetisyen'
+          lic.dietitianName !== 'Uzm. Diyetisyen' &&
+          lic.dietitianName !== 'Dyt. Adınız Soyadınız'
         );
       }
       var customDone = localStorage.getItem('dk_onboarding_done') === '1';
       var cpRaw = null;
       try { cpRaw = JSON.parse(localStorage.getItem('diyetkalfa_clinic_profile') || 'null'); } catch(e) {}
-      var customName = (cpRaw && cpRaw.dietitianName && cpRaw.dietitianName !== 'Uzman Diyetisyen') ? cpRaw.dietitianName : '';
-      var customClinic = (cpRaw && cpRaw.clinicName && cpRaw.clinicName !== 'DiyetKalfa Klinik') ? cpRaw.clinicName : '';
+      var customName = (cpRaw && cpRaw.dietitianName && cpRaw.dietitianName !== 'Uzman Diyetisyen' && cpRaw.dietitianName !== 'Dyt. Adınız Soyadınız') ? cpRaw.dietitianName : '';
+      var customClinic = (cpRaw && cpRaw.clinicName && cpRaw.clinicName !== 'DiyetKalfa Klinik' && cpRaw.clinicName !== 'Beslenme ve Diyet Merkezi') ? cpRaw.clinicName : '';
 
       var heroH1 = document.getElementById('cockpit-hero-heading');
       if (heroH1) {
         if (customDone && customName) heroH1.textContent = 'Hoş geldiniz, ' + customName;
         else if (hasRealBuyer) heroH1.textContent = 'Hoş geldiniz, ' + lic.dietitianName;
-        else heroH1.textContent = 'Klinik Çalışma Alanına Hoş Geldiniz';
+        else heroH1.textContent = 'Diyetisyen Çalışma Alanına Hoş Geldiniz';
       }
       if (customDone && customName) {
         document.querySelectorAll('.dynamic-dietitian-name').forEach(function(el) { el.textContent = customName; });
