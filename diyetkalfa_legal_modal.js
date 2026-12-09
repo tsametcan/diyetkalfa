@@ -16,6 +16,7 @@
     effectiveYear: '2026',
     trialDays: 7,
     refundDays: 14,
+    bankRefundWindow: '3–14 iş günü',
     pricingSummaryHtml: 'Başlangıç (Aylık <strong>₺1.570</strong> / Yıllık <strong>₺15.700</strong>), Standart (Aylık <strong>₺2.280</strong> / Yıllık <strong>₺22.800</strong>), Profesyonel (Aylık <strong>₺2.930</strong> / Yıllık <strong>₺29.300</strong>), Kurumsal (Aylık <strong>₺4.850</strong> / Yıllık <strong>₺47.400</strong>) — tüm fiyatlar %20 KDV dahil olup yıllık alımlarda 2 ay ücretsiz avantajı uygulanır.'
   };
 
@@ -25,14 +26,18 @@
       badge: 'KVKK Madde 10 & Madde 11 Uyumu',
       subtitle: 'Kişisel Verilerin Korunması, İşleme Amaçları ve İlgili Kişi Başvuru Usulü',
       body: `
-        <h4>1. Veri Sorumlusunun Kimliği</h4>
-        <p><strong>${LEGAL_COMPANY_INFO.companyName} ("${LEGAL_COMPANY_INFO.brandName}" / "Veri Sorumlusu")</strong>, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") ve ikincil mevzuat uyarınca diyetisyenlerin, danışmanlık merkezi yöneticilerinin ve ziyaretçilerin kişisel verilerinin güvenliğinden sorumludur. İletişim: <strong>${LEGAL_COMPANY_INFO.email}</strong> • Adres: ${LEGAL_COMPANY_INFO.address}</p>
+        <h4>1. Veri Sorumlusunun Kimliği ve Hukuki Rol Ayrımı</h4>
+        <p><strong>${LEGAL_COMPANY_INFO.companyName} ("${LEGAL_COMPANY_INFO.brandName}")</strong>, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") ve ikincil mevzuat uyarınca veri güvenliğinden sorumludur. İletişim: <strong>${LEGAL_COMPANY_INFO.email}</strong> • Adres: ${LEGAL_COMPANY_INFO.address}</p>
+        <ul>
+          <li><strong>Üye, Lisans ve Fatura Verileri Bakımından Veri Sorumlusu:</strong> Diyetisyenlerin, danışmanlık merkezi yöneticilerinin ve site ziyaretçilerinin üyelik, abonelik, tahsilat kaydı ve e-fatura verileri için <strong>${LEGAL_COMPANY_INFO.companyName} (${LEGAL_COMPANY_INFO.brandName})</strong> Veri Sorumlusu sıfatıyla hareket eder.</li>
+          <li><strong>Danışan Sağlık ve Beslenme Verileri Bakımından Veri Sorumlusu:</strong> Danışanlara ait özel nitelikli sağlık ve beslenme planı verileri bakımından KVKK m.6 uyarınca <strong>Veri Sorumlusu ilgili Diyetisyen / Danışmanlık Merkezi</strong> olup, ${LEGAL_COMPANY_INFO.brandName} yalnızca teknik altyapı sağlayan <strong>Veri İşleyen</strong> konumundadır.</li>
+        </ul>
 
         <h4>2. İşlenen Kişisel ve Özel Nitelikli Veri Kategorileri</h4>
         <ul>
           <li><strong>Kimlik &amp; İletişim Verileri:</strong> Ad, soyad, unvan, merkez adı, e-posta adresi, telefon numarası.</li>
-          <li><strong>Beslenme Programı &amp; Özel Nitelikli Sağlık Verileri (KVKK m.6):</strong> Diyetisyenin doğrudan kendi çalışma alanı için sisteme girdiği boy, kilo, VKİ, BMR, InBody analizi, anamnez/postür formu yanıtları ve biyokimya değerleri (varsayılan olarak yalnızca kullanıcının kendi cihazındaki yerel tarayıcı belleğinde (Local Storage) tutulur). Bu kapsamdaki danışan sağlık verileri bakımından 6698 sayılı Kanun uyarınca Veri Sorumlusu ilgili diyetisyen/danışmanlık merkezi olup, ${LEGAL_COMPANY_INFO.brandName} yalnızca teknik altyapı sağlayan Veri İşleyen konumundadır.</li>
-          <li><strong>Finans &amp; İşlem Güvenliği Verileri:</strong> Tahsilat/seans paketi kayıtları, tahsilat bilgileri, IP/çerez onay zaman damgası ve lisans doğrulama anahtarı.</li>
+          <li><strong>Beslenme Programı &amp; Özel Nitelikli Sağlık Verileri (KVKK m.6):</strong> Diyetisyenin doğrudan kendi çalışma alanı için sisteme girdiği boy, kilo, VKİ, BMR, InBody analizi, anamnez/postür formu yanıtları, beslenme planı taslakları ve biyokimya değerleri (varsayılan olarak yalnızca kullanıcının kendi cihazındaki yerel tarayıcı belleği (Local Storage) içinde tutulur).</li>
+          <li><strong>Finans &amp; İşlem Güvenliği Verileri:</strong> Tahsilat kaydı ve seans paketi kayıtları, fatura bilgileri, IP/çerez onay zaman damgası ve lisans doğrulama anahtarı.</li>
         </ul>
 
         <h4>3. İşleme Amaçları ve Hukuki Sebepleri (KVKK m.5 &amp; m.6)</h4>
@@ -158,21 +163,21 @@
         <p><strong>Satıcı:</strong> ${LEGAL_COMPANY_INFO.companyName} • <strong>Vergi / Fatura Bilgisi:</strong> ${LEGAL_COMPANY_INFO.taxInfo} • <strong>Adres:</strong> ${LEGAL_COMPANY_INFO.address} • <strong>E-Posta:</strong> ${LEGAL_COMPANY_INFO.email} • <strong>İletişim:</strong> ${LEGAL_COMPANY_INFO.phone}</p>
         <p><strong>Alıcı:</strong> Platform üzerinden abonelik/lisans satın alan diyetisyen, beslenme danışmanlık merkezi veya yetkili kullanıcıdır.</p>
 
-        <h4>2. Sözleşmenin Konusu</h4>
-        <p>İşbu sözleşmenin konusu, Alıcı'nın Satıcı'ya ait ${LEGAL_COMPANY_INFO.brandName} bulut tabanlı beslenme planlama ve danışan yönetim yazılımına (SaaS) ilişkin dijital lisans paketini elektronik ortamda satın alması, hizmet bedeli ve tarafların 6502 sayılı Tüketicinin Korunması Hakkında Kanun, Mesafeli Sözleşmeler Yönetmeliği ve Türk Ticaret Kanunu kapsamındaki hak ve yükümlülüklerinin belirlenmesidir.</p>
+        <h4>2. Sözleşmenin Konusu ve Yasal Dayanak</h4>
+        <p>İşbu sözleşmenin konusu, Alıcı'nın Satıcı'ya ait ${LEGAL_COMPANY_INFO.brandName} bulut tabanlı beslenme planlama ve danışan yönetim yazılımına (SaaS) ilişkin dijital lisans paketini elektronik ortamda satın alması, hizmet bedeli ve tarafların <strong>6502 sayılı Tüketicinin Korunması Hakkında Kanun</strong>, <strong>Mesafeli Sözleşmeler Yönetmeliği</strong> (m.5 ön bilgilendirme ve m.15/ğ istisnasının Alıcı lehine genişletilmesi) ile Türk Ticaret Kanunu kapsamındaki hak ve yükümlülüklerinin belirlenmesidir.</p>
 
         <h4>3. Hizmet Paketleri, Dönem ve Ödeme Bilgileri</h4>
         <ul>
           <li><strong>Güncel Lisans Paketleri:</strong> ${LEGAL_COMPANY_INFO.pricingSummaryHtml}</li>
           <li>Seçilen pakete göre <strong>Aylık</strong> ve <strong>Yıllık (2 ay ücretsiz avantajlı)</strong> abonelik bedelleri satın alma ekranında KDV hariç tutar, KDV (%20) ve toplam tutar olarak açıkça gösterilir.</li>
-          <li>Ödeme; kredi/banka kartı (3D Secure sanal POS) veya banka havalesi/EFT/FAST kanallarıyla tahsil edilir; ödemenin onaylanmasıyla dijital lisans erişimi anında tanımlanır.</li>
+          <li>Ödeme; kredi/banka kartı (3D Secure sanal POS) veya banka havalesi/EFT/FAST kanallarıyla tahsil edilir; ödemenin onaylanmasıyla <strong>dijital lisans anında aktivasyon</strong> ile tanımlanır.</li>
         </ul>
 
         <h4>4. İfa ve Dijital Teslimat</h4>
-        <p>Hizmet niteliği gereği tamamen elektronik ortamda sunulan bulut yazılım erişimidir; fiziki kargo teslimatı bulunmaz. Ödeme onayının ardından lisans hesabı otomatik veya destek ekibi (${LEGAL_COMPANY_INFO.email}) onayıyla elektronik ortamda ifa edilir.</p>
+        <p>Hizmet niteliği gereği tamamen elektronik ortamda sunulan bulut yazılım erişimidir; fiziki kargo teslimatı bulunmaz. Ödeme onayının ardından dijital lisans anında aktivasyon ile elektronik ortamda veya destek ekibi (${LEGAL_COMPANY_INFO.email}) onayıyla ifa edilir.</p>
 
-        <h4>5. İptal, Cayma ve ${LEGAL_COMPANY_INFO.refundDays} Günlük Ücret İade Koşulları</h4>
-        <p>6502 sayılı Kanun ve DiyetKalfa Memnuniyet Garantisi kapsamında ödemesi onaylanmış lisansınızı ilk <strong>${LEGAL_COMPANY_INFO.refundDays} gün</strong> içerisinde <strong>${LEGAL_COMPANY_INFO.email}</strong> adresine bildirimde bulunarak iptal edebilir; varsa kullanılan SMS veya ek hizmet bedeli düşüldükten sonra kalan bakiyenizin iadesini onay tarihinden itibaren en geç 14 gün (banka süreçlerine bağlı ortalama 3–7 iş günü) içinde ödeme kanalınıza alabilirsiniz.</p>
+        <h4>5. İptal, Cayma ve ${LEGAL_COMPANY_INFO.refundDays} Gün Koşulsuz İade Güvencesi</h4>
+        <p>Mesafeli Sözleşmeler Yönetmeliği m.15/ğ uyarınca anında ifa edilen dijital hizmetlerde yasal cayma hakkı sınırlı olsa da <strong>${LEGAL_COMPANY_INFO.brandName} 6502 sayılı Kanun uyumlu ${LEGAL_COMPANY_INFO.refundDays} gün koşulsuz iade güvencesi</strong> sunar. Ödemesi onaylanmış lisansınızı ilk <strong>${LEGAL_COMPANY_INFO.refundDays} gün</strong> içerisinde <strong>${LEGAL_COMPANY_INFO.email}</strong> adresine bildirimde bulunarak iptal edebilir; %100 ücret iadenizi (varsa kullanılan SMS/ek kontör bedeli hariç) banka süreçlerine bağlı olarak <strong>${LEGAL_COMPANY_INFO.bankRefundWindow}</strong> içinde ödeme kanalınıza alabilirsiniz.</p>
 
         <h4>6. Uyuşmazlık Çözümü &amp; Yürürlük</h4>
         <p>Uyuşmazlıklarda tüketici işlemleri bakımından Alıcı'nın yerleşim yerindeki Tüketici Hakem Heyetleri ve Tüketici Mahkemeleri; ticari (B2B) işlemlerde ise İstanbul Mahkemeleri ve İcra Daireleri yetkilidir. Alıcı, ödeme onayını tamamladığında işbu sözleşmenin tüm hükümlerini elektronik olarak kabul etmiş sayılır.</p>
@@ -184,14 +189,14 @@
       subtitle: '6502 Sayılı Kanun ve DiyetKalfa Memnuniyet Garantisi Kapsamında İptal ve İade Şartları',
       body: `
         <h4>1. ${LEGAL_COMPANY_INFO.trialDays} Günlük Ücretsiz Deneme Süresi İptali (0 TL Risk)</h4>
-        <p>${LEGAL_COMPANY_INFO.trialDays} günlük ücretsiz deneme sürecinde kredi kartı bilgisi alınmaz; dilediğiniz an tek tıkla oturumu kapatabilir veya üyeliğinizi sonlandırabilirsiniz. Otomatik kart çekimi yapılmaz.</p>
+        <p>${LEGAL_COMPANY_INFO.trialDays} günlük ücretsiz deneme sürecinde kredi kartı bilgisi alınmaz; dilediğiniz an tek tıkla oturumu kapatabilir veya üyeliğinizi sonlandırabilirsiniz. Süre sonunda otomatik kart çekimi yapılmaz.</p>
 
-        <h4>2. Ücretli Paketlerde (Aylık &amp; Yıllık) ${LEGAL_COMPANY_INFO.refundDays} Gün İade Hakkı</h4>
+        <h4>2. Ücretli Paketlerde (Aylık &amp; Yıllık) ${LEGAL_COMPANY_INFO.refundDays} Gün %100 İade Hakkı</h4>
         <p><strong>Geçerli Paketler:</strong> ${LEGAL_COMPANY_INFO.pricingSummaryHtml}</p>
-        <p>Ödemesi onaylanmış lisansınızı ilk <strong>${LEGAL_COMPANY_INFO.refundDays} gün</strong> içerisinde <strong>${LEGAL_COMPANY_INFO.email}</strong> adresine bildirimde bulunarak iptal edebilir; varsa kullanılan SMS/ek hizmet bedeli düşüldükten sonra kalan bakiyenizin iadesini onay tarihinden itibaren en geç 14 gün (banka süreçlerine bağlı olarak ortalama 3–7 iş günü) içinde ödeme kanalınıza alabilirsiniz.</p>
+        <p>Ödemesi onaylanmış lisansınızı ilk <strong>${LEGAL_COMPANY_INFO.refundDays} gün</strong> içerisinde hiçbir gerekçe sunmadan <strong>${LEGAL_COMPANY_INFO.email}</strong> adresine bildirimde bulunarak iptal edebilir ve <strong>%100 iade hakkı</strong> kapsamında tam ücret iadesi (varsa fiilen tüketilen SMS/ek hizmet bedeli düşülerek) talep edebilirsiniz. Onaylanan iadeler banka kartı/hesap süreçlerine bağlı olarak <strong>${LEGAL_COMPANY_INFO.bankRefundWindow}</strong> içinde ödeme yaptığınız karta veya IBAN hesabına aktarılır.</p>
 
-        <h4>3. Paket Yükseltme &amp; Düşürme</h4>
-        <p>Başlangıç (₺1.570/ay), Standart (₺2.280/ay), Profesyonel (₺2.930/ay) ve Kurumsal (₺4.850/ay) paketler arasında dönem ortasında geçiş yapabilir, yalnızca aradaki dönem farkını ödeyerek çalışma alanı modüllerine anında erişebilirsiniz.</p>
+        <h4>3. ${LEGAL_COMPANY_INFO.refundDays} Gün Sonrası Dönem Sonu İptali &amp; Paket Geçişi</h4>
+        <p>İlk ${LEGAL_COMPANY_INFO.refundDays} günden sonra yapılan iptal taleplerinde <strong>dönem sonu iptali</strong> uygulanır: Mevcut fatura döneminin (aylık veya yıllık) son gününe kadar tüm modüllere ve tahsilat kaydı arşivine kesintisiz erişim devam eder; bir sonraki dönem yenilenmez ve ek ücret tahsil edilmez. Başlangıç (₺1.570/ay), Standart (₺2.280/ay), Profesyonel (₺2.930/ay) ve Kurumsal (₺4.850/ay) paketler arasında dönem ortasında geçiş yapabilir, yalnızca aradaki dönem farkını ödeyerek çalışma alanı modüllerine anında erişebilirsiniz.</p>
       `
     },
     iso: {
