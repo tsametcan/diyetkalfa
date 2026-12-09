@@ -239,7 +239,7 @@
             </div>
           </div>
           ${clone.innerHTML}
-          <div class="footer">Bu form klinik değerlendirme amacıyla hazırlanmıştır. Kişisel Sağlık Verileri KVKK ve ISO/IEC 27001 kapsamında korunmaktadır.</div>
+          <div class="footer">Bu form klinik değerlendirme amacıyla hazırlanmıştır. Kişisel Sağlık Verileri KVKK ve 256-Bit SSL güvenliği kapsamında korunmaktadır.</div>
         </body></html>
       `);
       printWindow.document.close();
@@ -1124,7 +1124,7 @@
             </div>
           </div>
           <button type="button" onclick="FoodDatabaseEngine.addFoodToPlan('${safeName}', ${f.cal})" class="btn btn-secondary" style="width: 100%; font-size: 11.5px; padding: 6px 10px; font-weight: 800;" title="Günün Reçetesine Ekle">
-            + Reçeteye Ekle
+            + Plana Ekle
           </button>
         </div>`;
       }).join('');
@@ -1156,7 +1156,7 @@
         });
         if (typeof renderDayMeals === 'function') renderDayMeals();
         if (typeof showToastNotification === 'function') {
-          showToastNotification(`➕ "${name}" (${parsedCal} kcal) ${activeDay}. Gün reçetesine eklendi!`);
+          showToastNotification(`➕ "${name}" (${parsedCal} kcal) ${activeDay}. Gün beslenme planına eklendi!`);
         }
       } else if (typeof showToastNotification === 'function') {
         showToastNotification(`"${name}" (${parsedCal} kcal) seçildi.`);

@@ -46,7 +46,7 @@ function getAiResponse(rawQuery) {
     return '<div><strong>🌟 DiyetKalfa AI Nedir ve Neden Tercih Edilir?</strong></div>' +
       '<div style="margin-top: 6px; color: #475569; line-height: 1.5;">' +
         'DiyetKalfa; klinik sahibi diyetisyenlerin danışan kabulünden diyet listesi oluşturmaya, tahlil yorumlamadan randevu ve SMS yönetimine kadar tüm süreçlerini tek ekrandan yürüten <strong>Yapay Zeka Destekli Klinik İşletim Sistemi</strong>dir.' +
-        '<div style="margin-top: 6px;">• 🥗 <strong>DSÖ 2024 Diyet Planlayıcı:</strong> Saniyeler içinde kişiye özel 7 günlük reçete ve sonsuz menü değişimi.</div>' +
+        '<div style="margin-top: 6px;">• 🥗 <strong>DSÖ 2024 Diyet Planlayıcı:</strong> Saniyeler içinde kişiye özel 7 günlük beslenme planı ve sonsuz menü değişimi.</div>' +
         '<div>• 🩸 <strong>HOMA-IR Laboratuvar Analizi:</strong> Açlık glukoz & insülin metabolik risk analizi.</div>' +
         '<div>• 📅 <strong>Akıllı Randevu Takvimi:</strong> Telefon rehberi bağlama & otomatik seans SMS bildirimi.</div>' +
         '<div>• 📊 <strong>Excel Danışan Çizelgesi:</strong> Excel’den toplu kopyala-yapıştır ve canlı kilo takibi.</div>' +
@@ -201,9 +201,9 @@ function getAiResponse(rawQuery) {
     return '<div><strong>🥗 Akıllı Diyet Planlayıcı & Türkomp Besin Motoru:</strong></div>' +
       '<div style="margin-top: 6px; color: #475569; line-height: 1.5;">' +
         '• <strong>Kişiye Özel Metrikler:</strong> Yaş, boy, kilo, cinsiyet ve PAL aktivite düzeyine göre BMR ve TDEE otomatik hesaplanır.<br>' +
-        '• <strong>7 Günlük Zengin Reçete:</strong> Sabah, Öğle, Akşam, 3 Ara Öğün (biri gece metabolik ara öğünü), Günün Detoks Suyu ve Sağlıklı Tatlısı.<br>' +
-        '• <strong>Türkomp & Değişim Listesi:</strong> Türkiye\'ye özgü 100+ klinik tarif, gramajlar ve resmi gıda değerleri entegredir.<br>' +
-        '• <strong>Sınırsız Menü Değiştirme:</strong> "Menüyü Değiştir" butonu her basışta kendini tekrarlamayan taptaze reçeteler üretir.' +
+        '• <strong>7 Günlük Zengin Beslenme Planı:</strong> Sabah, Öğle, Akşam, 3 Ara Öğün (biri gece metabolik ara öğünü), Günün Detoks Suyu ve Sağlıklı Tatlısı.<br>' +
+        '• <strong>Türkomp & Değişim Listesi:</strong> Türkiye\'ye özgü 100+ klinik tarif, gramajlar ve referans besin değerleri entegredir.<br>' +
+        '• <strong>Sınırsız Menü Değiştirme:</strong> "Menüyü Değiştir" butonu her basışta kendini tekrarlamayan taptaze beslenme planları üretir.' +
       '</div>' +
       '<div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">' +
         '<a href="kayit.html" target="_blank" class="ai-link-btn" style="background: #163b2c; color: #fff;">🚀 Diyet Planlayıcıyı Başlat →</a>' +
@@ -260,7 +260,7 @@ function getAiResponse(rawQuery) {
           '<li><strong>Gluten Hassasiyeti:</strong> Otoimmün alevlenmeyi azaltmak için glutensiz eliminasyon opsiyonu sunulur.</li>' +
         '</ul>' +
       '</div>' +
-      '<a href="kayit.html" target="_blank" class="ai-link-btn" style="background: #163b2c; color: #fff; margin-top: 8px;">🦋 Tiroid Reçetesini Başlat →</a>';
+      '<a href="kayit.html" target="_blank" class="ai-link-btn" style="background: #163b2c; color: #fff; margin-top: 8px;">🦋 Tiroid Beslenme Planını Başlat →</a>';
   }
 
   // 17. KETOJENİK DİYET & ARALIKLI ORUÇ (IF 16:8)
@@ -342,11 +342,11 @@ function getAiResponse(rawQuery) {
       '<a href="kayit.html" target="_blank" class="ai-link-btn" style="background: #163b2c; color: #fff; margin-top: 8px;">📲 Mobil Kliniğini Başlat →</a>';
   }
 
-  // 23. GÜVENLİK, KVKK, MBYS & VERİ YEDEĞİ
+  // 23. GÜVENLİK, KVKK & VERİ YEDEĞİ
   if (qNorm.includes('guvenli') || qNorm.includes('kvkk') || qNorm.includes('gizlilik') || qNorm.includes('mbys') || qNorm.includes('e-nabiz') || qNorm.includes('enabiz') || qNorm.includes('yedek') || qNorm.includes('veri kaybi')) {
-    return '<div><strong>🔒 Klinik Veri Güvenliği, KVKK & MBYS Uyumu:</strong></div>' +
+    return '<div><strong>🔒 Klinik Veri Güvenliği &amp; KVKK Uyumu:</strong></div>' +
       '<div style="margin-top: 6px; color: #475569; line-height: 1.5;">' +
-        'DiyetKalfa; Sağlık Bakanlığı MBYS standartlarına, e-Nabız protokollerine ve 6698 sayılı KVKK sağlık verisi gizliliği yönergelerine tam uyumludur. Tüm verileriniz 256-Bit SSL şifrelemeyle korunur, üçüncü şahıslarla asla paylaşılmaz.' +
+        'DiyetKalfa resmi bir Sağlık Bakanlığı (MBYS / e-Nabız) bildirim sistemi değildir; 6698 sayılı KVKK ve diyetisyenlik meslek etiği kurallarına uygun geliştirilmiş güvenli bir beslenme planlama yazılımıdır. Tüm verileriniz 256-Bit SSL şifrelemeyle korunur ve üçüncü şahıslarla asla paylaşılmaz.' +
       '</div>' +
       '<a href="sss.html" class="ai-link-btn" style="background: #163b2c; color: #fff; margin-top: 8px;">🛡️ Güvenlik Detaylarını Gör →</a>';
   }
@@ -378,9 +378,9 @@ function getAiResponse(rawQuery) {
     '<div style="margin-top: 6px; color: #334155; line-height: 1.55;">' +
       '<strong>\"' + escapedQuery + '\"</strong> konulu sorunuz klinik algoritmamız tarafından incelendi:' +
       '<ul style="margin: 6px 0 0 16px; padding: 0;">' +
-        '<li><strong>Klinik Yaklaşım:</strong> Danışanınızın yaş, cinsiyet, tahlil (HOMA-IR/glukoz) ve PAL aktivite düzeyine göre kişiye özel beslenme reçetesi oluşturulması esastır.</li>' +
-        '<li><strong>DSÖ 2024 Uyumu:</strong> Şeker oranının <%5, tuzun <2g ve günlük diyet lifinin >25g olarak dengelenmesi metabolik başarıyı garantiler.</li>' +
-        '<li><strong>DiyetKalfa Çözümü:</strong> Bu durumu saniyeler içinde çözmek için Diyet Planlayıcı modülümüzden ilgili vakayı seçebilir veya tahlil laboratuvarına verileri girerek reçetenizi tek tıkla üretebilirsiniz.</li>' +
+        '<li><strong>Klinik Yaklaşım:</strong> Danışanınızın yaş, cinsiyet, tahlil (HOMA-IR/glukoz) ve PAL aktivite düzeyine göre kişiye özel beslenme planı oluşturulması esastır.</li>' +
+        '<li><strong>DSÖ 2024 Uyumu:</strong> Şeker oranının <%5, tuzun <2g ve günlük diyet lifinin >25g olarak dengelenmesi metabolik dengeyi destekler.</li>' +
+        '<li><strong>DiyetKalfa Çözümü:</strong> Bu durumu saniyeler içinde çözmek için Diyet Planlayıcı modülümüzden ilgili senaryoyu seçebilir veya biyokimya değerlendirme modülüne verileri girerek planınızı tek tıkla üretebilirsiniz.</li>' +
       '</ul>' +
     '</div>' +
     '<div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">' +

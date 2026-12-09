@@ -518,7 +518,7 @@
 
 .dk-bento-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 18px;
 }
 
@@ -1539,7 +1539,7 @@ a.dk-brand-pod:hover .dk-embossed-logo {
 }
 @media (max-width: 640px) {
   .dk-executive-footer {
-    padding: 48px 18px 88px !important;
+    padding: 48px 18px 92px !important;
   }
   .dk-footer-grid {
     grid-template-columns: 1fr;

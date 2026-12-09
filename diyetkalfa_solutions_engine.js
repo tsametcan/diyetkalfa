@@ -263,7 +263,7 @@ function renderSolDietPreviewBox() {
   box.innerHTML =
     '<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1.5px solid #e2e8f0;">' +
       '<div>' +
-        '<span style="background: #1e3a8a; color: #d4af37; font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-right: 6px;">REÇETE VARYASYONU #' + window._solDietGenCounter + '</span>' +
+        '<span style="background: #1e3a8a; color: #d4af37; font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-right: 6px;">PLAN VARYASYONU #' + window._solDietGenCounter + '</span>' +
         '<strong style="color: #0f172a; font-size: 14px;">' + meta.title + '</strong>' +
       '</div>' +
       '<span id="sol-diet-summary-badge" style="background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%); color: #0369a1; font-size: 12px; font-weight: 900; padding: 4px 12px; border-radius: 8px; border: 1.5px solid #38bdf8; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.15);">' +
@@ -381,13 +381,13 @@ var SOLUTIONS_DATA = {
   'diet_program': {
     icon: '🥗',
     title: 'Diyet Programı Hazırlama',
-    desc: 'Kişiye özel 7 günlük reçeteler, DSÖ 2024 standartları ve sonsuz akıllı besin değişim modeli',
+    desc: 'Kişiye özel 7 günlük beslenme planları, DSÖ 2024 referansları ve sonsuz akıllı besin değişim modeli',
     render: function() {
       setTimeout(renderSolDietPreviewBox, 20);
       return `
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px; margin-bottom: 16px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
-            <h4 style="font-size: 15px; font-weight: 800; color: #1e3a8a; margin: 0;">⚡ Hızlı Klinik Reçete Simülatörü (Sonsuz Menü Motoru)</h4>
+            <h4 style="font-size: 15px; font-weight: 800; color: #1e3a8a; margin: 0;">⚡ Hızlı Beslenme Planı Simülatörü (Sonsuz Menü Motoru)</h4>
             <span style="font-size: 11px; background: #e0f2fe; color: #1e3a8a; font-weight: 800; padding: 3px 10px; border-radius: 999px;">∞ Tekrarsız Kombinasyon</span>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px;">
@@ -455,7 +455,7 @@ var SOLUTIONS_DATA = {
   'clinic_mgmt': {
     icon: '🏢',
     title: 'Klinik Yönetimi & White-Label',
-    desc: 'Kliniğinizin adını, logosunu ve unvanını tüm reçete ve çıktılarda tescilleyin',
+    desc: 'Kliniğinizin adını, logosunu ve unvanını tüm beslenme planı ve PDF çıktılarında markalayın',
     render: function() {
       return `
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px;">
@@ -472,8 +472,8 @@ var SOLUTIONS_DATA = {
           </div>
           <div style="background: #ffffff; border: 1.5px dashed #1e3a8a; border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 14px;">
             <span style="font-size: 24px;">🏷️</span>
-            <div style="font-size: 13px; font-weight: 800; color: #1e3a8a; margin-top: 4px;">Kendi Logonuzla PDF Reçete ve WhatsApp Başlığı</div>
-            <p style="font-size: 11.5px; color: #475569; margin: 2px 0 0;">Yazdırdığınız tüm diyet reçetelerinin ve WhatsApp mesajlarının başında kendi logonuz ve unvanınız yer alır.</p>
+            <div style="font-size: 13px; font-weight: 800; color: #1e3a8a; margin-top: 4px;">Kendi Logonuzla PDF Plan ve WhatsApp Başlığı</div>
+            <p style="font-size: 11.5px; color: #475569; margin: 2px 0 0;">Yazdırdığınız tüm beslenme planlarının ve WhatsApp mesajlarının başında kendi logonuz ve unvanınız yer alır.</p>
           </div>
           <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
             <button type="button" onclick="saveSolClinicBrandPreview()" style="background: #1e3a8a; color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">✓ Klinik Markasını Kaydet</button>
@@ -642,16 +642,16 @@ var SOLUTIONS_DATA = {
 
   'enabiz': {
     icon: '🏥',
-    title: 'e-Nabız Uyumlu Diyetisyen Yazılımı',
-    desc: 'Sağlık Bakanlığı laboratuvar tetkik formatlarıyla biyokimya tahlili eşleştirme',
+    title: 'Biyokimya & HOMA-IR Hesaplama Labı',
+    desc: 'Kan tahlili parametreleriyle HOMA-IR ve metabolik risk değerlendirmesi',
     render: function() {
       return `
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
-            <h4 style="font-size: 15px; font-weight: 800; color: #1e3a8a; margin: 0;">🩸 e-Nabız Biyokimya Tahlil Analizörü & HOMA-IR Simülatörü</h4>
-            <span style="font-size: 11px; background: #ecfdf5; color: #059669; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid #a7f3d0;">✓ Sağlık Bakanlığı Tetkik Uyumlu</span>
+            <h4 style="font-size: 15px; font-weight: 800; color: #1e3a8a; margin: 0;">🩸 Biyokimya Verisi Değerlendirme &amp; HOMA-IR Simülatörü</h4>
+            <span style="font-size: 11px; background: #ecfdf5; color: #059669; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid #a7f3d0;">✓ Klinik Parametre Uyumlu</span>
           </div>
-          <p style="font-size: 12px; color: #475569; margin-bottom: 12px;">Danışanın e-Nabız laboratuvar tahlil sonuçlarını saniyeler içinde analiz eder, HOMA-IR ve metabolik risk skorlarını kanıta dayalı klinik protokollerle raporlar.</p>
+          <p style="font-size: 12px; color: #475569; margin-bottom: 12px;">Danışanın kan tahlili sonuçlarını saniyeler içinde değerlendirir, HOMA-IR ve beslenme referans aralıklarını diyetisyen onayına sunar.</p>
 
           <!-- Hazır Klinik Vaka Seçicileri -->
           <div style="margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
@@ -674,7 +674,7 @@ var SOLUTIONS_DATA = {
 
           <div style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;">
             <button type="button" id="btn-run-enabiz-analysis" onclick="calcSolEnabizHoma(true)" style="background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%); color: #ffffff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);">
-              <span>⚡</span> <span>e-Nabız Analizi Yap & Raporla</span>
+              <span>⚡</span> <span>HOMA-IR Hesapla &amp; Değerlendir</span>
             </button>
             <button type="button" onclick="loadSimulatedLabReport()" style="background: #ffffff; color: #1e3a8a; border: 1.5px solid #3b82f6; padding: 10px 16px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">
               <span>📋</span> <span>Otomatik Laboratuvar Verisi Çek</span>
@@ -718,7 +718,7 @@ var SOLUTIONS_DATA = {
   'anamnez': {
     icon: '📋',
     title: 'Dijital Onam ve Anamnez Formu',
-    desc: 'Danışanların cep telefonundan tek tıkla doldurabileceği KVKK onaylı anamnez formu',
+    desc: 'Danışanların cep telefonundan tek tıkla doldurabileceği KVKK uyumlu anamnez formu',
     render: function() {
       return `
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px;">
@@ -918,7 +918,7 @@ var SOLUTIONS_DATA = {
 
   'recipes': {
     icon: '🍲',
-    title: 'Türkomp Onaylı Sağlıklı Tarifler',
+    title: 'Türkomp Referanslı Sağlıklı Tarifler',
     desc: 'Makroları ve porsiyon değişimleri bilimsel olarak hesaplanmış 100+ klinik tarif',
     render: function() {
       return `
@@ -1127,7 +1127,7 @@ var SOLUTIONS_DATA = {
             </div>
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
               <div style="font-size: 13px; font-weight: 900; color: #0f172a;">📅 Online Randevu & PDF</div>
-              <p style="font-size: 11.5px; color: #475569; margin: 4px 0 0;">Haftalık reçeteler, pazar listesi ve seans saatleri her an cepte.</p>
+              <p style="font-size: 11.5px; color: #475569; margin: 4px 0 0;">Haftalık beslenme planları, pazar listesi ve seans saatleri her an cepte.</p>
             </div>
           </div>
           <a href="demo.html" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">📱 Mobil & Klinik Demosunu İncele →</a>
@@ -1242,9 +1242,9 @@ function setEnabizPreset(glikoz, insulin) {
 
 function loadSimulatedLabReport() {
   var sampleCases = [
-    { g: 114, ins: 18.2, label: 'e-Nabız Laboratuvar ID #94821 (Açlık Kan Sayımı)' },
-    { g: 132, ins: 24.5, label: 'e-Nabız Laboratuvar ID #77103 (Endokrin Paneli)' },
-    { g: 91,  ins: 6.2,  label: 'e-Nabız Laboratuvar ID #33149 (Rutin Kontrol)' }
+    { g: 114, ins: 18.2, label: 'Biyokimya Paneli #94821 (Açlık Glukoz & İnsülin)' },
+    { g: 132, ins: 24.5, label: 'Biyokimya Paneli #77103 (Metabolik Değerlendirme)' },
+    { g: 91,  ins: 6.2,  label: 'Biyokimya Paneli #33149 (Rutin Kontrol)' }
   ];
   var chosen = sampleCases[Math.floor(Math.random() * sampleCases.length)];
   setEnabizPreset(chosen.g, chosen.ins);

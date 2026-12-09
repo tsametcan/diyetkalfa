@@ -45,7 +45,7 @@
         'Biyokimya & HOMA-IR Tahlil Laboratuvarı + Dijital Anamnez',
         'Akıllı Randevu Takvimi & Gerçek SMS Bildirimi',
         'Otomatik Pazar & Market Listesi',
-        'White-Label Kendi Logonuzla PDF Reçete'
+        'White-Label Kendi Logonuzla PDF Plan'
       ],
       excludedFeatures: []
     },
@@ -66,7 +66,7 @@
         'Viral Reels & Sosyal Medya İçerik Stüdyosu',
         'Bio Link & Dijital Klinik Vitrini',
         'Biyokimya & HOMA-IR Laboratuvarı + 13.440+ Besin',
-        'White-Label Kurumsal Marka & PDF Reçete'
+        'White-Label Kurumsal Marka & PDF Plan'
       ],
       excludedFeatures: []
     },
@@ -453,7 +453,7 @@
         '<div style="font-size:13px;font-weight:800;color:#047857;margin-bottom:14px;">' + esc(tierName) + ' • ' + esc(cycleText) + '</div>' +
         '<div style="display:flex;flex-direction:column;gap:8px;text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin-bottom:16px;">' +
           '<div class="dk-launch-step active" id="dk-ls-1"><span class="dk-launch-dot"></span><span>' + (isPaid ? 'Ödeme ve kurumsal lisans anahtarınız doğrulandı' : 'Kullanıcı bilgileriniz ve lisansınız sisteme işlendi') + '</span></div>' +
-          '<div class="dk-launch-step" id="dk-ls-2"><span class="dk-launch-dot"></span><span>DSÖ 2024 reçete, 13.440+ besin ve kasa modülleri açılıyor</span></div>' +
+          '<div class="dk-launch-step" id="dk-ls-2"><span class="dk-launch-dot"></span><span>DSÖ 2024 beslenme planı, 13.440+ besin ve kasa modülleri açılıyor</span></div>' +
           '<div class="dk-launch-step" id="dk-ls-3"><span class="dk-launch-dot"></span><span>Klinik çalışma alanınız hazırlanıyor...</span></div>' +
         '</div>' +
         '<div style="width:100%;height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;">' +

@@ -12,12 +12,12 @@
       subtitle: 'Kişisel Sağlık Verilerinin Korunması, İşleme Amaçları ve İlgili Kişi Başvuru Usulü',
       body: `
         <h4>1. Veri Sorumlusunun Kimliği</h4>
-        <p><strong>DiyetKalfa Sağlık Yazılım ve Klinik Teknolojileri ("Veri Sorumlusu")</strong>, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK"), Kişisel Sağlık Verileri Hakkında Yönetmelik ve ikincil mevzuat uyarınca diyetisyenlerin, klinik yöneticilerinin ve ziyaretçilerin kişisel verilerinin güvenliğinden sorumludur.</p>
+        <p><strong>[Şirket Resmi Unvanı] ("DiyetKalfa" / "Veri Sorumlusu")</strong>, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK"), Kişisel Sağlık Verileri Hakkında Yönetmelik ve ikincil mevzuat uyarınca diyetisyenlerin, klinik yöneticilerinin ve ziyaretçilerin kişisel verilerinin güvenliğinden sorumludur.</p>
 
         <h4>2. İşlenen Kişisel ve Özel Nitelikli Veri Kategorileri</h4>
         <ul>
           <li><strong>Kimlik &amp; İletişim Verileri:</strong> Ad, soyad, unvan, klinik adı, e-posta adresi, telefon numarası.</li>
-          <li><strong>Klinik &amp; Özel Nitelikli Sağlık Verileri (KVKK m.6):</strong> Diyetisyenin doğrudan kendi kliniği için sisteme girdiği boy, kilo, VKİ, BMR, InBody analizi, anamnez/postür formu yanıtları ve biyokimya kan tahlil değerleri (varsayılan olarak yalnızca kullanıcının kendi cihazındaki yerel tarayıcı belleğinde şifreli oturum kapsamında tutulur).</li>
+          <li><strong>Klinik &amp; Özel Nitelikli Sağlık Verileri (KVKK m.6):</strong> Diyetisyenin doğrudan kendi kliniği için sisteme girdiği boy, kilo, VKİ, BMR, InBody analizi, anamnez/postür formu yanıtları ve biyokimya kan tahlil değerleri (varsayılan olarak yalnızca kullanıcının kendi cihazındaki yerel tarayıcı belleğinde şifreli oturum kapsamında tutulur). Bu kapsamdaki danışan sağlık verileri bakımından 6698 sayılı Kanun uyarınca Veri Sorumlusu ilgili diyetisyen/klinik olup, DiyetKalfa yalnızca teknik altyapı sağlayan Veri İşleyen konumundadır.</li>
           <li><strong>Finans &amp; İşlem Güvenliği Verileri:</strong> Adisyon/seans paketi kayıtları, tahsilat bilgileri, IP/çerez onay zaman damgası ve lisans doğrulama anahtarı.</li>
         </ul>
 
@@ -25,7 +25,7 @@
         <ul>
           <li><strong>Sözleşmenin Kurulması ve İfası (m.5/2-c):</strong> 7 günlük deneme hesabı oluşturma, lisans aktivasyonu, beslenme planlayıcı ve randevu/kasa modüllerinin çalıştırılması.</li>
           <li><strong>Hukuki Yükümlülüklerin Yerine Getirilmesi (m.5/2-ç):</strong> Elektronik ticaret, faturalandırma ve 5651 sayılı kanun kapsamındaki yasal kayıtların muhafazası.</li>
-          <li><strong>Açık Rıza (m.5/1 &amp; m.6/2):</strong> Tercih/analitik çerezlerinin kullanımı ve iletişim formları üzerinden ticari/klinik geri dönüş yapılması.</li>
+          <li><strong>Açık Rıza (KVKK m.5/1):</strong> Tercih/analitik çerezlerinin kullanımı ve iletişim formları üzerinden ticari/klinik geri dönüş yapılması.</li>
         </ul>
 
         <h4>4. Saklama Süresi, İmha ve Veri Aktarımı</h4>
@@ -50,6 +50,7 @@
             <button type="button" onclick="window.submitKvkkRequest()" class="dk-legal-btn-primary">Başvuruyu Oluştur &amp; Kaydet</button>
           </div>
           <div id="dk-kvkk-req-feedback" style="display:none;margin-top:8px;padding:8px 10px;border-radius:8px;font-size:12px;font-weight:700;"></div>
+          <p style="font-size:11.5px;margin:10px 0 0;opacity:0.9;line-height:1.5;"><strong>Not:</strong> Başvurunuzun işleme alınabilmesi için sistemde kayıtlı e-posta adresiniz üzerinden gönderim yapmanız veya kimlik tevsiki ile tebligata esas adres bilgisi sağlamanız gerekmektedir.</p>
         </div>
       `
     },
@@ -95,13 +96,13 @@
                 <td><code>diyetkalfa_clinic_profile</code></td>
                 <td>Tercih / Kişiselleştirme</td>
                 <td>White-Label klinik adı, tema (Açık / Koyu / Renk) ayarlarını korur.</td>
-                <td>Kalıcı (Tarayıcı)</td>
+                <td>Tarayıcı Verileri Silinene Kadar</td>
               </tr>
               <tr>
                 <td><code>diyetkalfa_grocery_*</code> &amp; <code>dk_reels_seen_sigs</code></td>
                 <td>Performans / İşlevsel</td>
                 <td>Pazar listesi işaretleri ve tekrarsız Reels öneri hafızasını tutar.</td>
-                <td>Kalıcı (Tarayıcı)</td>
+                <td>Tarayıcı Verileri Silinene Kadar</td>
               </tr>
             </tbody>
           </table>
@@ -116,42 +117,70 @@
       `
     },
     terms: {
-      title: 'Kullanım Koşulları & Mesafeli Hizmet Özeti',
+      title: 'Kullanım Koşulları & SaaS Lisans Sözleşmesi',
       badge: 'SaaS Lisans Sözleşmesi',
-      subtitle: 'Platform Kullanım Hakları, Klinik Sorumluluk Sınırları ve Mesafeli Satış Prosedürü',
+      subtitle: 'Platform Kullanım Hakları, Klinik Sorumluluk Sınırları ve Lisans Prosedürü',
       body: `
         <h4>1. Hizmet Kapsamı ve Mesleki Yetki</h4>
-        <p>DiyetKalfa, beslenme ve diyetetik uzmanlarının ile yetkili sağlıklı yaşam kliniklerinin planlama, biyokimya analizi, randevu ve finans takibi süreçlerini hızlandırmak üzere geliştirilmiş profesyonel karar destek yazılımıdır. Tıbbi tanı ve tedavi sorumluluğu ilgili sağlık profesyoneline aittir.</p>
+        <p>DiyetKalfa, beslenme ve diyetetik uzmanları ile yetkili sağlıklı yaşam kliniklerinin planlama, biyokimya analizi, randevu ve finans takibi süreçlerini hızlandırmak üzere geliştirilmiş profesyonel karar destek yazılımıdır. Tıbbi tanı ve tedavi sorumluluğu ilgili sağlık profesyoneline aittir.</p>
 
         <h4>2. 7 Günlük Ücretsiz Deneme &amp; Lisans Kuralları</h4>
         <ul>
           <li>Kayıt aşamasında kredi kartı bilgisi zorunlu değildir; seçilen paket 7 gün boyunca aktif edilir.</li>
           <li>Lisans hakları satın alan diyetisyen/kliniğe münhasırdır; tekli kullanıcı paketleri yetkisiz üçüncü kişilere devredilemez.</li>
-          <li>Plan fiyatları ve dönem seçenekleri (1, 3, 6, 12 ay) ödeme ekranında şeffaf biçimde KDV dahil toplam tutar olarak gösterilir.</li>
+          <li>Plan fiyatları ve dönem seçenekleri (Aylık ve Yıllık) ödeme ekranında şeffaf biçimde KDV dahil toplam tutar olarak gösterilir.</li>
         </ul>
 
         <h4>3. Fikri Mülkiyet</h4>
-        <p>Sistem algoritmaları, 13.440+ kategorize besin matrisi, Reels senaryo motoru ve arayüz tasarımları DiyetKalfa mülkiyetindedir. Üretilen PDF diyet listeleri ve pazar listesi çıktıları ise kliniğinizin kendi White-Label markasıyla danışanlarınıza sunulabilir.</p>
+        <p>Sistem algoritmaları, 13.440+ kategorize besin matrisi, Reels senaryo motoru ve arayüz tasarımları DiyetKalfa mülkiyetindedir. Üretilen PDF beslenme planları ve pazar listesi çıktıları ise kliniğinizin kendi White-Label markasıyla danışanlarınıza sunulabilir.</p>
+      `
+    },
+    distance: {
+      title: 'Mesafeli Satış Sözleşmesi',
+      badge: '6502 Sayılı Kanun & Mesafeli Sözleşmeler Yönetmeliği',
+      subtitle: 'Dijital SaaS Lisans Aboneliği Ön Bilgilendirme ve Mesafeli Satış Sözleşmesi',
+      body: `
+        <h4>1. Taraflar</h4>
+        <p><strong>Satıcı:</strong> [Şirket Resmi Unvanı] • <strong>Vergi Dairesi / No:</strong> [Vergi Dairesi / Vergi No] • <strong>Adres:</strong> [Şirket Açık Adresi] • <strong>E-Posta:</strong> destek@diyetkalfa.com • <strong>Telefon:</strong> [Kurumsal Telefon Numarası]</p>
+        <p><strong>Alıcı:</strong> Platform üzerinden abonelik/lisans satın alan diyetisyen, beslenme danışmanlık merkezi veya yetkili kullanıcıdır.</p>
+
+        <h4>2. Sözleşmenin Konusu</h4>
+        <p>İşbu sözleşmenin konusu, Alıcı'nın Satıcı'ya ait DiyetKalfa bulut tabanlı beslenme planlama ve danışan yönetim yazılımına (SaaS) ilişkin dijital lisans paketini elektronik ortamda satın alması, hizmet bedeli ve tarafların 6502 sayılı Tüketicinin Korunması Hakkında Kanun, Mesafeli Sözleşmeler Yönetmeliği ve Türk Ticaret Kanunu kapsamındaki hak ve yükümlülüklerinin belirlenmesidir.</p>
+
+        <h4>3. Hizmet, Dönem ve Ödeme Bilgileri</h4>
+        <ul>
+          <li>Seçilen pakete göre <strong>Aylık</strong> ve <strong>Yıllık (2 ay ücretsiz avantajlı)</strong> abonelik bedelleri sipariş özetinde KDV dahil toplam tutar olarak açıkça gösterilir.</li>
+          <li>Ödeme; kredi/banka kartı (3D Secure sanal POS) veya banka havalesi/EFT/FAST kanallarıyla tahsil edilir; ödemenin onaylanmasıyla dijital lisans erişimi anında tanımlanır.</li>
+        </ul>
+
+        <h4>4. İfa ve Dijital Teslimat</h4>
+        <p>Hizmet niteliği gereği tamamen elektronik ortamda sunulan bulut yazılım erişimidir; fiziki kargo teslimatı bulunmaz. Ödeme onayının ardından lisans hesabı otomatik veya destek ekibi onayıyla elektronik ortamda ifa edilir.</p>
+
+        <h4>5. İptal, Cayma ve Ücret İade Koşulları</h4>
+        <p>6502 sayılı Kanun ve DiyetKalfa Memnuniyet Garantisi kapsamında ilk 14 gün içerisinde <strong>destek@diyetkalfa.com</strong> adresine bildirimde bulunarak iptal ve ücret iadesi talep edebilirsiniz. Varsa kullanılan SMS veya ek hizmet bedeli düşüldükten sonra kalan bakiye, onay tarihinden itibaren en geç 14 gün (banka süreçlerine bağlı ortalama 3–7 iş günü) içinde ödeme kanalınıza iade edilir.</p>
+
+        <h4>6. Uyuşmazlık Çözümü &amp; Yürürlük</h4>
+        <p>Uyuşmazlıklarda tüketici işlemleri bakımından Alıcı'nın yerleşim yerindeki Tüketici Hakem Heyetleri ve Tüketici Mahkemeleri; ticari (B2B) işlemlerde ise yetkili Ticaret Mahkemeleri ve İcra Daireleri yetkilidir. Alıcı, ödeme onayını tamamladığında işbu sözleşmenin tüm hükümlerini elektronik olarak kabul etmiş sayılır.</p>
       `
     },
     refund: {
       title: 'İptal, Cayma & Ücret İade Prosedürü',
       badge: 'Şeffaf Abonelik Güvencesi',
-      subtitle: '6502 Sayılı Kanun Kapsamında Abonelik İptali ve Koşulsuz İade Şartları',
+      subtitle: '6502 Sayılı Kanun ve DiyetKalfa Memnuniyet Garantisi Kapsamında İptal ve İade Şartları',
       body: `
         <h4>1. Deneme Süresi İptali (0 TL Risk)</h4>
         <p>7 günlük ücretsiz deneme sürecinde dilediğiniz an tek tıkla oturumu kapatabilir veya üyeliğinizi sonlandırabilirsiniz; otomatik kart çekimi yapılmaz.</p>
 
-        <h4>2. Yıllık ve Çok Aylı Paketlerde İade Hakkı</h4>
-        <p>Ödemesi onaylanmış lisansınızı ilk 14 gün içerisinde herhangi bir memnuniyetsizlik durumunda <strong>destek@diyetkalfa.com</strong> adresine bildirimde bulunarak koşulsuz iptal edebilir, kalan bakiye iadesini ödeme kanalınıza göre 3-7 iş günü içinde alabilirsiniz.</p>
+        <h4>2. Ücretli Paketlerde (Aylık &amp; Yıllık) İade Hakkı</h4>
+        <p>Ödemesi onaylanmış lisansınızı ilk 14 gün içerisinde <strong>destek@diyetkalfa.com</strong> adresine bildirimde bulunarak iptal edebilir; varsa kullanılan SMS/ek hizmet bedeli düşüldükten sonra kalan bakiyenizin iadesini onay tarihinden itibaren en geç 14 gün (banka süreçlerine bağlı olarak ortalama 3–7 iş günü) içinde ödeme kanalınıza alabilirsiniz.</p>
 
         <h4>3. Paket Yükseltme &amp; Düşürme</h4>
         <p>Başlangıç, Standart, Profesyonel ve Kurumsal paketler arasında dönem ortasında geçiş yapabilir, yalnızca aradaki dönem farkını ödeyerek üst modüllere anında erişebilirsiniz.</p>
       `
     },
     iso: {
-      title: 'Açık Rıza & Veri Güvenliği (ISO 27001 / SSL)',
-      badge: 'Sağlık Bilişimi Güvenliği',
+      title: 'Açık Rıza & Veri Güvenliği Politikası',
+      badge: 'Veri Güvenliği Politikası',
       subtitle: '256-Bit SSL Şifreleme, Yerel Kasa Mimarisi ve Özel Nitelikli Veri Güvenliği',
       body: `
         <h4>1. Teknik ve İdari Tedbirler</h4>
@@ -348,14 +377,15 @@
               <button type="button" onclick="switchLegalTab('kvkk')" id="ltab-kvkk" class="legal-tab-btn">KVKK Aydınlatma</button>
               <button type="button" onclick="switchLegalTab('cookies')" id="ltab-cookies" class="legal-tab-btn">Çerez Envanteri</button>
               <button type="button" onclick="switchLegalTab('terms')" id="ltab-terms" class="legal-tab-btn">Kullanım Koşulları</button>
+              <button type="button" onclick="switchLegalTab('distance')" id="ltab-distance" class="legal-tab-btn">Mesafeli Satış Sözleşmesi</button>
               <button type="button" onclick="switchLegalTab('refund')" id="ltab-refund" class="legal-tab-btn">İptal &amp; İade</button>
-              <button type="button" onclick="switchLegalTab('iso')" id="ltab-iso" class="legal-tab-btn">ISO 27001 &amp; SSL</button>
+              <button type="button" onclick="switchLegalTab('iso')" id="ltab-iso" class="legal-tab-btn">Veri Güvenliği &amp; SSL</button>
             </div>
 
             <div id="legal-doc-body" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; font-size: 13.5px; color: #334155; line-height: 1.65;"></div>
 
             <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-              <span style="font-size: 11px; color: #64748b;">DiyetKalfa Sağlık Yazılım Teknolojileri • Yürürlük: 2026</span>
+              <span style="font-size: 11px; color: #64748b;">[Şirket Resmi Unvanı] • Yürürlük: 2026</span>
               <button type="button" onclick="closeLegalModal()" style="background: #065f46; color: #ffffff; border: none; padding: 10px 22px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">Okudum &amp; Kapat</button>
             </div>
           </div>
@@ -542,7 +572,7 @@
     if (subEl) subEl.textContent = doc.subtitle;
     if (bodyEl) bodyEl.innerHTML = doc.body;
 
-    ['kvkk', 'cookies', 'terms', 'refund', 'iso'].forEach(function (k) {
+    ['kvkk', 'cookies', 'terms', 'distance', 'refund', 'iso'].forEach(function (k) {
       var btn = document.getElementById('ltab-' + k);
       if (btn) btn.classList.toggle('active', k === docKey);
     });

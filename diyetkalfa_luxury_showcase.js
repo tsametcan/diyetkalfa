@@ -28,7 +28,7 @@
 
     if (btnEl) {
       var origText = btnEl.innerHTML;
-      btnEl.innerHTML = '💧 +250ml Eklendi!';
+      btnEl.innerHTML = '💧 +250 ml Eklendi!';
       setTimeout(function () {
         btnEl.innerHTML = origText;
       }, 1000);

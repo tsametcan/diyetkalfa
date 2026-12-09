@@ -223,7 +223,7 @@
           'Klinik Renk Teması & White-Label Marka Ayarları',
           [
             'Sağ üst bardaki <strong>Klinik Ayarları</strong> butonuna tıklayın.',
-            'Diyetisyen adınızı, klinik adınızı ve reçete dipnotunuzu düzenleyin.',
+            'Diyetisyen adınızı, klinik adınızı ve plan dipnotunuzu düzenleyin.',
             '5 hazır kurumsal paletten (<em>Zümrüt, Safir, Gül, Adaçayı, Koyu</em>) birini seçin veya <strong>Özel Marka Rengi</strong> seçicisinden kendi renginizi belirleyin.',
             '<strong>Ayarları Kaydet &amp; Uygula</strong> butonuna bastığınızda tüm panel, butonlar ve PDF başlıklarınız anında güncellenir ve tarayıcıda kalıcı kaydedilir.'
           ],
@@ -242,7 +242,7 @@
             '<strong>Besin Veritabanı &amp; Değişim</strong> sekmesine geçin.',
             '10 ikonlu kategoriden (Süt/Yoğurt, Ekmek/Tahıl, Et/Balık, <strong>Baklagiller &amp; Çorbalar</strong>, Sebze, Meyve, Yağ, Fonksiyonel, Sporcu, Ev Yemekleri) birine tıklayın veya arama kutusuna besin adını yazın.',
             'Her kartta porsiyon kalorisi, Protein/Karb/Yağ (P/K/Y) ve Glisemik İndeks (Gİ) değeri görünür.',
-            '<strong>+ Reçeteye Ekle</strong> butonuyla seçtiğiniz besini aktif günün planına ekleyin.'
+            '<strong>+ Plana Ekle</strong> butonuyla seçtiğiniz besini aktif günün planına ekleyin.'
           ],
           '10 temel gıda grubunda toplam 13.440+ özgün bilimsel besin kaydı anlık arama ile hazırdır.',
           typeof switchAppTab === 'function' ? actionBtn('Besin Veritabanını Aç →', "switchAppTab('foods');toggleAiChat();", true) : actionBtn('Klinik Panelini Aç →', 'panel.html', false)
@@ -352,11 +352,11 @@
       keys: ['kvkk', 'guvenlik', 'iade', 'fatura', 'efatura', 'e-fatura', 'cerez', 'sozlesme', 'iso', 'gizlilik', 'iptal'],
       answer: function() {
         return stepList(
-          'KVKK, Resmi e-Fatura, İptal & 14 Gün Koşulsuz İade',
+          'KVKK, Resmi e-Fatura, İptal &amp; 14 Gün İade Güvencesi',
           [
-            '<strong>Veri Güvenliği &amp; KVKK:</strong> Tüm danışan kayıtları ve biyokimya tahlilleri 256-Bit SSL, ISO/IEC 27001 ve 6698 sayılı KVKK standartlarıyla izole olarak korunur.',
+            '<strong>Veri Güvenliği &amp; KVKK:</strong> Tüm danışan kayıtları ve biyokimya verileri 256-Bit SSL ve 6698 sayılı KVKK uyumlu yerel mimariyle izole olarak korunur.',
             '<strong>Resmi e-Fatura:</strong> Satın alma sırasında girdiğiniz e-posta adresine KDV dahil resmi e-faturanız otomatik iletilir.',
-            '<strong>14 Gün Koşulsuz İade &amp; İptal:</strong> İlk 14 gün içinde gerekçe göstermeksizin <strong>destek@diyetkalfa.com</strong> üzerinden iade talep edebilirsiniz; 1–3 iş gününde kesintisiz iade yapılır.'
+            '<strong>14 Gün İptal &amp; İade Güvencesi:</strong> Ödemesi onaylanmış lisansınızı ilk 14 gün içinde <strong>destek@diyetkalfa.com</strong> adresine bildirerek iptal edebilir; varsa kullanılan SMS/ek hizmet bedeli düşüldükten sonra kalan bakiyeyi en geç 14 gün (ortalama 3–7 iş günü) içinde geri alabilirsiniz.'
           ],
           'Tüm yasal belgeleri aydınlık belge okuyucuda tek tıkla inceleyebilirsiniz.',
           typeof openLegalModal === 'function' ? actionBtn('KVKK Metnini Oku →', "openLegalModal('kvkk');toggleAiChat();", true) + actionBtn('14 Gün İade İlkesi →', "openLegalModal('refund');toggleAiChat();", true) : actionBtn('SSS Sayfası →', 'sss.html', false)
@@ -388,7 +388,7 @@
           [
             '<strong>Beslenme &amp; Klinik:</strong> DSÖ 2024 7 Günlük Diyet Planlayıcı, 13.440+ Besin &amp; Değişim Cetveli, Biyokimya/HOMA-IR Laboratuvarı, Dijital Anamnez ve InBody/Tanita Analizi.',
             '<strong>Finans &amp; Yönetim:</strong> Danışan Kasası &amp; CRM, Adisyon &amp; Seans Paketi Kasası, Excel Danışan Çizelgesi, Randevu Takvimi &amp; Gerçek SMS.',
-            '<strong>Marka &amp; Büyüme:</strong> White-Label Kendi Logonuzla PDF Reçete, Kişisel Bio Link Vitrini, Viral Reels İçerik Stüdyosu ve 7/24 Akıllı Klinik Asistanı.'
+            '<strong>Marka &amp; Büyüme:</strong> White-Label Kendi Logonuzla PDF Plan, Kişisel Bio Link Vitrini, Viral Reels İçerik Stüdyosu ve 7/24 Akıllı Klinik Asistanı.'
           ],
           'Tüm modülleri kredi kartı gerekmeden 7 gün ücretsiz test edebilirsiniz.',
           actionBtn('Tüm Özellikleri Gör →', 'ozellikler.html', false) + actionBtn('7 Gün Ücretsiz Başla →', 'kayit.html', false)
