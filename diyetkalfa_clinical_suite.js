@@ -1123,7 +1123,7 @@
               <span class="food-macro-pill" style="background: var(--bg-page); border: 1px solid var(--border-color); padding: 2px 6px; border-radius: 4px;">Y: ${f.f}g</span>
             </div>
           </div>
-          <button type="button" onclick="FoodDatabaseEngine.addFoodToPlan('${safeName}', ${f.cal})" class="btn btn-secondary" style="width: 100%; font-size: 11.5px; padding: 6px 10px; font-weight: 800;" title="Günün Reçetesine Ekle">
+          <button type="button" onclick="FoodDatabaseEngine.addFoodToPlan('${safeName}', ${f.cal})" class="btn btn-secondary" style="width: 100%; font-size: 11.5px; padding: 6px 10px; font-weight: 800;" title="Günün Beslenme Planına Ekle">
             + Plana Ekle
           </button>
         </div>`;

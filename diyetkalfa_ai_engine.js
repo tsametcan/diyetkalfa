@@ -304,12 +304,12 @@
         return stepList(
           'DiyetKalfa 2026 Güncel Lisans Paketleri (1 / 3 / 6 / 12 Ay — KDV Dahil)',
           [
-            '<strong>Başlangıç Paketi:</strong> 1 Aylık <strong>₺1.570</strong> • 3 Aylık ₺4.475 (%5 indirim) • 6 Aylık ₺8.478 (%10 indirim) • Yıllık <strong>₺15.700</strong> (2 Ay Hediye).',
-            '<strong>Standart Paket:</strong> 1 Aylık <strong>₺2.280</strong> • 3 Aylık ₺6.498 • 6 Aylık ₺12.312 • Yıllık <strong>₺22.800</strong> (2 Ay Hediye).',
-            '<strong>Profesyonel Paket (En Çok Tercih Edilen):</strong> 1 Aylık <strong>₺2.930</strong> • 3 Aylık ₺8.350 • 6 Aylık ₺15.822 • Yıllık <strong>₺29.300</strong> (2 Ay Hediye).',
-            '<strong>Kurumsal Paket (Çoklu Şube):</strong> 1 Aylık <strong>₺4.850</strong> • 3 Aylık ₺13.822 • 6 Aylık ₺26.190 • Yıllık <strong>₺47.400</strong> (2 Ay Hediye).'
+            '<strong>Başlangıç Paketi:</strong> Aylık <strong>₺1.570</strong> • Yıllık <strong>₺15.700</strong> (2 Ay Ücretsiz).',
+            '<strong>Standart Paket:</strong> Aylık <strong>₺2.280</strong> • Yıllık <strong>₺22.800</strong> (2 Ay Ücretsiz).',
+            '<strong>Profesyonel Paket (En Çok Tercih Edilen):</strong> Aylık <strong>₺2.930</strong> • Yıllık <strong>₺29.300</strong> (2 Ay Ücretsiz).',
+            '<strong>Kurumsal Paket (Çoklu Şube):</strong> Aylık <strong>₺4.850</strong> • Yıllık <strong>₺47.400</strong> (2 Ay Ücretsiz).'
           ],
-          'Fiyatlar sayfasında seçtiğiniz paket ve süre (1, 3, 6 veya 12 ay) satın alma ekranında anında kuruşu kuruşuna hesaplanır; ödeme onaylandığı an klinik paneliniz otomatik açılır.',
+          'Fiyatlar sayfasında seçtiğiniz paket ve dönem (Aylık veya Yıllık - 2 ay ücretsiz avantajlı) satın alma ekranında anında kuruşu kuruşuna hesaplanır; ödeme onaylandığı an klinik paneliniz otomatik açılır.',
           actionBtn('Paketleri İncele & Satın Al →', 'fiyatlar.html', false) + actionBtn('7 Gün Ücretsiz Başla →', 'kayit.html', false)
         );
       }

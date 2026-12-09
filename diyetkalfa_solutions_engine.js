@@ -431,7 +431,7 @@ var SOLUTIONS_DATA = {
           <div style="margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px;">
             <span style="font-size: 11px; font-weight: 800; color: #475569; width: 100%; margin-bottom: 2px;">ÖNERİLEN KLİNİK SORULAR (Tıklayın veya Aşağıya Manuel Sorunuzu Yazın):</span>
             <button type="button" onclick="askAiAssistant('HOMA-IR 3.2 olan 34 yaş kadın danışana ara öğün ne yazmalıyım?')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;">🩸 HOMA-IR 3.2 Ara Öğün</button>
-            <button type="button" onclick="askAiAssistant('Hashimoto tiroiditi olan hastada brokoli ve karnabahar tüketimi nasıl olmalı?')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;">🥑 Hashimoto Guatrojenler</button>
+            <button type="button" onclick="askAiAssistant('Hashimoto tiroiditi olan danışanda brokoli ve karnabahar tüketimi nasıl olmalı?')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;">🥑 Hashimoto Guatrojenler</button>
             <button type="button" onclick="askAiAssistant('80 kg maraton sporcusu için yarış öncesi glikojen yükleme makroları')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;">🏃 Maratoncu Makroları</button>
             <button type="button" onclick="askAiAssistant('PCOS için en iyi inositol dozu ve kullanımı nasıldır?')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;">🌸 PCOS İnositol Dozu</button>
             <button type="button" onclick="askAiAssistant('Demir eksikliği ve ferritin düşüklüğünde beslenme nasıl olmalı?')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;">🩸 Ferritin & Demir</button>
@@ -444,7 +444,7 @@ var SOLUTIONS_DATA = {
           </div>
 
           <div style="display: flex; gap: 8px;">
-            <input type="text" id="ai-sim-input" placeholder="Herhangi bir klinik soru yazın (Gut hastası ne yememeli, 75 kg su ihtiyacı...)" style="flex: 1; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #94a3b8; font-size: 13px; outline: none;" onkeydown="if(event.key==='Enter') sendLegacyAiSimulationMessage();">
+            <input type="text" id="ai-sim-input" placeholder="Herhangi bir klinik soru yazın (Gut tanılı danışan ne yememeli, 75 kg su ihtiyacı...)" style="flex: 1; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #94a3b8; font-size: 13px; outline: none;" onkeydown="if(event.key==='Enter') sendLegacyAiSimulationMessage();">
             <button type="button" onclick="sendLegacyAiSimulationMessage()" style="background: #1e3a8a; color: #ffffff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">Gönder</button>
           </div>
         </div>
@@ -973,7 +973,7 @@ var SOLUTIONS_DATA = {
             <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px;">
               <div style="font-size: 11px; font-weight: 800; color: #0284c7; text-transform: uppercase;">OTOMATİK TETİKLEYİCİ</div>
               <div style="font-size: 15px; font-weight: 900; color: #0f172a; margin-top: 4px;">Randevudan 24 Saat Önce</div>
-              <p style="font-size: 12px; color: #475569; margin: 6px 0 0;">Danışan unutmalarını ve seans iptallerini %85 oranında azaltır.</p>
+              <p style="font-size: 12px; color: #475569; margin: 6px 0 0;">Danışan unutmalarını ve seans iptallerini önemli ölçüde azaltır.</p>
             </div>
             <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px;">
               <div style="font-size: 11px; font-weight: 800; color: #16a34a; text-transform: uppercase;">KURUMSAL BAŞLIK</div>
@@ -1280,7 +1280,7 @@ function calcSolEnabizHoma(isUserAction) {
       resBox.style.borderColor = '#f87171';
       riskBox.textContent = 'Yüksek Risk';
       riskBox.style.color = '#dc2626';
-      commentBox.innerHTML = '<strong>Klinik Yorum:</strong> HOMA-IR (' + homaFormatted + ') kritik eşiğin oldukça üzerindedir. Ciddi periferik doku insülin direnci ve kompansatuvar hiperinsülinemi mevcuttur. <strong>Önerilen Reçete:</strong> Rafine karbonhidratlar tamamen sıfırlanmalı, 16:8 Aralıklı Oruç protokolü uygulanmalı, öğünlerde çözünür lif (chia, yulaf kepeği) ve hekim kontrolünde berberin/krom pikolinat takviyesi değerlendirilmelidir.';
+      commentBox.innerHTML = '<strong>Klinik Yorum:</strong> HOMA-IR (' + homaFormatted + ') kritik eşiğin oldukça üzerindedir. Ciddi periferik doku insülin direnci ve kompansatuvar hiperinsülinemi mevcuttur. <strong>Önerilen Beslenme Yaklaşımı:</strong> Rafine karbonhidratlar tamamen sıfırlanmalı, 16:8 Aralıklı Oruç protokolü uygulanmalı, öğünlerde çözünür lif (chia, yulaf kepeği) ve hekim kontrolünde berberin/krom pikolinat takviyesi değerlendirilmelidir.';
       commentBox.style.background = '#fef2f2';
       commentBox.style.borderLeftColor = '#ef4444';
     } else if (homa > 2.5) {
@@ -1290,7 +1290,7 @@ function calcSolEnabizHoma(isUserAction) {
       resBox.style.borderColor = '#fcd34d';
       riskBox.textContent = 'Orta Risk';
       riskBox.style.color = '#d97706';
-      commentBox.innerHTML = '<strong>Klinik Yorum:</strong> HOMA-IR (' + homaFormatted + ') 2.5 sınırını aşmıştır. Erken evre insülin duyarsızlığı başlamıştır. <strong>Önerilen Reçete:</strong> Düşük glisemik indeksli Akdeniz modeli, akşam yemeklerinin hafif sebze ve balık ağırlıklı kurgulanması, yemek sonrası 20 dakikalık tempolu yürüyüş protokolü tavsiye edilir.';
+      commentBox.innerHTML = '<strong>Klinik Yorum:</strong> HOMA-IR (' + homaFormatted + ') 2.5 sınırını aşmıştır. Erken evre insülin duyarsızlığı başlamıştır. <strong>Önerilen Beslenme Yaklaşımı:</strong> Düşük glisemik indeksli Akdeniz modeli, akşam yemeklerinin hafif sebze ve balık ağırlıklı kurgulanması, yemek sonrası 20 dakikalık tempolu yürüyüş protokolü tavsiye edilir.';
       commentBox.style.background = '#fffbeb';
       commentBox.style.borderLeftColor = '#f59e0b';
     } else {
