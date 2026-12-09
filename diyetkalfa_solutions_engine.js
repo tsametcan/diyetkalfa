@@ -198,7 +198,7 @@ function getNextNonRepeatingPoolIndex(slotKey, poolLen, lastIdx) {
 function getProtocolLabelAndMacros(protoKey, totalCal) {
   var cal = parseInt(totalCal) || 1680;
   var map = {
-    'insulin': { name: 'İnsülin Direnci & Düşük GI Protokolü', pPct: 0.25, cPct: 0.40, fPct: 0.35, fiber: '34g' },
+    'insulin': { name: 'İnsülin Direnci & Düşük GI Planı', pPct: 0.25, cPct: 0.40, fPct: 0.35, fiber: '34g' },
     'kilo': { name: 'Yağ Yakımı & Metabolik Defisit Menüsü', pPct: 0.30, cPct: 0.40, fPct: 0.30, fiber: '32g' },
     'sporcu': { name: 'Sporcu Hipertrofi & Yüksek Protein Menüsü', pPct: 0.35, cPct: 0.45, fPct: 0.20, fiber: '30g' },
     'pcos': { name: 'PCOS Anti-İnflamatuar Hormon Protokolü', pPct: 0.26, cPct: 0.38, fPct: 0.36, fiber: '35g' },
@@ -239,23 +239,23 @@ function renderSolDietPreviewBox() {
 
   var meta = getProtocolLabelAndMacros(protoKey, sumCal);
   var slots = [
-    { label: '🍳 Kahvaltı (08:30)', kcal: window._solCurrentMealKcals[0], text: window._solCurrentMeals[0] },
-    { label: '☕ 1. Ara Öğün (11:00)', kcal: window._solCurrentMealKcals[1], text: window._solCurrentMeals[1] },
-    { label: '🥗 Öğle Yemeği (13:30)', kcal: window._solCurrentMealKcals[2], text: window._solCurrentMeals[2] },
-    { label: '🍏 İkindi Ara Öğün (16:30)', kcal: window._solCurrentMealKcals[3], text: window._solCurrentMeals[3] },
+    { label: 'Kahvaltı (08:30)', kcal: window._solCurrentMealKcals[0], text: window._solCurrentMeals[0] },
+    { label: '1. Ara Öğün (11:00)', kcal: window._solCurrentMealKcals[1], text: window._solCurrentMeals[1] },
+    { label: 'Öğle Yemeği (13:30)', kcal: window._solCurrentMealKcals[2], text: window._solCurrentMeals[2] },
+    { label: 'İkindi Ara Öğün (16:30)', kcal: window._solCurrentMealKcals[3], text: window._solCurrentMeals[3] },
     { label: '🍲 Akşam Yemeği (19:30)', kcal: window._solCurrentMealKcals[4], text: window._solCurrentMeals[4] },
-    { label: '🌿 Gece & Detoks Kürü (21:30)', kcal: 0, text: window._solCurrentMeals[5] }
+    { label: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>Gece & Detoks Kürü (21:30)', kcal: 0, text: window._solCurrentMeals[5] }
   ];
 
   var listHtml = slots.map(function(s, idx) {
     var calBadge = s.kcal > 0
-      ? '<span style="color:#0284c7; background:#e0f2fe; border:1px solid #bae6fd; font-weight:800; font-size:11.5px; padding:2px 8px; border-radius:6px; min-width:68px; text-align:center;">' + s.kcal + ' kcal</span>'
+      ? '<span style="color:#059669; background:#ecfdf5; border:1px solid #a7f3d0; font-weight:800; font-size:11.5px; padding:2px 8px; border-radius:6px; min-width:68px; text-align:center;">' + s.kcal + ' kcal</span>'
       : '<span style="color:#10b981; background:#ecfdf5; border:1px solid #a7f3d0; font-weight:800; font-size:11px; padding:2px 8px; border-radius:6px;">0 kcal • Detoks</span>';
     return '<li style="padding: 9px 0; border-bottom: 1px dashed #cbd5e1; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">' +
       '<div style="flex: 1;"><strong style="color:#0f172a;">' + s.label + ':</strong> <span style="color:#334155;">' + s.text + '</span></div>' +
       '<div style="display: flex; align-items: center; gap: 6px; flex-shrink: 0;">' +
         calBadge +
-        '<button type="button" onclick="swapSingleSolMeal(' + idx + ')" title="Sadece bu öğünü değiştir ve kaloriyi güncelle" style="background:#eff6ff; color:#1e3a8a; border:1px solid #3b82f6; border-radius:6px; padding:3px 8px; font-size:11px; font-weight:800; cursor:pointer; transition:all 0.15s;">🔄 Değiştir</button>' +
+        '<button type="button" onclick="swapSingleSolMeal(' + idx + ')" title="Sadece bu öğünü değiştir ve kaloriyi güncelle" style="background:#ecfdf5; color:#059669; border:1px solid #059669; border-radius:6px; padding:3px 8px; font-size:11px; font-weight:800; cursor:pointer; transition:all 0.15s;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Değiştir</button>' +
       '</div>' +
     '</li>';
   }).join('');
@@ -263,17 +263,17 @@ function renderSolDietPreviewBox() {
   box.innerHTML =
     '<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1.5px solid #e2e8f0;">' +
       '<div>' +
-        '<span style="background: #1e3a8a; color: #d4af37; font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-right: 6px;">PLAN VARYASYONU #' + window._solDietGenCounter + '</span>' +
+        '<span style="background: #0f172a; color: #34d399; font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 999px; margin-right: 6px;">PLAN VARYASYONU #' + window._solDietGenCounter + '</span>' +
         '<strong style="color: #0f172a; font-size: 14px;">' + meta.title + '</strong>' +
       '</div>' +
-      '<span id="sol-diet-summary-badge" style="background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%); color: #0369a1; font-size: 12px; font-weight: 900; padding: 4px 12px; border-radius: 8px; border: 1.5px solid #38bdf8; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.15);">' +
-        '⚡ ' + meta.cal + ' kcal • P: ' + meta.prot + 'g | K: ' + meta.carb + 'g | Y: ' + meta.fat + 'g | Lif: ' + meta.fiber +
+      '<span id="sol-diet-summary-badge" style="background: linear-gradient(135deg, #ecfdf5 0%, #ecfdf5 100%); color: #065f46; font-size: 12px; font-weight: 900; padding: 4px 12px; border-radius: 8px; border: 1.5px solid #10b981; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.16);">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>' + meta.cal + ' kcal • P: ' + meta.prot + 'g | K: ' + meta.carb + 'g | Y: ' + meta.fat + 'g | Lif: ' + meta.fiber +
       '</span>' +
     '</div>' +
     '<ul style="font-size: 12.5px; line-height: 1.55; list-style: none; padding: 0; margin: 0;">' +
       listHtml +
     '</ul>' +
-    '<div style="margin-top: 12px; padding-top: 8px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 11px; color: #0284c7; font-weight: 700;">' +
+    '<div style="margin-top: 12px; padding-top: 8px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 11px; color: #059669; font-weight: 700;">' +
       '<span>✓ DSÖ 2024 & TÜBER Tam Uyumlu • Serbest Şeker %0 • Sodyum <2g</span>' +
       '<span style="color: #10b981;">✓ Menü değiştikçe toplam kalori ve makrolar anlık yeniden hesaplanır</span>' +
     '</div>';
@@ -307,7 +307,7 @@ function runSolDietGen() {
   if (box) {
     box.style.transition = 'all 0.18s ease';
     box.style.transform = 'scale(0.985)';
-    box.style.background = '#eff6ff';
+    box.style.background = '#ecfdf5';
     renderSolDietPreviewBox();
     setTimeout(function() {
       box.style.transform = 'scale(1)';
@@ -421,7 +421,7 @@ function startClinicTrialOrRegister(planName, explicitTab) {
 
 var SOLUTIONS_DATA = {
   'diet_program': {
-    icon: '🥗',
+    icon: '',
     title: 'Diyet Programı Hazırlama',
     desc: 'Kişiye özel 7 günlük beslenme planları, DSÖ 2024 referansları ve sonsuz akıllı besin değişim modeli',
     render: function() {
@@ -429,12 +429,12 @@ var SOLUTIONS_DATA = {
       return `
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px; margin-bottom: 16px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
-            <h4 style="font-size: 15px; font-weight: 800; color: #1e3a8a; margin: 0;">⚡ Hızlı Beslenme Planı Simülatörü (Sonsuz Menü Motoru)</h4>
-            <span style="font-size: 11px; background: #e0f2fe; color: #1e3a8a; font-weight: 800; padding: 3px 10px; border-radius: 999px;">∞ Tekrarsız Kombinasyon</span>
+            <h4 style="font-size: 15px; font-weight: 800; color: #059669; margin: 0;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Hızlı Beslenme Planı Simülatörü (Sonsuz Menü Motoru)</h4>
+            <span style="font-size: 11px; background: #ecfdf5; color: #059669; font-weight: 800; padding: 3px 10px; border-radius: 999px;">Tekrarsız Kombinasyon</span>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px;">
             <div>
-              <label style="font-size: 11px; font-weight: 700; color: #475569;">Hedef Klinik Protokol</label>
+              <label style="font-size: 11px; font-weight: 700; color: #475569;">Hedef Beslenme Planı</label>
               <select id="sol-diet-proto" onchange="runSolDietGen()" style="width: 100%; padding: 8px; border-radius: 8px; border: 1.5px solid #94a3b8; font-size: 12.5px; font-weight: 700;">
                 <option value="insulin">İnsülin Direnci (HOMA-IR > 2.5)</option>
                 <option value="kilo">Kilo Verme & Yağ Yakımı</option>
@@ -451,8 +451,8 @@ var SOLUTIONS_DATA = {
               <input type="number" id="sol-diet-cal" value="1650" onchange="renderSolDietPreviewBox()" style="width: 100%; padding: 8px; border-radius: 8px; border: 1.5px solid #94a3b8; font-size: 12.5px; font-weight: 700;">
             </div>
           </div>
-          <button type="button" onclick="runSolDietGen()" style="background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%); color: #ffffff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);">
-            <span>🔄</span>
+          <button type="button" onclick="runSolDietGen()" style="background: #059669; color: #ffffff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);">
+            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:4px;"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></span>
             <span>Kişiselleştirilmiş Menü Üret / Sonsuz Yenile</span>
           </button>
           
@@ -464,7 +464,7 @@ var SOLUTIONS_DATA = {
   },
 
   'ai_assistant': {
-    icon: '🤖',
+    icon: '',
     title: 'Yapay Zeka Asistanı',
     desc: 'Klinik vaka analizi, besin etkileşimleri ve kanıta dayalı diyetisyen sohbet botu',
     render: function() {
@@ -472,22 +472,22 @@ var SOLUTIONS_DATA = {
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 16px;">
           <div style="margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px;">
             <span style="font-size: 11px; font-weight: 800; color: #475569; width: 100%; margin-bottom: 2px;">ÖNERİLEN KLİNİK SORULAR (Tıklayın veya Aşağıya Manuel Sorunuzu Yazın):</span>
-            <button type="button" onclick="askAiAssistant('HOMA-IR 3.2 olan 34 yaş kadın danışana ara öğün ne yazmalıyım?')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;">🩸 HOMA-IR 3.2 Ara Öğün</button>
+            <button type="button" onclick="askAiAssistant('HOMA-IR 3.2 olan 34 yaş kadın danışana ara öğün ne yazmalıyım?')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>HOMA-IR 3.2 Ara Öğün</button>
             <button type="button" onclick="askAiAssistant('Hashimoto tiroiditi olan danışanda brokoli ve karnabahar tüketimi nasıl olmalı?')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;">🥑 Hashimoto Guatrojenler</button>
-            <button type="button" onclick="askAiAssistant('80 kg maraton sporcusu için yarış öncesi glikojen yükleme makroları')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;">🏃 Maratoncu Makroları</button>
+            <button type="button" onclick="askAiAssistant('80 kg maraton sporcusu için yarış öncesi glikojen yükleme makroları')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;">Maratoncu Makroları</button>
             <button type="button" onclick="askAiAssistant('PCOS için en iyi inositol dozu ve kullanımı nasıldır?')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;">🌸 PCOS İnositol Dozu</button>
-            <button type="button" onclick="askAiAssistant('Demir eksikliği ve ferritin düşüklüğünde beslenme nasıl olmalı?')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;">🩸 Ferritin & Demir</button>
+            <button type="button" onclick="askAiAssistant('Demir eksikliği ve ferritin düşüklüğünde beslenme nasıl olmalı?')" style="background: #ffffff; border: 1px solid #94a3b8; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; color: #0f172a; font-weight: 700; cursor: pointer;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>Ferritin & Demir</button>
           </div>
 
           <div id="ai-chat-history" style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; min-height: 170px; max-height: 260px; overflow-y: auto; font-size: 13px; margin-bottom: 12px;">
-            <div style="background: #eff6ff; border: 1px solid #3b82f6; border-radius: 10px; padding: 10px 12px; color: #1e3a8a; margin-bottom: 8px;">
-              <strong>🤖 DiyetKalfa AI:</strong> Merhaba Meslektaşım! Danışanlarınızın tahlil değerleri, kronik hastalık protokolleri, kalori/makro hesapları veya özel besin etkileşimleri hakkında bana dilediğiniz soruyu manuel olarak yazabilirsiniz. Her sorunuzu ayrı ayrı analiz ederek yanıtlıyorum.
+            <div style="background: #ecfdf5; border: 1px solid #059669; border-radius: 10px; padding: 10px 12px; color: #059669; margin-bottom: 8px;">
+              <strong>DiyetKalfa AI:</strong> Merhaba Meslektaşım! Danışanlarınızın tahlil değerleri, kronik hastalık protokolleri, kalori/makro hesapları veya özel besin etkileşimleri hakkında bana dilediğiniz soruyu manuel olarak yazabilirsiniz. Her sorunuzu ayrı ayrı analiz ederek yanıtlıyorum.
             </div>
           </div>
 
           <div style="display: flex; gap: 8px;">
             <input type="text" id="ai-sim-input" placeholder="Herhangi bir klinik soru yazın (Gut tanılı danışan ne yememeli, 75 kg su ihtiyacı...)" style="flex: 1; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #94a3b8; font-size: 13px; outline: none;" onkeydown="if(event.key==='Enter') sendLegacyAiSimulationMessage();">
-            <button type="button" onclick="sendLegacyAiSimulationMessage()" style="background: #1e3a8a; color: #ffffff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">Gönder</button>
+            <button type="button" onclick="sendLegacyAiSimulationMessage()" style="background: #059669; color: #ffffff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">Gönder</button>
           </div>
         </div>
       `;
@@ -512,14 +512,14 @@ var SOLUTIONS_DATA = {
               <input type="text" id="demo-dietitian-name" value="Uzm. Diyetisyen" style="width: 100%; padding: 9px 12px; border-radius: 8px; border: 1.5px solid #94a3b8; font-size: 13px; font-weight: 700;">
             </div>
           </div>
-          <div style="background: #ffffff; border: 1.5px dashed #1e3a8a; border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 14px;">
+          <div style="background: #ffffff; border: 1.5px dashed #059669; border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 14px;">
             <span style="font-size: 24px;">🏷️</span>
-            <div style="font-size: 13px; font-weight: 800; color: #1e3a8a; margin-top: 4px;">Kendi Logonuzla PDF Plan ve WhatsApp Başlığı</div>
+            <div style="font-size: 13px; font-weight: 800; color: #059669; margin-top: 4px;">Kendi Logonuzla PDF Plan ve WhatsApp Başlığı</div>
             <p style="font-size: 11.5px; color: #475569; margin: 2px 0 0;">Yazdırdığınız tüm beslenme planlarının ve WhatsApp mesajlarının başında kendi logonuz ve unvanınız yer alır.</p>
           </div>
           <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <button type="button" onclick="saveSolClinicBrandPreview()" style="background: #1e3a8a; color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">✓ Klinik Markasını Kaydet</button>
-            <span id="sol-clinic-brand-saved-msg" style="font-size: 12px; font-weight: 800; color: #2563eb; display: none;">✅ Marka kimliğiniz kaydedildi!</span>
+            <button type="button" onclick="saveSolClinicBrandPreview()" style="background: #059669; color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">✓ Klinik Markasını Kaydet</button>
+            <span id="sol-clinic-brand-saved-msg" style="font-size: 12px; font-weight: 800; color: #2563eb; display: none;">Marka kimliğiniz kaydedildi!</span>
           </div>
         </div>
       `;
@@ -535,13 +535,13 @@ var SOLUTIONS_DATA = {
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 16px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
             <div style="display: flex; align-items: center; gap: 10px;">
-              <div style="width: 40px; height: 40px; border-radius: 50%; background: #1e3a8a; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900;">DK</div>
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: #059669; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900;">DK</div>
               <div>
                 <strong style="font-size: 14px; color: #0f172a;">Klinik Danışan Dosyası #104 (32 Yaş)</strong>
                 <div style="font-size: 11.5px; color: #475569;">Hedef: Kilo Verme & İnsülin Direnci • 4. Hafta</div>
               </div>
             </div>
-            <span style="background: #eff6ff; color: #1e3a8a; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 8px;">Uyum: %94</span>
+            <span style="background: #ecfdf5; color: #059669; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 8px;">Uyum: %94</span>
           </div>
 
           <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; text-align: center;">
@@ -551,7 +551,7 @@ var SOLUTIONS_DATA = {
             </div>
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px;">
               <div style="font-size: 10.5px; color: #475569; font-weight: 700;">GÜNCEL</div>
-              <div style="font-size: 16px; font-weight: 900; color: #1e3a8a;">81.2 kg</div>
+              <div style="font-size: 16px; font-weight: 900; color: #059669;">81.2 kg</div>
             </div>
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px;">
               <div style="font-size: 10.5px; color: #475569; font-weight: 700;">VERİLEN KİLO</div>
@@ -578,21 +578,21 @@ var SOLUTIONS_DATA = {
     render: function() {
       return `
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px;">
-          <h4 style="font-size: 14.5px; font-weight: 800; color: #0f172a; margin-bottom: 12px;">🌐 Uzaktan Danışan & Video Seans Konsolu</h4>
+          <h4 style="font-size: 14.5px; font-weight: 800; color: #0f172a; margin-bottom: 12px;">Uzaktan Danışan & Video Seans Konsolu</h4>
           <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
             <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; display: flex; justify-content: space-between; align-items: center;">
               <div>
-                <strong style="font-size: 13px; color: #0f172a;">📱 Tek Tıkla WhatsApp Diyet Gönderimi</strong>
+                <strong style="font-size: 13px; color: #0f172a;">Tek Tıkla WhatsApp Diyet Gönderimi</strong>
                 <div style="font-size: 11.5px; color: #475569;">Hazırladığınız 7 günlük liste danışanın telefonuna şık formatta iletilir.</div>
               </div>
-              <span style="background: #eff6ff; color: #1e3a8a; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 6px;">Aktif</span>
+              <span style="background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 6px;">Aktif</span>
             </div>
             <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; display: flex; justify-content: space-between; align-items: center;">
               <div>
                 <strong style="font-size: 13px; color: #0f172a;">🎥 Google Meet / Zoom Entegrasyonu</strong>
                 <div style="font-size: 11.5px; color: #475569;">Randevu saatinde danışana otomatik görüntülü görüşme linki SMS gider.</div>
               </div>
-              <span style="background: #eff6ff; color: #1e3a8a; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 6px;">Aktif</span>
+              <span style="background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 6px;">Aktif</span>
             </div>
           </div>
         </div>
@@ -601,19 +601,19 @@ var SOLUTIONS_DATA = {
   },
 
   'excel_tracking': {
-    icon: '📊',
+    icon: '',
     title: 'Excel Danışan Takip & Akıllı Tablo',
     desc: 'Excel dosyalarınızı doğrudan yükleyin, satır içi düzenleyin ve tek tıkla SMS gönderin',
     render: function() {
       return `
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 16px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-            <strong style="font-size: 14px; color: #0f172a;">📊 Excel Danışan Çizelgesi (Önizleme)</strong>
-            <span style="background: #e0f2fe; color: #1e3a8a; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;">Excel/CSV Uyumlu</span>
+            <strong style="font-size: 14px; color: #0f172a;">Excel Danışan Çizelgesi (Önizleme)</strong>
+            <span style="background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;">Excel/CSV Uyumlu</span>
           </div>
           <div style="overflow-x: auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 10px;">
             <table style="width: 100%; border-collapse: collapse; font-size: 11.5px;">
-              <tr style="background: #1e3a8a; color: #fff; font-weight: 800;">
+              <tr style="background: #059669; color: #fff; font-weight: 800;">
                 <th style="padding: 6px 10px;">Danışan</th>
                 <th style="padding: 6px 10px;">Telefon</th>
                 <th style="padding: 6px 10px;">Başlangıç</th>
@@ -622,19 +622,19 @@ var SOLUTIONS_DATA = {
                 <th style="padding: 6px 10px;">Protokol</th>
               </tr>
               <tr style="border-bottom: 1px solid #e2e8f0;">
-                <td style="padding: 6px 10px; font-weight: 800; color: #1e3a8a;">Danışan Dosyası #101</td>
+                <td style="padding: 6px 10px; font-weight: 800; color: #059669;">Danışan Dosyası #101</td>
                 <td style="padding: 6px 10px;">0555 123 45 67</td>
                 <td style="padding: 6px 10px;">78.5 kg</td>
                 <td style="padding: 6px 10px; font-weight: 800;">72.8 kg</td>
-                <td style="padding: 6px 10px;"><span style="color:#1e3a8a; font-weight:800;">-5.7 kg 🔻</span></td>
+                <td style="padding: 6px 10px;"><span style="color:#059669; font-weight:800;">-5.7 kg </span></td>
                 <td style="padding: 6px 10px;">HOMA-IR / Düşük GI</td>
               </tr>
               <tr>
-                <td style="padding: 6px 10px; font-weight: 800; color: #1e3a8a;">Danışan Dosyası #102</td>
+                <td style="padding: 6px 10px; font-weight: 800; color: #059669;">Danışan Dosyası #102</td>
                 <td style="padding: 6px 10px;">0555 987 65 43</td>
                 <td style="padding: 6px 10px;">96.0 kg</td>
                 <td style="padding: 6px 10px; font-weight: 800;">91.2 kg</td>
-                <td style="padding: 6px 10px;"><span style="color:#1e3a8a; font-weight:800;">-4.8 kg 🔻</span></td>
+                <td style="padding: 6px 10px;"><span style="color:#059669; font-weight:800;">-4.8 kg </span></td>
                 <td style="padding: 6px 10px;">Akdeniz & Defisit</td>
               </tr>
             </table>
@@ -648,23 +648,23 @@ var SOLUTIONS_DATA = {
   },
 
   'appointments': {
-    icon: '📅',
+    icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
     title: 'Akıllı Randevu Takvimi & Otomatik SMS',
     desc: 'Haftalık seans ajandası, rehber bağlama ve danışana anında onay/hatırlatma SMS bildirimi',
     render: function() {
       return `
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 16px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-            <strong style="font-size: 14px; color: #0f172a;">📅 Akıllı Randevu & Seans Ajandası</strong>
-            <span style="background: #e0f2fe; color: #1e3a8a; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;">SMS Onayı Aktif</span>
+            <strong style="font-size: 14px; color: #0f172a;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Akıllı Randevu & Seans Ajandası</strong>
+            <span style="background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;">SMS Onayı Aktif</span>
           </div>
           <div style="display: flex; flex-direction: column; gap: 8px;">
-            <div style="background: #ffffff; border-left: 4px solid #1e3a8a; border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1;">
+            <div style="background: #ffffff; border-left: 4px solid #059669; border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1;">
               <div>
                 <strong style="font-size: 13px; color: #0f172a;">10:00 - Danışan #112 (Online)</strong>
                 <div style="font-size: 11.5px; color: #475569;">2. Kontrol Seansı • SMS Bildirimi İletildi (✓)</div>
               </div>
-              <span style="background: #eff6ff; color: #1e3a8a; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;">SMS İletildi</span>
+              <span style="background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;">SMS İletildi</span>
             </div>
             <div style="background: #ffffff; border-left: 4px solid #4f46e5; border-radius: 8px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1;">
               <div>
@@ -674,8 +674,8 @@ var SOLUTIONS_DATA = {
               <span style="background: #eef2ff; color: #4f46e5; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;">Onay Bekliyor</span>
             </div>
           </div>
-          <div style="margin-top: 10px; font-size: 11.5px; color: #1e3a8a; font-weight: 700;">
-            💬 Yeni randevu oluşturulduğunda danışanınızın cep telefonuna otomatik SMS gider.
+          <div style="margin-top: 10px; font-size: 11.5px; color: #059669; font-weight: 700;">
+            Yeni randevu oluşturulduğunda danışanınızın cep telefonuna otomatik SMS gider.
           </div>
         </div>
       `;
@@ -683,14 +683,14 @@ var SOLUTIONS_DATA = {
   },
 
   'enabiz': {
-    icon: '🏥',
+    icon: '',
     title: 'Biyokimya & HOMA-IR Değerlendirme Modülü',
     desc: 'Kan tahlili parametreleriyle HOMA-IR ve metabolik risk değerlendirmesi',
     render: function() {
       return `
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
-            <h4 style="font-size: 15px; font-weight: 800; color: #1e3a8a; margin: 0;">🩸 Biyokimya Verisi Değerlendirme &amp; HOMA-IR Simülatörü</h4>
+            <h4 style="font-size: 15px; font-weight: 800; color: #059669; margin: 0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:6px;"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>Biyokimya Verisi Değerlendirme &amp; HOMA-IR Simülatörü</h4>
             <span style="font-size: 11px; background: #ecfdf5; color: #059669; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid #a7f3d0;">✓ Klinik Parametre Uyumlu</span>
           </div>
           <p style="font-size: 12px; color: #475569; margin-bottom: 12px;">Danışanın kan tahlili sonuçlarını saniyeler içinde değerlendirir, HOMA-IR ve beslenme referans aralıklarını diyetisyen onayına sunar.</p>
@@ -698,7 +698,7 @@ var SOLUTIONS_DATA = {
           <!-- Hazır Klinik Vaka Seçicileri -->
           <div style="margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
             <span style="font-size: 11px; font-weight: 800; color: #475569;">HAZIR VAKA SEÇ:</span>
-            <button type="button" onclick="setEnabizPreset(108, 16.5)" style="background: #ffffff; border: 1px solid #3b82f6; color: #1e3a8a; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;">Vaka 1: İnsülin Direnci (108/16.5)</button>
+            <button type="button" onclick="setEnabizPreset(108, 16.5)" style="background: #ffffff; border: 1px solid #059669; color: #059669; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;">Vaka 1: İnsülin Direnci (108/16.5)</button>
             <button type="button" onclick="setEnabizPreset(126, 22.0)" style="background: #ffffff; border: 1px solid #ef4444; color: #b91c1c; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;">Vaka 2: Pre-Diyabet (126/22.0)</button>
             <button type="button" onclick="setEnabizPreset(86, 5.8)" style="background: #ffffff; border: 1px solid #10b981; color: #047857; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; cursor: pointer;">Vaka 3: Optimal (86/5.8)</button>
           </div>
@@ -715,11 +715,11 @@ var SOLUTIONS_DATA = {
           </div>
 
           <div style="display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;">
-            <button type="button" id="btn-run-enabiz-analysis" onclick="calcSolEnabizHoma(true)" style="background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%); color: #ffffff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);">
-              <span>⚡</span> <span>HOMA-IR Hesapla &amp; Değerlendir</span>
+            <button type="button" id="btn-run-enabiz-analysis" onclick="calcSolEnabizHoma(true)" style="background: #059669; color: #ffffff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);">
+              <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> <span>HOMA-IR Hesapla &amp; Değerlendir</span>
             </button>
-            <button type="button" onclick="loadSimulatedLabReport()" style="background: #ffffff; color: #1e3a8a; border: 1.5px solid #3b82f6; padding: 10px 16px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">
-              <span>📋</span> <span>Örnek Biyokimya Verisi Yükle</span>
+            <button type="button" onclick="loadSimulatedLabReport()" style="background: #ffffff; color: #059669; border: 1.5px solid #059669; padding: 10px 16px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">
+              <span></span> <span>Örnek Biyokimya Verisi Yükle</span>
             </button>
           </div>
 
@@ -748,7 +748,7 @@ var SOLUTIONS_DATA = {
               </div>
             </div>
 
-            <div id="sol-enabiz-comment" style="font-size: 12px; color: #334155; line-height: 1.55; background: #eff6ff; border-left: 4px solid #3b82f6; padding: 10px 12px; border-radius: 6px;">
+            <div id="sol-enabiz-comment" style="font-size: 12px; color: #334155; line-height: 1.55; background: #ecfdf5; border-left: 4px solid #059669; padding: 10px 12px; border-radius: 6px;">
               <strong>Beslenme Değerlendirme Özeti:</strong> HOMA-IR > 2.5 eşiği aşılmıştır. Danışanda belirgin hiperinsülinemi mevcuttur. Düşük glisemik indeksli fonksiyonel beslenme, kromdan zengin besinler ve akşam öğününde hafif sebze programı önerilir.
             </div>
           </div>
@@ -758,13 +758,13 @@ var SOLUTIONS_DATA = {
   },
 
   'anamnez': {
-    icon: '📋',
+    icon: '',
     title: 'Dijital Onam ve Anamnez Formu',
     desc: 'Danışanların cep telefonundan tek tıkla doldurabileceği KVKK uyumlu anamnez formu',
     render: function() {
       return `
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px;">
-          <h4 style="font-size: 14.5px; font-weight: 800; color: #0f172a; margin-bottom: 12px;">📱 Danışan Dijital Anamnez Formu</h4>
+          <h4 style="font-size: 14.5px; font-weight: 800; color: #0f172a; margin-bottom: 12px;">Danışan Dijital Anamnez Formu</h4>
           <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px;">
             <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
               <strong style="font-size: 12.5px; color: #0f172a;">1. Sağlık ve Tıbbi Geçmiş</strong>
@@ -785,7 +785,7 @@ var SOLUTIONS_DATA = {
   },
 
   'website': {
-    icon: '🌐',
+    icon: '',
     title: 'Diyetisyen Web Sitesi & BioLink',
     desc: 'Kliniğinize özel alan adı ile profesyonel web sitesi ve Instagram Bio linki',
     render: function() {
@@ -793,14 +793,14 @@ var SOLUTIONS_DATA = {
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px;">
           <h4 style="font-size: 14.5px; font-weight: 800; color: #0f172a; margin-bottom: 12px;">Kliniğinize Özel Canlı BioLink Vitrini</h4>
           <div style="background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px; max-width: 380px; margin: 0 auto 14px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-            <div style="width: 64px; height: 64px; border-radius: 50%; background: #1e3a8a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 10px;">🩺</div>
+            <div style="width: 64px; height: 64px; border-radius: 50%; background: #059669; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; margin: 0 auto 10px;"></div>
             <h3 style="font-size: 16px; font-weight: 900; color: #0f172a; margin: 0;">Uzm. Dyt. Klinik Uzmanı</h3>
             <p style="font-size: 12px; color: #475569; margin: 4px 0 14px;">Klinik & Fonksiyonel Beslenme Uzmanı</p>
             
             <div style="display: flex; flex-direction: column; gap: 8px;">
-              <a href="javascript:void(0)" onclick="startClinicTrialOrRegister('Profesyonel Paket')" style="background: #eff6ff; border: 1px solid #3b82f6; color: #1e3a8a; padding: 10px; border-radius: 10px; text-decoration: none; font-weight: 800; font-size: 12.5px;">📅 Online Randevu Al</a>
-              <a href="javascript:void(0)" onclick="toggleAiChat(); return false;" style="background: #eef2ff; border: 1px solid #e6d3c9; color: #4f46e5; padding: 10px; border-radius: 10px; text-decoration: none; font-weight: 800; font-size: 12.5px;">💬 WhatsApp ile Danış</a>
-              <a href="javascript:void(0)" onclick="openSolutionModal('diet_program')" style="background: #f4f7fb; border: 1px solid #cbd5e1; color: #0f172a; padding: 10px; border-radius: 10px; text-decoration: none; font-weight: 800; font-size: 12.5px;">🥗 7 Günlük Klinik Diyet Listesi</a>
+              <a href="javascript:void(0)" onclick="startClinicTrialOrRegister('Profesyonel Paket')" style="background: #ecfdf5; border: 1px solid #059669; color: #059669; padding: 10px; border-radius: 10px; text-decoration: none; font-weight: 800; font-size: 12.5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Online Randevu Al</a>
+              <a href="javascript:void(0)" onclick="toggleAiChat(); return false;" style="background: #eef2ff; border: 1px solid #e6d3c9; color: #4f46e5; padding: 10px; border-radius: 10px; text-decoration: none; font-weight: 800; font-size: 12.5px;">WhatsApp ile Danış</a>
+              <a href="javascript:void(0)" onclick="openSolutionModal('diet_program')" style="background: #f4f7fb; border: 1px solid #cbd5e1; color: #0f172a; padding: 10px; border-radius: 10px; text-decoration: none; font-weight: 800; font-size: 12.5px;">7 Günlük Klinik Diyet Listesi</a>
             </div>
           </div>
         </div>
@@ -846,12 +846,12 @@ var SOLUTIONS_DATA = {
             </div>
           </div>
 
-          <button type="button" onclick="runSolCalorieCalc()" style="background: #1e3a8a; color: #ffffff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 800; font-size: 13px; cursor: pointer;">Metrikleri Hesapla</button>
+          <button type="button" onclick="runSolCalorieCalc()" style="background: #059669; color: #ffffff; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 800; font-size: 13px; cursor: pointer;">Metrikleri Hesapla</button>
 
           <div id="sol-calc-result" style="margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
             <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; text-align: center;">
               <div style="font-size: 11px; font-weight: 700; color: #475569;">BAZAL METABOLİZMA (BMR)</div>
-              <div id="sol-bmr-val" style="font-size: 20px; font-weight: 900; color: #1e3a8a; margin-top: 2px;">1.438 kcal</div>
+              <div id="sol-bmr-val" style="font-size: 20px; font-weight: 900; color: #059669; margin-top: 2px;">1.438 kcal</div>
             </div>
             <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; text-align: center;">
               <div style="font-size: 11px; font-weight: 700; color: #475569;">GÜNLÜK İHTİYAÇ (TDEE)</div>
@@ -868,7 +868,7 @@ var SOLUTIONS_DATA = {
   },
 
   'branches': {
-    icon: '🩺',
+    icon: '',
     title: 'DiyetKalfa Klinik: Diğer Branşlar',
     desc: 'Fonksiyonel tıp, sporcu beslenmesi, bariatrik cerrahi ve pediatrik beslenme modülleri',
     render: function() {
@@ -876,19 +876,19 @@ var SOLUTIONS_DATA = {
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 16px;">
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
-              <strong style="font-size: 13px; color: #1e3a8a;">🌿 Fonksiyonel Tıp & Eliminasyon</strong>
+              <strong style="font-size: 13px; color: #059669;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>Fonksiyonel Tıp & Eliminasyon</strong>
               <p style="font-size: 11.5px; color: #475569; margin: 4px 0 0;">Geçirgen bağırsak, SIBO, histamin intoleransı ve otoimmün hastalık protokolleri.</p>
             </div>
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
-              <strong style="font-size: 13px; color: #1e3a8a;">🏃 Sporcu Beslenmesi & Hipertrofi</strong>
+              <strong style="font-size: 13px; color: #059669;">Sporcu Beslenmesi & Hipertrofi</strong>
               <p style="font-size: 11.5px; color: #475569; margin: 4px 0 0;">Antrenman öncesi/sonrası beslenme, kreatin/protein zamanlaması ve hidrasyon.</p>
             </div>
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
-              <strong style="font-size: 13px; color: #1e3a8a;">⚖️ Bariatrik Cerrahi Beslenmesi</strong>
+              <strong style="font-size: 13px; color: #059669;">Bariatrik Cerrahi Beslenmesi</strong>
               <p style="font-size: 11.5px; color: #475569; margin: 4px 0 0;">Tüp mide ve gastrik bypass sonrası berrak sıvı, püre ve katı geçiş evreleri.</p>
             </div>
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
-              <strong style="font-size: 13px; color: #1e3a8a;">👶 Pediatri & Çocuk Beslenmesi</strong>
+              <strong style="font-size: 13px; color: #059669;">Pediatri & Çocuk Beslenmesi</strong>
               <p style="font-size: 11.5px; color: #475569; margin: 4px 0 0;">Persentil eğrileri, okul çağı çocuklarda büyüme-gelişme ve iştahsızlık takibi.</p>
             </div>
           </div>
@@ -898,7 +898,7 @@ var SOLUTIONS_DATA = {
   },
 
   'experts': {
-    icon: '🔍',
+    icon: '',
     title: 'Akıllı Klinik Karar & AI Protokolü',
     desc: 'DSÖ 2024 ve Türkomp destekli klinik karar motoru',
     render: function() {
@@ -919,14 +919,14 @@ var SOLUTIONS_DATA = {
                 <strong style="font-size: 13px; color: #0f172a;">Uzm. Dyt. Klinik Uzmanı</strong>
                 <div style="font-size: 11.5px; color: #475569;">İstanbul • Fonksiyonel Tıp & İnsülin Direnci</div>
               </div>
-              <span style="background: #eff6ff; color: #1e3a8a; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 6px;">Doğrulanmış Klinik</span>
+              <span style="background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 6px;">Doğrulanmış Klinik</span>
             </div>
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;">
               <div>
                 <strong style="font-size: 13px; color: #0f172a;">Sporcu Performans Protokolü</strong>
                 <div style="font-size: 11.5px; color: #475569;">Ankara • Sporcu Beslenmesi & Vücut Geliştirme</div>
               </div>
-              <span style="background: #eff6ff; color: #1e3a8a; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 6px;">Doğrulanmış Klinik</span>
+              <span style="background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 6px;">Doğrulanmış Klinik</span>
             </div>
           </div>
         </div>
@@ -948,7 +948,7 @@ var SOLUTIONS_DATA = {
               <p style="font-size: 12px; color: #475569; line-height: 1.5; margin: 0;">Son ESPEN kılavuzlarına göre akşam yemeğinde yüksek yağ ve basit karbonhidrat kısıtlaması, insülin duyarlılığını %34 oranında artırmaktadır.</p>
             </div>
             <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
-              <span style="font-size: 10.5px; font-weight: 800; color: #1e3a8a; text-transform: uppercase;">DSÖ RAPORU</span>
+              <span style="font-size: 10.5px; font-weight: 800; color: #059669; text-transform: uppercase;">DSÖ RAPORU</span>
               <h4 style="font-size: 14px; font-weight: 800; color: #0f172a; margin: 3px 0 5px;">Serbest Şeker Tüketiminin Günlük Kalorinin %5'i ile Sınırlandırılması</h4>
               <p style="font-size: 12px; color: #475569; line-height: 1.5; margin: 0;">DSÖ'nün kronik inflamasyon ve karaciğer yağlanmasını önleme yönergeleri çerçevesinde rafine şeker oranı 0 olan klinik beslenme modelleri.</p>
             </div>
@@ -969,7 +969,7 @@ var SOLUTIONS_DATA = {
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
                 <strong style="font-size: 13px; color: #0f172a;">Fırında Somon & Kuşkonmaz</strong>
-                <span style="background: #eff6ff; color: #1e3a8a; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 4px;">420 kcal</span>
+                <span style="background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 4px;">420 kcal</span>
               </div>
               <p style="font-size: 11.5px; color: #475569; margin: 0 0 4px;">P: 38g • K: 12g • Y: 24g</p>
               <div style="font-size: 11px; color: #4f46e5; font-weight: 700;">Değişim: 4 Et + 1 Sebze + 2 Yağ</div>
@@ -977,7 +977,7 @@ var SOLUTIONS_DATA = {
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
                 <strong style="font-size: 13px; color: #0f172a;">Chia & Yaban Mersinli Gece Lapası</strong>
-                <span style="background: #eff6ff; color: #1e3a8a; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 4px;">280 kcal</span>
+                <span style="background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 4px;">280 kcal</span>
               </div>
               <p style="font-size: 11.5px; color: #475569; margin: 0 0 4px;">P: 14g • K: 32g • Y: 8g</p>
               <div style="font-size: 11px; color: #4f46e5; font-weight: 700;">Değişim: 1 Süt + 1 Meyve + 1 Ekmek</div>
@@ -985,7 +985,7 @@ var SOLUTIONS_DATA = {
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
                 <strong style="font-size: 13px; color: #0f172a;">Kinoa & Avokadolu Yeşil Detoks</strong>
-                <span style="background: #eff6ff; color: #1e3a8a; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 4px;">340 kcal</span>
+                <span style="background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 4px;">340 kcal</span>
               </div>
               <p style="font-size: 11.5px; color: #475569; margin: 0 0 4px;">P: 11g • K: 36g • Y: 16g</p>
               <div style="font-size: 11px; color: #4f46e5; font-weight: 700;">Değişim: 2 Ekmek + 2 Yağ + 1 Sebze</div>
@@ -993,7 +993,7 @@ var SOLUTIONS_DATA = {
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
               <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
                 <strong style="font-size: 13px; color: #0f172a;">Mercimek & Zerdeçallı Çorba</strong>
-                <span style="background: #eff6ff; color: #1e3a8a; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 4px;">210 kcal</span>
+                <span style="background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 4px;">210 kcal</span>
               </div>
               <p style="font-size: 11.5px; color: #475569; margin: 0 0 4px;">P: 13g • K: 30g • Y: 3g</p>
               <div style="font-size: 11px; color: #4f46e5; font-weight: 700;">Değişim: 1 Et + 1.5 Ekmek + İltihap Karşıtı</div>
@@ -1005,7 +1005,7 @@ var SOLUTIONS_DATA = {
   },
 
   'sms': {
-    icon: '💬',
+    icon: '',
     title: 'Otomatik SMS & Seans Hatırlatma Yönetimi',
     desc: 'Randevu tarihinden 24 saat önce danışanlara başlık onaylı otomatik hatırlatma SMS gönderimi',
     render: function() {
@@ -1013,7 +1013,7 @@ var SOLUTIONS_DATA = {
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px;">
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px;">
             <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px;">
-              <div style="font-size: 11px; font-weight: 800; color: #0284c7; text-transform: uppercase;">OTOMATİK TETİKLEYİCİ</div>
+              <div style="font-size: 11px; font-weight: 800; color: #059669; text-transform: uppercase;">OTOMATİK TETİKLEYİCİ</div>
               <div style="font-size: 15px; font-weight: 900; color: #0f172a; margin-top: 4px;">Randevudan 24 Saat Önce</div>
               <p style="font-size: 12px; color: #475569; margin: 6px 0 0;">Danışan unutmalarını ve seans iptallerini önemli ölçüde azaltır.</p>
             </div>
@@ -1024,24 +1024,24 @@ var SOLUTIONS_DATA = {
             </div>
           </div>
           <div style="background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 14px; font-size: 12.5px; line-height: 1.6; margin-bottom: 12px;">
-            <div style="font-size: 11px; color: #38bdf8; font-weight: 800; margin-bottom: 4px;">CANLI SMS ŞABLONU ÖNİZLEME</div>
+            <div style="font-size: 11px; color: #10b981; font-weight: 800; margin-bottom: 4px;">CANLI SMS ŞABLONU ÖNİZLEME</div>
             "Sayın Danışanımız, yarın saat 14:30'daki Beslenme & InBody kontrol seansınızı hatırlatır, sağlıklı günler dileriz."
           </div>
-          <button type="button" onclick="var b=this; b.textContent='✓ Test SMS Şablonu Kuyruğa Eklendi'; b.style.background='#059669';" style="background: #1e3a8a; color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">📩 Hatırlatma SMS Şablonunu Test Et</button>
+          <button type="button" onclick="var b=this; b.textContent='✓ Test SMS Şablonu Kuyruğa Eklendi'; b.style.background='#059669';" style="background: #059669; color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">📩 Hatırlatma SMS Şablonunu Test Et</button>
         </div>
       `;
     }
   },
 
   'randevu': {
-    icon: '📅',
+    icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
     title: 'Akıllı Randevu & Çoklu Branş Takvimi',
     desc: 'Diyet, Reformer Pilates, EMSlim ve ön görüşme seanslarını tek takvimde çakışmasız yönetin',
     render: function() {
       return `
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px;">
           <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;">
-            <div style="background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 12px; padding: 12px;">
+            <div style="background: #ecfdf5; border: 1.5px solid #059669; border-radius: 12px; padding: 12px;">
               <div style="font-size: 11px; font-weight: 800; color: #1d4ed8;">09:30 • DİYET SEANSI</div>
               <div style="font-size: 13px; font-weight: 900; color: #0f172a; margin-top: 3px;">Dosya #104 • Kontrol</div>
               <div style="font-size: 11px; color: #475569; margin-top: 2px;">InBody + Menü Güncelleme</div>
@@ -1058,14 +1058,14 @@ var SOLUTIONS_DATA = {
             </div>
           </div>
           <p style="font-size: 12.5px; color: #334155; margin: 0 0 12px;">Google Takvim senkronizasyonu, otomatik çakışma engelleme ve seans paketi düşümü tek tıkla çalışır.</p>
-          <a href="kayit.html?trial=1&amp;redirect_tab=appointments" onclick="if(window.dkNavigateToPanel){window.dkNavigateToPanel('appointments');return false;}" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">📅 Canlı Randevu Takvimini Panelde Gör →</a>
+          <a href="kayit.html?trial=1&amp;redirect_tab=appointments" onclick="if(window.dkNavigateToPanel){window.dkNavigateToPanel('appointments');return false;}" style="display: inline-block; background: #059669; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Canlı Randevu Takvimini Panelde Gör →</a>
         </div>
       `;
     }
   },
 
   'adisyon': {
-    icon: '🧾',
+    icon: '',
     title: 'Tahsilat & Seans Paketi Takibi',
     desc: 'Diyetisyenlik, Reformer Pilates, EMSlim, G5 ve ön görüşme paketlerini tek tahsilat ve seans takibi ekranında yönetin',
     render: function() {
@@ -1073,30 +1073,30 @@ var SOLUTIONS_DATA = {
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px;">
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px;">
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
-              <div style="font-size: 11px; font-weight: 800; color: #0284c7;">🥗 KLİNİK DİYET</div>
+              <div style="font-size: 11px; font-weight: 800; color: #059669;">KLİNİK DİYET</div>
               <div style="font-size: 15px; font-weight: 900; color: #0f172a; margin-top: 4px;">4 / 8 / 12 Seans</div>
               <div style="font-size: 11px; color: #475569;">Otomatik kalan seans sayacı</div>
             </div>
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
-              <div style="font-size: 11px; font-weight: 800; color: #7c3aed;">🧘 REFORMER PİLATES</div>
+              <div style="font-size: 11px; font-weight: 800; color: #7c3aed;">REFORMER PİLATES</div>
               <div style="font-size: 15px; font-weight: 900; color: #0f172a; margin-top: 4px;">10'lu / 20'li Paket</div>
               <div style="font-size: 11px; color: #475569;">Tek tıkla -1 seans düşümü</div>
             </div>
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
-              <div style="font-size: 11px; font-weight: 800; color: #ea580c;">⚡ EMSLİM & G5 CİHAZ</div>
+              <div style="font-size: 11px; font-weight: 800; color: #ea580c;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:6px;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>EMSLİM & G5 CİHAZ</div>
               <div style="font-size: 15px; font-weight: 900; color: #0f172a; margin-top: 4px;">Kombine Paketler</div>
               <div style="font-size: 11px; color: #475569;">Yazdırılabilir tahsilat özeti</div>
             </div>
           </div>
           <p style="font-size: 12.5px; color: #334155; margin: 0 0 12px;">Her danışan için ödenen tutar, kalan bakiye ve seans hareketleri KVKK uyumlu kasa defterinde anlık saklanır.</p>
-          <a href="kayit.html?trial=1&amp;redirect_tab=crm" onclick="if(window.dkNavigateToPanel){window.dkNavigateToPanel('crm');return false;}" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">🧾 Tahsilat &amp; Seans Takibini Aç →</a>
+          <a href="kayit.html?trial=1&amp;redirect_tab=crm" onclick="if(window.dkNavigateToPanel){window.dkNavigateToPanel('crm');return false;}" style="display: inline-block; background: #059669; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">Tahsilat &amp; Seans Takibini Aç →</a>
         </div>
       `;
     }
   },
 
   'stok': {
-    icon: '📦',
+    icon: '',
     title: 'Hizmet & Seans Paketi Kataloğu',
     desc: 'Diyet danışmanlığı, ölçüm analizi ve seans paketlerinizi tanımlayın; danışan bazlı paket kalan seanslarını tek ekrandan takip edin',
     render: function() {
@@ -1117,14 +1117,14 @@ var SOLUTIONS_DATA = {
             </div>
           </div>
           <p style="font-size: 12.5px; color: #334155; margin: 0 0 12px;">Diyet danışmanlığı, ölçüm analizi ve çoklu seans paketlerinizi tanımlayın; her görüşmede kalan seanslar tek tıkla güncellensin.</p>
-          <a href="kayit.html?trial=1&amp;redirect_tab=crm" onclick="if(window.dkNavigateToPanel){window.dkNavigateToPanel('crm');return false;}" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">📦 Hizmet &amp; Seans Kataloğunu Aç →</a>
+          <a href="kayit.html?trial=1&amp;redirect_tab=crm" onclick="if(window.dkNavigateToPanel){window.dkNavigateToPanel('crm');return false;}" style="display: inline-block; background: #059669; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">Hizmet &amp; Seans Kataloğunu Aç →</a>
         </div>
       `;
     }
   },
 
   'muhasebe': {
-    icon: '📊',
+    icon: '',
     title: 'Klinik Muhasebe, Ciro & Finans Yönetimi',
     desc: 'Günlük tahsilat, aylık paket geliri, cihaz/pilates cirosu ve bekleyen bakiyeleri anlık takip edin',
     render: function() {
@@ -1145,14 +1145,14 @@ var SOLUTIONS_DATA = {
             </div>
           </div>
           <p style="font-size: 12.5px; color: #334155; margin: 0 0 12px;">Nakit, kredi kartı ve havale kırılımlarıyla tüm klinik cironuzu Excel/PDF olarak dışa aktarın.</p>
-          <a href="kayit.html?trial=1&amp;redirect_tab=crm" onclick="if(window.dkNavigateToPanel){window.dkNavigateToPanel('crm');return false;}" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">📊 Finans & Kasa Raporunu Aç →</a>
+          <a href="kayit.html?trial=1&amp;redirect_tab=crm" onclick="if(window.dkNavigateToPanel){window.dkNavigateToPanel('crm');return false;}" style="display: inline-block; background: #059669; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">Finans & Kasa Raporunu Aç →</a>
         </div>
       `;
     }
   },
 
   'mobil': {
-    icon: '📱',
+    icon: '',
     title: 'Her Cihazdan Mobil Erişim',
     desc: 'Telefon, tablet ve bilgisayar tarayıcınız üzerinden kurulum gerektirmeden tüm danışan süreçlerini yönetin',
     render: function() {
@@ -1160,19 +1160,19 @@ var SOLUTIONS_DATA = {
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px;">
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 14px;">
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
-              <div style="font-size: 13px; font-weight: 900; color: #0f172a;">✅ Günlük Öğün Onayı</div>
+              <div style="font-size: 13px; font-weight: 900; color: #0f172a;">Günlük Öğün Onayı</div>
               <p style="font-size: 11.5px; color: #475569; margin: 4px 0 0;">Danışan öğününü işaretlediğinde uyum yüzdesi tarayıcı panelinize anlık düşer.</p>
             </div>
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
-              <div style="font-size: 13px; font-weight: 900; color: #0f172a;">💧 Akıllı Su Takibi</div>
+              <div style="font-size: 13px; font-weight: 900; color: #0f172a;">Akıllı Su Takibi</div>
               <p style="font-size: 11.5px; color: #475569; margin: 4px 0 0;">250 ml bardak bildirimleriyle günlük su tüketimi kesintisiz izlenir.</p>
             </div>
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
-              <div style="font-size: 13px; font-weight: 900; color: #0f172a;">📅 Online Randevu & PDF</div>
+              <div style="font-size: 13px; font-weight: 900; color: #0f172a;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Online Randevu & PDF</div>
               <p style="font-size: 11.5px; color: #475569; margin: 4px 0 0;">Haftalık beslenme planları, pazar listesi ve seans saatleri her cihazda hazır.</p>
             </div>
           </div>
-          <a href="demo.html" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">📱 Mobil Uyumlu Panel Demosunu İncele →</a>
+          <a href="demo.html" style="display: inline-block; background: #059669; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">Mobil Uyumlu Panel Demosunu İncele →</a>
         </div>
       `;
     }
@@ -1223,9 +1223,9 @@ function openSolutionModal(key) {
         'stok': 'cart', 'muhasebe': 'calc', 'mobil': 'demo'
       }[key] || 'features';
       iconBadge.innerHTML = window.DiyetKalfaLuxuryUI.SVG_ICONS[mapKey];
-      iconBadge.style.background = 'linear-gradient(145deg, #1e3a8a, #0f172a)';
-      iconBadge.style.color = '#38bdf8';
-      iconBadge.style.boxShadow = 'inset 0 2px 3px rgba(255,255,255,0.35), 0 6px 14px rgba(15,23,42,0.35)';
+      iconBadge.style.background = '#ecfdf5';
+      iconBadge.style.color = '#059669'; iconBadge.style.border = '1px solid rgba(5, 150, 105, 0.18)';
+      iconBadge.style.boxShadow = 'none'; iconBadge.style.width = '44px'; iconBadge.style.height = '44px'; iconBadge.style.borderRadius = '12px';
     }
   }
   if (title) title.textContent = data.title;
@@ -1385,8 +1385,8 @@ async function sendLegacyAiSimulationMessage() {
   hist.appendChild(userMsg);
 
   var aiThinking = document.createElement('div');
-  aiThinking.style.cssText = "background: #eff6ff; border: 1px solid #3b82f6; border-radius: 10px; padding: 10px 12px; color: #1e3a8a; margin-bottom: 8px;";
-  aiThinking.innerHTML = "<strong>🤖 DiyetKalfa AI:</strong> <em>Sorunuz klinik olarak analiz ediliyor...</em>";
+  aiThinking.style.cssText = "background: #ecfdf5; border: 1px solid #059669; border-radius: 10px; padding: 10px 12px; color: #059669; margin-bottom: 8px;";
+  aiThinking.innerHTML = "<strong>DiyetKalfa AI:</strong> <em>Sorunuz klinik olarak analiz ediliyor...</em>";
   hist.appendChild(aiThinking);
   hist.scrollTop = hist.scrollHeight;
 
@@ -1397,11 +1397,11 @@ async function sendLegacyAiSimulationMessage() {
     } else if (typeof window.getAiResponse === 'function') {
       replyHtml = window.getAiResponse(q);
     }
-    aiThinking.innerHTML = '<div style="margin-bottom:4px;"><strong>🤖 DiyetKalfa AI:</strong></div>' + replyHtml;
+    aiThinking.innerHTML = '<div style="margin-bottom:4px;"><strong>DiyetKalfa AI:</strong></div>' + replyHtml;
     hist.scrollTop = hist.scrollHeight;
   } catch (err) {
     var fallback = (window.DiyetKalfaAI && window.DiyetKalfaAI.getNativeClinicalAiResponse) ? window.DiyetKalfaAI.getNativeClinicalAiResponse(q) : 'Sorunuz analiz edildi.';
-    aiThinking.innerHTML = '<div style="margin-bottom:4px;"><strong>🤖 DiyetKalfa AI:</strong></div>' + fallback;
+    aiThinking.innerHTML = '<div style="margin-bottom:4px;"><strong>DiyetKalfa AI:</strong></div>' + fallback;
     hist.scrollTop = hist.scrollHeight;
   }
 }
