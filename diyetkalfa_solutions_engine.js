@@ -243,7 +243,7 @@ function renderSolDietPreviewBox() {
     { label: '1. Ara Öğün (11:00)', kcal: window._solCurrentMealKcals[1], text: window._solCurrentMeals[1] },
     { label: 'Öğle Yemeği (13:30)', kcal: window._solCurrentMealKcals[2], text: window._solCurrentMeals[2] },
     { label: 'İkindi Ara Öğün (16:30)', kcal: window._solCurrentMealKcals[3], text: window._solCurrentMeals[3] },
-    { label: '🍲 Akşam Yemeği (19:30)', kcal: window._solCurrentMealKcals[4], text: window._solCurrentMeals[4] },
+    { label: 'Akşam Yemeği (19:30)', kcal: window._solCurrentMealKcals[4], text: window._solCurrentMeals[4] },
     { label: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/></svg>Gece & Detoks Kürü (21:30)', kcal: 0, text: window._solCurrentMeals[5] }
   ];
 
@@ -959,7 +959,7 @@ var SOLUTIONS_DATA = {
   },
 
   'recipes': {
-    icon: '🍲',
+    icon: '',
     title: 'Türkomp Referanslı Sağlıklı Tarifler',
     desc: 'Makroları ve porsiyon değişimleri bilimsel olarak hesaplanmış 100+ klinik tarif',
     render: function() {
