@@ -514,8 +514,8 @@
     var lic = licObj || getActiveSession() || {};
     var isPaid = (mode === 'paid' || lic.isPaid);
     var tierName = lic.tier || 'Profesyonel Paket';
-    var hasName = Boolean(lic.hasCustomUserName && lic.dietitianName && lic.dietitianName !== 'Uzman Diyetisyen' && lic.dietitianName !== 'Uzm. Diyetisyen');
-    var headingText = hasName ? ('Hoş Geldiniz, ' + lic.dietitianName) : 'Klinik Çalışma Alanına Hoş Geldiniz';
+    var hasName = Boolean(lic.hasCustomUserName && lic.dietitianName && lic.dietitianName !== 'Uzman Diyetisyen' && lic.dietitianName !== 'Uzm. Diyetisyen' && lic.dietitianName !== 'Diyetisyen');
+    var welcomeLine = hasName ? ('Hoş geldiniz, ' + lic.dietitianName) : 'Hoş geldiniz, Değerli Diyetisyenimiz';
     var cycleText = isPaid
       ? ((lic.cycleMonths === 12 ? '12 Aylık Yıllık' : (lic.cycleMonths || 1) + ' Aylık') + ' Lisans • ' + (lic.paidAmount || ''))
       : '7 Günlük Ücretsiz Deneme (0 TL)';
@@ -537,10 +537,9 @@
       st.textContent =
         '@keyframes dkLaunchFade{from{opacity:0}to{opacity:1}}' +
         '@keyframes dkLaunchSpin{to{transform:rotate(360deg)}}' +
-        '#dk-panel-launch-overlay{position:fixed;inset:0;width:100vw;height:100vh;z-index:9999999;background:radial-gradient(circle at 18% 18%,rgba(16,185,129,0.10) 0%,transparent 48%),radial-gradient(circle at 82% 82%,rgba(217,119,6,0.09) 0%,transparent 48%),rgba(255,255,255,0.98);backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:20px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;animation:dkLaunchFade .25s ease-out;}' +
-        '.dk-launch-card{position:relative;overflow:hidden;background:#ffffff;border:1.5px solid #d1fae5;border-radius:26px;max-width:490px;width:100%;padding:36px 34px 30px;text-align:center;box-shadow:0 28px 70px rgba(6,95,70,0.14);}' +
-        '.dk-launch-bar-top{position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#065f46 0%,#10b981 55%,#d97706 100%);}' +
-        '.dk-launch-step{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;color:#94a3b8;transition:color .25s ease;}' +
+        '#dk-panel-launch-overlay{position:fixed;inset:0;width:100vw;height:100vh;z-index:9999999;background:rgba(15,23,42,0.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;animation:dkLaunchFade .25s ease-out;}' +
+        '.dk-launch-card{position:relative;overflow:hidden;background:rgba(255,255,255,0.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.65);border-radius:24px;max-width:460px;width:100%;padding:34px 32px 28px;text-align:center;box-shadow:0 24px 48px rgba(15,23,42,0.14);color:#0f172a;}' +
+        '.dk-launch-step{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;color:#64748b;transition:color .25s ease;}' +
         '.dk-launch-step.active{color:#0f172a;font-weight:700;}' +
         '.dk-launch-step.done{color:#065f46;font-weight:700;}' +
         '.dk-launch-dot{width:18px;height:18px;border-radius:50%;border:2px solid #cbd5e1;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;}' +
@@ -554,27 +553,27 @@
     ov.id = 'dk-panel-launch-overlay';
     ov.innerHTML =
       '<div class="dk-launch-card">' +
-        '<div class="dk-launch-bar-top"></div>' +
-        '<img src="logo.png" alt="DiyetKalfa" style="height:60px;width:auto;object-fit:contain;margin:0 auto 14px;display:block;filter:drop-shadow(0 8px 18px rgba(6,78,59,0.16));">' +
-        '<div style="display:inline-block;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-size:11px;font-weight:900;padding:4px 12px;border-radius:999px;letter-spacing:0.05em;margin-bottom:14px;">' + badgeLabel + '</div>' +
-        '<div style="position:relative;width:82px;height:82px;margin:0 auto 12px;">' +
-          '<svg width="82" height="82" viewBox="0 0 88 88">' +
-            '<circle cx="44" cy="44" r="36" fill="none" stroke="#e2e8f0" stroke-width="5"/>' +
+        '<img src="logo.png" alt="DiyetKalfa" style="height:56px;width:auto;object-fit:contain;margin:0 auto 12px;display:block;filter:drop-shadow(0 8px 18px rgba(6,78,59,0.14));">' +
+        '<div style="display:inline-block;background:rgba(236,253,245,0.9);color:#065f46;border:1px solid rgba(5,150,105,0.22);font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px;letter-spacing:0.04em;margin-bottom:14px;">' + badgeLabel + '</div>' +
+        '<div style="position:relative;width:78px;height:78px;margin:0 auto 12px;">' +
+          '<svg width="78" height="78" viewBox="0 0 88 88">' +
+            '<circle cx="44" cy="44" r="36" fill="none" stroke="rgba(15,23,42,0.08)" stroke-width="5"/>' +
             '<circle id="dk-launch-arc" cx="44" cy="44" r="36" fill="none" stroke="#059669" stroke-width="5" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="190" transform="rotate(-90 44 44)" style="transition:stroke-dashoffset .55s cubic-bezier(0.22,1,0.36,1);"/>' +
           '</svg>' +
-          '<div id="dk-launch-center" style="position:absolute;inset:14px;border-radius:50%;background:#f0fdf4;display:flex;align-items:center;justify-content:center;">' +
-            '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' +
+          '<div id="dk-launch-center" style="position:absolute;inset:14px;border-radius:50%;background:rgba(240,253,244,0.9);display:flex;align-items:center;justify-content:center;">' +
+            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' +
           '</div>' +
         '</div>' +
-        '<h2 style="font-size:22px;font-weight:900;color:#0f172a;margin:0 0 4px;">' + esc(headingText) + '</h2>' +
-        '<div style="font-size:13px;font-weight:800;color:#047857;margin-bottom:14px;">' + esc(tierName) + ' • ' + esc(cycleText) + '</div>' +
-        '<div style="display:flex;flex-direction:column;gap:8px;text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin-bottom:16px;">' +
-          '<div class="dk-launch-step active" id="dk-ls-1"><span class="dk-launch-dot"></span><span>' + (isPaid ? 'Ödeme ve kurumsal lisans anahtarınız doğrulandı' : 'Kullanıcı bilgileriniz ve lisansınız sisteme işlendi') + '</span></div>' +
-          '<div class="dk-launch-step" id="dk-ls-2"><span class="dk-launch-dot"></span><span>DSÖ 2024 beslenme planı, 13.440+ besin ve kasa modülleri açılıyor</span></div>' +
-          '<div class="dk-launch-step" id="dk-ls-3"><span class="dk-launch-dot"></span><span>Klinik çalışma alanınız hazırlanıyor...</span></div>' +
+        '<h2 style="font-size:21px;font-weight:900;color:#0f172a !important;margin:0 0 4px;">Yönetim Paneline Bağlanılıyor</h2>' +
+        '<div style="font-size:13.5px;font-weight:700;color:#065f46 !important;margin-bottom:4px;">' + esc(welcomeLine) + '</div>' +
+        '<div style="font-size:12px;font-weight:700;color:#475569 !important;margin-bottom:12px;">' + esc(tierName) + ' • ' + esc(cycleText) + '</div>' +
+        '<div style="width:100%;height:4px;background:rgba(15,23,42,0.08);border-radius:999px;overflow:hidden;margin-bottom:14px;">' +
+          '<div id="dk-launch-progress" style="width:22%;height:100%;background:#059669;border-radius:999px;transition:width .55s cubic-bezier(0.22,1,0.36,1);"></div>' +
         '</div>' +
-        '<div style="width:100%;height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden;">' +
-          '<div id="dk-launch-progress" style="width:22%;height:100%;background:linear-gradient(90deg,#065f46,#10b981,#d97706);border-radius:999px;transition:width .55s cubic-bezier(0.22,1,0.36,1);"></div>' +
+        '<div style="display:flex;flex-direction:column;gap:8px;text-align:left;background:rgba(248,250,252,0.85);border:1px solid rgba(226,232,240,0.9);border-radius:14px;padding:12px 14px;">' +
+          '<div class="dk-launch-step active" id="dk-ls-1"><span class="dk-launch-dot"></span><span>' + (isPaid ? 'Ödeme ve kurumsal lisans anahtarınız doğrulandı' : 'Hesap bilgileriniz ve lisans erişiminiz doğrulandı') + '</span></div>' +
+          '<div class="dk-launch-step" id="dk-ls-2"><span class="dk-launch-dot"></span><span>DSÖ 2024 beslenme planı, 13.440+ besin ve kasa modülleri açılıyor</span></div>' +
+          '<div class="dk-launch-step" id="dk-ls-3"><span class="dk-launch-dot"></span><span>Yerel çalışma alanı hazırlanıyor</span></div>' +
         '</div>' +
       '</div>';
 
