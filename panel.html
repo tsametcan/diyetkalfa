@@ -10964,7 +10964,7 @@ function lockApplication() {
   overlay = document.createElement('div');
   overlay.id = 'dk-logout-overlay';
   overlay.innerHTML = `
-    <div class="dk-logout-card">
+    <div class="dk-logout-card" style="background: rgba(255, 255, 255, 0.90) !important; color: #0f172a !important;">
       <img src="logo.png" alt="DiyetKalfa" class="dk-logout-logo">
 
       <div class="dk-logout-ring-stage" id="dk-logout-ring-stage">
@@ -10984,16 +10984,16 @@ function lockApplication() {
         </div>
       </div>
 
-      <h2 class="dk-logout-title">Güvenli Çıkış Yapılıyor</h2>
-      <div class="dk-logout-farewell">İyi çalışmalar dileriz, <b>${dkEscapeHtml(dietitian)}</b></div>
+      <h2 class="dk-logout-title" style="color: #0f172a !important;">Güvenli Çıkış Yapılıyor</h2>
+      <div class="dk-logout-farewell" style="color: #065f46 !important;">İyi çalışmalar dileriz, <b style="color: #064e3b !important;">${dkEscapeHtml(dietitian)}</b></div>
 
       <div class="dk-logout-bar-track">
         <div id="dk-logout-progress-bar" class="dk-logout-bar-fill"></div>
       </div>
 
-      <p id="dk-logout-status-text" class="dk-logout-status">Danışan dosyaları ve kasa kayıtları yerel bellekte güvenle saklanıyor...</p>
+      <p id="dk-logout-status-text" class="dk-logout-status" style="color: #334155 !important;">Danışan dosyaları ve kasa kayıtları yerel bellekte güvenle saklanıyor...</p>
 
-      <div class="dk-logout-checklist">
+      <div class="dk-logout-checklist" style="background: rgba(248, 250, 252, 0.88) !important;">
         <div class="dk-logout-step active" id="dk-logout-step-1">
           <span class="dk-step-icon"></span>
           <span>Danışan dosyaları ve kasa kayıtları yerel bellekte güvenle saklandı</span>
@@ -11009,11 +11009,11 @@ function lockApplication() {
       </div>
 
       <div class="dk-logout-actions">
-        <a href="index.html" class="dk-logout-btn-primary" onclick="if(window.__dkLogoutTimer) clearTimeout(window.__dkLogoutTimer);">Ana Sayfaya Dön</a>
-        <a href="giris.html" class="dk-logout-btn-secondary" onclick="if(window.__dkLogoutTimer) clearTimeout(window.__dkLogoutTimer);">Tekrar Giriş Yap</a>
+        <a href="index.html" class="dk-logout-btn-primary" style="color: #ffffff !important;" onclick="if(window.__dkLogoutTimer) clearTimeout(window.__dkLogoutTimer);">Ana Sayfaya Dön</a>
+        <a href="giris.html" class="dk-logout-btn-secondary" style="color: #0f172a !important;" onclick="if(window.__dkLogoutTimer) clearTimeout(window.__dkLogoutTimer);">Tekrar Giriş Yap</a>
       </div>
 
-      <div class="dk-logout-foot">DiyetKalfa Güvenlik Altyapısı • KVKK Uyumlu Yerel Koruma</div>
+      <div class="dk-logout-foot" style="color: #475569 !important;">DiyetKalfa Güvenlik Altyapısı • KVKK Uyumlu Yerel Koruma</div>
     </div>
   `;
   document.body.appendChild(overlay);
