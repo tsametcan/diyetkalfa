@@ -199,10 +199,13 @@
     }
     .faq-search-icon {
       position: absolute;
-      left: 20px;
+      left: 18px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #059669;
       pointer-events: none;
     }
 
@@ -230,18 +233,18 @@
       max-width: 100%;
     }
     .faq-cat-btn {
-      padding: 6px 11px 6px 6px;
+      padding: 6px 12px 6px 6px;
       border-radius: 12px;
       font-weight: 800;
       font-size: 12px;
       border: 1.5px solid #e2e8f0;
       cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-      background: #f8fafc;
+      transition: all 0.2s ease;
+      background: #ffffff;
       color: #0f172a;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       white-space: nowrap;
       line-height: 1.2;
       outline: none;
@@ -250,32 +253,43 @@
       background: transparent !important;
     }
     .faq-cat-btn .dk-faq-ico {
-      width: 26px !important;
-      height: 26px !important;
+      width: 30px !important;
+      height: 30px !important;
       border-radius: 8px !important;
+      background: #ecfdf5 !important;
+      border: 1px solid rgba(5, 150, 105, 0.18) !important;
+      color: #059669 !important;
       display: inline-flex !important;
       align-items: center !important;
       justify-content: center !important;
       flex-shrink: 0 !important;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: all 0.2s ease !important;
+    }
+    .faq-cat-btn .dk-faq-ico svg {
+      stroke: #059669 !important;
+      stroke-width: 1.75 !important;
+      transition: stroke 0.2s ease !important;
     }
     .faq-cat-btn:hover {
-      background: #ffffff;
-      border-color: #a7f3d0;
+      background: #f0fdf4;
+      border-color: rgba(5, 150, 105, 0.35);
       transform: translateY(-1px);
-      box-shadow: 0 6px 14px rgba(6, 95, 70, 0.08);
-    }
-    .faq-cat-btn:hover .dk-faq-ico {
-      transform: scale(1.06);
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.08);
     }
     .faq-cat-btn.active {
-      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      background: #059669;
       color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 8px 20px rgba(4, 120, 87, 0.28);
+      border-color: #059669;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.28);
     }
     .faq-cat-btn.active .dk-faq-ico {
-      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55), 0 4px 10px rgba(0, 0, 0, 0.2) !important;
+      background: rgba(255, 255, 255, 0.16) !important;
+      border-color: rgba(255, 255, 255, 0.3) !important;
+      color: #ffffff !important;
+      box-shadow: none !important;
+    }
+    .faq-cat-btn.active .dk-faq-ico svg {
+      stroke: #ffffff !important;
     }
 
     /* 4. ACCORDION LIST */
@@ -1263,17 +1277,17 @@ a.dk-brand-pod, .dk-brand-pod {
   <section class="faq-hero">
     <div class="faq-hero-inner">
       <div class="faq-hero-badge" style="background:transparent !important;border:none !important;padding:0 !important;letter-spacing:0.14em;">
-        <span>KLİNİK VE LİSANS DESTEK MERKEZİ</span>
+        <span>PLATFORM VE LİSANS DESTEK MERKEZİ</span>
       </div>
       <h1>Sıkça Sorulan Sorular</h1>
       <p>
-        DiyetKalfa yapay zeka algoritması, DSÖ 2024 ve TÜBER bilimsel uyumu, 7 günlük kartsız deneme lisansı, meslek etiği ve KVKK veri güvenliği hakkında merak edilen tüm sorular ve detaylı yanıtları.
+        DiyetKalfa Akıllı Beslenme Motoru, DSÖ 2024 ve TÜBER bilimsel uyumu, 7 günlük kartsız deneme lisansı, meslek etiği ve KVKK veri güvenliği hakkında merak edilen tüm sorular ve detaylı yanıtları.
       </p>
 
       <!-- CANLI ARAMA ÇUBUĞU -->
       <div class="faq-search-box">
-        <span class="faq-search-icon">🔍</span>
-        <input type="text" id="faqSearchInput" oninput="filterFaq()" onkeyup="filterFaq()" placeholder="Aklınıza takılan soruyu arayın (İade, DSÖ, KVKK, Taksit, White-Label)..." class="faq-search-input">
+        <span class="faq-search-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <input type="text" id="faqSearchInput" oninput="filterFaq()" onkeyup="filterFaq()" placeholder="Aklınıza takılan soruyu arayın (İade, DSÖ, KVKK, Taksit, Kurumsal PDF)..." class="faq-search-input">
       </div>
     </div>
   </section>
@@ -1282,24 +1296,24 @@ a.dk-brand-pod, .dk-brand-pod {
   <div class="faq-tabs-container">
     <div class="faq-tabs-inner">
       <button type="button" class="faq-cat-btn active" onclick="filterCategory('all', this)">
-        <span class="dk-faq-ico" style="background:linear-gradient(135deg,#10b981,#047857);box-shadow:0 4px 10px rgba(4,120,87,0.28);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <span class="dk-faq-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
         <span>Tüm Sorular</span>
       </button>
       <button type="button" class="faq-cat-btn" onclick="filterCategory('ai', this)">
-        <span class="dk-faq-ico" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 4px 10px rgba(29,78,216,0.28);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3 3 3 0 0 1-1 2.24A4 4 0 0 1 16 19h-1v3"/><path d="M12 2a4 4 0 0 0-4 4v1a3 3 0 0 0-3 3 3 3 0 0 0 1 2.24A4 4 0 0 0 8 19h1v3"/><path d="M12 6v13"/></svg></span>
-        <span>Klinik AI &amp; DSÖ 2024</span>
+        <span class="dk-faq-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+        <span>Beslenme Motoru &amp; DSÖ 2024</span>
       </button>
       <button type="button" class="faq-cat-btn" onclick="filterCategory('license', this)">
-        <span class="dk-faq-ico" style="background:linear-gradient(135deg,#f59e0b,#b45309);box-shadow:0 4px 10px rgba(180,83,9,0.28);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/><path d="M6 15h4"/></svg></span>
+        <span class="dk-faq-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/><path d="M6 15h4"/></svg></span>
         <span>Lisans &amp; 7 Gün Deneme</span>
       </button>
       <button type="button" class="faq-cat-btn" onclick="filterCategory('compliance', this)">
-        <span class="dk-faq-ico" style="background:linear-gradient(135deg,#8b5cf6,#5b21b6);box-shadow:0 4px 10px rgba(91,33,182,0.28);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <span class="dk-faq-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
         <span>Mevzuat &amp; KVKK</span>
       </button>
       <button type="button" class="faq-cat-btn" onclick="filterCategory('tech', this)">
-        <span class="dk-faq-ico" style="background:linear-gradient(135deg,#06b6d4,#0e7490);box-shadow:0 4px 10px rgba(14,116,144,0.28);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
-        <span>White-Label &amp; Destek</span>
+        <span class="dk-faq-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span>
+        <span>Kurumsal PDF &amp; Destek</span>
       </button>
     </div>
   </div>
@@ -1329,10 +1343,10 @@ a.dk-brand-pod, .dk-brand-pod {
       </div>
     </div>
 
-    <!-- SORU 3: WHITE-LABEL VE MARKA -->
+    <!-- SORU 3: KURUMSAL ANTETLİ PDF VE MARKA -->
     <div class="faq-item" data-category="tech">
       <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>Kendi klinik logom ve unvanımla danışanlarıma PDF diyet listesi verebilir miyim? (White-Label)</span>
+        <span>Kendi merkez logom ve unvanımla danışanlarıma PDF beslenme planı verebilir miyim? (Kurumsal Antetli PDF)</span>
         <span class="faq-toggle-icon">+</span>
       </button>
       <div class="faq-answer-body">
@@ -1855,9 +1869,9 @@ a.dk-brand-pod, .dk-brand-pod {
 
     <!-- FLOATING TETIKLEYICILER (AI BUTON + WHATSAPP) -->
     <div style="display: flex; align-items: center; gap: 10px;">
-      <button type="button" onclick="toggleAiChat()" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.22); padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(6, 95, 70, 0.28); transition: all 0.2s;" title="DiyetKalfa 7/24 Klinik Destek">
+      <button type="button" onclick="toggleAiChat()" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.22); padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(6, 95, 70, 0.28); transition: all 0.2s;" title="DiyetKalfa 7/24 Destek Asistanı">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>Klinik Destek</span>
+        <span>Destek Asistanı</span>
       </button>
 
       
