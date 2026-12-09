@@ -1055,27 +1055,27 @@ var SOLUTIONS_DATA = {
 
   'stok': {
     icon: '📦',
-    title: 'Klinik Ürün, Takviye & Stok Yönetimi',
-    desc: 'Probiyotik, bitki çayı, klinik takviye ve sarf malzemelerinizin stok seviyesini canlı izleyin',
+    title: 'Hizmet & Seans Paketi Kataloğu',
+    desc: 'Diyet danışmanlığı, ölçüm analizi ve seans paketlerinizi tanımlayın; danışan bazlı paket kalan seanslarını tek ekrandan takip edin',
     render: function() {
       return `
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px;">
           <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; text-align: center;">
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
-              <div style="font-size: 11px; color: #475569; font-weight: 700;">AKTİF ÜRÜN KALEMİ</div>
-              <div style="font-size: 20px; font-weight: 900; color: #0f172a; margin-top: 2px;">48 Ürün</div>
+              <div style="font-size: 11px; color: #475569; font-weight: 700;">TANIMLI HİZMETLER</div>
+              <div style="font-size: 20px; font-weight: 900; color: #0f172a; margin-top: 2px;">12 Paket</div>
             </div>
             <div style="background: #fff; border: 1px solid #22c55e; border-radius: 10px; padding: 12px;">
-              <div style="font-size: 11px; color: #15803d; font-weight: 700;">YETERLİ STOK</div>
-              <div style="font-size: 20px; font-weight: 900; color: #15803d; margin-top: 2px;">45 Kalem</div>
+              <div style="font-size: 11px; color: #15803d; font-weight: 700;">AKTİF SEANS TAKİBİ</div>
+              <div style="font-size: 20px; font-weight: 900; color: #15803d; margin-top: 2px;">4 / 8 / 12</div>
             </div>
             <div style="background: #fffbeb; border: 1px solid #f59e0b; border-radius: 10px; padding: 12px;">
-              <div style="font-size: 11px; color: #b45309; font-weight: 700;">KRİTİK EŞİK UYARISI</div>
-              <div style="font-size: 20px; font-weight: 900; color: #b45309; margin-top: 2px;">3 Kalem</div>
+              <div style="font-size: 11px; color: #b45309; font-weight: 700;">SON SEANS UYARISI</div>
+              <div style="font-size: 20px; font-weight: 900; color: #b45309; margin-top: 2px;">Otomatik</div>
             </div>
           </div>
-          <p style="font-size: 12.5px; color: #334155; margin: 0 0 12px;">Adisyona eklenen her ürün otomatik olarak stoktan düşer; son kullanma tarihi ve kritik stok uyarısı verir.</p>
-          <a href="panel.html" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">📦 Stok & Ürün Panelini İncele →</a>
+          <p style="font-size: 12.5px; color: #334155; margin: 0 0 12px;">Diyet danışmanlığı, ölçüm analizi ve çoklu seans paketlerinizi tanımlayın; her görüşmede kalan seanslar tek tıkla güncellensin.</p>
+          <a href="panel.html" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">📦 Hizmet &amp; Seans Kataloğunu Aç →</a>
         </div>
       `;
     }

@@ -3,8 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <title>Fiyatlar & Paket Karşılaştırması | DiyetKalfa - Yeni Nesil Diyetisyen Yazılımı</title>
-  <meta name="description" content="DiyetKalfa lisans paketleri, yıllık ₺36.000 kampanyalı fiyatlandırma, 7 gün ücretsiz deneme ve detaylı özellik karşılaştırma tablosu.">
+  <title>Fiyatlar &amp; Paket Karşılaştırması | DiyetKalfa</title>
+  <meta name="description" content="DiyetKalfa lisans paketleri (Aylık ve Yıllık 2 Ay Ücretsiz avantajıyla), 7 gün ücretsiz deneme, interaktif zaman tasarrufu hesaplayıcı ve detaylı karşılaştırma tablosu.">
+  <meta property="og:title" content="Fiyatlar &amp; Paket Karşılaştırması | DiyetKalfa">
+  <meta property="og:description" content="Ücretsiz başlangıç planı, 7 gün kartsız tam deneme ve şeffaf Aylık/Yıllık lisans paketlerini karşılaştırın.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tsametcan.github.io/diyetkalfa/fiyatlar.html">
+  <meta property="og:image" content="https://tsametcan.github.io/diyetkalfa/logo.png">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fiyatlar &amp; Paket Karşılaştırması | DiyetKalfa">
+  <meta name="twitter:description" content="Diyetisyen ve beslenme merkezleri için esnek lisans paketleri ve verimlilik hesaplayıcısı.">
+  <meta name="twitter:image" content="https://tsametcan.github.io/diyetkalfa/logo.png">
+  <link rel="canonical" href="https://tsametcan.github.io/diyetkalfa/fiyatlar.html">
   <link rel="icon" type="image/png" href="logo.png">
 
   <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
@@ -340,15 +351,15 @@
       border-radius: 24px;
       border: 1.5px solid var(--cream-beige-border);
       box-shadow: 0 16px 45px rgba(23, 12, 7, 0.05);
-      overflow-x: auto;
+      overflow: visible;
     }
     .comp-table {
       width: 100%;
-      border-collapse: collapse;
-      min-width: 820px;
+      border-collapse: separate;
+      border-spacing: 0;
     }
     .comp-table th, .comp-table td {
-      padding: 16px 20px;
+      padding: 15px 18px;
       text-align: center;
       border-bottom: 1px solid var(--cream-beige-dark);
       font-size: 14px;
@@ -363,7 +374,79 @@
       background: #fdfaf6;
       font-weight: 800;
       color: var(--text-main);
-      padding: 22px 20px;
+      padding: 20px 18px;
+      position: sticky;
+      top: 68px;
+      z-index: 8;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+      border-bottom: 2px solid #cbd5e1;
+    }
+    .comp-table th:first-child { border-top-left-radius: 22px; }
+    .comp-table th:last-child { border-top-right-radius: 22px; }
+    @media (max-width: 860px) {
+      .comp-table-card { overflow-x: auto; }
+      .comp-table { min-width: 760px; }
+      .comp-table th { position: static; box-shadow: none; }
+    }
+
+    /* INTERACTIVE ROI & TIME CALCULATOR */
+    .dk-roi-section {
+      max-width: 1180px;
+      margin: 44px auto 72px;
+      padding: 0 24px;
+    }
+    .dk-roi-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 24px;
+      padding: 32px 28px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.06);
+    }
+    .dk-roi-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .dk-roi-slider {
+      width: 100%;
+      accent-color: #065f46;
+      height: 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .dk-roi-pill {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s;
+    }
+    .dk-roi-pill.active {
+      background: #065f46;
+      color: #ffffff;
+      border-color: #065f46;
+    }
+    .dk-roi-kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .dk-roi-kpi {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    @media (max-width: 900px) {
+      .dk-roi-grid { grid-template-columns: 1fr; }
+      .dk-roi-card { padding: 24px 18px; }
+      .dk-roi-kpis { grid-template-columns: 1fr; }
     }
     .comp-table th .th-title {
       font-size: 16.5px;
@@ -1066,18 +1149,18 @@
           <td>✓ Sınırsız Kurumsal SMS API</td>
         </tr>
         <tr>
-          <td>Adisyon, Kasa & Ön Muhasebe Yönetimi</td>
+          <td>Tahsilat Kasası &amp; Ön Muhasebe Yönetimi</td>
           <td>—</td>
           <td>Temel</td>
           <td>✓ Tam Entegre</td>
-          <td>✓ ERP & Şube Konsolidasyonu</td>
+          <td>✓ ERP &amp; Şube Konsolidasyonu</td>
         </tr>
         <tr>
-          <td>Ürün ve Stok / Besin Deposu Takibi</td>
+          <td>Hizmet &amp; Seans Paketi Kataloğu</td>
           <td>—</td>
           <td>✓ Var</td>
           <td>✓ Var</td>
-          <td>✓ Gelişmiş Şube Stoğu</td>
+          <td>✓ Gelişmiş Şube Paketleri</td>
         </tr>
         <tr>
           <td>White-Label PDF Çıktısı (Kendi Logonuz)</td>
@@ -1099,15 +1182,148 @@
 
 </section>
 
+<!-- İNTERAKTİF ZAMAN & VERİMLİLİK HESAPLAYICI -->
+<section class="dk-roi-section" id="dk-roi-calculator">
+  <div class="dk-roi-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:22px;">
+      <div>
+        <span style="display:inline-block;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">
+          ZAMAN &amp; MALİYET GERİ DÖNÜŞ ANALİZİ
+        </span>
+        <h2 style="font-size:26px;font-weight:900;color:#0f172a;margin:0;letter-spacing:-0.02em;">İnteraktif Zaman &amp; Verimlilik Hesaplayıcı</h2>
+        <p style="font-size:13.5px;color:#475569;margin:6px 0 0;">Aylık aktif danışan sayınıza göre DiyetKalfa ile kazanacağınız saati ve paket geri dönüşünü canlı hesaplayın.</p>
+      </div>
+    </div>
+
+    <div class="dk-roi-grid">
+      <div>
+        <div style="background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:16px;padding:18px 20px;margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <label for="roi-clients-slider" style="font-size:13.5px;font-weight:800;color:#0f172a;">Aylık Aktif Danışan Sayısı</label>
+            <span id="roi-clients-val" class="num-font" style="background:#065f46;color:#ffffff;font-size:13px;font-weight:900;padding:4px 12px;border-radius:999px;">45 Danışan</span>
+          </div>
+          <input type="range" id="roi-clients-slider" class="dk-roi-slider" min="10" max="150" step="5" value="45" oninput="updateRoiCalculator()">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#64748b;font-weight:700;margin-top:6px;">
+            <span>10 Danışan</span>
+            <span>80 Danışan</span>
+            <span>150 Danışan</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <div style="font-size:12px;font-weight:800;color:#334155;margin-bottom:8px;">Değerlendirilecek Paket</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="dk-roi-pill" data-roi-plan="starter" onclick="selectRoiPackage('starter', this)">Başlangıç (₺1.570)</button>
+            <button type="button" class="dk-roi-pill" data-roi-plan="core" onclick="selectRoiPackage('core', this)">Standart (₺2.280)</button>
+            <button type="button" class="dk-roi-pill active" data-roi-plan="pro" onclick="selectRoiPackage('pro', this)">Profesyonel (₺2.930)</button>
+            <button type="button" class="dk-roi-pill" data-roi-plan="enterprise" onclick="selectRoiPackage('enterprise', this)">Kurumsal (₺4.850)</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:12px;font-weight:800;color:#334155;margin-bottom:8px;">Ortalama Danışan Seans Ücretiniz (Karşılaştırma İçin)</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="dk-roi-pill" data-roi-fee="1000" onclick="selectRoiSessionFee(1000, this)">₺1.000</button>
+            <button type="button" class="dk-roi-pill active" data-roi-fee="1500" onclick="selectRoiSessionFee(1500, this)">₺1.500</button>
+            <button type="button" class="dk-roi-pill" data-roi-fee="2000" onclick="selectRoiSessionFee(2000, this)">₺2.000</button>
+            <button type="button" class="dk-roi-pill" data-roi-fee="2500" onclick="selectRoiSessionFee(2500, this)">₺2.500</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="dk-roi-kpis">
+          <div class="dk-roi-kpi" style="border-color:#a7f3d0;background:linear-gradient(135deg,#f0fdf4,#ffffff);">
+            <div style="font-size:11px;font-weight:800;color:#047857;text-transform:uppercase;">AYLIK ZAMAN TASARRUFU</div>
+            <div id="roi-hours-month" class="num-font" style="font-size:28px;font-weight:900;color:#065f46;margin:4px 0 2px;">34 Saat</div>
+            <div id="roi-days-month" style="font-size:12px;color:#334155;font-weight:600;">Yaklaşık 4,3 iş günü kazanç</div>
+          </div>
+
+          <div class="dk-roi-kpi" style="border-color:#bfdbfe;background:linear-gradient(135deg,#eff6ff,#ffffff);">
+            <div style="font-size:11px;font-weight:800;color:#1d4ed8;text-transform:uppercase;">PAKET MALİYET KARŞILAMA</div>
+            <div id="roi-break-even" class="num-font" style="font-size:28px;font-weight:900;color:#1e3a8a;margin:4px 0 2px;">2 Seans</div>
+            <div id="roi-surplus-note" style="font-size:12px;color:#334155;font-weight:600;">Kalan 43 danışan tamamen net kazanç</div>
+          </div>
+
+          <div class="dk-roi-kpi" style="grid-column: 1 / -1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:#475569;text-transform:uppercase;">YILLIK TOPLAM ZAMAN KAZANIMI</div>
+              <div id="roi-hours-year" class="num-font" style="font-size:22px;font-weight:900;color:#0f172a;margin-top:2px;">408 Saat / Yıl</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="kayit.html?plan=Profesyonel%20Paket" id="roi-trial-link" style="background:#ffffff;color:#065f46;border:1.5px solid #065f46;padding:9px 14px;border-radius:10px;font-size:12.5px;font-weight:800;text-decoration:none;">7 Gün Ücretsiz Dene</a>
+              <button type="button" onclick="openRoiSelectedCheckout()" style="background:#065f46;color:#ffffff;border:none;padding:9px 16px;border-radius:10px;font-size:12.5px;font-weight:800;cursor:pointer;">Paketi Satın Al →</button>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:11px;color:#64748b;margin:10px 0 0;">* Hesaplama, danışan başı ortalama 45 dakika manuel beslenme listesi hazırlama, biyokimya tablo kontrolü ve takip işlemi varsayımıyla oluşturulmuş temsili öngörüdür.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  var dkRoiState = { clients: 45, pkgKey: 'pro', fee: 1500 };
+  var dkRoiPackages = {
+    starter: { name: 'Başlangıç Paketi', price: 1570 },
+    core: { name: 'Standart Paket', price: 2280 },
+    pro: { name: 'Profesyonel Paket', price: 2930 },
+    enterprise: { name: 'Kurumsal Paket', price: 4850 }
+  };
+  function selectRoiPackage(key, btn) {
+    dkRoiState.pkgKey = key;
+    document.querySelectorAll('[data-roi-plan]').forEach(function(b) { b.classList.remove('active'); });
+    if (btn) btn.classList.add('active');
+    updateRoiCalculator();
+  }
+  function selectRoiSessionFee(fee, btn) {
+    dkRoiState.fee = fee;
+    document.querySelectorAll('[data-roi-fee]').forEach(function(b) { b.classList.remove('active'); });
+    if (btn) btn.classList.add('active');
+    updateRoiCalculator();
+  }
+  function openRoiSelectedCheckout() {
+    var pkg = dkRoiPackages[dkRoiState.pkgKey] || dkRoiPackages.pro;
+    if (typeof openCheckoutModal === 'function') openCheckoutModal(pkg.name);
+  }
+  function updateRoiCalculator() {
+    var slider = document.getElementById('roi-clients-slider');
+    var clients = slider ? (parseInt(slider.value, 10) || 45) : dkRoiState.clients;
+    dkRoiState.clients = clients;
+    var pkg = dkRoiPackages[dkRoiState.pkgKey] || dkRoiPackages.pro;
+    var hoursMonth = Math.round(clients * 0.75);
+    var daysMonth = (hoursMonth / 8).toFixed(1).replace('.', ',');
+    var hoursYear = hoursMonth * 12;
+    var breakEven = Math.max(1, Math.ceil(pkg.price / (dkRoiState.fee || 1500)));
+    var remain = Math.max(0, clients - breakEven);
+
+    var cVal = document.getElementById('roi-clients-val');
+    var hMon = document.getElementById('roi-hours-month');
+    var dMon = document.getElementById('roi-days-month');
+    var bEv = document.getElementById('roi-break-even');
+    var sur = document.getElementById('roi-surplus-note');
+    var hYr = document.getElementById('roi-hours-year');
+    var tLink = document.getElementById('roi-trial-link');
+
+    if (cVal) cVal.textContent = clients + ' Danışan';
+    if (hMon) hMon.textContent = hoursMonth + ' Saat';
+    if (dMon) dMon.textContent = 'Yaklaşık ' + daysMonth + ' iş günü kazanç';
+    if (bEv) bEv.textContent = breakEven + ' Seans';
+    if (sur) sur.textContent = remain > 0 ? ('Kalan ' + remain + ' danışan net kazanç') : 'Seçili paket maliyetini karşılama eşiği';
+    if (hYr) hYr.textContent = hoursYear.toLocaleString('tr-TR') + ' Saat / Yıl';
+    if (tLink) tLink.href = 'kayit.html?plan=' + encodeURIComponent(pkg.name);
+  }
+  document.addEventListener('DOMContentLoaded', updateRoiCalculator);
+</script>
 
   <section class="comparison-section">
     <div class="comp-header">
       <span style="font-size: 12px; font-weight: 900; color: #1e3a8a; background: #eff6ff; border: 1px solid #bfdbfe; padding: 4px 14px; border-radius: 999px; text-transform: uppercase;">
         TÜM ÖZELLİKLERİ DETAYLICA KARŞILAŞTIRIN
       </span>
-      <h2>Paket Karşılaştırma Matrisi</h2>
+      <h2>Detaylı Paket Karşılaştırma Tablosu</h2>
       <p style="color: var(--text-muted); font-size: 15.5px; max-width: 680px; margin: 0 auto;">
-        Kliniğinizin ihtiyaç duyduğu araçları tek tek inceleyin; ihtiyacınıza en uygun seviyeyi belirleyin.
+        Beslenme merkezinizin ihtiyaç duyduğu tüm modül yetkilerini 4 pakette tek tek inceleyin.
       </p>
     </div>
 
@@ -1115,60 +1331,121 @@
       <table class="comp-table">
         <thead>
           <tr>
-            <th>Özellikler & Modüller</th>
+            <th>Modüller &amp; Yetkiler</th>
             <th>
               <span class="th-title">Başlangıç Paketi</span>
-              <span class="th-sub">15 danışana kadar</span>
+              <span class="th-sub">₺1.570 / Ay • 15 Danışan</span>
             </th>
             <th>
               <span class="th-title">Standart Paket</span>
-              <span class="th-sub">50 danışana kadar</span>
+              <span class="th-sub">₺2.280 / Ay • 50 Danışan</span>
             </th>
             <th class="th-featured" style="background: #eff6ff; border-top: 3px solid var(--luxury-green);">
               <span class="th-title">Profesyonel Paket</span>
-              <span class="th-sub">Sınırsız Danışan + Tüm Modüller</span>
+              <span class="th-sub">₺2.930 / Ay • Sınırsız Danışan</span>
             </th>
             <th>
               <span class="th-title">Kurumsal Paket</span>
-              <span class="th-sub">Çoklu Şube + 1.000 SMS</span>
+              <span class="th-sub">₺4.850 / Ay • Çoklu Şube</span>
             </th>
           </tr>
         </thead>
         <tbody>
-          <!-- TEMEL KLİNİK ÖZELLİKLERİ -->
+          <!-- MODÜL ERİŞİM YETKİLERİ -->
           <tr class="category-row">
-            <td colspan="5">TEMEL KLİNİK ÖZELLİKLERİ & DANIŞAN YÖNETİMİ</td>
+            <td colspan="5">MODÜL &amp; YETKİ KARŞILAŞTIRMASI</td>
           </tr>
           <tr>
-            <td>Dijital onam & anamnez formu gönderme</td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>Biolink vitrin sayfanız</td>
+            <td>7 Günlük Planlayıcı (DSÖ 2024 &amp; TÜBER)</td>
             <td><span class="icon-check">✓</span></td>
             <td><span class="icon-check">✓</span></td>
             <td><span class="icon-check">✓</span></td>
             <td><span class="icon-check">✓</span></td>
           </tr>
           <tr>
-            <td>Ölçüm & gelişim grafikleri (Kilo, çevre vb.)</td>
+            <td>Biyokimya Değerlendirme (HOMA-IR)</td>
+            <td><span class="icon-dash">—</span></td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>TÜRKOMP Veritabanı (13.440+ Besin)</td>
             <td><span class="icon-check">✓</span></td>
             <td><span class="icon-check">✓</span></td>
             <td><span class="icon-check">✓</span></td>
             <td><span class="icon-check">✓</span></td>
           </tr>
           <tr>
-            <td>Tartı, InBody ve Tanita ölçüm verilerini kaydetme</td>
+            <td>InBody Raporu &amp; Vücut Analiz Kaydı</td>
             <td><span class="icon-check">✓</span></td>
             <td><span class="icon-check">✓</span></td>
             <td><span class="icon-check">✓</span></td>
             <td><span class="icon-check">✓</span></td>
           </tr>
           <tr>
-            <td>DSÖ 2024 ve TÜBER referanslı beslenme planı motoru</td>
+            <td>Excel Aktarımı (Danışan İçe / Dışa Aktarım)</td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Randevu &amp; SMS Hatırlatma Sistemi</td>
+            <td><span class="icon-dash">—</span></td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Tahsilat Kasası &amp; Seans Paketi Takibi</td>
+            <td><span class="icon-dash">—</span></td>
+            <td><span class="icon-dash">—</span></td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Viral Reels Stüdyosu (Sosyal Medya AI)</td>
+            <td><span class="icon-dash">—</span></td>
+            <td><span class="icon-dash">—</span></td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Akıllı Pazar Listesi (Otomatik Alışveriş)</td>
+            <td><span class="icon-dash">—</span></td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Bio Link &amp; Vitrin Sayfası</td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Kurumsal PDF Anteti (White-Label Logo)</td>
+            <td><span class="icon-dash">—</span></td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+          </tr>
+
+          <!-- EK ÖZELLİKLER & DANIŞAN TAKİBİ -->
+          <tr class="category-row">
+            <td colspan="5">DANIŞAN TAKİBİ &amp; ÖZELLEŞTİRME</td>
+          </tr>
+          <tr>
+            <td>Dijital onam &amp; anamnez formu gönderme</td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+            <td><span class="icon-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Ölçüm &amp; gelişim grafikleri (Kilo, çevre vb.)</td>
             <td><span class="icon-check">✓</span></td>
             <td><span class="icon-check">✓</span></td>
             <td><span class="icon-check">✓</span></td>
@@ -1182,119 +1459,37 @@
             <td><span class="icon-check">✓</span></td>
           </tr>
           <tr>
-            <td>Otomatik manav & pazar alışveriş listesi</td>
+            <td>Çoklu Diyetisyen &amp; Şube Yönetimi</td>
+            <td><span class="icon-dash">—</span></td>
+            <td><span class="icon-dash">—</span></td>
             <td><span class="icon-dash">—</span></td>
             <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>Excel / CSV Akıllı Danışan Çizelgesi & İçe/Dışa Aktarım</td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>Akıllı Randevu Takvimi & Danışan Rehberi İçe Aktarma</td>
-            <td><span class="icon-dash">—</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>Danışana Otomatik Randevu Hatırlatma & Onay SMS Sistemi</td>
-            <td><span class="icon-dash">—</span></td>
-            <td><span style="font-size:11px; font-weight:800; color:#1e3a8a;">Cihaz SMS</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span style="font-size:11px; font-weight:800; color:#1e3a8a;">✓ 1.000 SMS Dahil</span></td>
           </tr>
 
           <!-- KVKK, VERİ GÜVENLİĞİ & MEVZUAT UYUMU -->
           <tr class="category-row-brown">
-            <td colspan="5">KVKK, VERİ GÜVENLİĞİ & MEVZUAT UYUMU</td>
+            <td colspan="5">KVKK, VERİ GÜVENLİĞİ &amp; DESTEK</td>
           </tr>
           <tr>
-            <td>KVKK Uyumlu Veri Saklama & Açık Rıza Yönetimi</td>
+            <td>KVKK Uyumlu Veri Saklama &amp; Açık Rıza Yönetimi</td>
             <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>Biyokimya & Kan Tahlili Verisi İçeri Aktarma</td>
-            <td><span class="icon-dash">—</span></td>
             <td><span class="icon-check">✓</span></td>
             <td><span class="icon-check">✓</span></td>
             <td><span class="icon-check">✓</span></td>
           </tr>
           <tr>
-            <td>Kişiselleştirilmiş Beslenme Planı & Alışveriş Listesi PDF</td>
-            <td><span class="icon-dash">—</span></td>
+            <td>256-Bit SSL &amp; KVKK Veri Güvenliği</td>
+            <td><span class="icon-check">✓</span></td>
             <td><span class="icon-check">✓</span></td>
             <td><span class="icon-check">✓</span></td>
             <td><span class="icon-check">✓</span></td>
           </tr>
           <tr>
-            <td>Danışan Gelişim & Vücut Analiz Raporu Oluşturma</td>
-            <td><span class="icon-dash">—</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>256-Bit SSL & KVKK Sağlık Verisi Koruması</td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-          </tr>
-
-          <!-- KLİNİK BÜYÜTME & İLERİ DÜZEY YAPAY ZEKA -->
-          <tr class="category-row">
-            <td colspan="5">KLİNİK BÜYÜTME & İLERİ DÜZEY YAPAY ZEKA</td>
-          </tr>
-          <tr>
-            <td>Biyokimya & HOMA-IR İnsülin Direnci Yorumlama</td>
-            <td><span class="icon-dash">—</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>Viral Reels & Sosyal Medya AI Video İçerik Stüdyosu</td>
-            <td><span class="icon-dash">—</span></td>
-            <td><span class="icon-dash">—</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>Kişisel Klinik Web Sitesi & Google SEO Entegrasyonu</td>
-            <td><span class="icon-dash">—</span></td>
-            <td><span class="icon-dash">—</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>White-Label (Kendi Logonuz & Antetinizle Kurumsal PDF)</td>
-            <td><span class="icon-dash">—</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>7/24 Akıllı Klinik Asistanı &amp; HOMA-IR Hesaplama</td>
-            <td><span class="icon-dash">—</span></td>
-            <td><span class="icon-dash">—</span></td>
-            <td><span class="icon-check">✓</span></td>
-            <td><span class="icon-check">✓</span></td>
-          </tr>
-          <tr>
-            <td>7/24 Otonom Klinik Destek &amp; Kurumsal E-Posta</td>
+            <td>7/24 Akıllı Klinik Destek &amp; Kurumsal E-Posta</td>
             <td>Standart E-Posta</td>
             <td>7/24 Klinik Destek</td>
             <td>Öncelikli VIP Hat</td>
-            <td>7/24 Birebir Danışman</td>
+            <td>7/24 Özel Danışman</td>
           </tr>
         </tbody>
       </table>
@@ -1373,8 +1568,8 @@
       <!-- Alt Telif ve Hızlı Yasal Bar -->
       <div class="dk-footer-bottom">
         <div>
-          <div>© 2026 <strong>[Şirket Resmi Unvanı]</strong> (DiyetKalfa). Tüm hakları saklıdır.</div>
-          <div style="font-size: 11.5px; color: #94a3b8; margin-top: 4px;">Vergi Dairesi / No: [Vergi Dairesi - VKN] • Adres: [Şirket Açık Adresi]</div>
+          <div>© 2026 <strong>DiyetKalfa Yazılım ve Teknoloji Hizmetleri</strong> (DiyetKalfa). Tüm hakları saklıdır.</div>
+          <div style="font-size: 11.5px; color: #94a3b8; margin-top: 4px;">İletişim: destek@diyetkalfa.com • Adres: İstanbul, Türkiye</div>
         </div>
         <div class="dk-footer-legal-row">
           <a href="javascript:void(0)" onclick="openLegalModal('iso')">Güvenlik Politikası</a>
@@ -1861,7 +2056,7 @@
               <span style="font-size: 12px; font-weight: 800; color: #334155;">Banka: Garanti BBVA / Akbank Kurumsal</span>
               <span style="font-size: 11px; font-weight: 800; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 2px 8px; border-radius: 6px;">7/24 FAST Aktif</span>
             </div>
-            <div style="font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 10px;">Alıcı: [Şirket Resmi Unvanı]</div>
+            <div style="font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 10px;">Alıcı: DiyetKalfa Yazılım ve Teknoloji Hizmetleri</div>
             <div style="display: flex; align-items: center; gap: 8px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;">
               <code style="font-size: 13.5px; font-weight: 800; color: #0f172a; flex: 1; letter-spacing: 0.03em;">TR56 0006 2000 0001 2345 6789 01</code>
               <button type="button" onclick="copyIban(this)" style="background: #065f46; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;">IBAN Kopyala</button>

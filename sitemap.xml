@@ -2,52 +2,52 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://tsametcan.github.io/diyetkalfa/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>1.00</priority>
   </url>
   <url>
     <loc>https://tsametcan.github.io/diyetkalfa/index.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>1.00</priority>
   </url>
   <url>
-    <loc>https://tsametcan.github.io/diyetkalfa/panel.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <priority>0.95</priority>
+    <loc>https://tsametcan.github.io/diyetkalfa/ozellikler.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://tsametcan.github.io/diyetkalfa/fiyatlar.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://tsametcan.github.io/diyetkalfa/demo.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://tsametcan.github.io/diyetkalfa/ozellikler.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <loc>https://tsametcan.github.io/diyetkalfa/panel.html</loc>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://tsametcan.github.io/diyetkalfa/iletisim.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <priority>0.80</priority>
-  </url>
-  <url>
-    <loc>https://tsametcan.github.io/diyetkalfa/sss.html</loc>
-    <lastmod>2026-12-07</lastmod>
-    <priority>0.80</priority>
-  </url>
-  <url>
     <loc>https://tsametcan.github.io/diyetkalfa/kayit.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://tsametcan.github.io/diyetkalfa/giris.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://tsametcan.github.io/diyetkalfa/sss.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://tsametcan.github.io/diyetkalfa/iletisim.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.80</priority>
   </url>
 </urlset>

@@ -10,7 +10,19 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>DiyetKalfa - Klinik İşletim Sistemi & Diyetisyen Paneli</title>
+  <title>DiyetKalfa - Diyetisyen Çalışma Alanı &amp; Yönetim Paneli</title>
+  <meta name="description" content="DiyetKalfa akıllı beslenme planlayıcısı, Türkomp 13.440+ besin veritabanı, HOMA-IR değerlendirme, randevu ve tahsilat yönetim paneli.">
+  <meta property="og:title" content="DiyetKalfa - Diyetisyen Çalışma Alanı &amp; Yönetim Paneli">
+  <meta property="og:description" content="Beslenme merkezinizin 7 günlük planlama, biyokimya değerlendirme, pazar listesi ve danışan takip paneli.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tsametcan.github.io/diyetkalfa/panel.html">
+  <meta property="og:image" content="https://tsametcan.github.io/diyetkalfa/logo.png">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DiyetKalfa - Diyetisyen Çalışma Alanı">
+  <meta name="twitter:description" content="Diyetisyen ve beslenme merkezleri için bütünleşik çalışma paneli.">
+  <meta name="twitter:image" content="https://tsametcan.github.io/diyetkalfa/logo.png">
+  <link rel="canonical" href="https://tsametcan.github.io/diyetkalfa/panel.html">
   <script>
     (function enforceClinicalGate() {
       try {
@@ -11752,7 +11764,7 @@ setTimeout(initLicenseUI, 300);
             <span style="font-size: 11px; background: #e2e8f0; color: #334155; padding: 2px 8px; border-radius: 6px; font-weight: 700;">7/24 FAST Aktif</span>
           </div>
           <div style="font-size: 11.5px; color: #64748b; margin-bottom: 2px;">Alıcı Ünvanı:</div>
-          <div style="font-size: 12.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 8px;">[Şirket Resmi Unvanı]</div>
+          <div style="font-size: 12.5px; font-weight: 800; color: #1e3a8a; margin-bottom: 8px;">DiyetKalfa Yazılım ve Teknoloji Hizmetleri</div>
           <div style="font-size: 11.5px; color: #64748b; margin-bottom: 2px;">IBAN:</div>
           <div style="display: flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; margin-bottom: 8px;">
             <code style="font-size: 13px; font-weight: 800; color: #0f172a; flex: 1; letter-spacing: 0.04em;">TR56 0006 2000 0001 2345 6789 01</code>
@@ -12202,7 +12214,7 @@ window.addEventListener('DOMContentLoaded', function() {
           <input type="radio" name="gate_plan_choice" value="Profesyonel Paket" checked style="margin-top: 3px; accent-color: #1e3a8a;">
           <div>
             <div style="font-weight: 900; font-size: 13.5px; color: #1e3a8a;">⭐ Profesyonel Paket — ₺2.930/ay</div>
-            <div style="font-size: 11.5px; color: #1e3a8a; margin-top: 2px;">Sınırsız + Danışan Kasası &amp; Adisyon + Reels AI + Bio Link</div>
+            <div style="font-size: 11.5px; color: #1e3a8a; margin-top: 2px;">Sınırsız + Danışan Kasası &amp; Tahsilat + Reels AI + Bio Link</div>
           </div>
         </label>
 
@@ -12295,8 +12307,9 @@ function getActivePanelLicense() {
       tier: 'Profesyonel Paket',
       tierCode: 'pro',
       cycleDays: 7,
+      expiryDate: new Date(Date.now() + 7 * 86400000).toISOString(),
       dietitianName: '',
-      clinicName: 'DiyetKalfa Klinik'
+      clinicName: 'DiyetKalfa Beslenme Merkezi'
     };
   }
   return lic;
@@ -12308,7 +12321,7 @@ function checkTabPermissionAndGate(mode) {
   var daysLeft = DiyetKalfaLicenseEngine.calculateDaysLeft(lic);
 
   // 1. 7. Gün Sonu Süre Dolmuşsa Para Çekim Talebi Ekranını Aç ve Geçişi Engelle
-  if (daysLeft <= 0 && !lic.isPaid) {
+  if (daysLeft <= 0 && !lic.isPaid && lic.status !== 'guest_preview') {
     openTrialExpiredGateModal();
     return false;
   }
@@ -12429,7 +12442,7 @@ function applyPackagePermissionsToPanel() {
   }
 
   // 3. 7. Gün Süresi Dolmuşsa Para Çekim Talebi Kapısını Aç
-  if (daysLeft <= 0 && !lic.isPaid) {
+  if (daysLeft <= 0 && !lic.isPaid && lic.status !== 'guest_preview') {
     openTrialExpiredGateModal();
   }
 }
@@ -13855,31 +13868,45 @@ body.theme-dark .food-gi-pill.dk-gi-high { background: rgba(239,68,68,0.16) !imp
       var lic = (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.getActiveSession === 'function')
         ? window.DiyetKalfaDB.getActiveSession()
         : JSON.parse(localStorage.getItem('diyetkalfa_license') || 'null');
-      if (!lic) return;
-      var daysLeft = 7;
-      if (lic.expiryDate) {
-        daysLeft = Math.max(0, Math.ceil((new Date(lic.expiryDate).getTime() - Date.now()) / 86400000));
+      var hasRealBuyer = false;
+      if (lic) {
+        var daysLeft = 7;
+        if (lic.expiryDate) {
+          daysLeft = Math.max(0, Math.ceil((new Date(lic.expiryDate).getTime() - Date.now()) / 86400000));
+        }
+        if (lic.isPaid) {
+          btn.innerHTML = '<span id="header-license-tier">' + (lic.tier || 'Profesyonel Paket') + '</span> • <span id="header-license-days">' + daysLeft + ' gün aktif</span>';
+        } else if (lic.isTrial) {
+          btn.innerHTML = '<span id="header-license-tier">7 Günlük Deneme</span> • <span id="header-license-days">' + (daysLeft > 0 ? (daysLeft + ' gün kaldı') : 'Süre doldu') + '</span>';
+        }
+        hasRealBuyer = Boolean(
+          (lic.isPaid || lic.isTrial) &&
+          lic.hasCustomUserName &&
+          lic.dietitianName &&
+          lic.dietitianName !== 'Uzman Diyetisyen' &&
+          lic.dietitianName !== 'Uzm. Diyetisyen'
+        );
       }
-      if (lic.isPaid) {
-        btn.innerHTML = '<span id="header-license-tier">' + (lic.tier || 'Profesyonel Paket') + '</span> • <span id="header-license-days">' + daysLeft + ' gün aktif</span>';
-      } else if (lic.isTrial) {
-        btn.innerHTML = '<span id="header-license-tier">7 Günlük Deneme</span> • <span id="header-license-days">' + (daysLeft > 0 ? (daysLeft + ' gün kaldı') : 'Süre doldu') + '</span>';
-      }
-      var hasRealBuyer = Boolean(
-        (lic.isPaid || lic.isTrial) &&
-        lic.hasCustomUserName &&
-        lic.dietitianName &&
-        lic.dietitianName !== 'Uzman Diyetisyen' &&
-        lic.dietitianName !== 'Uzm. Diyetisyen'
-      );
+      var customDone = localStorage.getItem('dk_onboarding_done') === '1';
+      var cpRaw = null;
+      try { cpRaw = JSON.parse(localStorage.getItem('diyetkalfa_clinic_profile') || 'null'); } catch(e) {}
+      var customName = (cpRaw && cpRaw.dietitianName && cpRaw.dietitianName !== 'Uzman Diyetisyen') ? cpRaw.dietitianName : '';
+      var customClinic = (cpRaw && cpRaw.clinicName && cpRaw.clinicName !== 'DiyetKalfa Klinik') ? cpRaw.clinicName : '';
+
       var heroH1 = document.getElementById('cockpit-hero-heading');
       if (heroH1) {
-        heroH1.textContent = hasRealBuyer ? ('Hoş geldiniz, ' + lic.dietitianName) : 'Klinik Çalışma Alanına Hoş Geldiniz';
+        if (customDone && customName) heroH1.textContent = 'Hoş geldiniz, ' + customName;
+        else if (hasRealBuyer) heroH1.textContent = 'Hoş geldiniz, ' + lic.dietitianName;
+        else heroH1.textContent = 'Klinik Çalışma Alanına Hoş Geldiniz';
       }
-      if (hasRealBuyer) {
+      if (customDone && customName) {
+        document.querySelectorAll('.dynamic-dietitian-name').forEach(function(el) { el.textContent = customName; });
+      } else if (hasRealBuyer) {
         document.querySelectorAll('.dynamic-dietitian-name').forEach(function(el) { el.textContent = lic.dietitianName; });
       }
-      if (lic.clinicName) {
+      if (customDone && customClinic) {
+        document.querySelectorAll('.dynamic-clinic-name').forEach(function(el) { el.textContent = customClinic; });
+      } else if (lic && lic.clinicName) {
         document.querySelectorAll('.dynamic-clinic-name').forEach(function(el) { el.textContent = lic.clinicName; });
       }
     } catch (e) {}
@@ -13887,6 +13914,264 @@ body.theme-dark .food-gi-pill.dk-gi-high { background: rgba(239,68,68,0.16) !imp
   window.syncHeaderSessionBadge = syncHeaderSessionBadge;
   window.addEventListener('DOMContentLoaded', syncHeaderSessionBadge);
   setTimeout(syncHeaderSessionBadge, 350);
+})();
+</script>
+
+<!-- ========================================================================== -->
+<!-- 30 SANİYELİK İLK AÇILIŞ KURULUM SİHİRBAZI (ONBOARDING WIZARD)            -->
+<!-- ========================================================================== -->
+<style id="dk-first-run-wizard-css">
+  .dk-ob-step-pill {
+    font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px;
+    background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; transition: all 0.2s;
+  }
+  .dk-ob-step-pill.active { background: #065f46; color: #ffffff; border-color: #065f46; }
+  .dk-ob-step-pill.done { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+  .dk-ob-theme-btn {
+    border-radius: 12px; padding: 10px 6px; font-size: 12px; font-weight: 800; cursor: pointer;
+    border: 2px solid transparent; transition: all 0.16s; font-family: inherit;
+  }
+  .dk-ob-theme-btn.selected { box-shadow: 0 0 0 3px rgba(6, 95, 70, 0.28); transform: translateY(-1px); }
+</style>
+<div id="modal-first-run-wizard" class="modal-backdrop modal-overlay" style="display: none; align-items: center; justify-content: center; z-index: 100015; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 16px; position: fixed; inset: 0;">
+  <div class="dk-modal-card-flex" style="background: #ffffff; border-radius: 24px; max-width: 580px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; padding: 0; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); border: 1.5px solid #cbd5e1; position: relative;">
+    <div class="dk-modal-header" style="padding: 20px 24px 14px; border-bottom: 1.5px solid #e2e8f0; background: #ffffff; flex-shrink: 0;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px;">
+        <div>
+          <span style="display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-size: 10.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px; text-transform: uppercase;">30 SANİYELİK HIZLI KURULUM</span>
+          <h3 style="font-size: 19px; font-weight: 900; color: #0f172a; margin: 0;">Hoş Geldiniz! Merkezinizi 30 Saniyede Özelleştirin</h3>
+        </div>
+        <button type="button" onclick="skipFirstRunWizard()" style="background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569; padding: 6px 12px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0;">Atla</button>
+      </div>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+        <span id="ob-pill-1" class="dk-ob-step-pill active">1. Merkez &amp; Kimlik</span>
+        <span id="ob-pill-2" class="dk-ob-step-pill">2. Marka Teması &amp; Instagram</span>
+        <span id="ob-pill-3" class="dk-ob-step-pill">3. Demo Veri &amp; Başlat</span>
+      </div>
+    </div>
+
+    <div class="dk-modal-body" style="padding: 20px 24px; overflow-y: auto; flex: 1; background: #ffffff;">
+      <!-- ADIM 1 -->
+      <div id="ob-step-1">
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label for="ob-name" class="form-label" style="font-size: 12.5px; font-weight: 800; color: #0f172a; display: block; margin-bottom: 5px;">Diyetisyen Adı Soyadı *</label>
+          <input type="text" id="ob-name" class="form-input" placeholder="Örn: Dyt. Ayşe Yılmaz" style="width: 100%; height: 42px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; box-sizing: border-box;">
+        </div>
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label for="ob-title" class="form-label" style="font-size: 12.5px; font-weight: 800; color: #0f172a; display: block; margin-bottom: 5px;">Unvan</label>
+          <input type="text" id="ob-title" class="form-input" value="Diyetisyen" placeholder="Diyetisyen" style="width: 100%; height: 42px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; box-sizing: border-box;">
+        </div>
+        <div class="form-group" style="margin-bottom: 4px;">
+          <label for="ob-clinic" class="form-label" style="font-size: 12.5px; font-weight: 800; color: #0f172a; display: block; margin-bottom: 5px;">Merkez Adı *</label>
+          <input type="text" id="ob-clinic" class="form-input" placeholder="Örn: Ayşe Yılmaz Beslenme ve Diyet Merkezi" style="width: 100%; height: 42px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; box-sizing: border-box;">
+        </div>
+      </div>
+
+      <!-- ADIM 2 -->
+      <div id="ob-step-2" style="display: none;">
+        <div style="margin-bottom: 16px;">
+          <label style="font-size: 12.5px; font-weight: 800; color: #0f172a; display: block; margin-bottom: 8px;">Marka Tema Rengi (Tıklayarak Anında Önizleyin)</label>
+          <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;">
+            <button type="button" onclick="selectOnboardingTheme('default')" data-ob-theme="default" class="dk-ob-theme-btn selected" style="background: #ecfdf5; color: #065f46; border-color: #065f46;">Zümrüt</button>
+            <button type="button" onclick="selectOnboardingTheme('sapphire')" data-ob-theme="sapphire" class="dk-ob-theme-btn" style="background: #eff6ff; color: #1d4ed8; border-color: #3b82f6;">Safir</button>
+            <button type="button" onclick="selectOnboardingTheme('rose')" data-ob-theme="rose" class="dk-ob-theme-btn" style="background: #fff1f2; color: #be123c; border-color: #fb7185;">Gül</button>
+            <button type="button" onclick="selectOnboardingTheme('emerald')" data-ob-theme="emerald" class="dk-ob-theme-btn" style="background: #f0fdfa; color: #0f766e; border-color: #14b8a6;">Adaçayı</button>
+            <button type="button" onclick="selectOnboardingTheme('dark')" data-ob-theme="dark" class="dk-ob-theme-btn" style="background: #0f172a; color: #f8fafc; border-color: #38bdf8;">Koyu</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="ob-insta" class="form-label" style="font-size: 12.5px; font-weight: 800; color: #0f172a; display: block; margin-bottom: 5px;">Instagram Kullanıcı Adı (Bio Link &amp; Reels İçin)</label>
+          <input type="text" id="ob-insta" class="form-input" placeholder="@diyetisyenhesabiniz" style="width: 100%; height: 42px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; box-sizing: border-box;">
+        </div>
+      </div>
+
+      <!-- ADIM 3 -->
+      <div id="ob-step-3" style="display: none;">
+        <label style="display: flex; align-items: flex-start; gap: 12px; background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 14px; padding: 14px 16px; cursor: pointer; margin-bottom: 14px;">
+          <input type="checkbox" id="ob-load-demo" checked style="width: 18px; height: 18px; accent-color: #065f46; margin-top: 2px; flex-shrink: 0;">
+          <div>
+            <div style="font-size: 13.5px; font-weight: 900; color: #065f46;">Örnek Demo Danışan ve 7 Günlük Plan Yükle</div>
+            <div style="font-size: 12px; color: #334155; margin-top: 3px; line-height: 1.45;">Panel ilk açıldığında boş görünmemesi için örnek bir danışan dosyası ve 7 günlük hazır beslenme planı yüklenir; böylece tüm araçları hemen test edebilirsiniz.</div>
+          </div>
+        </label>
+
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; font-size: 12.5px; color: #334155;">
+          <div style="font-weight: 800; color: #0f172a; margin-bottom: 6px;">Senkronize Edilecek Ayar Özeti:</div>
+          <div id="ob-summary-preview" style="line-height: 1.65;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dk-modal-footer" style="padding: 14px 24px; border-top: 1.5px solid #e2e8f0; background: #f8fafc; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <button type="button" id="ob-prev-btn" onclick="goOnboardingStep(-1)" style="display: none; background: #ffffff; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 10px 16px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">← Geri</button>
+      <div style="margin-left: auto; display: flex; gap: 8px;">
+        <button type="button" id="ob-next-btn" onclick="goOnboardingStep(1)" style="background: #065f46; color: #ffffff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">İleri →</button>
+        <button type="button" id="ob-finish-btn" onclick="completeFirstRunWizard()" style="display: none; background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: none; padding: 11px 22px; border-radius: 10px; font-weight: 900; font-size: 13.5px; cursor: pointer;">Kurulumu Tamamla &amp; Başla →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="dk-first-run-wizard-script">
+(function() {
+  var obStep = 1;
+  var obTheme = 'default';
+  var THEME_LABELS = { default: 'Zümrüt', sapphire: 'Safir', rose: 'Gül', emerald: 'Adaçayı', dark: 'Koyu' };
+
+  function renderObStepUI() {
+    [1, 2, 3].forEach(function(n) {
+      var pane = document.getElementById('ob-step-' + n);
+      var pill = document.getElementById('ob-pill-' + n);
+      if (pane) pane.style.display = (n === obStep) ? 'block' : 'none';
+      if (pill) {
+        pill.classList.toggle('active', n === obStep);
+        pill.classList.toggle('done', n < obStep);
+      }
+    });
+    var prev = document.getElementById('ob-prev-btn');
+    var next = document.getElementById('ob-next-btn');
+    var fin = document.getElementById('ob-finish-btn');
+    if (prev) prev.style.display = obStep > 1 ? 'inline-block' : 'none';
+    if (next) next.style.display = obStep < 3 ? 'inline-block' : 'none';
+    if (fin) fin.style.display = obStep === 3 ? 'inline-block' : 'none';
+
+    if (obStep === 3) {
+      var nVal = (document.getElementById('ob-name') && document.getElementById('ob-name').value.trim()) || 'Dyt. Ayşe Yılmaz';
+      var tVal = (document.getElementById('ob-title') && document.getElementById('ob-title').value.trim()) || 'Diyetisyen';
+      var cVal = (document.getElementById('ob-clinic') && document.getElementById('ob-clinic').value.trim()) || 'DiyetKalfa Beslenme ve Diyet Merkezi';
+      var iVal = (document.getElementById('ob-insta') && document.getElementById('ob-insta').value.trim()) || '@diyetkalfa';
+      var sum = document.getElementById('ob-summary-preview');
+      if (sum) {
+        sum.innerHTML =
+          '<div><strong>Diyetisyen:</strong> ' + nVal + ' (' + tVal + ')</div>' +
+          '<div><strong>Merkez:</strong> ' + cVal + '</div>' +
+          '<div><strong>Tema &amp; Instagram:</strong> ' + (THEME_LABELS[obTheme] || 'Zümrüt') + ' • ' + iVal + '</div>' +
+          '<div style="color:#065f46;font-weight:700;margin-top:4px;">✓ Klinik &amp; Marka Ayarları, Bio Link ve PDF antetine otomatik uygulanacak.</div>';
+      }
+    }
+  }
+
+  window.goOnboardingStep = function(delta) {
+    obStep = Math.min(3, Math.max(1, obStep + delta));
+    renderObStepUI();
+  };
+
+  window.selectOnboardingTheme = function(key) {
+    obTheme = key || 'default';
+    document.querySelectorAll('.dk-ob-theme-btn').forEach(function(btn) {
+      btn.classList.toggle('selected', btn.getAttribute('data-ob-theme') === obTheme);
+    });
+    if (typeof selectClinicThemePreset === 'function') {
+      selectClinicThemePreset(obTheme);
+    }
+  };
+
+  window.skipFirstRunWizard = function() {
+    try { localStorage.setItem('dk_onboarding_done', 'skipped'); } catch(e) {}
+    var m = document.getElementById('modal-first-run-wizard');
+    if (m) m.style.display = 'none';
+  };
+
+  window.completeFirstRunWizard = function() {
+    var nameInp = document.getElementById('ob-name');
+    var titleInp = document.getElementById('ob-title');
+    var clinicInp = document.getElementById('ob-clinic');
+    var instaInp = document.getElementById('ob-insta');
+    var demoCheck = document.getElementById('ob-load-demo');
+
+    var dName = (nameInp && nameInp.value.trim()) || 'Dyt. Ayşe Yılmaz';
+    var dTitle = (titleInp && titleInp.value.trim()) || 'Diyetisyen';
+    var dClinic = (clinicInp && clinicInp.value.trim()) || (dName + ' Beslenme ve Diyet Merkezi');
+    var dInsta = (instaInp && instaInp.value.trim()) || '@diyetkalfa';
+    if (dInsta && dInsta.charAt(0) !== '@') dInsta = '@' + dInsta;
+
+    try {
+      localStorage.setItem('dk_onboarding_done', '1');
+      localStorage.setItem('diyetkalfa_dietitian_name', dName);
+      localStorage.setItem('diyetkalfa_clinic_name', dClinic);
+    } catch(e) {}
+
+    if (typeof clinicProfile === 'object' && clinicProfile) {
+      clinicProfile.version = '4.0_COMMERCIAL';
+      clinicProfile.dietitianName = dName;
+      clinicProfile.title = dTitle;
+      clinicProfile.clinicName = dClinic;
+      clinicProfile.instagram = dInsta;
+      clinicProfile.theme = obTheme;
+      clinicProfile.customColor = null;
+      try { localStorage.setItem('diyetkalfa_clinic_profile', JSON.stringify(clinicProfile)); } catch(e) {}
+      if (typeof applyClinicProfile === 'function') applyClinicProfile(clinicProfile);
+    }
+
+    // Sync Bio Link & Vitrin + PDF Antet
+    var slug = dClinic.replace(/İ/g,'i').replace(/I/g,'i').toLowerCase()
+      .replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'beslenme-merkezi';
+    var bioMap = { 'bio-inp-name': dName, 'bio-inp-title': dClinic, 'bio-inp-insta': dInsta, 'bio-inp-slug': slug };
+    Object.keys(bioMap).forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.value = bioMap[id];
+    });
+    try {
+      var prevBio = JSON.parse(localStorage.getItem('diyetkalfa_biolink_config') || '{}') || {};
+      prevBio.name = dName;
+      prevBio.title = dClinic;
+      prevBio.insta = dInsta;
+      prevBio.slug = slug;
+      localStorage.setItem('diyetkalfa_biolink_config', JSON.stringify(prevBio));
+    } catch(e) {}
+    if (typeof updateBiolinkPreview === 'function') updateBiolinkPreview();
+
+    if (typeof window.syncHeaderSessionBadge === 'function') window.syncHeaderSessionBadge();
+
+    // Optional Demo Client & 7-Day Plan Load
+    if (demoCheck && demoCheck.checked) {
+      if (typeof quickSwitchCockpitClient === 'function') quickSwitchCockpitClient('kilo_verme');
+      var inpName = document.getElementById('inp-name');
+      if (inpName) inpName.value = 'Ayşe Demir (Örnek Demo Danışan)';
+      if (typeof recalcAndRefresh === 'function') recalcAndRefresh();
+
+      try {
+        if (typeof excelClientsList !== 'undefined' && Array.isArray(excelClientsList) && excelClientsList.length === 0) {
+          excelClientsList.push({
+            id: 'demo_onboard_1',
+            name: 'Ayşe Demir (Örnek Demo)',
+            phone: '',
+            ageGender: '34 / K',
+            startWeight: 74,
+            currentWeight: 71.2,
+            targetWeight: 64,
+            protocol: 'Akdeniz & Dengeli Beslenme',
+            nextApt: 'Yarın 14:30',
+            sessions: '7/8 Seans',
+            payment: 'Ödendi'
+          });
+          if (typeof saveExcelClients === 'function') saveExcelClients();
+          if (typeof renderExcelSheet === 'function') renderExcelSheet();
+        }
+      } catch(e) {}
+    }
+
+    var m = document.getElementById('modal-first-run-wizard');
+    if (m) m.style.display = 'none';
+    if (typeof showToastNotification === 'function') {
+      showToastNotification('Merkeziniz başarıyla özelleştirildi ve ayarlar senkronize edildi.');
+    }
+  };
+
+  window.addEventListener('DOMContentLoaded', function() {
+    try {
+      if (localStorage.getItem('dk_onboarding_done')) return;
+      var p = new URLSearchParams(window.location.search);
+      var paidModal = document.getElementById('modal-paid-welcome');
+      if (p.get('entry') === 'paid' || (paidModal && paidModal.style.display === 'flex')) return;
+      var m = document.getElementById('modal-first-run-wizard');
+      if (m) {
+        renderObStepUI();
+        m.style.display = 'flex';
+      }
+    } catch(e) {}
+  });
 })();
 </script>
 </body>
