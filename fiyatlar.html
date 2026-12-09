@@ -1052,7 +1052,7 @@
           <td>✓ Var</td>
         </tr>
         <tr>
-          <td>Danışan Mobil Uygulaması (Öğün & Su)</td>
+          <td>Danışan Mobil Erişimi (Öğün &amp; Su)</td>
           <td>Temel</td>
           <td>✓ Var</td>
           <td>✓ Var (Kliniğinizin Logosuyla)</td>
@@ -1635,158 +1635,316 @@
   </div>
 
   <!-- ============================================================ -->
-<!-- DIYETKALFA - KARTSIZ, VERGİ/POS MASRAFSIZ GÜVENLİ LİSANS MODALI -->
+<!-- DIYETKALFA TAM EKRAN (100VW x 100VH) KURUMSAL SATIN ALMA MERKEZİ -->
 <!-- ============================================================ -->
-<!-- ============================================================ -->
-<!-- DIYETKALFA TAM EKRAN BEYAZ EXECUTIVE SATIN ALMA PORTALI      -->
-<!-- ============================================================ -->
-<div id="modal-checkout" style="display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 100050; background: #f8fafc; flex-direction: column; overflow-y: auto; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;">
+<style id="dk-corporate-checkout-css">
+  .dk-co-shell {
+    max-width: 1160px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 36px 24px 64px;
+    box-sizing: border-box;
+  }
+  .dk-co-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 62%) minmax(0, 38%);
+    gap: 28px;
+    align-items: start;
+  }
+  .dk-co-card {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
+  }
+  .dk-co-summary-sticky {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 26px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+    position: sticky;
+    top: 86px;
+  }
+  .dk-co-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: #334155;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .dk-co-input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0f172a;
+    background: #ffffff;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.16s, box-shadow 0.16s;
+    font-family: inherit;
+  }
+  .dk-co-input:focus {
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+  }
+  .dk-co-sec-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+  }
+  .dk-co-card-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 960px) {
+    .dk-co-grid { grid-template-columns: 1fr; }
+    .dk-co-summary-sticky { position: static; }
+    .dk-co-shell { padding: 24px 14px 48px; }
+    .dk-co-card { padding: 20px 16px; }
+  }
+  @media (max-width: 640px) {
+    .dk-co-card-row { grid-template-columns: 1fr 1fr; }
+    .dk-co-card-row > div:first-child { grid-column: 1 / -1; }
+  }
+</style>
+<div id="modal-checkout" data-fullscreen-corporate="1" style="display: none; position: fixed; inset: 0; width: 100vw; height: 100vh; overflow-y: auto; z-index: 100010; background: #f8fafc; flex-direction: column; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;">
   <!-- Top Bar -->
-  <div style="background: #ffffff; border-bottom: 1.5px solid #e2e8f0; padding: 14px 26px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10;">
-    <div style="display: flex; align-items: center; gap: 12px;">
-      <img src="logo.png" alt="DiyetKalfa" style="height: 42px; width: auto; object-fit: contain;">
-      <span style="border-left: 1.5px solid #cbd5e1; padding-left: 12px; font-size: 12.5px; font-weight: 800; color: #065f46;">GÜVENLİ LİSANS SATIN ALMA &amp; ANINDA AKTİVASYON</span>
+  <div style="background: #ffffff; border-bottom: 1.5px solid #e2e8f0; padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 14px rgba(15,23,42,0.04);">
+    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+      <img src="logo.png" alt="DiyetKalfa" style="height: 40px; width: auto; object-fit: contain;">
+      <span style="border-left: 1.5px solid #cbd5e1; padding-left: 14px; font-size: 12.5px; font-weight: 800; color: #065f46; display: inline-flex; align-items: center; gap: 6px;">
+        <span>🔒</span> <span>256-Bit SSL Güvenli Ödeme &amp; Lisans Aktivasyonu</span>
+      </span>
     </div>
-    <button type="button" onclick="closeCheckoutModal()" style="background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; padding: 9px 18px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;">
-      ← Fiyatlara Dön
+    <button type="button" onclick="closeCheckoutModal()" style="background: #f1f5f9; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 9px 16px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;">
+      ← Paketlere Dön
     </button>
   </div>
 
-  <!-- Main Checkout Container -->
-  <div style="max-width: 820px; width: 100%; margin: 28px auto 60px; padding: 0 20px;">
-    <div id="checkout-form-container" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 24px; padding: 32px; box-shadow: 0 20px 50px rgba(15,23,42,0.06); position: relative; overflow: hidden;">
-      <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #065f46 0%, #10b981 55%, #d97706 100%);"></div>
+  <!-- Main 2-Column Corporate Checkout Container -->
+  <div class="dk-co-shell">
+    <!-- Başlık Şeridi (Üstten Kesilmeye Karşı Ferah Alan) -->
+    <div style="margin-bottom: 24px;">
+      <div style="font-size: 11.5px; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px;">KURUMSAL LİSANS SATIN ALMA MERKEZİ</div>
+      <h2 id="checkout-title" style="font-size: 28px; font-weight: 900; color: #0f172a; margin: 0 0 6px; letter-spacing: -0.02em; line-height: 1.2;">Profesyonel Paket — Lisans Satın Alma</h2>
+      <p id="checkout-subtitle" style="font-size: 13.5px; color: #475569; font-weight: 600; margin: 0;">Aylık Lisans (1 Ay) • 256-Bit SSL Güvenli Ödeme</p>
+    </div>
 
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0;">
-        <div>
-          <div style="font-size: 11px; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.06em;">ADIM 1 • PAKET VE SÜRE SEÇİMİ</div>
-          <h3 id="checkout-title" style="font-size: 24px; font-weight: 900; color: #0f172a; margin: 4px 0;">Profesyonel Paket — Lisans Satın Alma</h3>
-          <div id="checkout-subtitle" style="font-size: 13px; color: #475569; font-weight: 600;">1 Aylık Lisans • 256-Bit SSL Güvenli Ödeme</div>
+    <div class="dk-co-grid" id="checkout-form-container">
+      <!-- SOL SÜTUN (%62): PAKET/SÜRE SEÇİMİ + FATURA BİLGİLERİ + ÖDEME YÖNTEMLERİ -->
+      <div class="dk-co-card" style="position: relative; overflow: hidden;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #065f46 0%, #10b981 55%, #0284c7 100%);"></div>
+
+        <!-- 1. PAKET SEÇİCİ -->
+        <div style="margin-bottom: 18px;">
+          <label class="dk-co-label">1. Lisans Paketini Seçin</label>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px;">
+            <button type="button" class="dk-co-plan-pill" data-plan="Başlangıç Paketi" onclick="setCheckoutCustomPlan('Başlangıç Paketi')" style="padding: 10px 10px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer;">Başlangıç (₺1.570)</button>
+            <button type="button" class="dk-co-plan-pill" data-plan="Standart Paket" onclick="setCheckoutCustomPlan('Standart Paket')" style="padding: 10px 10px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer;">Standart (₺2.280)</button>
+            <button type="button" class="dk-co-plan-pill active" data-plan="Profesyonel Paket" onclick="setCheckoutCustomPlan('Profesyonel Paket')" style="padding: 10px 10px; border-radius: 10px; border: 1.5px solid #065f46; background: #065f46; color: #ffffff; font-size: 12.5px; font-weight: 800; cursor: pointer;">Profesyonel (₺2.930)</button>
+            <button type="button" class="dk-co-plan-pill" data-plan="Kurumsal Paket" onclick="setCheckoutCustomPlan('Kurumsal Paket')" style="padding: 10px 10px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer;">Kurumsal (₺4.850)</button>
+          </div>
+          <input type="hidden" id="co-custom-plan-input" value="Profesyonel Paket">
         </div>
-        <div style="background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border: 1.5px solid #6ee7b7; border-radius: 16px; padding: 14px 22px; text-align: right; min-width: 220px;">
-          <div style="font-size: 11px; font-weight: 800; color: #065f46; text-transform: uppercase; letter-spacing: 0.05em;">ÖDENECEK TOPLAM TUTAR</div>
-          <div id="checkout-amount" class="num-font" style="font-size: 30px; font-weight: 900; color: #065f46; line-height: 1.15; margin-top: 2px;">₺2.930</div>
+
+        <!-- 2. LİSANS SÜRESİ SEÇİCİ -->
+        <div style="margin-bottom: 22px;">
+          <label class="dk-co-label">2. Faturalandırma Dönemini Seçin</label>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+            <button type="button" class="dk-co-cycle-btn active" data-cycle="1" onclick="setCheckoutCycle('1')" style="padding: 11px 12px; border-radius: 10px; border: 1.5px solid #065f46; background: #065f46; color: #ffffff; font-size: 13px; font-weight: 800; cursor: pointer;">Aylık Lisans</button>
+            <button type="button" class="dk-co-cycle-btn" data-cycle="12" onclick="setCheckoutCycle('12')" style="padding: 11px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 13px; font-weight: 800; cursor: pointer;">Yıllık Lisans (2 Ay Ücretsiz)</button>
+          </div>
+        </div>
+
+        <!-- 3. LİSANS & KURUMSAL FATURA BİLGİLERİ -->
+        <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 18px; margin-bottom: 20px;">
+          <div style="font-size: 13px; font-weight: 900; color: #0f172a; margin-bottom: 12px;">3. Lisans &amp; Kurumsal Fatura Bilgileri</div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+            <div>
+              <label for="co-name" class="dk-co-label">Ad Soyad &amp; Unvan *</label>
+              <input type="text" id="co-name" class="dk-co-input" placeholder="Örn: Dyt. Ayşe Yılmaz" required>
+            </div>
+            <div>
+              <label for="co-clinic" class="dk-co-label">Merkez / Ofis Adı</label>
+              <input type="text" id="co-clinic" class="dk-co-input" placeholder="Örn: Ayşe Yılmaz Beslenme ve Diyet Merkezi">
+            </div>
+            <div>
+              <label for="co-email" class="dk-co-label">E-Posta Adresi (e-Fatura &amp; Lisans Anahtarı) *</label>
+              <input type="email" id="co-email" class="dk-co-input" placeholder="ornek@alanadiniz.com" required>
+            </div>
+            <div>
+              <label for="co-tax-id" class="dk-co-label">Vergi Dairesi / TCKN-VKN (e-Fatura için)</label>
+              <input type="text" id="co-tax-id" class="dk-co-input" placeholder="Opsiyonel — Örn: Mecidiyeköy VD / 1234567890">
+            </div>
+          </div>
+        </div>
+
+        <div id="co-inline-error" style="display: none; background: #fef2f2; border: 1.5px solid #fca5a5; color: #b91c1c; padding: 11px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; margin-bottom: 16px;"></div>
+
+        <!-- 4. BANKA & FİNTEK STANDARTLARINDA ÖDEME SEKMELERİ -->
+        <div style="font-size: 13px; font-weight: 900; color: #0f172a; margin-bottom: 10px;">4. Ödeme Yöntemi Seçimi</div>
+        <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
+          <button type="button" id="tab-btn-card" onclick="switchCheckoutTab('card')" class="active" style="flex: 1; min-width: 170px; padding: 11px 12px; border-radius: 10px; border: 1.5px solid #065f46; background: #065f46; color: #ffffff; font-weight: 800; font-size: 12.5px; cursor: pointer;">
+            Kredi / Banka Kartı (3D Secure)
+          </button>
+          <button type="button" id="tab-btn-bank" onclick="switchCheckoutTab('bank')" style="flex: 1; min-width: 140px; padding: 11px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #475569; font-weight: 800; font-size: 12.5px; cursor: pointer;">
+            Havale / EFT / FAST
+          </button>
+          <button type="button" id="tab-btn-key" onclick="switchCheckoutTab('key')" style="flex: 1; min-width: 140px; padding: 11px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #475569; font-weight: 800; font-size: 12.5px; cursor: pointer;">
+            Lisans Kodu Aktivasyonu
+          </button>
+        </div>
+
+        <!-- SEKME 1: KREDİ / BANKA KARTI (3D SECURE) -->
+        <div id="checkout-section-card" style="display: block;">
+          <div style="margin-bottom: 12px;">
+            <label for="co-card-holder" class="dk-co-label">Kart Üzerindeki Ad Soyad *</label>
+            <input type="text" id="co-card-holder" class="dk-co-input" placeholder="Örn: Ayşe Yılmaz" autocomplete="cc-name">
+          </div>
+
+          <div class="dk-co-card-row">
+            <div>
+              <label for="co-card-no" class="dk-co-label">Kart Numarası *</label>
+              <div style="position: relative;">
+                <input type="text" id="co-card-no" class="dk-co-input" maxlength="19" inputmode="numeric" placeholder="0000 0000 0000 0000" oninput="formatCheckoutCardNumber(this)" style="padding-right: 92px; letter-spacing: 0.04em; font-family: 'Plus Jakarta Sans', monospace;">
+                <span id="co-card-brand-badge" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; border-radius: 6px; padding: 3px 8px; font-size: 10.5px; font-weight: 900; letter-spacing: 0.04em; pointer-events: none;">KART</span>
+              </div>
+            </div>
+            <div>
+              <label for="co-card-exp" class="dk-co-label">Son Kullanma Tarihi (AA/YY) *</label>
+              <input type="text" id="co-card-exp" class="dk-co-input" maxlength="5" inputmode="numeric" placeholder="AA/YY" oninput="formatCheckoutCardExp(this)">
+            </div>
+            <div>
+              <label for="co-card-cvv" class="dk-co-label">CVV / CVC *</label>
+              <input type="password" id="co-card-cvv" class="dk-co-input" maxlength="4" inputmode="numeric" placeholder="•••">
+            </div>
+          </div>
+
+          <!-- Banka Güvenlik Rozetleri -->
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+            <span class="dk-co-sec-badge" style="color: #065f46; border-color: #a7f3d0; background: #ecfdf5;">🔒 256-Bit EV SSL</span>
+            <span class="dk-co-sec-badge">🛡️ 3D Secure</span>
+            <span class="dk-co-sec-badge" style="color: #1d4ed8;">VISA</span>
+            <span class="dk-co-sec-badge" style="color: #c2410c;">Mastercard</span>
+            <span class="dk-co-sec-badge" style="color: #0e7490;">TROY</span>
+          </div>
+
+          <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: #334155; line-height: 1.5; margin-bottom: 16px; cursor: pointer; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px 12px;">
+            <input type="checkbox" id="co-contract-check" style="margin-top: 3px; width: 16px; height: 16px; accent-color: #065f46; flex-shrink: 0;">
+            <span><a href="javascript:void(0)" onclick="openLegalModal('distance')" style="color: #065f46; font-weight: 800; text-decoration: underline;">Mesafeli Satış Sözleşmesi</a>'ni ve <a href="javascript:void(0)" onclick="openLegalModal('distance')" style="color: #065f46; font-weight: 800; text-decoration: underline;">Ön Bilgilendirme Formu</a>'nu okudum, onaylıyorum.</span>
+          </label>
+
+          <button type="button" id="btn-complete-card-purchase" onclick="handleCheckoutCardOrder(event)" style="width: 100%; background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: none; padding: 15px 18px; border-radius: 12px; font-weight: 900; font-size: 15px; cursor: pointer; box-shadow: 0 10px 24px rgba(6, 95, 70, 0.25);">
+            🔒 <span id="checkout-pay-btn-amount">₺2.930</span> Güvenle Öde ve Lisansı Başlat →
+          </button>
+        </div>
+
+        <!-- SEKME 2: HAVALE / EFT / FAST -->
+        <div id="checkout-section-bank" style="display: none;">
+          <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 18px; margin-bottom: 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px;">
+              <span style="font-size: 12px; font-weight: 800; color: #334155;">Banka: Garanti BBVA / Akbank Kurumsal</span>
+              <span style="font-size: 11px; font-weight: 800; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 2px 8px; border-radius: 6px;">7/24 FAST Aktif</span>
+            </div>
+            <div style="font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 10px;">Alıcı: [Şirket Resmi Unvanı]</div>
+            <div style="display: flex; align-items: center; gap: 8px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;">
+              <code style="font-size: 13.5px; font-weight: 800; color: #0f172a; flex: 1; letter-spacing: 0.03em;">TR56 0006 2000 0001 2345 6789 01</code>
+              <button type="button" onclick="copyIban(this)" style="background: #065f46; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;">IBAN Kopyala</button>
+            </div>
+            <div style="font-size: 12.5px; color: #475569;">Sipariş Referans Kodu (Açıklamaya Yazınız): <strong id="checkout-desc-code" style="color: #065f46; font-family: monospace; font-size: 13.5px;">DK-2026-8492</strong></div>
+          </div>
+
+          <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; color: #334155; line-height: 1.5; margin-bottom: 14px; cursor: pointer; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 11px 12px;">
+            <input type="checkbox" id="co-bank-contract-check" style="margin-top: 3px; width: 16px; height: 16px; accent-color: #065f46; flex-shrink: 0;">
+            <span><a href="javascript:void(0)" onclick="openLegalModal('distance')" style="color: #065f46; font-weight: 800; text-decoration: underline;">Mesafeli Satış Sözleşmesi</a>'ni ve <a href="javascript:void(0)" onclick="openLegalModal('distance')" style="color: #065f46; font-weight: 800; text-decoration: underline;">Ön Bilgilendirme Formu</a>'nu okudum, onaylıyorum.</span>
+          </label>
+
+          <button type="button" onclick="handleCheckoutBankOrder(event)" style="width: 100%; background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: none; padding: 15px 18px; border-radius: 12px; font-weight: 900; font-size: 15px; cursor: pointer;">
+            Havale / EFT Bildirimi Gönder →
+          </button>
+        </div>
+
+        <!-- SEKME 3: LİSANS KODU AKTİVASYONU -->
+        <div id="checkout-section-key" style="display: none;">
+          <div style="margin-bottom: 14px;">
+            <label for="co-license-key" class="dk-co-label">Kurumsal Lisans Anahtarınız *</label>
+            <input type="text" id="co-license-key" class="dk-co-input" placeholder="DK-XXXX-XXXX-XXXX" style="border: 2px solid #065f46; font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-family: monospace;">
+          </div>
+          <button type="button" onclick="handleCheckoutKeyActivation(event)" style="width: 100%; background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: #ffffff; border: none; padding: 15px 18px; border-radius: 12px; font-weight: 900; font-size: 15px; cursor: pointer;">
+            Lisans Anahtarını Doğrula &amp; Paneli Aç →
+          </button>
+        </div>
+      </div>
+
+      <!-- SAĞ SÜTUN (%38): YAPIŞKAN (STICKY) SİPARİŞ & KDV ÖZETİ KARTI -->
+      <aside class="dk-co-summary-sticky">
+        <div style="font-size: 11px; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;">SİPARİŞ ÖZETİ</div>
+        <div id="co-sum-plan-name" style="font-size: 20px; font-weight: 900; color: #0f172a; line-height: 1.2;">Profesyonel Paket</div>
+        <div id="co-sum-cycle-label" style="font-size: 12.5px; color: #475569; font-weight: 700; margin-top: 3px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0;">Aylık Lisans (1 Ay)</div>
+
+        <div style="padding: 14px 0; border-bottom: 1px solid #e2e8f0;">
+          <div style="font-size: 11.5px; font-weight: 800; color: #0f172a; margin-bottom: 8px; text-transform: uppercase;">Paket Kapsamında Öne Çıkanlar</div>
+          <ul id="co-sum-features" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px;">
+            <li style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:#334155;"><span style="color:#059669;font-weight:900;">✓</span><span>Sınırsız Danışan &amp; Tahsilat / Seans Paketi Kasası</span></li>
+            <li style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:#334155;"><span style="color:#059669;font-weight:900;">✓</span><span>Viral Reels &amp; Sosyal Medya AI Stüdyosu</span></li>
+            <li style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:#334155;"><span style="color:#059669;font-weight:900;">✓</span><span>Klinik Bio Link Vitrini &amp; Ön Muhasebe Raporları</span></li>
+            <li style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:#334155;"><span style="color:#059669;font-weight:900;">✓</span><span>Aylık 500 Kurumsal SMS Kotası &amp; 7/24 AI Destek</span></li>
+          </ul>
+        </div>
+
+        <!-- KDV & FİYAT KIRILIMI -->
+        <div style="padding: 14px 0; border-bottom: 1.5px solid #e2e8f0; display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+          <div style="display: flex; justify-content: space-between; color: #475569;">
+            <span>Liste Tutarı</span>
+            <strong id="co-sum-gross" class="num-font" style="color: #0f172a;">₺2.930</strong>
+          </div>
+          <div id="co-sum-discount-row" style="display: none; justify-content: space-between; color: #059669; font-weight: 700;">
+            <span>Yıllık Dönem İndirimi</span>
+            <strong id="co-sum-discount" class="num-font">-₺5.860</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; color: #475569;">
+            <span>KDV Hariç Tutar</span>
+            <strong id="co-sum-subtotal-exvat" class="num-font" style="color: #0f172a;">₺2.441,67</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; color: #475569;">
+            <span>KDV (%20)</span>
+            <strong id="co-sum-vat" class="num-font" style="color: #0f172a;">₺488,33</strong>
+          </div>
+        </div>
+
+        <!-- ÖDENECEK TOPLAM TUTAR -->
+        <div style="background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border: 1.5px solid #6ee7b7; border-radius: 14px; padding: 14px 16px; margin-top: 14px;">
+          <div style="font-size: 11px; font-weight: 800; color: #065f46; text-transform: uppercase; letter-spacing: 0.05em;">Ödenecek Toplam Tutar (KDV Dahil)</div>
+          <div id="checkout-amount" class="num-font" style="font-size: 30px; font-weight: 900; color: #065f46; line-height: 1.15; margin-top: 4px;">₺2.930</div>
           <div id="checkout-monthly-breakdown" style="font-size: 11.5px; font-weight: 700; color: #047857; margin-top: 3px;">Aylık ₺2.930 (KDV Dahil)</div>
         </div>
-      </div>
 
-      <!-- 1. PAKET SEÇİCİ -->
-      <div style="margin-bottom: 18px;">
-        <label style="font-size: 12px; font-weight: 800; color: #334155; display: block; margin-bottom: 8px;">1. Lisans Paketini Seçin:</label>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 10px;">
-          <button type="button" class="dk-co-plan-pill" data-plan="Başlangıç Paketi" onclick="setCheckoutCustomPlan('Başlangıç Paketi')" style="padding: 10px 12px; border-radius: 11px; border: 1.5px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer;">Başlangıç (₺1.570/ay)</button>
-          <button type="button" class="dk-co-plan-pill" data-plan="Standart Paket" onclick="setCheckoutCustomPlan('Standart Paket')" style="padding: 10px 12px; border-radius: 11px; border: 1.5px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer;">Standart (₺2.280/ay)</button>
-          <button type="button" class="dk-co-plan-pill" data-plan="Profesyonel Paket" onclick="setCheckoutCustomPlan('Profesyonel Paket')" style="padding: 10px 12px; border-radius: 11px; border: 1.5px solid #065f46; background: #065f46; color: #ffffff; font-size: 12.5px; font-weight: 800; cursor: pointer;">Profesyonel (₺2.930/ay)</button>
-          <button type="button" class="dk-co-plan-pill" data-plan="Kurumsal Paket" onclick="setCheckoutCustomPlan('Kurumsal Paket')" style="padding: 10px 12px; border-radius: 11px; border: 1.5px solid #cbd5e1; font-size: 12.5px; font-weight: 800; cursor: pointer;">Kurumsal (₺4.850/ay)</button>
+        <!-- 4 GÜVENCE ROZETİ -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px;">
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 10px; font-size: 11.5px; font-weight: 800; color: #0f172a;">⚡ Anında Aktivasyon</div>
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 10px; font-size: 11.5px; font-weight: 800; color: #0f172a;">🛡️ 14 Gün İade Garantisi</div>
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 10px; font-size: 11.5px; font-weight: 800; color: #0f172a;">🧾 Resmi e-Fatura</div>
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 10px; font-size: 11.5px; font-weight: 800; color: #0f172a;">💬 7/24 Teknik Destek</div>
         </div>
-        <input type="hidden" id="co-custom-plan-input" value="Profesyonel Paket">
-      </div>
-
-      <!-- 2. FATURALANDIRMA SÜRESİ SEÇİCİ (1 / 3 / 6 / 12 AY) -->
-      <div style="margin-bottom: 20px;">
-        <label style="font-size: 12px; font-weight: 800; color: #334155; display: block; margin-bottom: 8px;">2. Kullanım Süresini Seçin (Anında Tutar Hesaplanır):</label>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px;">
-          <button type="button" class="dk-co-cycle-btn active" data-cycle="1" onclick="setCheckoutCycle('1')" style="padding: 11px 10px; border-radius: 11px; border: 1.5px solid #065f46; background: #065f46; color: #ffffff; font-size: 12.5px; font-weight: 800; cursor: pointer;">1 Aylık</button>
-          <button type="button" class="dk-co-cycle-btn" data-cycle="3" onclick="setCheckoutCycle('3')" style="padding: 11px 10px; border-radius: 11px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 12.5px; font-weight: 800; cursor: pointer;">3 Aylık (%5 İndirim)</button>
-          <button type="button" class="dk-co-cycle-btn" data-cycle="6" onclick="setCheckoutCycle('6')" style="padding: 11px 10px; border-radius: 11px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 12.5px; font-weight: 800; cursor: pointer;">6 Aylık (%10 İndirim)</button>
-          <button type="button" class="dk-co-cycle-btn" data-cycle="12" onclick="setCheckoutCycle('12')" style="padding: 11px 10px; border-radius: 11px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 12.5px; font-weight: 800; cursor: pointer;">12 Aylık (2 Ay Hediye)</button>
-        </div>
-      </div>
-
-      <!-- 3. DİYETİSYEN & KLİNİK BİLGİLERİ -->
-      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px; margin-bottom: 18px;">
-        <div style="font-size: 12px; font-weight: 800; color: #0f172a; margin-bottom: 10px;">3. Lisans Sahibi ve Fatura Bilgileri</div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;">
-          <div>
-            <label for="co-name" style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Ad Soyad &amp; Unvan *</label>
-            <input type="text" id="co-name" placeholder="Uzm. Dyt. Adınız Soyadınız" required style="width: 100%; padding: 10px 12px; border-radius: 9px; border: 1.5px solid #cbd5e1; font-size: 13.5px; background: #ffffff; box-sizing: border-box;">
-          </div>
-          <div>
-            <label for="co-clinic" style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Klinik / Danışmanlık Merkezi Adı</label>
-            <input type="text" id="co-clinic" placeholder="Klinik Adınız" style="width: 100%; padding: 10px 12px; border-radius: 9px; border: 1.5px solid #cbd5e1; font-size: 13.5px; background: #ffffff; box-sizing: border-box;">
-          </div>
-          <div>
-            <label for="co-email" style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">E-Posta Adresi (Fatura &amp; Lisans) *</label>
-            <input type="email" id="co-email" placeholder="ornek@klinik.com" required style="width: 100%; padding: 10px 12px; border-radius: 9px; border: 1.5px solid #cbd5e1; font-size: 13.5px; background: #ffffff; box-sizing: border-box;">
-          </div>
-        </div>
-      </div>
-
-      <div id="co-inline-error" style="display: none; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; margin-bottom: 14px;"></div>
-
-      <!-- 4. ÖDEME YÖNTEMİ SEKMELERİ (KART / HAVALE / LİSANS KODU - WHATSAPP YOK) -->
-      <div style="display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;">
-        <button type="button" id="tab-btn-card" onclick="switchCheckoutTab('card')" class="active" style="flex: 1; min-width: 150px; padding: 11px 12px; border-radius: 11px; border: 1.5px solid #065f46; background: #065f46; color: #ffffff; font-weight: 800; font-size: 12.5px; cursor: pointer;">
-          Kredi / Banka Kartı (3D Secure)
-        </button>
-        <button type="button" id="tab-btn-bank" onclick="switchCheckoutTab('bank')" style="flex: 1; min-width: 150px; padding: 11px 12px; border-radius: 11px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #475569; font-weight: 800; font-size: 12.5px; cursor: pointer;">
-          Havale / EFT / FAST
-        </button>
-        <button type="button" id="tab-btn-key" onclick="switchCheckoutTab('key')" style="flex: 1; min-width: 140px; padding: 11px 12px; border-radius: 11px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #475569; font-weight: 800; font-size: 12.5px; cursor: pointer;">
-          Lisans Kodu Gir
-        </button>
-      </div>
-
-      <!-- KART İLE ÖDEME -->
-      <div id="checkout-section-card" style="display: block;">
-        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin-bottom: 14px;">
-          <div>
-            <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Kart Numarası</label>
-            <input type="text" id="co-card-no" maxlength="19" placeholder="0000 0000 0000 0000" style="width: 100%; padding: 10px 12px; border-radius: 9px; border: 1.5px solid #cbd5e1; font-size: 13.5px; box-sizing: border-box;">
-          </div>
-          <div>
-            <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Son Kullanma</label>
-            <input type="text" id="co-card-exp" maxlength="5" placeholder="AA/YY" style="width: 100%; padding: 10px 12px; border-radius: 9px; border: 1.5px solid #cbd5e1; font-size: 13.5px; box-sizing: border-box;">
-          </div>
-          <div>
-            <label style="font-size: 11px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">CVV</label>
-            <input type="password" id="co-card-cvv" maxlength="4" placeholder="•••" style="width: 100%; padding: 10px 12px; border-radius: 9px; border: 1.5px solid #cbd5e1; font-size: 13.5px; box-sizing: border-box;">
-          </div>
-        </div>
-        <button type="button" id="btn-complete-card-purchase" onclick="handleCheckoutCardOrder(event)" style="width: 100%; background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: none; padding: 15px; border-radius: 13px; font-weight: 900; font-size: 15px; cursor: pointer; box-shadow: 0 8px 22px rgba(6, 95, 70, 0.28);">
-          <span id="checkout-pay-btn-amount">₺2.930</span> Öde &amp; Klinik Lisansımı Hemen Başlat →
-        </button>
-      </div>
-
-      <!-- HAVALE / EFT -->
-      <div id="checkout-section-bank" style="display: none;">
-        <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 14px;">
-          <div style="font-size: 12.5px; font-weight: 800; color: #0f172a; margin-bottom: 6px;">Alıcı: [Şirket Resmi Unvanı]</div>
-          <div style="display: flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; margin-bottom: 8px;">
-            <code style="font-size: 13px; font-weight: 800; color: #0f172a; flex: 1;">TR56 0006 2000 0001 2345 6789 01</code>
-            <button type="button" onclick="copyIban(this)" style="background: #065f46; color: #fff; border: none; padding: 5px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 800; cursor: pointer;">IBAN Kopyala</button>
-          </div>
-          <div style="font-size: 11.5px; color: #64748b;">Açıklama Kodu: <strong id="checkout-desc-code" style="color: #065f46;">DK-8492</strong></div>
-        </div>
-        <button type="button" onclick="handleCheckoutBankOrder(event)" style="width: 100%; background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: none; padding: 15px; border-radius: 13px; font-weight: 900; font-size: 15px; cursor: pointer;">
-          Havale / FAST Yaptım, Lisansımı Aktifleştir &amp; Panele Geç →
-        </button>
-      </div>
-
-      <!-- LİSANS KODU -->
-      <div id="checkout-section-key" style="display: none;">
-        <div style="margin-bottom: 14px;">
-          <input type="text" id="co-license-key" placeholder="DK-2026-PRO-9841" style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 2px solid #065f46; font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-family: monospace; box-sizing: border-box;">
-        </div>
-        <button type="button" onclick="handleCheckoutKeyActivation(event)" style="width: 100%; background: linear-gradient(135deg, #d97706 0%, #b45309 100%); color: #ffffff; border: none; padding: 15px; border-radius: 13px; font-weight: 900; font-size: 15px; cursor: pointer;">
-          Lisans Kodunu Doğrula &amp; Klinik Paneline Geç →
-        </button>
-      </div>
-
-      <div style="margin-top: 16px; text-align: center; font-size: 12px; color: #64748b;">
-        256-Bit SSL Güvenli Altyapı • KDV Dahil Resmi e-Fatura • 14 Gün İptal ve İade Güvencesi
-      </div>
+      </aside>
     </div>
   </div>
 </div>
-<script>
-  window.addEventListener('DOMContentLoaded', function() {
-    var p = new URLSearchParams(window.location.search);
-    if (p.get('buy') && typeof openCheckoutModal === 'function') {
-      openCheckoutModal(p.get('buy'), p.get('cycle') || '1');
-    }
-  });
-</script>
 <script src="diyetkalfa_license_db.js"></script>
 <script src="diyetkalfa_ai_engine.js"></script>
 <script src="diyetkalfa_luxury_ui.js"></script>
@@ -1875,41 +2033,42 @@
 <!-- ========================================================================== -->
 <!-- DIYETKALFA - ÇÖZÜMLER İNTERAKTİF MODAL VİTRİNİ                             -->
 <!-- ========================================================================== -->
-<div id="modal-solution-viewer" class="modal-backdrop" onclick="if(event.target === this) closeSolutionModal();" style="display: none; align-items: center; justify-content: center; z-index: 10006; background: rgba(23, 12, 7, 0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 16px;">
-  <div style="background: #ffffff; border-radius: 24px; max-width: 760px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 30px 28px; box-shadow: 0 25px 60px -15px rgba(23, 12, 7, 0.4); border: 1.5px solid #cbd5e1; position: relative;">
-    
-    <!-- Kapatma Butonu -->
-    <button type="button" onclick="closeSolutionModal()" style="position: absolute; top: 18px; right: 18px; background: #e2e8f0; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; color: #0f172a; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;">✕</button>
+<div id="modal-solution-viewer" class="modal-backdrop modal-overlay" onclick="if(event.target === this) closeSolutionModal();" style="display: none; align-items: center; justify-content: center; z-index: 10006; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 16px;">
+  <div class="dk-modal-card-flex" style="background: #ffffff; border-radius: 24px; max-width: 780px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; padding: 0; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); border: 1.5px solid #cbd5e1; position: relative;">
+    <div class="dk-modal-header" style="padding: 22px 26px 16px; border-bottom: 1.5px solid #e2e8f0; background: #ffffff; flex-shrink: 0; position: relative;">
+      <!-- Kapatma Butonu -->
+      <button type="button" onclick="closeSolutionModal()" style="position: absolute; top: 18px; right: 18px; background: #e2e8f0; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; color: #0f172a; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;">✕</button>
 
-    <!-- Modal Başlık Alanı -->
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 16px;">
-      <div id="sol-modal-icon-badge" style="width: 50px; height: 50px; border-radius: 16px; background: #eff6ff; color: #1e3a8a; font-size: 26px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #3b82f6;">
-        🥗
-      </div>
-      <div>
-        <div style="font-size: 11px; font-weight: 800; color: #4f46e5; text-transform: uppercase; letter-spacing: 0.06em;">DİYETKALFA KLİNİK ÇÖZÜMÜ</div>
-        <h2 id="sol-modal-title" style="font-size: 22px; font-weight: 900; color: #0f172a; margin: 2px 0 0; letter-spacing: -0.02em;">
-          Diyet Programı Hazırlama
-        </h2>
-        <p id="sol-modal-desc" style="font-size: 13px; color: #475569; margin: 3px 0 0;">
-          Kişiye özel 7 günlük beslenme planları ve Dünya Sağlık Örgütü referanslı besin değişim modeli
-        </p>
+      <!-- Modal Başlık Alanı -->
+      <div style="display: flex; align-items: center; gap: 14px; padding-right: 36px;">
+        <div id="sol-modal-icon-badge" style="width: 50px; height: 50px; border-radius: 16px; background: #eff6ff; color: #1e3a8a; font-size: 26px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #3b82f6; flex-shrink: 0;">
+          🥗
+        </div>
+        <div>
+          <div style="font-size: 11px; font-weight: 800; color: #4f46e5; text-transform: uppercase; letter-spacing: 0.06em;">DİYETKALFA KLİNİK ÇÖZÜMÜ</div>
+          <h2 id="sol-modal-title" style="font-size: 22px; font-weight: 900; color: #0f172a; margin: 2px 0 0; letter-spacing: -0.02em;">
+            Diyet Programı Hazırlama
+          </h2>
+          <p id="sol-modal-desc" style="font-size: 13px; color: #475569; margin: 3px 0 0;">
+            Kişiye özel 7 günlük beslenme planları ve Dünya Sağlık Örgütü referanslı besin değişim modeli
+          </p>
+        </div>
       </div>
     </div>
 
     <!-- Dinamik İnteraktif İçerik Gövdesi -->
-    <div id="sol-modal-body" style="min-height: 240px;">
+    <div id="sol-modal-body" class="dk-modal-body" style="padding: 20px 26px; overflow-y: auto; flex: 1; min-height: 180px;">
       <!-- JavaScript ile 14 çözüme ait interaktif araç buraya enjekte edilir -->
     </div>
 
     <!-- Alt Çubuk: Lisans Başlatma & Aksiyon Butonları -->
-    <div style="margin-top: 24px; padding-top: 18px; border-top: 1.5px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+    <div class="dk-modal-footer" style="padding: 16px 26px; border-top: 1.5px solid #e2e8f0; background: #f8fafc; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
       <div style="font-size: 12px; color: #475569; display: flex; align-items: center; gap: 6px;">
-        <span>🛡️</span> <span>Tüm özellikler 7 gün boyunca kliniğinizde tamamen ücretsiz test edilebilir.</span>
+        <span>🛡️</span> <span>7 gün ücretsiz deneyin. Kredi kartı gerekmez.</span>
       </div>
       <div style="display: flex; gap: 10px;">
         <button type="button" onclick="startClinicTrialOrRegister('Profesyonel Paket');" style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);">
-          <span>Kliniğimde Başlat (0 TL)</span>
+          <span>Merkezimde Başlat (Ücretsiz Dene)</span>
           <span>→</span>
         </button>
       </div>
@@ -1927,8 +2086,8 @@
 <!-- ========================================================================== -->
 <!-- DIYETKALFA - KLİNİK & DİYETİSYEN GİRİŞ MODALI                              -->
 <!-- ========================================================================== -->
-<div id="modal-login" class="modal-backdrop" onclick="if(event.target === this) closeLoginModal();" style="display: none; align-items: center; justify-content: center; z-index: 10008; background: rgba(23, 12, 7, 0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 16px; position: fixed; inset: 0;">
-  <div style="background: #ffffff; border-radius: 24px; max-width: 440px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 32px 28px; box-shadow: 0 25px 60px -15px rgba(23, 12, 7, 0.4); border: 1.5px solid #cbd5e1; position: relative;">
+<div id="modal-login" class="modal-backdrop modal-overlay" onclick="if(event.target === this) closeLoginModal();" style="display: none; align-items: center; justify-content: center; z-index: 10008; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 16px; position: fixed; inset: 0;">
+  <div style="background: #ffffff; border-radius: 24px; max-width: 440px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 32px 28px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); border: 1.5px solid #cbd5e1; position: relative;">
     
     <!-- Kapatma Butonu -->
     <button type="button" onclick="closeLoginModal()" style="position: absolute; top: 18px; right: 18px; background: #e2e8f0; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; color: #0f172a; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;">✕</button>
@@ -2136,11 +2295,11 @@ function quickDemoLogin() { window.location.href = "kayit.html"; }
   .icon-brown { background: #eff6ff !important; color: #1d4ed8 !important; border: 1.5px solid #93c5fd !important; }
   .icon-gold { background: #fffbeb !important; color: #b45309 !important; border: 1.5px solid #fcd34d !important; }
   .icon-espresso { background: #f0fdfa !important; color: #0f766e !important; border: 1.5px solid #5eead4 !important; }
-  /* Light frosted executive modal backdrops instead of murky dark blue */
-  .modal-backdrop {
-    background: rgba(241, 245, 249, 0.92) !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
+  /* Frosted dark glass modal backdrops */
+  .modal-backdrop, .modal-overlay {
+    background: rgba(15, 23, 42, 0.62) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
   }
 </style>
 <!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-END -->

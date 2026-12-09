@@ -1091,7 +1091,7 @@
       <!-- 2. Biyokimyasal Tahlil & HOMA-IR Lab -->
       <div class="module-card">
         <div class="module-icon-wrap icon-brown">🧪</div>
-        <h3 class="module-title">Biyokimya & HOMA-IR Laboratuvarı</h3>
+        <h3 class="module-title">Biyokimya &amp; HOMA-IR Değerlendirme Modülü</h3>
         <p class="module-desc">
           Açlık glukozu, açlık insülini, HbA1c, lipid profili, ALT/AST ve böbrek değerlerini analiz eder. HOMA-IR insülin direnci skorunu hesaplayarak glisemik yükü optimize edilmiş klinik beslenme önerisini diyetisyen onayına sunar.
         </p>
@@ -1371,12 +1371,12 @@
       </div>
       <h3 class="dk-iso-title">Randevu Yönetimi</h3>
       <p class="dk-iso-desc">
-        Danışanlarınız mobil uygulama üzerinden kolaylıkla online randevu talebinde bulunabilir, siz de bu randevuları tek bir panel üzerinden yenilikçi bir şekilde yönetebilirsiniz.
+        Danışanlarınız telefon ve bilgisayar tarayıcısı üzerinden kolaylıkla online randevu talebinde bulunabilir, siz de bu randevuları tek bir panel üzerinden yenilikçi bir şekilde yönetebilirsiniz.
       </p>
       <a href="javascript:void(0)" onclick="openDkFeatureDetail('randevu')" class="dk-iso-link">Devamını oku →</a>
     </div>
 
-    <!-- 3. Adisyon Yönetimi -->
+    <!-- 3. Tahsilat & Seans Paketi Takibi -->
     <div class="dk-iso-card">
       <div class="dk-iso-icon-wrap">
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1389,9 +1389,9 @@
           <line x1="29" y1="40" x2="36" y2="39" stroke="#94a3b8" stroke-width="1.5"/>
         </svg>
       </div>
-      <h3 class="dk-iso-title">Adisyon Yönetimi</h3>
+      <h3 class="dk-iso-title">Tahsilat &amp; Seans Paketi Takibi</h3>
       <p class="dk-iso-desc">
-        Danışanlarınızın adisyon bilgilerini kolay ve pratik bir şekilde tutabilir, hesap takibini belirli bir sistem dahilinde gerçekleştirerek tüm bilgilere tek panelden ulaşabilirsiniz.
+        Danışanlarınızın tahsilat ve seans paketi bilgilerini kolay ve pratik bir şekilde tutabilir, hesap takibini belirli bir sistem dahilinde gerçekleştirerek tüm bilgilere tek panelden ulaşabilirsiniz.
       </p>
       <a href="javascript:void(0)" onclick="openDkFeatureDetail('adisyon')" class="dk-iso-link">Devamını oku →</a>
     </div>
@@ -1443,7 +1443,7 @@
       <a href="javascript:void(0)" onclick="openDkFeatureDetail('muhasebe')" class="dk-iso-link">Devamını oku →</a>
     </div>
 
-    <!-- 6. Mobil Uygulama -->
+    <!-- 6. Her Cihazdan Mobil Erişim -->
     <div class="dk-iso-card">
       <div class="dk-iso-icon-wrap">
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1461,9 +1461,9 @@
           </defs>
         </svg>
       </div>
-      <h3 class="dk-iso-title">Mobil Uygulama</h3>
+      <h3 class="dk-iso-title">Her Cihazdan Mobil Erişim</h3>
       <p class="dk-iso-desc">
-        Danışanlarınızın randevularını istediğiniz her yerden anında kontrol edebilir, aynı zamanda randevuları düzenli bir şekilde takip ederek belirli bir sistem oluşturabilirsiniz.
+        Telefon ve tablet tarayıcınız üzerinden ek uygulama indirmeden danışanlarınızın randevularını ve beslenme planlarını dilediğiniz her yerden anında kontrol edebilirsiniz.
       </p>
       <a href="javascript:void(0)" onclick="openDkFeatureDetail('mobil')" class="dk-iso-link">Devamını oku →</a>
     </div>
@@ -1994,41 +1994,42 @@
 <!-- ========================================================================== -->
 <!-- DIYETKALFA - ÇÖZÜMLER İNTERAKTİF MODAL VİTRİNİ                             -->
 <!-- ========================================================================== -->
-<div id="modal-solution-viewer" class="modal-backdrop" onclick="if(event.target === this) closeSolutionModal();" style="display: none; align-items: center; justify-content: center; z-index: 10006; background: rgba(23, 12, 7, 0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 16px;">
-  <div style="background: #ffffff; border-radius: 24px; max-width: 760px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 30px 28px; box-shadow: 0 25px 60px -15px rgba(23, 12, 7, 0.4); border: 1.5px solid #cbd5e1; position: relative;">
-    
-    <!-- Kapatma Butonu -->
-    <button type="button" onclick="closeSolutionModal()" style="position: absolute; top: 18px; right: 18px; background: #e2e8f0; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; color: #0f172a; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;">✕</button>
+<div id="modal-solution-viewer" class="modal-backdrop modal-overlay" onclick="if(event.target === this) closeSolutionModal();" style="display: none; align-items: center; justify-content: center; z-index: 10006; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 16px;">
+  <div class="dk-modal-card-flex" style="background: #ffffff; border-radius: 24px; max-width: 780px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; padding: 0; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); border: 1.5px solid #cbd5e1; position: relative;">
+    <div class="dk-modal-header" style="padding: 22px 26px 16px; border-bottom: 1.5px solid #e2e8f0; background: #ffffff; flex-shrink: 0; position: relative;">
+      <!-- Kapatma Butonu -->
+      <button type="button" onclick="closeSolutionModal()" style="position: absolute; top: 18px; right: 18px; background: #e2e8f0; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; color: #0f172a; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;">✕</button>
 
-    <!-- Modal Başlık Alanı -->
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 16px;">
-      <div id="sol-modal-icon-badge" style="width: 50px; height: 50px; border-radius: 16px; background: #eff6ff; color: #1e3a8a; font-size: 26px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #3b82f6;">
-        🥗
-      </div>
-      <div>
-        <div style="font-size: 11px; font-weight: 800; color: #4f46e5; text-transform: uppercase; letter-spacing: 0.06em;">DİYETKALFA KLİNİK ÇÖZÜMÜ</div>
-        <h2 id="sol-modal-title" style="font-size: 22px; font-weight: 900; color: #0f172a; margin: 2px 0 0; letter-spacing: -0.02em;">
-          Diyet Programı Hazırlama
-        </h2>
-        <p id="sol-modal-desc" style="font-size: 13px; color: #475569; margin: 3px 0 0;">
-          Kişiye özel 7 günlük beslenme planları ve Dünya Sağlık Örgütü referanslı besin değişim modeli
-        </p>
+      <!-- Modal Başlık Alanı -->
+      <div style="display: flex; align-items: center; gap: 14px; padding-right: 36px;">
+        <div id="sol-modal-icon-badge" style="width: 50px; height: 50px; border-radius: 16px; background: #eff6ff; color: #1e3a8a; font-size: 26px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #3b82f6; flex-shrink: 0;">
+          🥗
+        </div>
+        <div>
+          <div style="font-size: 11px; font-weight: 800; color: #4f46e5; text-transform: uppercase; letter-spacing: 0.06em;">DİYETKALFA KLİNİK ÇÖZÜMÜ</div>
+          <h2 id="sol-modal-title" style="font-size: 22px; font-weight: 900; color: #0f172a; margin: 2px 0 0; letter-spacing: -0.02em;">
+            Diyet Programı Hazırlama
+          </h2>
+          <p id="sol-modal-desc" style="font-size: 13px; color: #475569; margin: 3px 0 0;">
+            Kişiye özel 7 günlük beslenme planları ve Dünya Sağlık Örgütü referanslı besin değişim modeli
+          </p>
+        </div>
       </div>
     </div>
 
     <!-- Dinamik İnteraktif İçerik Gövdesi -->
-    <div id="sol-modal-body" style="min-height: 240px;">
+    <div id="sol-modal-body" class="dk-modal-body" style="padding: 20px 26px; overflow-y: auto; flex: 1; min-height: 180px;">
       <!-- JavaScript ile 14 çözüme ait interaktif araç buraya enjekte edilir -->
     </div>
 
     <!-- Alt Çubuk: Lisans Başlatma & Aksiyon Butonları -->
-    <div style="margin-top: 24px; padding-top: 18px; border-top: 1.5px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+    <div class="dk-modal-footer" style="padding: 16px 26px; border-top: 1.5px solid #e2e8f0; background: #f8fafc; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
       <div style="font-size: 12px; color: #475569; display: flex; align-items: center; gap: 6px;">
-        <span>🛡️</span> <span>Tüm özellikler 7 gün boyunca kliniğinizde tamamen ücretsiz test edilebilir.</span>
+        <span>🛡️</span> <span>7 gün ücretsiz deneyin. Kredi kartı gerekmez.</span>
       </div>
       <div style="display: flex; gap: 10px;">
         <button type="button" onclick="startClinicTrialOrRegister('Profesyonel Paket');" style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);">
-          <span>Kliniğimde Başlat (0 TL)</span>
+          <span>Merkezimde Başlat (Ücretsiz Dene)</span>
           <span>→</span>
         </button>
       </div>
@@ -2046,8 +2047,8 @@
 <!-- ========================================================================== -->
 <!-- DIYETKALFA - KLİNİK & DİYETİSYEN GİRİŞ MODALI                              -->
 <!-- ========================================================================== -->
-<div id="modal-login" class="modal-backdrop" onclick="if(event.target === this) closeLoginModal();" style="display: none; align-items: center; justify-content: center; z-index: 10008; background: rgba(23, 12, 7, 0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 16px; position: fixed; inset: 0;">
-  <div style="background: #ffffff; border-radius: 24px; max-width: 440px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 32px 28px; box-shadow: 0 25px 60px -15px rgba(23, 12, 7, 0.4); border: 1.5px solid #cbd5e1; position: relative;">
+<div id="modal-login" class="modal-backdrop modal-overlay" onclick="if(event.target === this) closeLoginModal();" style="display: none; align-items: center; justify-content: center; z-index: 10008; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 16px; position: fixed; inset: 0;">
+  <div style="background: #ffffff; border-radius: 24px; max-width: 440px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 32px 28px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); border: 1.5px solid #cbd5e1; position: relative;">
     
     <!-- Kapatma Butonu -->
     <button type="button" onclick="closeLoginModal()" style="position: absolute; top: 18px; right: 18px; background: #e2e8f0; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; color: #0f172a; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;">✕</button>
@@ -2303,11 +2304,11 @@ function quickDemoLogin() { window.location.href = "kayit.html"; }
   .icon-brown { background: #eff6ff !important; color: #1d4ed8 !important; border: 1.5px solid #93c5fd !important; }
   .icon-gold { background: #fffbeb !important; color: #b45309 !important; border: 1.5px solid #fcd34d !important; }
   .icon-espresso { background: #f0fdfa !important; color: #0f766e !important; border: 1.5px solid #5eead4 !important; }
-  /* Light frosted executive modal backdrops instead of murky dark blue */
-  .modal-backdrop {
-    background: rgba(241, 245, 249, 0.92) !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
+  /* Frosted dark glass modal backdrops */
+  .modal-backdrop, .modal-overlay {
+    background: rgba(15, 23, 42, 0.62) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
   }
 </style>
 <!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-END -->

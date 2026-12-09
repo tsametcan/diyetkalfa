@@ -42,7 +42,7 @@
       lockedTabs: {},
       includedFeatures: [
         '50 Danışana Kadar Aktif Takip Kapasitesi',
-        'Biyokimya & HOMA-IR Tahlil Laboratuvarı + Dijital Anamnez',
+        'Biyokimya & HOMA-IR Değerlendirme Modülü + Dijital Anamnez',
         'Akıllı Randevu Takvimi & Gerçek SMS Bildirimi',
         'Otomatik Pazar & Market Listesi',
         'White-Label Kendi Logonuzla PDF Plan'
@@ -65,7 +65,7 @@
         'Sınırsız Danışan + Danışan Kasası, Adisyon & Tahsilat Takibi',
         'Viral Reels & Sosyal Medya İçerik Stüdyosu',
         'Bio Link & Dijital Klinik Vitrini',
-        'Biyokimya & HOMA-IR Laboratuvarı + 13.440+ Besin',
+        'Biyokimya & HOMA-IR Değerlendirme Modülü + 13.440+ Besin',
         'White-Label Kurumsal Marka & PDF Plan'
       ],
       excludedFeatures: []

@@ -835,8 +835,9 @@ body:not(.app-locked) .header-landing-actions {
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(30, 27, 34, 0.7);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 100;
       display: none;
       align-items: center;
@@ -849,9 +850,9 @@ body:not(.app-locked) .header-landing-actions {
       border-radius: var(--radius-lg);
       max-width: 600px;
       width: 100%;
-      max-height: 90vh;
+      max-height: 88vh;
       overflow-y: auto;
-      box-shadow: var(--shadow-lg);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
       padding: 20px;
       display: flex;
       flex-direction: column;
@@ -4187,7 +4188,7 @@ a.dk-brand-pod, .dk-brand-pod {
           <div class="card-body" style="display: flex; flex-direction: column; gap: 12px;">
             <div>
               <label for="bio-inp-name" class="form-label">Diyetisyen Adı &amp; Unvanı</label>
-              <input type="text" id="bio-inp-name" class="form-input" placeholder="Uzm. Dyt. Adınız Soyadınız" oninput="updateBiolinkPreview()">
+              <input type="text" id="bio-inp-name" class="form-input" placeholder="Örn: Dyt. Ayşe Yılmaz" oninput="updateBiolinkPreview()">
             </div>
             <div>
               <label for="bio-inp-title" class="form-label">Klinik Adı &amp; Kısa Slogan</label>
@@ -11391,46 +11392,14 @@ var activeCheckoutPlan = 'Profesyonel Paket';
 var activeCheckoutCycle = '12';
 
 function openCheckoutModal(planName, cycle) {
-  if (planName) activeCheckoutPlan = planName;
-  if (cycle) activeCheckoutCycle = cycle;
-  else if (typeof activeCycle !== 'undefined') activeCheckoutCycle = activeCycle;
-
-  var modal = document.getElementById('modal-checkout') || document.getElementById('modal-direct-checkout');
-  if (!modal) return;
-
-  var formCont = document.getElementById('checkout-form-container');
-  var succView = document.getElementById('checkout-success-view');
-  if (formCont) formCont.style.display = 'block';
-  if (succView) succView.style.display = 'none';
-
-  // Fiyat ve paket verilerini eşle
-  var cycleData = DIYETKALFA_PRICING_MATRIX[activeCheckoutCycle] || DIYETKALFA_PRICING_MATRIX['12'];
-  var planKey = 'pro';
-  if (activeCheckoutPlan.indexOf('Giriş') >= 0 || activeCheckoutPlan.indexOf('Başlangıç') >= 0 || activeCheckoutPlan.toLowerCase().indexOf('starter') >= 0) planKey = 'starter';
-  else if (activeCheckoutPlan.indexOf('Temel') >= 0 || activeCheckoutPlan.indexOf('Standart') >= 0 || activeCheckoutPlan.toLowerCase().indexOf('core') >= 0) planKey = 'core';
-  else if (activeCheckoutPlan.indexOf('Sınırsız') >= 0 || activeCheckoutPlan.indexOf('Kurumsal') >= 0 || activeCheckoutPlan.toLowerCase().indexOf('enterprise') >= 0) planKey = 'enterprise';
-
-  var pData = cycleData[planKey] || cycleData.pro;
-
-  var cycleLabels = {
-    '1': '1 Ay (Aylık Taahhütsüz)',
-    '3': '3 Ay (%15 İndirimli)',
-    '6': '6 Ay (%25 Tasarruflu)',
-    '12': '12 Ay Yıllık Kampanyalı Plan'
-  };
-
-  var titleEl = document.getElementById('checkout-title') || document.getElementById('checkout-plan-name');
-  var subEl = document.getElementById('checkout-subtitle') || document.getElementById('checkout-plan-cycle');
-  var amountEl = document.getElementById('checkout-amount') || document.getElementById('checkout-plan-price');
-
-  if (titleEl) titleEl.textContent = activeCheckoutPlan;
-  if (subEl) subEl.textContent = (cycleLabels[activeCheckoutCycle] || '12 Ay Yıllık') + ' • Vergi/POS Masrafsız';
-  if (amountEl) amountEl.textContent = pData.total;
-
-  var codePreview = document.getElementById('checkout-desc-code');
-  if (codePreview) codePreview.textContent = 'DK-' + Math.floor(1000 + Math.random() * 9000);
-
-  modal.style.display = 'flex';
+  var t = String(planName || 'profesyonel').replace(/İ/g, 'i').toLowerCase();
+  var slug = 'profesyonel';
+  if (t.indexOf('başlangıç') >= 0 || t.indexOf('baslangic') >= 0 || t.indexOf('starter') >= 0 || t.indexOf('giriş') >= 0) slug = 'baslangic';
+  else if (t.indexOf('standart') >= 0 || t.indexOf('temel') >= 0 || t.indexOf('core') >= 0) slug = 'standart';
+  else if (t.indexOf('kurumsal') >= 0 || t.indexOf('sınırsız') >= 0 || t.indexOf('enterprise') >= 0) slug = 'kurumsal';
+  var c = cycle || (typeof currentBillingCycle !== 'undefined' ? currentBillingCycle : '1');
+  window.location.href = 'fiyatlar.html?paket=' + encodeURIComponent(slug) + '&cycle=' + encodeURIComponent(c) + '&checkout=1';
+  return;
 }
 
 function closeCheckoutModal() {

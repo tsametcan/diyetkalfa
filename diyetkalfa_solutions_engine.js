@@ -642,7 +642,7 @@ var SOLUTIONS_DATA = {
 
   'enabiz': {
     icon: '🏥',
-    title: 'Biyokimya & HOMA-IR Hesaplama Labı',
+    title: 'Biyokimya & HOMA-IR Değerlendirme Modülü',
     desc: 'Kan tahlili parametreleriyle HOMA-IR ve metabolik risk değerlendirmesi',
     render: function() {
       return `
@@ -677,7 +677,7 @@ var SOLUTIONS_DATA = {
               <span>⚡</span> <span>HOMA-IR Hesapla &amp; Değerlendir</span>
             </button>
             <button type="button" onclick="loadSimulatedLabReport()" style="background: #ffffff; color: #1e3a8a; border: 1.5px solid #3b82f6; padding: 10px 16px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">
-              <span>📋</span> <span>Otomatik Laboratuvar Verisi Çek</span>
+              <span>📋</span> <span>Örnek Biyokimya Verisi Yükle</span>
             </button>
           </div>
 
@@ -707,7 +707,7 @@ var SOLUTIONS_DATA = {
             </div>
 
             <div id="sol-enabiz-comment" style="font-size: 12px; color: #334155; line-height: 1.55; background: #eff6ff; border-left: 4px solid #3b82f6; padding: 10px 12px; border-radius: 6px;">
-              <strong>Klinik Yorum:</strong> HOMA-IR > 2.5 eşiği aşılmıştır. Danışanda belirgin hiperinsülinemi mevcuttur. Düşük glisemik indeksli fonksiyonel beslenme, krom desteği ve akşam öğününde hafif sebze protokolü önerilir.
+              <strong>Beslenme Değerlendirme Özeti:</strong> HOMA-IR > 2.5 eşiği aşılmıştır. Danışanda belirgin hiperinsülinemi mevcuttur. Düşük glisemik indeksli fonksiyonel beslenme, kromdan zengin besinler ve akşam öğününde hafif sebze programı önerilir.
             </div>
           </div>
         </div>
@@ -1024,8 +1024,8 @@ var SOLUTIONS_DATA = {
 
   'adisyon': {
     icon: '🧾',
-    title: 'Adisyon & Çoklu Seans Paketi Yönetimi',
-    desc: 'Diyetisyenlik, Reformer Pilates, EMSlim, G5 ve ön görüşme paketlerini tek adisyon masasında yönetin',
+    title: 'Tahsilat & Seans Paketi Takibi',
+    desc: 'Diyetisyenlik, Reformer Pilates, EMSlim, G5 ve ön görüşme paketlerini tek tahsilat ve seans takibi ekranında yönetin',
     render: function() {
       return `
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px;">
@@ -1043,11 +1043,11 @@ var SOLUTIONS_DATA = {
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
               <div style="font-size: 11px; font-weight: 800; color: #ea580c;">⚡ EMSLİM & G5 CİHAZ</div>
               <div style="font-size: 15px; font-weight: 900; color: #0f172a; margin-top: 4px;">Kombine Paketler</div>
-              <div style="font-size: 11px; color: #475569;">Yazdırılabilir adisyon fişi</div>
+              <div style="font-size: 11px; color: #475569;">Yazdırılabilir tahsilat özeti</div>
             </div>
           </div>
           <p style="font-size: 12.5px; color: #334155; margin: 0 0 12px;">Her danışan için ödenen tutar, kalan bakiye ve seans hareketleri KVKK uyumlu kasa defterinde anlık saklanır.</p>
-          <a href="panel.html" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">🧾 Adisyon & Kasa Masasını Aç →</a>
+          <a href="panel.html" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">🧾 Tahsilat &amp; Seans Takibini Aç →</a>
         </div>
       `;
     }
@@ -1111,15 +1111,15 @@ var SOLUTIONS_DATA = {
 
   'mobil': {
     icon: '📱',
-    title: 'Danışan Mobil Uygulaması & Anlık Takip',
-    desc: 'Danışanlarınız iOS ve Android üzerinden öğünlerini tiklesin, su hedefini ve randevularını takip etsin',
+    title: 'Her Cihazdan Mobil Erişim',
+    desc: 'Telefon, tablet ve bilgisayar tarayıcınız üzerinden kurulum gerektirmeden tüm danışan süreçlerini yönetin',
     render: function() {
       return `
         <div style="background: #f4f7fb; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px;">
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-bottom: 14px;">
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
               <div style="font-size: 13px; font-weight: 900; color: #0f172a;">✅ Günlük Öğün Onayı</div>
-              <p style="font-size: 11.5px; color: #475569; margin: 4px 0 0;">Danışan öğününü işaretlediğinde uyum yüzdesi panelinize anlık düşer.</p>
+              <p style="font-size: 11.5px; color: #475569; margin: 4px 0 0;">Danışan öğününü işaretlediğinde uyum yüzdesi tarayıcı panelinize anlık düşer.</p>
             </div>
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
               <div style="font-size: 13px; font-weight: 900; color: #0f172a;">💧 Akıllı Su Takibi</div>
@@ -1127,10 +1127,10 @@ var SOLUTIONS_DATA = {
             </div>
             <div style="background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px;">
               <div style="font-size: 13px; font-weight: 900; color: #0f172a;">📅 Online Randevu & PDF</div>
-              <p style="font-size: 11.5px; color: #475569; margin: 4px 0 0;">Haftalık beslenme planları, pazar listesi ve seans saatleri her an cepte.</p>
+              <p style="font-size: 11.5px; color: #475569; margin: 4px 0 0;">Haftalık beslenme planları, pazar listesi ve seans saatleri her cihazda hazır.</p>
             </div>
           </div>
-          <a href="demo.html" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">📱 Mobil & Klinik Demosunu İncele →</a>
+          <a href="demo.html" style="display: inline-block; background: #1e3a8a; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px;">📱 Mobil Uyumlu Panel Demosunu İncele →</a>
         </div>
       `;
     }
@@ -1187,7 +1187,10 @@ function openSolutionModal(key) {
   }
   if (title) title.textContent = data.title;
   if (desc) desc.textContent = data.desc;
-  if (body) body.innerHTML = data.render();
+  if (body) {
+    body.innerHTML = data.render();
+    body.scrollTop = 0;
+  }
 
   modal.style.setProperty('display', 'flex', 'important');
   document.body.style.overflow = 'hidden';
@@ -1280,7 +1283,7 @@ function calcSolEnabizHoma(isUserAction) {
       resBox.style.borderColor = '#f87171';
       riskBox.textContent = 'Yüksek Risk';
       riskBox.style.color = '#dc2626';
-      commentBox.innerHTML = '<strong>Klinik Yorum:</strong> HOMA-IR (' + homaFormatted + ') kritik eşiğin oldukça üzerindedir. Ciddi periferik doku insülin direnci ve kompansatuvar hiperinsülinemi mevcuttur. <strong>Önerilen Beslenme Yaklaşımı:</strong> Rafine karbonhidratlar tamamen sıfırlanmalı, 16:8 Aralıklı Oruç protokolü uygulanmalı, öğünlerde çözünür lif (chia, yulaf kepeği) ve hekim kontrolünde berberin/krom pikolinat takviyesi değerlendirilmelidir.';
+      commentBox.innerHTML = '<strong>Beslenme Değerlendirme Özeti:</strong> HOMA-IR (' + homaFormatted + ') kritik eşiğin oldukça üzerindedir. Ciddi periferik doku insülin direnci ve kompansatuvar hiperinsülinemi mevcuttur. <strong>Önerilen Beslenme Yaklaşımı:</strong> Rafine karbonhidratlar tamamen sıfırlanmalı, 16:8 Aralıklı Oruç protokolü uygulanmalı, öğünlerde çözünür lif (chia, yulaf kepeği), kromdan zengin besinler ve akşam öğününde hafif sebze programı ile hekim değerlendirmesi önerilir.';
       commentBox.style.background = '#fef2f2';
       commentBox.style.borderLeftColor = '#ef4444';
     } else if (homa > 2.5) {
@@ -1290,7 +1293,7 @@ function calcSolEnabizHoma(isUserAction) {
       resBox.style.borderColor = '#fcd34d';
       riskBox.textContent = 'Orta Risk';
       riskBox.style.color = '#d97706';
-      commentBox.innerHTML = '<strong>Klinik Yorum:</strong> HOMA-IR (' + homaFormatted + ') 2.5 sınırını aşmıştır. Erken evre insülin duyarsızlığı başlamıştır. <strong>Önerilen Beslenme Yaklaşımı:</strong> Düşük glisemik indeksli Akdeniz modeli, akşam yemeklerinin hafif sebze ve balık ağırlıklı kurgulanması, yemek sonrası 20 dakikalık tempolu yürüyüş protokolü tavsiye edilir.';
+      commentBox.innerHTML = '<strong>Beslenme Değerlendirme Özeti:</strong> HOMA-IR (' + homaFormatted + ') 2.5 sınırını aşmıştır. Erken evre insülin duyarsızlığı başlamıştır. <strong>Önerilen Beslenme Yaklaşımı:</strong> Düşük glisemik indeksli Akdeniz modeli, akşam yemeklerinin hafif sebze ve balık ağırlıklı kurgulanması, yemek sonrası 20 dakikalık tempolu yürüyüş protokolü tavsiye edilir.';
       commentBox.style.background = '#fffbeb';
       commentBox.style.borderLeftColor = '#f59e0b';
     } else {
@@ -1300,7 +1303,7 @@ function calcSolEnabizHoma(isUserAction) {
       resBox.style.borderColor = '#6ee7b7';
       riskBox.textContent = 'Normal';
       riskBox.style.color = '#10b981';
-      commentBox.innerHTML = '<strong>Klinik Yorum:</strong> HOMA-IR (' + homaFormatted + ') ve açlık glikoz metabolizması tam fizyolojik referans aralığındadır. Hücresel insülin duyarlılığı yüksektir. Mevcut dengeli beslenme modeli ve sirkadiyen ritim korunmalıdır.';
+      commentBox.innerHTML = '<strong>Beslenme Değerlendirme Özeti:</strong> HOMA-IR (' + homaFormatted + ') ve açlık glikoz metabolizması tam fizyolojik referans aralığındadır. Hücresel insülin duyarlılığı yüksektir. Mevcut dengeli beslenme modeli ve sirkadiyen ritim korunmalıdır.';
       commentBox.style.background = '#f0fdf4';
       commentBox.style.borderLeftColor = '#10b981';
     }

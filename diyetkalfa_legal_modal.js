@@ -17,8 +17,8 @@
         <h4>2. İşlenen Kişisel ve Özel Nitelikli Veri Kategorileri</h4>
         <ul>
           <li><strong>Kimlik &amp; İletişim Verileri:</strong> Ad, soyad, unvan, klinik adı, e-posta adresi, telefon numarası.</li>
-          <li><strong>Klinik &amp; Özel Nitelikli Sağlık Verileri (KVKK m.6):</strong> Diyetisyenin doğrudan kendi kliniği için sisteme girdiği boy, kilo, VKİ, BMR, InBody analizi, anamnez/postür formu yanıtları ve biyokimya kan tahlil değerleri (varsayılan olarak yalnızca kullanıcının kendi cihazındaki yerel tarayıcı belleğinde şifreli oturum kapsamında tutulur). Bu kapsamdaki danışan sağlık verileri bakımından 6698 sayılı Kanun uyarınca Veri Sorumlusu ilgili diyetisyen/klinik olup, DiyetKalfa yalnızca teknik altyapı sağlayan Veri İşleyen konumundadır.</li>
-          <li><strong>Finans &amp; İşlem Güvenliği Verileri:</strong> Adisyon/seans paketi kayıtları, tahsilat bilgileri, IP/çerez onay zaman damgası ve lisans doğrulama anahtarı.</li>
+          <li><strong>Klinik &amp; Özel Nitelikli Sağlık Verileri (KVKK m.6):</strong> Diyetisyenin doğrudan kendi kliniği için sisteme girdiği boy, kilo, VKİ, BMR, InBody analizi, anamnez/postür formu yanıtları ve biyokimya kan tahlil değerleri (varsayılan olarak yalnızca kullanıcının kendi cihazındaki yerel tarayıcı belleğinde (Local Storage) tutulur). Bu kapsamdaki danışan sağlık verileri bakımından 6698 sayılı Kanun uyarınca Veri Sorumlusu ilgili diyetisyen/klinik olup, DiyetKalfa yalnızca teknik altyapı sağlayan Veri İşleyen konumundadır.</li>
+          <li><strong>Finans &amp; İşlem Güvenliği Verileri:</strong> Tahsilat/seans paketi kayıtları, tahsilat bilgileri, IP/çerez onay zaman damgası ve lisans doğrulama anahtarı.</li>
         </ul>
 
         <h4>3. İşleme Amaçları ve Hukuki Sebepleri (KVKK m.5 &amp; m.6)</h4>
@@ -186,7 +186,7 @@
         <h4>1. Teknik ve İdari Tedbirler</h4>
         <ul>
           <li><strong>256-Bit TLS/SSL İletim Güvenliği:</strong> Tüm web sayfalarımız ve formlarımız şifreli HTTPS protokolü üzerinden sunulmaktadır.</li>
-          <li><strong>Yerel-Öncelikli Veri İzolasyonu (Local-First Vault):</strong> Danışan dosyaları, HOMA-IR tahlil verileri ve adisyon hareketleri harici açık sunuculara sızdırılmadan kendi tarayıcı kasanızda tutulur ve JSON/CSV yedekleme ile tam denetim altındadır.</li>
+          <li><strong>Yerel-Öncelikli Veri İzolasyonu (Local-First Vault):</strong> Danışan dosyaları, HOMA-IR tahlil verileri ve tahsilat hareketleri harici açık sunuculara sızdırılmadan kendi tarayıcı kasanızda tutulur ve JSON/CSV yedekleme ile tam denetim altındadır.</li>
           <li><strong>Şifre Güvenliği:</strong> Hesap parolaları düz metin yerine tuzlanmış özet (salted hash) algoritması ile doğrulanır.</li>
         </ul>
       `
@@ -294,13 +294,58 @@
 
         #dk-cookie-prefs-modal {
           display: none; position: fixed; inset: 0; z-index: 100025;
-          background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(8px);
+          background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
           align-items: center; justify-content: center; padding: 16px;
         }
         .dk-cc-modal-box {
           background: #ffffff; color: #0f172a; border-radius: 22px; max-width: 560px; width: 100%;
           max-height: 88vh; overflow-y: auto; padding: 26px; border: 1.5px solid #cbd5e1;
-          box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35); position: relative;
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); position: relative;
+        }
+        /* Global Frosted Glass Overlay & Fixed Header/Footer Flex Modal System */
+        .modal-backdrop, .modal-overlay, #modal-legal-doc, #modal-solution-viewer {
+          background: rgba(15, 23, 42, 0.62) !important;
+          backdrop-filter: blur(8px) !important;
+          -webkit-backdrop-filter: blur(8px) !important;
+        }
+        .dk-modal-card-flex {
+          display: flex !important;
+          flex-direction: column !important;
+          max-height: 88vh !important;
+          overflow: hidden !important;
+          padding: 0 !important;
+          box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35) !important;
+        }
+        .dk-modal-header {
+          flex-shrink: 0 !important;
+        }
+        .dk-modal-body {
+          flex: 1 !important;
+          overflow-y: auto !important;
+        }
+        .dk-modal-footer {
+          flex-shrink: 0 !important;
+        }
+        .dk-modal-body::-webkit-scrollbar,
+        #legal-doc-body::-webkit-scrollbar,
+        #sol-modal-body::-webkit-scrollbar {
+          width: 6px;
+        }
+        .dk-modal-body::-webkit-scrollbar-track,
+        #legal-doc-body::-webkit-scrollbar-track,
+        #sol-modal-body::-webkit-scrollbar-track {
+          background: transparent;
+        }
+        .dk-modal-body::-webkit-scrollbar-thumb,
+        #legal-doc-body::-webkit-scrollbar-thumb,
+        #sol-modal-body::-webkit-scrollbar-thumb {
+          background: #cbd5e1;
+          border-radius: 999px;
+        }
+        .dk-modal-body::-webkit-scrollbar-thumb:hover,
+        #legal-doc-body::-webkit-scrollbar-thumb:hover,
+        #sol-modal-body::-webkit-scrollbar-thumb:hover {
+          background: #94a3b8;
         }
         .dk-cc-row {
           display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
@@ -340,6 +385,10 @@
         body.theme-dark .dk-cc-row {
           background: #1e293b !important; border-color: #334155 !important; color: #e2e8f0 !important;
         }
+        body.theme-dark #modal-legal-doc .dk-modal-header,
+        body.theme-dark #modal-legal-doc .dk-modal-footer {
+          background: #0f172a !important; border-color: #334155 !important; color: #f1f5f9 !important;
+        }
         body.theme-dark .dk-legal-table th { background: #0f172a !important; color: #f8fafc !important; border-color: #334155 !important; }
         body.theme-dark .dk-legal-table td { background: #1e293b !important; color: #e2e8f0 !important; border-color: #334155 !important; }
         body.theme-dark .dk-legal-inp { background: #0f172a !important; color: #f8fafc !important; border-color: #475569 !important; }
@@ -361,30 +410,32 @@
 
     if (!document.getElementById('modal-legal-doc')) {
       var modalHtml = `
-        <div id="modal-legal-doc" class="modal-backdrop" onclick="if(event.target===this) closeLegalModal();" style="display: none; align-items: center; justify-content: center; z-index: 100020; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(8px); padding: 16px; position: fixed; inset: 0;">
-          <div style="background: #ffffff; border-radius: 24px; max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 30px 26px; box-shadow: 0 25px 60px rgba(0,0,0,0.38); border: 1.5px solid #cbd5e1; position: relative; animation: legalPopIn 0.25s ease-out;">
-            <button type="button" onclick="closeLegalModal()" style="position: absolute; top: 18px; right: 18px; background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: center;">✕</button>
+        <div id="modal-legal-doc" class="modal-backdrop modal-overlay" onclick="if(event.target===this) closeLegalModal();" style="display: none; align-items: center; justify-content: center; z-index: 100020; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 16px; position: fixed; inset: 0;">
+          <div class="dk-modal-card-flex" style="background: #ffffff; border-radius: 24px; max-width: 740px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; padding: 0; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); border: 1.5px solid #cbd5e1; position: relative; animation: legalPopIn 0.25s ease-out;">
+            <div class="dk-modal-header" style="padding: 22px 26px 14px; border-bottom: 1.5px solid #e2e8f0; background: #ffffff; flex-shrink: 0; position: relative;">
+              <button type="button" onclick="closeLegalModal()" style="position: absolute; top: 18px; right: 18px; background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: center;">✕</button>
 
-            <div style="margin-bottom: 14px; padding-right: 36px;">
-              <div id="legal-doc-badge" style="display: inline-block; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; text-transform: uppercase;">
-                KVKK &amp; Mevzuat
+              <div style="margin-bottom: 12px; padding-right: 36px;">
+                <div id="legal-doc-badge" style="display: inline-block; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; text-transform: uppercase;">
+                  KVKK &amp; Mevzuat
+                </div>
+                <h3 id="legal-doc-title" style="font-size: 21px; font-weight: 900; color: #0f172a; margin: 0 0 4px 0;">Aydınlatma Metni</h3>
+                <p id="legal-doc-subtitle" style="font-size: 12.5px; color: #64748b; margin: 0;"></p>
               </div>
-              <h3 id="legal-doc-title" style="font-size: 21px; font-weight: 900; color: #0f172a; margin: 0 0 4px 0;">Aydınlatma Metni</h3>
-              <p id="legal-doc-subtitle" style="font-size: 12.5px; color: #64748b; margin: 0;"></p>
+
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button type="button" onclick="switchLegalTab('kvkk')" id="ltab-kvkk" class="legal-tab-btn">KVKK Aydınlatma</button>
+                <button type="button" onclick="switchLegalTab('cookies')" id="ltab-cookies" class="legal-tab-btn">Çerez Envanteri</button>
+                <button type="button" onclick="switchLegalTab('terms')" id="ltab-terms" class="legal-tab-btn">Kullanım Koşulları</button>
+                <button type="button" onclick="switchLegalTab('distance')" id="ltab-distance" class="legal-tab-btn">Mesafeli Satış Sözleşmesi</button>
+                <button type="button" onclick="switchLegalTab('refund')" id="ltab-refund" class="legal-tab-btn">İptal &amp; İade</button>
+                <button type="button" onclick="switchLegalTab('iso')" id="ltab-iso" class="legal-tab-btn">Veri Güvenliği &amp; SSL</button>
+              </div>
             </div>
 
-            <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px;">
-              <button type="button" onclick="switchLegalTab('kvkk')" id="ltab-kvkk" class="legal-tab-btn">KVKK Aydınlatma</button>
-              <button type="button" onclick="switchLegalTab('cookies')" id="ltab-cookies" class="legal-tab-btn">Çerez Envanteri</button>
-              <button type="button" onclick="switchLegalTab('terms')" id="ltab-terms" class="legal-tab-btn">Kullanım Koşulları</button>
-              <button type="button" onclick="switchLegalTab('distance')" id="ltab-distance" class="legal-tab-btn">Mesafeli Satış Sözleşmesi</button>
-              <button type="button" onclick="switchLegalTab('refund')" id="ltab-refund" class="legal-tab-btn">İptal &amp; İade</button>
-              <button type="button" onclick="switchLegalTab('iso')" id="ltab-iso" class="legal-tab-btn">Veri Güvenliği &amp; SSL</button>
-            </div>
+            <div id="legal-doc-body" class="dk-modal-body" style="flex: 1; overflow-y: auto; background: #ffffff; padding: 18px 26px; font-size: 13.5px; color: #334155; line-height: 1.65;"></div>
 
-            <div id="legal-doc-body" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; font-size: 13.5px; color: #334155; line-height: 1.65;"></div>
-
-            <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div class="dk-modal-footer" style="padding: 14px 26px; border-top: 1.5px solid #e2e8f0; background: #f8fafc; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
               <span style="font-size: 11px; color: #64748b;">[Şirket Resmi Unvanı] • Yürürlük: 2026</span>
               <button type="button" onclick="closeLegalModal()" style="background: #065f46; color: #ffffff; border: none; padding: 10px 22px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">Okudum &amp; Kapat</button>
             </div>
@@ -583,6 +634,8 @@
     window.switchLegalTab(docKey || 'kvkk');
     var modal = document.getElementById('modal-legal-doc');
     if (modal) modal.style.display = 'flex';
+    var bodyEl = document.getElementById('legal-doc-body');
+    if (bodyEl) bodyEl.scrollTop = 0;
   };
 
   window.closeLegalModal = function () {

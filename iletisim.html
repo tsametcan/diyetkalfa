@@ -718,27 +718,29 @@ body {
 </footer>
 
 <!-- SOLUTIONS MODAL CONTAINER -->
-<div id="modal-solution-viewer" class="modal-backdrop" onclick="if(event.target === this) closeSolutionModal();" style="display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 10006; align-items: center; justify-content: center; padding: 16px;">
-  <div style="background: #ffffff; border-radius: 24px; max-width: 780px; width: 100%; box-shadow: 0 25px 60px rgba(0,0,0,0.4); border: 1.5px solid #cbd5e1; padding: 28px 24px; position: relative; max-height: 92vh; overflow-y: auto;">
-    <button type="button" onclick="closeSolutionModal()" style="position: absolute; top: 18px; right: 18px; background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; color: #475569; font-size: 16px; font-weight: 800; cursor: pointer;">✕</button>
-    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 16px;">
-      <div id="sol-modal-icon-badge" style="width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, #1e3a8a, #0f172a); color: #38bdf8; display: flex; align-items: center; justify-content: center; font-size: 26px;">🥗</div>
-      <div>
-        <div style="font-size: 11px; font-weight: 800; color: #4f46e5; text-transform: uppercase; letter-spacing: 0.06em;">DİYETKALFA KLİNİK ÇÖZÜMÜ</div>
-        <h2 id="sol-modal-title" style="font-size: 20px; font-weight: 900; color: #0f172a; margin: 2px 0 0;">Çözüm Başlığı</h2>
-        <p id="sol-modal-desc" style="font-size: 13px; color: #475569; margin: 3px 0 0;">Çözüm açıklaması</p>
+<div id="modal-solution-viewer" class="modal-backdrop modal-overlay" onclick="if(event.target === this) closeSolutionModal();" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 10006; align-items: center; justify-content: center; padding: 16px;">
+  <div class="dk-modal-card-flex" style="background: #ffffff; border-radius: 24px; max-width: 780px; width: 100%; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); border: 1.5px solid #cbd5e1; padding: 0; position: relative; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden;">
+    <div class="dk-modal-header" style="padding: 22px 26px 16px; border-bottom: 1.5px solid #e2e8f0; background: #ffffff; flex-shrink: 0; position: relative;">
+      <button type="button" onclick="closeSolutionModal()" style="position: absolute; top: 18px; right: 18px; background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; color: #475569; font-size: 16px; font-weight: 800; cursor: pointer;">✕</button>
+      <div style="display: flex; align-items: center; gap: 14px; padding-right: 36px;">
+        <div id="sol-modal-icon-badge" style="width: 52px; height: 52px; border-radius: 14px; background: linear-gradient(135deg, #1e3a8a, #0f172a); color: #38bdf8; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0;">🥗</div>
+        <div>
+          <div style="font-size: 11px; font-weight: 800; color: #4f46e5; text-transform: uppercase; letter-spacing: 0.06em;">DİYETKALFA KLİNİK ÇÖZÜMÜ</div>
+          <h2 id="sol-modal-title" style="font-size: 20px; font-weight: 900; color: #0f172a; margin: 2px 0 0;">Çözüm Başlığı</h2>
+          <p id="sol-modal-desc" style="font-size: 13px; color: #475569; margin: 3px 0 0;">Çözüm açıklaması</p>
+        </div>
       </div>
     </div>
-    <div id="sol-modal-body" style="min-height: 200px;"></div>
-    <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+    <div id="sol-modal-body" class="dk-modal-body" style="padding: 20px 26px; overflow-y: auto; flex: 1; min-height: 180px;"></div>
+    <div class="dk-modal-footer" style="padding: 16px 26px; border-top: 1.5px solid #e2e8f0; background: #f8fafc; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
       <span style="font-size: 12px; color: #64748b;">🛡️ 7 gün ücretsiz deneyin. Kredi kartı gerekmez.</span>
-      <button type="button" onclick="startClinicTrialOrRegister('Profesyonel Paket')" style="background: linear-gradient(135deg, #0284c7, #1d4ed8); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 800; cursor: pointer;">Kliniğimde Başlat (0 TL) →</button>
+      <button type="button" onclick="startClinicTrialOrRegister('Profesyonel Paket')" style="background: linear-gradient(135deg, #0284c7, #1d4ed8); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 800; cursor: pointer;">Merkezimde Başlat (Ücretsiz Dene) →</button>
     </div>
   </div>
 </div>
 
 <!-- LOGIN MODAL -->
-<div id="modal-login" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 10006; align-items: center; justify-content: center; padding: 16px;">
+<div id="modal-login" class="modal-backdrop modal-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 10006; align-items: center; justify-content: center; padding: 16px;">
   <div style="background: #ffffff; border-radius: 24px; max-width: 440px; width: 100%; box-shadow: 0 25px 60px rgba(0,0,0,0.3); border: 1.5px solid #cbd5e1; padding: 28px; position: relative;">
     <button type="button" onclick="closeLoginModal()" style="position: absolute; top: 16px; right: 16px; background: #f1f5f9; border: none; width: 32px; height: 32px; border-radius: 50%; color: #475569; font-size: 15px; font-weight: 800; cursor: pointer;">✕</button>
     <h3 style="font-size: 20px; font-weight: 900; color: #0f172a; margin-bottom: 6px;">Diyetisyen Klinik Girişi</h3>
@@ -893,11 +895,11 @@ function handleContactSubmit(e) {
   .icon-brown { background: #eff6ff !important; color: #1d4ed8 !important; border: 1.5px solid #93c5fd !important; }
   .icon-gold { background: #fffbeb !important; color: #b45309 !important; border: 1.5px solid #fcd34d !important; }
   .icon-espresso { background: #f0fdfa !important; color: #0f766e !important; border: 1.5px solid #5eead4 !important; }
-  /* Light frosted executive modal backdrops instead of murky dark blue */
-  .modal-backdrop {
-    background: rgba(241, 245, 249, 0.92) !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
+  /* Frosted dark glass modal backdrops */
+  .modal-backdrop, .modal-overlay {
+    background: rgba(15, 23, 42, 0.62) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
   }
 </style>
 <!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-END -->
