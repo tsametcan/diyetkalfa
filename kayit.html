@@ -1111,6 +1111,10 @@ body {
           </button>
         </form>
 
+        <!-- KURUMSAL LİSANS SERTİFİKASI ONAY KARTI -->
+        <div id="kayit-license-cert" style="display: none; background: linear-gradient(155deg, #ffffff 0%, #f0fdf4 100%); border: 1.5px solid #059669; border-radius: 20px; padding: 24px; color: #0f172a;">
+        </div>
+
         <div class="login-link">
           Zaten lisansınız veya hesabınız var mı? <br>
           <a href="giris.html">Yönetim Paneline Doğrudan Giriş Yapın →</a>
@@ -1360,6 +1364,20 @@ body {
         return;
       }
 
+      var pkgCodeMap = { 'Başlangıç': 'BAS', 'Standart': 'STD', 'Profesyonel': 'PRO', 'Kurumsal': 'KRM' };
+      var shortPkg = 'PRO';
+      Object.keys(pkgCodeMap).forEach(function(k) {
+        if (pkg.indexOf(k) >= 0) shortPkg = pkgCodeMap[k];
+      });
+      var trialCode = 'DK-TRIAL-' + shortPkg + '-' + String(Math.floor(1000 + Math.random() * 9000));
+      var expDate = new Date(Date.now() + 7 * 86400000).toISOString();
+
+      try {
+        localStorage.setItem('dk_license_code', trialCode);
+        localStorage.setItem('dk_license_plan', pkg || 'Profesyonel Paket');
+        localStorage.setItem('dk_license_expiry', expDate);
+      } catch (le) {}
+
       var lic = null;
       if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.registerTrialUser === 'function') {
         lic = window.DiyetKalfaDB.registerTrialUser({
@@ -1372,16 +1390,71 @@ body {
           password: pass
         });
       }
+      try {
+        var sess = JSON.parse(localStorage.getItem('dk_user_session') || '{}');
+        sess.licenseKey = trialCode;
+        sess.name = name;
+        sess.clinic = clinic;
+        sess.plan = pkg || 'Profesyonel Paket';
+        sess.expiresAt = expDate;
+        localStorage.setItem('dk_user_session', JSON.stringify(sess));
+        localStorage.setItem('dk_license_status', 'active');
+        localStorage.setItem('dk_license_expires_at', expDate);
+      } catch (se) {}
 
       var redirectTab = '';
-      try {
-        redirectTab = new URLSearchParams(window.location.search).get('redirect_tab') || '';
-      } catch(ex) {}
+      try { redirectTab = new URLSearchParams(window.location.search).get('redirect_tab') || ''; } catch(ex) {}
 
+      window.__dkPendingTrialRedirect = { lic: lic, tab: redirectTab };
+      window.__dkGeneratedTrialCode = trialCode;
+
+      var formEl = document.getElementById('reg-form');
+      var certEl = document.getElementById('kayit-license-cert');
+      if (formEl) formEl.style.display = 'none';
+      if (certEl) {
+        var escC = function(s) { return String(s || '').replace(/[&<>"']/g, function(c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); };
+        certEl.innerHTML =
+          '<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">' +
+            '<div style="width:42px;height:42px;border-radius:12px;background:#059669;color:#ffffff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">' +
+              '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>' +
+            '</div>' +
+            '<div>' +
+              '<div style="font-size:11px;font-weight:800;color:#059669;text-transform:uppercase;letter-spacing:0.06em;">7 Günlük Deneme Aktif</div>' +
+              '<h3 style="margin:2px 0 0;font-size:18px;font-weight:800;color:#0f172a;">Kurumsal Lisans Sertifikanız Oluşturuldu</h3>' +
+            '</div>' +
+          '</div>' +
+          '<p style="font-size:13px;color:#475569;line-height:1.55;margin:0 0 14px;">' +
+            'Sn. <strong>' + escC(name) + '</strong>, <strong>' + escC(pkg) + '</strong> denemeniz tanımlandı. Bu kodu <a href="giris.html" style="color:#059669;font-weight:700;text-decoration:underline;">giris.html</a> ekranındaki <strong>"Lisans Kodu ile Hızlı Giriş"</strong> sekmesinde her cihazdan kullanabilirsiniz.' +
+          '</p>' +
+          '<div style="background:#ffffff;border:2px solid #059669;border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px;">' +
+            '<div>' +
+              '<div style="font-size:10.5px;font-weight:700;color:#64748b;text-transform:uppercase;">Lisans Kodunuz</div>' +
+              '<div id="cert-license-code" style="font-family:monospace;font-size:18px;font-weight:900;color:#065f46;letter-spacing:0.05em;">' + escC(trialCode) + '</div>' +
+            '</div>' +
+            '<button type="button" onclick="copyGeneratedTrialCode()" style="background:#ecfdf5;color:#059669;border:1.5px solid #059669;padding:8px 14px;border-radius:10px;font-size:12.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">' +
+              '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+              '<span>Kodu Kopyala</span>' +
+            '</button>' +
+          '</div>' +
+          '<button type="button" onclick="enterPanelWithTrialCert()" style="width:100%;height:48px;background:linear-gradient(135deg,#059669 0%,#047857 100%);color:#ffffff;border:none;border-radius:12px;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px -4px rgba(5,150,105,0.35);">Yönetim Paneline Giriş Yap →</button>';
+        certEl.style.display = 'block';
+      }
+      if (typeof dkNotify === 'function') dkNotify('Kurumsal lisans sertifikanız oluşturuldu.', 'success');
+    }
+
+    function copyGeneratedTrialCode() {
+      var code = window.__dkGeneratedTrialCode || (document.getElementById('cert-license-code') && document.getElementById('cert-license-code').textContent) || '';
+      if (!code) return;
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code); } catch (e) {}
+      if (typeof dkNotify === 'function') dkNotify('Lisans kodu panoya kopyalandı', 'success');
+    }
+
+    function enterPanelWithTrialCert() {
+      var info = window.__dkPendingTrialRedirect || {};
       if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.launchPanelWithTransition === 'function') {
-        window.DiyetKalfaDB.launchPanelWithTransition('trial', lic, redirectTab);
+        window.DiyetKalfaDB.launchPanelWithTransition('trial', info.lic || null, info.tab || '');
       } else {
-        window.location.href = 'panel.html?entry=trial' + (redirectTab ? ('&tab=' + encodeURIComponent(redirectTab)) : '');
+        window.location.href = 'panel.html?entry=trial' + (info.tab ? ('&tab=' + encodeURIComponent(info.tab)) : '');
       }
     }
     /* İLETİŞİM & Online Destek Masası MODALI JS */

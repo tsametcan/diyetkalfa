@@ -2929,7 +2929,7 @@ a.dk-brand-pod, .dk-brand-pod {
                   <option value="deficit" selected>Kilo Verme & Yağ Yakımı</option>
                   <option value="mediterranean">Akdeniz & Dengeli Beslenme</option>
                   <option value="low_gi">İnsülin Direnci & Düşük GI</option>
-                  <option value="keto">🥩 Ketojenik / Düşük Karbonhidrat</option>
+                  <option value="keto">Ketojenik / Düşük Karbonhidrat</option>
                   <option value="if_fasting">⏳ Aralıklı Oruç (IF 16:8)</option>
                   <option value="sports">Sporcu & Kas Kazanımı</option>
                   <option value="detox">🍵 Detoks & Anti-İnflamatuar</option>
@@ -4883,7 +4883,20 @@ a.dk-brand-pod, .dk-brand-pod {
       </div>
 
       <!-- Ortadaki 2 Sütunlu Kaydırılabilir Alan -->
-      <div style="flex: 1; overflow-y: auto; padding: 22px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; background: #f8fafc;">
+      <div style="padding: 12px 24px 0; background: #f8fafc; flex-shrink: 0;">
+        <div style="background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.25); border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <span style="font-size: 12px; font-weight: 700; color: #065f46;">Aktif Lisans Kodunuz:</span>
+            <code id="studio-active-license-code" style="font-family: monospace; font-size: 13px; font-weight: 900; color: #0f172a; background: #ffffff; border: 1px solid #cbd5e1; padding: 2px 8px; border-radius: 6px;">DK-KRM-2026-AKTIF</code>
+          </div>
+          <button type="button" onclick="copyPanelActiveLicenseCode()" style="background: #ffffff; color: #059669; border: 1px solid #059669; padding: 5px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Kopyala</span>
+          </button>
+        </div>
+      </div>
+      <div style="flex: 1; overflow-y: auto; padding: 18px 24px 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; background: #f8fafc;">
         <!-- SOL SÜTUN: KURUMSAL BİLGİLER & MARKA KİMLİĞİ -->
         <div style="display: flex; flex-direction: column; gap: 12px;">
           <!-- Logo & Monogram Kutusu -->
@@ -5598,8 +5611,20 @@ a.dk-brand-pod, .dk-brand-pod {
       });
     }
 
+    function copyPanelActiveLicenseCode() {
+      var code = (document.getElementById('studio-active-license-code') && document.getElementById('studio-active-license-code').textContent) || localStorage.getItem('dk_license_code') || 'DK-KRM-2026-AKTIF';
+      try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code); } catch (e) {}
+      if (typeof showToastNotification === 'function') showToastNotification('Lisans kodu panoya kopyalandı: ' + code);
+    }
+
     function openClinicModal() {
       document.getElementById('modal-clinic-settings').style.display = 'flex';
+      let activeCode = 'DK-KRM-2026-AKTIF';
+      try {
+        activeCode = localStorage.getItem('dk_license_code') || (JSON.parse(localStorage.getItem('dk_user_session') || '{}').licenseKey) || 'DK-KRM-2026-AKTIF';
+      } catch (ce) {}
+      var codeEl = document.getElementById('studio-active-license-code');
+      if (codeEl) codeEl.textContent = activeCode;
       let sess = null;
       try { sess = JSON.parse(localStorage.getItem('dk_user_session') || 'null'); } catch(e) {}
       if (sess) {
@@ -14261,15 +14286,17 @@ body.theme-dark .food-gi-pill.dk-gi-high { background: rgba(239,68,68,0.16) !imp
         }
         var tierSpan = document.getElementById('header-license-tier');
         var daysSpan = document.getElementById('header-license-days');
+        var activeCodeTip = '';
+        try { activeCodeTip = localStorage.getItem('dk_license_code') || lic.licenseKey || 'DK-KRM-2026-AKTIF'; } catch(e3) {}
         if (lic.isPaid) {
           var tierLbl = (lic.tier && lic.tier.indexOf('Kurumsal') >= 0) ? 'Kurumsal Lisans' : (lic.tier || 'Kurumsal Lisans');
           if (tierSpan) tierSpan.textContent = tierLbl;
           if (daysSpan) daysSpan.textContent = daysLeft + ' Gün Kaldı';
-          btn.title = tierLbl + ' • ' + daysLeft + ' Gün Kaldı' + (lic.expiryDate ? (' (Bitiş: ' + new Date(lic.expiryDate).toLocaleDateString('tr-TR') + ')') : '');
+          btn.title = tierLbl + ' • ' + daysLeft + ' Gün Kaldı • Kod: ' + activeCodeTip + (lic.expiryDate ? (' (Bitiş: ' + new Date(lic.expiryDate).toLocaleDateString('tr-TR') + ')') : '');
         } else if (lic.isTrial) {
           if (tierSpan) tierSpan.textContent = '7 Günlük Deneme';
           if (daysSpan) daysSpan.textContent = (daysLeft > 0 ? (daysLeft + ' Gün Kaldı') : 'Süre doldu');
-          btn.title = '7 Günlük Deneme • ' + daysLeft + ' Gün Kaldı';
+          btn.title = '7 Günlük Deneme • ' + daysLeft + ' Gün Kaldı • Kod: ' + activeCodeTip;
         }
         hasRealBuyer = Boolean(
           (lic.isPaid || lic.isTrial) &&

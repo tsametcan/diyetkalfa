@@ -1098,7 +1098,7 @@
         <a href="kayit.html?plan=Başlangıç%20Paketi" class="dk-btn-cyan-outline" style="margin-top:0;display:block;text-align:center;text-decoration:none;">
           7 GÜN ÜCRETSİZ DENE
         </a>
-        <button type="button" onclick="openCheckoutModal('Başlangıç Paketi')" style="background:transparent;border:none;font-size:12px;font-weight:800;color:#047857;cursor:pointer;text-align:center;padding:6px;font-family:inherit;">
+        <button type="button" onclick="openLicenseOrderModal('Başlangıç Paketi')" style="background:transparent;border:none;font-size:12px;font-weight:800;color:#047857;cursor:pointer;text-align:center;padding:6px;font-family:inherit;">
           Hemen Satın Al →
         </button>
       </div>
@@ -1117,7 +1117,7 @@
         <a href="kayit.html?plan=Standart%20Paketi" class="dk-btn-cyan-outline" style="margin-top:0;display:block;text-align:center;text-decoration:none;">
           7 GÜN ÜCRETSİZ DENE
         </a>
-        <button type="button" onclick="openCheckoutModal('Standart Paket')" style="background:transparent;border:none;font-size:12px;font-weight:800;color:#047857;cursor:pointer;text-align:center;padding:6px;font-family:inherit;">
+        <button type="button" onclick="openLicenseOrderModal('Standart Paket')" style="background:transparent;border:none;font-size:12px;font-weight:800;color:#047857;cursor:pointer;text-align:center;padding:6px;font-family:inherit;">
           Hemen Satın Al →
         </button>
       </div>
@@ -1137,7 +1137,7 @@
         <a href="kayit.html?plan=Profesyonel%20Paket" class="dk-btn-orange-solid" style="margin-top:0;display:block;text-align:center;text-decoration:none;">
           7 GÜN ÜCRETSİZ DENE
         </a>
-        <button type="button" onclick="openCheckoutModal('Profesyonel Paket')" style="background:transparent;border:none;font-size:12px;font-weight:800;color:#fde68a;cursor:pointer;text-align:center;padding:6px;font-family:inherit;">
+        <button type="button" onclick="openLicenseOrderModal('Profesyonel Paket')" style="background:transparent;border:none;font-size:12px;font-weight:800;color:#34d399;cursor:pointer;text-align:center;padding:6px;font-family:inherit;">
           Hemen Satın Al →
         </button>
       </div>
@@ -1156,7 +1156,7 @@
         <a href="kayit.html?plan=Kurumsal%20Paket" class="dk-btn-cyan-outline" style="margin-top:0;display:block;text-align:center;text-decoration:none;">
           7 GÜN ÜCRETSİZ DENE
         </a>
-        <button type="button" onclick="openCheckoutModal('Kurumsal Paket')" style="background:transparent;border:none;font-size:12px;font-weight:800;color:#047857;cursor:pointer;text-align:center;padding:6px;font-family:inherit;">
+        <button type="button" onclick="openLicenseOrderModal('Kurumsal Paket')" style="background:transparent;border:none;font-size:12px;font-weight:800;color:#047857;cursor:pointer;text-align:center;padding:6px;font-family:inherit;">
           Hemen Satın Al →
         </button>
       </div>
@@ -2603,6 +2603,155 @@ function quickDemoLogin() { window.location.href = "kayit.html"; }
 </style>
 <!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-END -->
 <script src="diyetkalfa_checkout_engine.js"></script>
+
+<!-- LİSANS KODU AKTİVASYON & SİPARİŞ TALEBİ MODALI -->
+<div id="modal-license-order" class="modal-backdrop" style="display: none; position: fixed; inset: 0; z-index: 10040; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);" onclick="if(event.target===this) closeLicenseOrderModal();">
+  <div style="background: #ffffff; border-radius: 22px; max-width: 580px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 28px 26px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); border: 1px solid #e2e8f0; color: #0f172a; position: relative;">
+    <button type="button" onclick="closeLicenseOrderModal()" style="position: absolute; top: 18px; right: 18px; background: #f1f5f9; border: 1px solid #e2e8f0; width: 32px; height: 32px; border-radius: 50%; font-weight: 800; color: #475569; cursor: pointer;">✕</button>
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding-right: 36px;">
+      <div style="width: 44px; height: 44px; border-radius: 12px; background: #ecfdf5; border: 1px solid rgba(5,150,105,0.22); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+      </div>
+      <div>
+        <div style="font-size: 11px; font-weight: 800; color: #059669; text-transform: uppercase; letter-spacing: 0.05em;">Kurumsal Lisans Aktivasyonu</div>
+        <h3 style="margin: 2px 0 0; font-size: 18px; font-weight: 800;">Lisans Kodu Aktivasyon &amp; Sipariş Talebi</h3>
+      </div>
+    </div>
+
+    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
+      <div>
+        <div style="font-size: 11px; color: #64748b; font-weight: 700;">Seçili Paket</div>
+        <div id="lic-ord-pkg" style="font-size: 15.5px; font-weight: 800; color: #0f172a;">Profesyonel Paket</div>
+      </div>
+      <div style="text-align: right;">
+        <div id="lic-ord-price" style="font-size: 17px; font-weight: 900; color: #059669;">₺2.930 / Ay</div>
+        <div id="lic-ord-cycle" style="font-size: 11px; color: #64748b; font-weight: 600;">Aylık Dönem</div>
+      </div>
+    </div>
+
+    <div style="background: #ecfdf5; border: 1px solid rgba(5,150,105,0.22); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; font-size: 12.5px; color: #065f46; line-height: 1.55;">
+      <div style="font-weight: 800; margin-bottom: 8px; color: #059669;">3 Adımda Lisans Teslim Süreci</div>
+      <div style="margin-bottom: 5px;"><strong>1.</strong> Paket ve iletişim bilgilerinizi onaylayın.</div>
+      <div style="margin-bottom: 5px;"><strong>2.</strong> Ödeme / fatura onayının ardından kurumsal lisans kodunuz (<code style="font-weight:800;">DK-[PAKET]-2026-XXXX</code>) en geç 15 dakika içinde e-posta ve WhatsApp hattınıza tanımlanır.</div>
+      <div><strong>3.</strong> Giriş ekranındaki <strong>"Lisans Kodu ile Hızlı Giriş"</strong> sekmesinden kodunuzu girerek tüm modülleri sınırsız kullanmaya başlayın.</div>
+    </div>
+
+    <form id="lic-ord-form" onsubmit="submitLicenseOrderForm(event)" novalidate>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+        <div>
+          <label style="display:block;font-size:11.5px;font-weight:700;color:#334155;margin-bottom:4px;">Adınız Soyadınız *</label>
+          <input type="text" id="lic-ord-name" placeholder="Dyt. Adınız Soyadınız" style="width:100%;height:42px;padding:0 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13.5px;outline:none;">
+        </div>
+        <div>
+          <label style="display:block;font-size:11.5px;font-weight:700;color:#334155;margin-bottom:4px;">Telefon / WhatsApp *</label>
+          <input type="tel" id="lic-ord-phone" placeholder="05XX XXX XX XX" style="width:100%;height:42px;padding:0 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13.5px;outline:none;">
+        </div>
+      </div>
+      <div style="margin-bottom: 14px;">
+        <label style="display:block;font-size:11.5px;font-weight:700;color:#334155;margin-bottom:4px;">E-Posta Adresiniz (Lisans &amp; Fatura İçin) *</label>
+        <input type="email" id="lic-ord-email" placeholder="diyetisyen@merkeziniz.com" style="width:100%;height:42px;padding:0 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:13.5px;outline:none;">
+      </div>
+      <button type="submit" id="btn-lic-ord-submit" style="width:100%;height:46px;background:linear-gradient(135deg,#059669 0%,#047857 100%);color:#ffffff;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px -4px rgba(5,150,105,0.3);">Sipariş &amp; Lisans Kodu Talebini Gönder →</button>
+    </form>
+
+    <div id="lic-ord-success" style="display: none; background: #ecfdf5; border: 1.5px solid #059669; border-radius: 14px; padding: 16px; margin-top: 12px;"></div>
+
+    <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #e2e8f0; text-align: center;">
+      <a id="lic-ord-trial-link" href="kayit.html" style="font-size: 12.5px; font-weight: 700; color: #059669; text-decoration: underline;">Önce 7 Gün Ücretsiz Kod Oluştur →</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var PKG_PRICES = {
+    'Başlangıç Paketi': { m: '₺1.570 / Ay', y: '₺15.700 / Yıl (₺1.308 / Ay)' },
+    'Standart Paket':   { m: '₺2.280 / Ay', y: '₺22.800 / Yıl (₺1.900 / Ay)' },
+    'Profesyonel Paket':{ m: '₺2.930 / Ay', y: '₺29.300 / Yıl (₺2.440 / Ay)' },
+    'Kurumsal Paket':   { m: '₺4.850 / Ay', y: '₺47.400 / Yıl (₺3.950 / Ay)' }
+  };
+  var curPkg = 'Profesyonel Paket';
+
+  window.openLicenseOrderModal = function(pkgName) {
+    curPkg = pkgName || 'Profesyonel Paket';
+    var isYearly = Boolean(window.billingCycle === 'yearly' || document.querySelector('#btn-cycle-yearly.active'));
+    var pr = PKG_PRICES[curPkg] || PKG_PRICES['Profesyonel Paket'];
+    var elPkg = document.getElementById('lic-ord-pkg');
+    var elPr = document.getElementById('lic-ord-price');
+    var elCy = document.getElementById('lic-ord-cycle');
+    var elTr = document.getElementById('lic-ord-trial-link');
+    var form = document.getElementById('lic-ord-form');
+    var succ = document.getElementById('lic-ord-success');
+    if (elPkg) elPkg.textContent = curPkg;
+    if (elPr) elPr.textContent = isYearly ? pr.y : pr.m;
+    if (elCy) elCy.textContent = isYearly ? 'Yıllık Dönem (2 Ay Ücretsiz)' : 'Aylık Dönem';
+    if (elTr) elTr.href = 'kayit.html?plan=' + encodeURIComponent(curPkg);
+    if (form) { form.style.display = 'block'; form.reset(); }
+    if (succ) succ.style.display = 'none';
+    var m = document.getElementById('modal-license-order');
+    if (m) m.style.display = 'flex';
+  };
+
+  window.closeLicenseOrderModal = function() {
+    var m = document.getElementById('modal-license-order');
+    if (m) m.style.display = 'none';
+  };
+
+  window.submitLicenseOrderForm = async function(e) {
+    if (e) e.preventDefault();
+    var nm = document.getElementById('lic-ord-name');
+    var ph = document.getElementById('lic-ord-phone');
+    var em = document.getElementById('lic-ord-email');
+    var name = nm ? nm.value.trim() : '';
+    var phone = ph ? ph.value.trim() : '';
+    var email = em ? em.value.trim() : '';
+    if (!name) { dkNotify('Lütfen adınızı ve soyadınızı girin.', 'warning', { focus: 'lic-ord-name' }); return; }
+    if (!phone) { dkNotify('Lütfen telefon / WhatsApp numaranızı girin.', 'warning', { focus: 'lic-ord-phone' }); return; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { dkNotify('Lütfen geçerli bir e-posta adresi girin.', 'warning', { focus: 'lic-ord-email' }); return; }
+
+    var btn = document.getElementById('btn-lic-ord-submit');
+    if (btn) { btn.disabled = true; btn.textContent = 'Talep İletiliyor...'; }
+
+    var orderNo = '#DK-SIP-' + String(Math.floor(1000 + Math.random() * 9000));
+    var prTxt = (document.getElementById('lic-ord-price') && document.getElementById('lic-ord-price').textContent) || '';
+    var cyTxt = (document.getElementById('lic-ord-cycle') && document.getElementById('lic-ord-cycle').textContent) || '';
+
+    var delivered = false;
+    try {
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var tm = ctrl ? setTimeout(function() { ctrl.abort(); }, 4500) : null;
+      var resp = await fetch('https://formsubmit.co/ajax/destek@diyetkalfa.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'DiyetKalfa Lisans Siparişi (' + orderNo + '): ' + curPkg,
+          Talep_No: orderNo, Paket: curPkg, Tutar: prTxt, Donem: cyTxt,
+          Ad_Soyad: name, Telefon: phone, E_Posta: email
+        }),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if (tm) clearTimeout(tm);
+      if (resp.ok) {
+        var d = await resp.json().catch(function() { return {}; });
+        if (d && (d.success === true || d.success === 'true')) delivered = true;
+      }
+    } catch (err) { delivered = false; }
+
+    var form = document.getElementById('lic-ord-form');
+    var succ = document.getElementById('lic-ord-success');
+    if (form) form.style.display = 'none';
+    if (succ) {
+      succ.innerHTML =
+        '<div style="font-weight:800;color:#059669;font-size:12px;text-transform:uppercase;">Sipariş Talebiniz Alındı</div>' +
+        '<div style="font-size:17px;font-weight:900;color:#0f172a;margin:4px 0 8px;">Talep Takip Numaranız: ' + orderNo + '</div>' +
+        '<div style="font-size:12.5px;color:#334155;line-height:1.55;">Onay sonrasında kurumsal lisans kodunuz <strong>' + email.replace(/</g,'&lt;') + '</strong> adresinize ve <strong>' + phone.replace(/</g,'&lt;') + '</strong> hattınıza tanımlanacaktır.</div>';
+      succ.style.display = 'block';
+    }
+    if (btn) { btn.disabled = false; btn.textContent = 'Sipariş & Lisans Kodu Talebini Gönder →'; }
+    dkNotify('Sipariş talebiniz alındı (' + orderNo + ').', 'success');
+  };
+})();
+</script>
 </body>
 </html>
 

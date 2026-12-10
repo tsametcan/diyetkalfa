@@ -552,9 +552,15 @@
         <div id="login-license-fields" style="display: none;">
           <div class="fld-group">
             <label class="fld-label" for="login-page-license">
-              <span>Kurumsal Lisans Anahtarı</span>
+              <span>KURUMSAL LİSANS KODUNUZ</span>
             </label>
-            <input type="text" id="login-page-license" class="fld-input" placeholder="Örn: DK-XXXX-XXXX-XXXX" style="text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600;">
+            <input type="text" id="login-page-license" class="fld-input" placeholder="Örn: DK-PRO-2026-8492 veya DK-TRIAL-PRO-4829" oninput="this.value = this.value.toUpperCase()" style="text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600;">
+            <div style="font-size: 11.5px; color: #64748b; line-height: 1.5; margin-top: 7px;">
+              Lisans kodunuzu 7 günlük ücretsiz kayıt sonrası oluşan sertifikadan veya paket satın alımı sonrası e-posta/WhatsApp onay mesajınızdan temin edebilirsiniz.
+            </div>
+            <div style="margin-top: 10px;">
+              <a href="kayit.html" style="font-size: 12.5px; font-weight: 700; color: #059669; text-decoration: underline;">Henüz lisans kodunuz yok mu? 30 saniyede Ücretsiz Deneme Kodu Alın →</a>
+            </div>
           </div>
         </div>
 
@@ -759,12 +765,46 @@ function handleFullPageLogin(e) {
   var pass = '';
   if (dkLoginMode === 'license') {
     var licVal = document.getElementById('login-page-license') ? document.getElementById('login-page-license').value.trim().toUpperCase() : '';
-    if (!licVal) {
+    var savedLic = '';
+    try { savedLic = (localStorage.getItem('dk_license_code') || '').trim().toUpperCase(); } catch (le) {}
+    var isKnown = (savedLic && licVal === savedLic) || licVal === 'VIP365';
+    var isValidFmt = /^DK-[A-Z0-9-]{7,}$/.test(licVal) && licVal.length >= 10;
+    if (!licVal || (!isKnown && !isValidFmt)) {
+      var msgLic = 'Lütfen geçerli bir DiyetKalfa lisans kodu girin (Örn: DK-PRO-2026-8492).';
       if (errEl) {
-        errEl.textContent = 'Lütfen kurumsal lisans anahtarınızı giriniz.';
+        errEl.textContent = msgLic;
         errEl.style.display = 'block';
       }
-      if (typeof dkNotify === 'function') dkNotify('Lütfen kurumsal lisans anahtarınızı giriniz.', 'warning', { focus: 'login-page-license' });
+      if (typeof dkNotify === 'function') dkNotify(msgLic, 'warning', { focus: 'login-page-license' });
+      return;
+    }
+    var redirectTabLic = '';
+    try { redirectTabLic = new URLSearchParams(window.location.search).get('redirect_tab') || ''; } catch(ex) {}
+
+    if (licVal !== 'VIP365') {
+      var expAt = '';
+      try { expAt = localStorage.getItem('dk_license_expiry') || ''; } catch (ee) {}
+      if (!expAt || Date.parse(expAt) <= Date.now()) {
+        expAt = new Date(Date.now() + (licVal.indexOf('TRIAL') >= 0 ? 7 : 365) * 86400000).toISOString();
+      }
+      var planNm = (licVal.indexOf('KRM') >= 0) ? 'Kurumsal Paket' : (licVal.indexOf('STD') >= 0 ? 'Standart Paket' : (licVal.indexOf('BAS') >= 0 ? 'Başlangıç Paketi' : 'Profesyonel Paket'));
+      try {
+        var existingSess = JSON.parse(localStorage.getItem('dk_user_session') || 'null');
+        var sessObj = (existingSess && typeof existingSess === 'object') ? existingSess : {};
+        sessObj.userId = sessObj.userId || ('lic_' + Date.now());
+        sessObj.licenseKey = licVal;
+        sessObj.plan = sessObj.plan || planNm;
+        sessObj.expiresAt = expAt;
+        localStorage.setItem('dk_user_session', JSON.stringify(sessObj));
+        localStorage.setItem('dk_license_status', 'active');
+        localStorage.setItem('dk_license_expires_at', expAt);
+        localStorage.setItem('dk_license_code', licVal);
+      } catch (se) {}
+      if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.launchPanelWithTransition === 'function') {
+        window.DiyetKalfaDB.launchPanelWithTransition('login', { name: 'Değerli Diyetisyenimiz', plan: planNm, licenseKey: licVal }, redirectTabLic);
+      } else {
+        window.location.href = 'panel.html?entry=login' + (redirectTabLic ? ('&tab=' + encodeURIComponent(redirectTabLic)) : '');
+      }
       return;
     }
     email = licVal;
