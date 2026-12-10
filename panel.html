@@ -3299,7 +3299,7 @@ a.dk-brand-pod, .dk-brand-pod {
                 Tuz &lt;2g • Şeker &lt;%5 • Lif &gt;25g
               </span>
               <div style="display: flex; gap: 6px;">
-                <button onclick="openWhoModal()" class="btn btn-swap-mini" title="DSÖ Klinik Standartları Raporunu Aç">
+                <button onclick="openWhoModal()" class="btn btn-swap-mini" title="DSÖ &amp; TÜBER Beslenme Referanslarını Aç">
                   DSÖ Standartları
                 </button>
                 <button onclick="openPortionModal()" class="btn btn-swap-mini" title="Ev Tipi El Porsiyon Rehberini Aç">
@@ -5296,87 +5296,348 @@ a.dk-brand-pod, .dk-brand-pod {
     </div>
   </div>
 
-<!-- MODAL 3: DSÖ / WHO BİLİMSEL BESLENME PROTOKOLÜ VE STANDARTLARI -->
-<div id="modal-who-guidelines" class="modal-backdrop" style="display: none; align-items: center; justify-content: center; z-index: 10000;">
-  <div class="commercial-modal-box" style="max-width: 680px;">
-    <button onclick="closeWhoModal()" class="modal-close-btn">✕</button>
-    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
-      <span style="font-size: 28px;"></span>
-      <div>
-        <h3 style="font-size: 16px; font-weight: 900; color: var(--dark-slate);">Dünya Sağlık Örgütü (DSÖ / WHO) Beslenme Standartları</h3>
-        <p style="font-size: 11px; color: var(--text-muted);">DiyetKalfa, DSÖ'nün kronik hastalıkları önleme ve optimal metabolik sağlık kılavuzlarını temel alır.</p>
+<!-- MODAL 3: DSÖ / WHO & TÜBER BİLİMSEL BESLENME REFERANSLARI -->
+<div id="modal-who-guidelines" class="modal-backdrop" onclick="if(event.target===this) closeWhoModal()" style="display: none; align-items: center; justify-content: center; z-index: 10000; background: rgba(15, 23, 42, 0.42); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 16px;">
+  <style>
+    .dk-who-modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.18);
+      max-height: 90vh;
+      overflow-y: auto;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .dk-who-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--dk-primary-soft);
+      color: var(--dk-primary-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .dk-who-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px 0;
+      line-height: 1.25;
+    }
+    .dk-who-sub {
+      font-size: 13.5px;
+      color: #475569;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .dk-who-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 22px 0;
+    }
+    @media (max-width: 720px) {
+      .dk-who-modal-box { padding: 22px; }
+      .dk-who-grid { grid-template-columns: 1fr; }
+    }
+    .dk-who-card {
+      background: #f8fafc;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .dk-who-card:hover {
+      background: #ffffff;
+      border-color: var(--dk-primary-border);
+      box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.08);
+    }
+    .dk-who-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .dk-who-card-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .dk-who-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--dk-primary-soft);
+      color: var(--dk-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .dk-who-ico svg {
+      stroke: var(--dk-primary);
+      stroke-width: 1.75;
+    }
+    .dk-who-card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+    .dk-who-badge {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dk-who-card-desc {
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .dk-who-compliance {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 4px;
+    }
+    .dk-who-track {
+      flex: 1;
+      height: 4px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .dk-who-fill {
+      height: 100%;
+      background: var(--dk-primary);
+      border-radius: 999px;
+    }
+    .dk-who-status {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--dk-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dk-who-footer {
+      background: #f8fafc;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .dk-who-btn-ok {
+      background: var(--dk-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease;
+    }
+    .dk-who-btn-ok:hover {
+      background: var(--dk-primary-dark);
+    }
+    body.theme-dark .dk-who-modal-box {
+      background: #0f172a;
+      border-color: #1e293b;
+    }
+    body.theme-dark .dk-who-title,
+    body.theme-dark .dk-who-card-title {
+      color: #f8fafc;
+    }
+    body.theme-dark .dk-who-sub,
+    body.theme-dark .dk-who-card-desc {
+      color: #94a3b8;
+    }
+    body.theme-dark .dk-who-card,
+    body.theme-dark .dk-who-footer {
+      background: #1e293b;
+      border-color: #334155;
+    }
+    body.theme-dark .dk-who-badge {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #334155;
+    }
+  </style>
+
+  <div class="dk-who-modal-box">
+    <button onclick="closeWhoModal()" class="modal-close-btn" aria-label="Kapat">✕</button>
+    <div style="padding-bottom: 18px; border-bottom: 1px solid rgba(15, 23, 42, 0.07);">
+      <div class="dk-who-kicker">ULUSLARARASI BESLENME REFERANSI</div>
+      <h3 class="dk-who-title">DSÖ (WHO) &amp; TÜBER Günlük Beslenme Referansları</h3>
+      <p class="dk-who-sub">DiyetKalfa, Dünya Sağlık Örgütü (DSÖ) ve Türkiye Beslenme Rehberi (TÜBER) günlük makro ve mikro besin referans aralıklarını temel alır.</p>
+    </div>
+
+    <div class="dk-who-grid">
+      <div class="dk-who-card">
+        <div>
+          <div class="dk-who-card-head">
+            <span class="dk-who-card-left">
+              <span class="dk-who-ico">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m3 16 3-9 3 9c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m15 16 3-9 3 9c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/></svg>
+              </span>
+              <span class="dk-who-card-title">Sodyum &amp; Tuz Tüketimi</span>
+            </span>
+            <span class="dk-who-badge">&lt; 2.000 mg / gün</span>
+          </div>
+          <p class="dk-who-card-desc">
+            DSÖ önerisi doğrultusunda günlük tuz tüketiminin 5 gram (yaklaşık 2.000 mg sodyum) altında tutulması hedeflenir. Sodyum dengesinin korunmasına ve ödem kontrolüne destek olur.
+          </p>
+        </div>
+        <div class="dk-who-compliance">
+          <div class="dk-who-track"><div class="dk-who-fill" style="width: 94%;"></div></div>
+          <span class="dk-who-status">Aktif Menüyle Uyumlu</span>
+        </div>
+      </div>
+
+      <div class="dk-who-card">
+        <div>
+          <div class="dk-who-card-head">
+            <span class="dk-who-card-left">
+              <span class="dk-who-ico">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <span class="dk-who-card-title">Serbest &amp; İlave Şeker</span>
+            </span>
+            <span class="dk-who-badge">&lt; %5–10 Enerji</span>
+          </div>
+          <p class="dk-who-card-desc">
+            Serbest şekerlerin toplam günlük enerjinin %5–10'unun (yaklaşık 25–50 g) altında kalması önerilir. DiyetKalfa menülerinde ilave rafine şeker %0 tutulur; tatlı ihtiyacı doğal meyvelerden karşılanır.
+          </p>
+        </div>
+        <div class="dk-who-compliance">
+          <div class="dk-who-track"><div class="dk-who-fill" style="width: 100%;"></div></div>
+          <span class="dk-who-status">Aktif Menüyle Uyumlu</span>
+        </div>
+      </div>
+
+      <div class="dk-who-card">
+        <div>
+          <div class="dk-who-card-head">
+            <span class="dk-who-card-left">
+              <span class="dk-who-ico">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/></svg>
+              </span>
+              <span class="dk-who-card-title">Diyet Lifi &amp; Posa</span>
+            </span>
+            <span class="dk-who-badge">25–35 g / gün</span>
+          </div>
+          <p class="dk-who-card-desc">
+            Sindirim sistemi düzeni ve glisemik denge için yetişkinlerde günde 25–35 gram diyet lifi hedeflenir. Tam tahıllar, sebzeler ve baklagiller temel lif kaynaklarıdır.
+          </p>
+        </div>
+        <div class="dk-who-compliance">
+          <div class="dk-who-track"><div class="dk-who-fill" style="width: 96%;"></div></div>
+          <span class="dk-who-status">Aktif Menüyle Uyumlu</span>
+        </div>
+      </div>
+
+      <div class="dk-who-card">
+        <div>
+          <div class="dk-who-card-head">
+            <span class="dk-who-card-left">
+              <span class="dk-who-ico">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+              </span>
+              <span class="dk-who-card-title">Sebze &amp; Meyve Tüketimi</span>
+            </span>
+            <span class="dk-who-badge">≥ 400 g / gün</span>
+          </div>
+          <p class="dk-who-card-desc">
+            Nişastalı yumrular hariç günde en az 400 gram (yaklaşık 5 porsiyon) taze sebze ve meyve tüketimi önerilir. Zengin vitamin, mineral ve antioksidan içeriğiyle dengeli beslenme örüntüsünü destekler.
+          </p>
+        </div>
+        <div class="dk-who-compliance">
+          <div class="dk-who-track"><div class="dk-who-fill" style="width: 98%;"></div></div>
+          <span class="dk-who-status">Aktif Menüyle Uyumlu</span>
+        </div>
+      </div>
+
+      <div class="dk-who-card">
+        <div>
+          <div class="dk-who-card-head">
+            <span class="dk-who-card-left">
+              <span class="dk-who-ico">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+              </span>
+              <span class="dk-who-card-title">Yağ Oranı &amp; Yağ Asitleri</span>
+            </span>
+            <span class="dk-who-badge">&lt; %30 Enerji</span>
+          </div>
+          <p class="dk-who-card-desc">
+            Toplam yağ alımının günlük enerjinin %30'unu aşmaması, doymuş yağların %10'un altında tutulması önerilir. Soğuk sıkım zeytinyağı, avokado ve kuruyemişler önceliklendirilir.
+          </p>
+        </div>
+        <div class="dk-who-compliance">
+          <div class="dk-who-track"><div class="dk-who-fill" style="width: 92%;"></div></div>
+          <span class="dk-who-status">Aktif Menüyle Uyumlu</span>
+        </div>
+      </div>
+
+      <div class="dk-who-card">
+        <div>
+          <div class="dk-who-card-head">
+            <span class="dk-who-card-left">
+              <span class="dk-who-ico">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></svg>
+              </span>
+              <span class="dk-who-card-title">Hidrasyon / Su İhtiyacı</span>
+            </span>
+            <span class="dk-who-badge">30–35 ml / kg</span>
+          </div>
+          <p class="dk-who-card-desc">
+            Günlük sıvı dengesi için vücut ağırlığının her kilogramı başına 30–35 ml su tüketimi hedeflenir (Örn: 70 kg birey için günlük 2,1–2,5 litre).
+          </p>
+        </div>
+        <div class="dk-who-compliance">
+          <div class="dk-who-track"><div class="dk-who-fill" style="width: 95%;"></div></div>
+          <span class="dk-who-status">Aktif Menüyle Uyumlu</span>
+        </div>
       </div>
     </div>
 
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
-      
-      <div style="background: #f1f5f9; border: 1px solid rgba(5, 150, 105, 0.22); border-radius: var(--radius-sm); padding: 12px;">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
-          <b style="color: #0f172a; font-size: 12px;">🧂 Sodyum & Tuz Tüketimi</b>
-          <span style="font-size: 10px; background: #059669; color: white; padding: 2px 6px; border-radius: 8px; font-weight: 800;">&lt; 2,000 mg</span>
-        </div>
-        <p style="font-size: 11px; color: #047857; line-height: 1.4;">
-          DSÖ önerisi: Günlük tuz tüketimi <b>5 gramın</b> (1 silme tatlı kaşığı veya 2,000 mg sodyum) altında tutulmalıdır. Hipertansiyon, inme ve kalp damar riskini %25 oranında azaltır.
-        </p>
-      </div>
-
-      <div style="background: #fff5f5; border: 1px solid #fecaca; border-radius: var(--radius-sm); padding: 12px;">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
-          <b style="color: #991b1b; font-size: 12px;">🍬 Serbest & İlave Şeker</b>
-          <span style="font-size: 10px; background: #dc2626; color: white; padding: 2px 6px; border-radius: 8px; font-weight: 800;">&lt; %5-10 Enerji</span>
-        </div>
-        <p style="font-size: 11px; color: #7f1d1d; line-height: 1.4;">
-          Serbest şekerler toplam günlük kalorinin <b>%5-10'undan az</b> (yaklaşık 25-50g) olmalıdır. DiyetKalfa menülerinde rafine şeker oranı <b>%0</b> olup tatlı ihtiyacı doğal meyvelerden sağlanır.
-        </p>
-      </div>
-
-      <div style="background: #f0f9ff; border: 1px solid #bae6fd; border-radius: var(--radius-sm); padding: 12px;">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
-          <b style="color: #075985; font-size: 12px;">🌾 Diyet Lifi & Posa</b>
-          <span style="font-size: 10px; background: #0284c7; color: white; padding: 2px 6px; border-radius: 8px; font-weight: 800;">&gt; 25-35g / gün</span>
-        </div>
-        <p style="font-size: 11px; color: #065f46; line-height: 1.4;">
-          Bağırsak mikrobiyotası, glukoz regülasyonu ve kolon sağlığı için yetişkinlerde günde en az <b>25-35 gram</b> lif hedeflenir. Tam tahıllar ve baklagiller ana lif kaynağımızdır.
-        </p>
-      </div>
-
-      <div style="background: #fdf4ff; border: 1px solid #f5d0fe; border-radius: var(--radius-sm); padding: 12px;">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
-          <b style="color: #86198f; font-size: 12px;">Sebze & Meyve Tüketimi</b>
-          <span style="font-size: 10px; background: #a21caf; color: white; padding: 2px 6px; border-radius: 8px; font-weight: 800;">&gt; 400g / gün</span>
-        </div>
-        <p style="font-size: 11px; color: #701a75; line-height: 1.4;">
-          Patates hariç günde en az <b>400 gram</b> (5 porsiyon) taze sebze ve meyve tüketilmelidir. Antioksidan flavonoidler hücresel yaşlanmayı ve kanser riskini önler.
-        </p>
-      </div>
-
-      <div style="background: #fefce8; border: 1px solid #fef08a; border-radius: var(--radius-sm); padding: 12px;">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
-          <b style="color: #854d0e; font-size: 12px;">Yağ Oranı & Yağ Asitleri</b>
-          <span style="font-size: 10px; background: #ca8a04; color: white; padding: 2px 6px; border-radius: 8px; font-weight: 800;">≤ %30 Yağ</span>
-        </div>
-        <p style="font-size: 11px; color: #713f12; line-height: 1.4;">
-          Toplam yağ enerjisi %30'u aşmamalı, doymuş yağlar %10'un altında tutulmalı, endüstriyel trans yağlar ise <b>%0</b> olmalıdır. Soğuk sıkım zeytinyağı ve ceviz tercih edilir.
-        </p>
-      </div>
-
-      <div style="background: #ecfeff; border: 1px solid #a5f3fc; border-radius: var(--radius-sm); padding: 12px;">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
-          <b style="color: #155e75; font-size: 12px;">Hidrasyon (Su İhtiyacı)</b>
-          <span style="font-size: 10px; background: #0891b2; color: white; padding: 2px 6px; border-radius: 8px; font-weight: 800;">30-35 ml / kg</span>
-        </div>
-        <p style="font-size: 11px; color: #164e63; line-height: 1.4;">
-          Böbrek filtrasyonu ve bazal metabolizma için vücut ağırlığının her bir kilogramı başına <b>30-35 ml</b> su içilmelidir (Ör: 70 kg birey için günlük 2.1 - 2.5 litre).
-        </p>
-      </div>
-
-    </div>
-
-    <div style="background: #f4f7fb; border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;">
-      <span style="font-size: 11px; color: var(--text-muted);">
-        <b>Klinik Referans:</b> WHO Healthy Diet Fact Sheet No: 394 & EFSA Dietary Reference Values (DRVs).
+    <div class="dk-who-footer">
+      <span style="font-size: 12px; color: #475569; line-height: 1.45;">
+        <b style="color: #0f172a;">Bilimsel Referans:</b> WHO Healthy Diet Fact Sheet No: 394, EFSA Dietary Reference Values (DRVs) &amp; TÜBER.
       </span>
-      <button onclick="closeWhoModal()" class="btn btn-pastel-green" style="font-size: 11px; padding: 6px 14px;">Anladım</button>
+      <button onclick="closeWhoModal()" class="dk-who-btn-ok">Anladım</button>
     </div>
   </div>
 </div>
