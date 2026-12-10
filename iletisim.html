@@ -995,11 +995,15 @@ async function handleContactSubmit(e) {
 
   var delivered = false;
   try {
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 4500) : null;
     var resp = await fetch('https://formsubmit.co/ajax/destek@diyetkalfa.com', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
     });
+    if (timer) clearTimeout(timer);
     if (resp.ok) {
       var data = await resp.json().catch(function() { return {}; });
       if (data && (data.success === true || data.success === 'true')) {
@@ -1021,14 +1025,6 @@ async function handleContactSubmit(e) {
     'Mesaj:\n' + msg;
 
   var mailtoHref = 'mailto:destek@diyetkalfa.com?subject=' + encodeURIComponent('DiyetKalfa Destek (' + trackingCode + '): ' + subj) + '&body=' + encodeURIComponent(mailBody);
-
-  if (!delivered) {
-    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(mailBody); } catch (ce) {}
-    try { window.location.href = mailtoHref; } catch (me) {}
-    dkNotify('Mesajınız panoya kopyalandı ve e-posta uygulamanız yedek gönderim için hazırlandı.', 'info');
-  } else {
-    dkNotify('Mesajınız başarıyla destek@diyetkalfa.com adresine iletildi.', 'success');
-  }
 
   var form = document.getElementById('contact-vip-form');
   var card = document.getElementById('contact-success-card');
@@ -1054,6 +1050,21 @@ async function handleContactSubmit(e) {
         (!delivered ? ('<a href="' + mailtoHref + '" style="background:#ffffff;color:#059669;border:1.5px solid #059669;padding:10px 16px;border-radius:11px;font-size:13px;font-weight:700;text-decoration:none;">E-Posta Uygulamasını Aç</a>') : '') +
       '</div>';
     card.style.display = 'block';
+  }
+
+  if (!delivered) {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(mailBody); } catch (ce) {}
+    try {
+      var a = document.createElement('a');
+      a.href = mailtoHref;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function() { if (a.parentNode) a.parentNode.removeChild(a); }, 200);
+    } catch (me) {}
+    dkNotify('Mesajınız panoya kopyalandı ve e-posta uygulamanız yedek gönderim için hazırlandı.', 'info');
+  } else {
+    dkNotify('Mesajınız başarıyla destek@diyetkalfa.com adresine iletildi.', 'success');
   }
 }
 </script>
