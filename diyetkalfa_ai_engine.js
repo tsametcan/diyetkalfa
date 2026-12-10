@@ -828,8 +828,10 @@
 
   function promptGeminiKey() {
     var currentKey = getGeminiApiKey();
-    var key = window.prompt('İsteğe bağlı API anahtarınızı girebilirsiniz (boş bırakılırsa dahili DiyetKalfa Akıllı Motoru kullanılır):', currentKey);
-    if (key !== null) setGeminiApiKey(key);
+    var ask = (typeof window.dkPrompt === 'function')
+      ? window.dkPrompt('İsteğe bağlı API anahtarınızı girebilirsiniz (boş bırakılırsa dahili DiyetKalfa Akıllı Motoru kullanılır):', currentKey, { title: 'API Anahtarı' })
+      : Promise.resolve(null);
+    ask.then(function(key) { if (key !== null) setGeminiApiKey(key); });
   }
 
   function openAiWithPrompt(promptText) {

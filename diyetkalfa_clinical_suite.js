@@ -151,7 +151,7 @@
       const clientName = document.getElementById('anamnez-client-name') ? document.getElementById('anamnez-client-name').value.trim() : '';
       if (!clientName) {
         if (typeof window.showToastNotification === 'function') window.showToastNotification('Lütfen danışan adı giriniz.');
-        else alert('Lütfen danışan adı giriniz.');
+        else dkNotify('Lütfen danışan adı giriniz.');
         return;
       }
       const formId = type === 'diet' ? 'anamnez-diet-form' : type === 'pilates' ? 'anamnez-pilates-form' : 'anamnez-device-form';
@@ -176,7 +176,7 @@
       if (typeof window.showToastNotification === 'function') {
         window.showToastNotification(`${clientName} için ${label} Anamnez Formu tüm yanıtlarıyla kaydedildi.`);
       } else {
-        alert(`${clientName} için ${label} Anamnez Formu başarıyla kaydedildi.`);
+        dkNotify(`${clientName} için ${label} Anamnez Formu başarıyla kaydedildi.`);
       }
     },
 
@@ -437,10 +437,10 @@
       }
     },
 
-    collectPayment: function(id) {
+    collectPayment: async function(id) {
       const item = this.adisyons.find(a => a.id === id);
       if (!item || item.remainingBalance <= 0) return;
-      const entered = window.prompt(`${item.client} kalan bakiye: ₺${item.remainingBalance.toLocaleString('tr-TR')}\nTahsil edilen tutarı giriniz (₺):`, String(item.remainingBalance));
+      const entered = await window.dkPrompt(`${item.client} kalan bakiye: ₺${item.remainingBalance.toLocaleString('tr-TR')}\nTahsil edilen tutarı giriniz (₺):`, String(item.remainingBalance), { title: 'Tahsilat Girişi', okText: 'Tahsil Et' });
       if (entered === null) return;
       const parsed = parseTrAmount(entered);
       const requested = roundMoney(Math.max(0, isNaN(parsed) ? 0 : parsed));
@@ -484,11 +484,14 @@
     deleteAdisyon: function(id) {
       const item = this.adisyons.find(a => a.id === id);
       if (!item) return;
-      if (!window.confirm(`"${item.client}" (${item.id}) adisyon kaydını silmek istediğinize emin misiniz?`)) return;
-      this.adisyons = this.adisyons.filter(a => a.id !== id);
-      this.persist();
-      this.renderTable();
-      this.notify(`${item.id} numaralı adisyon silindi.`);
+      var self = this;
+      dkConfirm(`"${item.client}" (${item.id}) tahsilat kaydını silmek istediğinize emin misiniz?`, { danger: true, okText: 'Sil' }).then(function(ok) {
+        if (!ok) return;
+        self.adisyons = self.adisyons.filter(a => a.id !== id);
+        self.persist();
+        self.renderTable();
+        self.notify(`${item.id} numaralı tahsilat kaydı silindi.`);
+      });
     },
 
     exportCSV: function() {
@@ -1161,7 +1164,7 @@
       } else if (typeof showToastNotification === 'function') {
         showToastNotification(`"${name}" (${parsedCal} kcal) seçildi.`);
       } else {
-        alert(`"${name}" (${parsedCal} kcal) seçildi!`);
+        dkNotify(`"${name}" (${parsedCal} kcal) seçildi!`);
       }
     }
   };

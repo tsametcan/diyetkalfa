@@ -6,6 +6,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <meta charset="UTF-8">
+  <script src="diyetkalfa_notify.js"></script>
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -5636,13 +5637,14 @@ body:not(.app-locked) .header-clinical-actions {
     }
 
     function deleteClientFromCRM(name) {
-      if (confirm(`"${name}" adlı danışanı silmek istediğinize emin misiniz?`)) {
+      dkConfirm(`"${name}" adlı danışanı silmek istediğinize emin misiniz?`, { danger: true, okText: 'Onayla' }).then(function(ok) {
+        if (!ok) return;
         delete savedClientsData[name];
         localStorage.setItem('diyetkalfa_clients', JSON.stringify(savedClientsData));
         refreshSavedClientsDropdown();
         renderClientVault();
         showToastNotification(`🗑️ "${name}" başarıyla silindi.`);
-      }
+      });
     }
 
     function exportClientsJSON() {
@@ -5671,7 +5673,7 @@ body:not(.app-locked) .header-clinical-actions {
             showToastNotification("✅ Danışan yedekleri başarıyla yüklendi!");
           }
         } catch (err) {
-          alert("Geçersiz JSON dosyası!");
+          dkNotify("Geçersiz JSON dosyası!");
         }
       };
       reader.readAsText(file);
@@ -5680,7 +5682,7 @@ body:not(.app-locked) .header-clinical-actions {
     function exportClientsCSV() {
       const keys = Object.keys(savedClientsData);
       if (keys.length === 0) {
-        alert("Dışa aktarılacak kayıtlı danışan yok.");
+        dkNotify("Dışa aktarılacak kayıtlı danışan yok.");
         return;
       }
       let csv = "Isim,Telefon,Cinsiyet,Yas,Boy,Kilo,Hedef,Tarih\n";
@@ -7042,7 +7044,7 @@ body:not(.app-locked) .header-clinical-actions {
       if (detected.length > 0) {
         pantryItems = [...new Set([...pantryItems, ...detected])];
         renderPantryChips();
-        alert(`${detected.length} malzeme ayıklandı ve listeye eklendi.`);
+        dkNotify(`${detected.length} malzeme ayıklandı ve listeye eklendi.`);
       }
     }
 
@@ -7085,7 +7087,7 @@ body:not(.app-locked) .header-clinical-actions {
         function saveCurrentClient() {
       const name = document.getElementById('inp-name').value.trim();
       if (!name) {
-        alert("Lütfen önce danışanın Adını ve Soyadını yazın.");
+        dkNotify("Lütfen önce danışanın Adını ve Soyadını yazın.");
         return;
       }
 
@@ -7472,12 +7474,13 @@ body:not(.app-locked) .header-clinical-actions {
     }
 
     function clearAllAppointments() {
-      if (confirm("Tüm randevu takvimini temizlemek istediğinize emin misiniz?")) {
+      dkConfirm("Tüm randevu takvimini temizlemek istediğinize emin misiniz?", { danger: true, okText: 'Onayla' }).then(function(ok) {
+        if (!ok) return;
         appointmentsList = [];
         localStorage.setItem('diyetkalfa_appointments', JSON.stringify(appointmentsList));
         renderAppointments();
         showToastNotification("Randevular temizlendi.");
-      }
+      });
     }
 
     function sendAppointmentWhatsApp(id) {
@@ -8482,7 +8485,7 @@ PCOS'TA 3 ALTIN KURAL:
     function applyCustomTopic() {
       const val = document.getElementById('reels-custom-topic').value.trim();
       if (!val) {
-        alert('Lütfen aklınızdaki konuyu kutucuğa yazın.');
+        dkNotify('Lütfen aklınızdaki konuyu kutucuğa yazın.');
         return;
       }
       document.querySelectorAll('.topic-chip-btn').forEach(btn => btn.classList.remove('active'));
@@ -8666,7 +8669,7 @@ DİYETİSYEN KLİNİK TAVSİYELERİ:
         btn.innerHTML = `✅ Kopyalandı!`;
         setTimeout(() => { btn.innerHTML = oldText; }, 2000);
       }).catch(() => {
-        alert("Metin panoya kopyalandı!");
+        dkNotify("Metin panoya kopyalandı!");
       });
     }
 
@@ -8741,7 +8744,7 @@ DİYETİSYEN KLİNİK TAVSİYELERİ:
       reelsAgenda.unshift(item);
       localStorage.setItem('diyetkalfa_reels_agenda', JSON.stringify(reelsAgenda));
       renderAgendaList();
-      alert(`"${lastGeneratedReelsData.title}" başarıyla ajandanıza eklendi!`);
+      dkNotify(`"${lastGeneratedReelsData.title}" başarıyla ajandanıza eklendi!`);
     }
 
     function renderAgendaList() {
@@ -8799,11 +8802,12 @@ DİYETİSYEN KLİNİK TAVSİYELERİ:
     }
 
     function deleteAgendaItem(idx) {
-      if (confirm('Bu videoyu ajandanızdan silmek istediğinize emin misiniz?')) {
+      dkConfirm('Bu videoyu ajandanızdan silmek istediğinize emin misiniz?', { danger: true, okText: 'Onayla' }).then(function(ok) {
+        if (!ok) return;
         reelsAgenda.splice(idx, 1);
         localStorage.setItem('diyetkalfa_reels_agenda', JSON.stringify(reelsAgenda));
         renderAgendaList();
-      }
+      });
     }
 
     function loadAgendaItem(idx) {
@@ -8916,9 +8920,7 @@ function orderPlanWhatsApp(planName) {
   var waUrl = "mailto:destek@diyetkalfa.com?subject=DiyetKalfa%20Lisans&body=" + encodedMsg;
   
   // Kullanıcıya bildirim modalı veya direkt yönlendirme
-  if (window.confirm("DiyetKalfa " + planName + " (" + cycleStr + ") için 7 günlük ücretsiz denemenizi başlatmak üzere WhatsApp aktivasyon hattına yönlendiriliyorsunuz. Devam edilsin mi?")) {
-    window.open(waUrl, '_blank');
-  }
+  dkConfirm("DiyetKalfa " + planName + " (" + cycleStr + ") için 7 günlük ücretsiz deneme talebiniz e-posta destek hattına iletilecek. Devam edilsin mi?", { okText: 'Devam Et' }).then(function(ok) { if (ok) window.location.href = waUrl; });
 }
 
 
@@ -8976,14 +8978,14 @@ function handlePortalLogin(e) {
     if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.loginExistingOrAuthorizedUser === 'function') {
       var res = window.DiyetKalfaDB.loginExistingOrAuthorizedUser(email || license, license);
       if (res && res.ok === false) {
-        alert(res.error || 'Giriş bilgileri doğrulanamadı.');
+        dkNotify(res.error || 'Giriş bilgileri doğrulanamadı.');
         return;
       }
       window.DiyetKalfaDB.launchPanelWithTransition('login', (res && res.user) ? res.user : res);
       return;
     }
   }
-  alert('Lütfen e-posta adresinizi ve en az 6 haneli şifrenizi (veya lisans anahtarınızı) girin.');
+  dkNotify('Lütfen e-posta adresinizi ve en az 6 haneli şifrenizi (veya lisans anahtarınızı) girin.');
 }
 
 function launchLiveDemo() {
@@ -9057,7 +9059,7 @@ function unlockApplication(planName, isTrial) {
     "✅ Giriş Başarılı!\n\nHoş geldiniz. DiyetKalfa Klinik Paneli açıldı.";
   
   setTimeout(function() {
-    alert(msg);
+    dkNotify(msg);
   }, 100);
 }
 
@@ -9072,7 +9074,7 @@ function lockApplication() {
 
   document.body.classList.add('app-locked');
   switchAppTab('landing');
-  alert('🔒 Uygulama Kilitlendi.\n\nTekrar giriş yapabilir veya 7 günlük ücretsiz denemenizi başlatabilirsiniz.');
+  dkNotify('🔒 Uygulama Kilitlendi.\n\nTekrar giriş yapabilir veya 7 günlük ücretsiz denemenizi başlatabilirsiniz.');
 }
 
 // Sayfa ilk yüklendiğinde her zaman ana sayfa (landing) görünümünü garantile
@@ -9213,9 +9215,7 @@ function orderPlanWhatsApp(planName) {
   var encodedMsg = encodeURIComponent(msg);
   var waUrl = "mailto:destek@diyetkalfa.com?subject=DiyetKalfa%20Lisans&body=" + encodedMsg;
   
-  if (window.confirm("DiyetKalfa " + planName + " (" + cycleStr + ") siparişi ve lisans aktivasyonu için WhatsApp hattına yönlendiriliyorsunuz. Devam edilsin mi?")) {
-    window.open(waUrl, '_blank');
-  }
+  dkConfirm("DiyetKalfa " + planName + " (" + cycleStr + ") siparişi ve lisans aktivasyonu için e-posta destek hattına yönlendiriliyorsunuz. Devam edilsin mi?", { okText: 'Devam Et' }).then(function(ok) { if (ok) window.location.href = waUrl; });
 }
 
 
@@ -9550,8 +9550,8 @@ function handleCheckoutWhatsAppOrder(e) {
   var phone = document.getElementById('co-phone') ? document.getElementById('co-phone').value.trim() : '7/24 Canlı Destek Masası';
   var city = document.getElementById('co-city') ? document.getElementById('co-city').value.trim() : '';
 
-  if (!name) { alert('Lütfen Adınızı ve Soyadınızı giriniz.'); return; }
-  if (!phone) { alert('Lütfen WhatsApp Telefon Numaranızı giriniz.'); return; }
+  if (!name) { dkNotify('Lütfen Adınızı ve Soyadınızı giriniz.'); return; }
+  if (!phone) { dkNotify('Lütfen WhatsApp Telefon Numaranızı giriniz.'); return; }
 
   // Lisansı hemen aktifleştir
   var months = parseInt(activeCheckoutCycle) || 12;
@@ -9584,7 +9584,7 @@ function handleCheckoutBankOrder(e) {
   var clinic = document.getElementById('co-clinic') ? document.getElementById('co-clinic').value.trim() : 'Diyet Kliniği';
   var phone = document.getElementById('co-phone') ? document.getElementById('co-phone').value.trim() : '7/24 Canlı Destek Masası';
 
-  if (!name) { alert('Lütfen Adınızı ve Soyadınızı giriniz.'); return; }
+  if (!name) { dkNotify('Lütfen Adınızı ve Soyadınızı giriniz.'); return; }
 
   var months = parseInt(activeCheckoutCycle) || 12;
   var lic = DiyetKalfaLicenseEngine.activateLicense(activeCheckoutPlan, months, name, clinic, phone);
@@ -9596,7 +9596,7 @@ function handleCheckoutKeyActivation(e) {
   var keyInput = document.getElementById('co-license-key');
   var key = keyInput ? keyInput.value.trim().toUpperCase() : '';
 
-  if (!key) { alert('Lütfen geçerli bir lisans kodu giriniz.'); return; }
+  if (!key) { dkNotify('Lütfen geçerli bir lisans kodu giriniz.'); return; }
 
   var plan = 'Profesyonel Paket';
   var months = 12;
@@ -9640,9 +9640,9 @@ function showCheckoutSuccess(lic) {
 function copyIban() {
   var iban = "TR56 0006 2000 0001 2345 6789 01";
   navigator.clipboard.writeText(iban.replace(/\s+/g, '')).then(function() {
-    alert("✅ IBAN Numarası Panoya Kopyalandı:\n" + iban);
+    dkNotify("✅ IBAN Numarası Panoya Kopyalandı:\n" + iban);
   }).catch(function() {
-    alert("IBAN: " + iban);
+    dkNotify("IBAN: " + iban);
   });
 }
 
@@ -9936,9 +9936,7 @@ function closeDirectCheckout() {
       if (typeof window.openAiWithPrompt === 'function') { window.openAiWithPrompt(msg); }
       else if (typeof toggleAiChat === 'function') { toggleAiChat(); }
       closeDemoModal();
-      if (confirm('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nBeklemeden hemen 7 günlük ücretsiz klinik denemesini başlatmak ister misiniz?')) {
-        window.location.href = 'kayit.html';
-      }
+      dkConfirm('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nBeklemeden hemen 7 günlük ücretsiz klinik denemesini başlatmak ister misiniz?', { title: 'Talebiniz Alındı', okText: 'Ücretsiz Denemeyi Başlat', cancelText: 'Daha Sonra' }).then(function(ok) { if (ok) window.location.href = 'kayit.html'; });
     }
     function handleClientMatchingSubmit(e) {
       e.preventDefault();
@@ -9950,7 +9948,7 @@ function closeDirectCheckout() {
       if (typeof window.openAiWithPrompt === 'function') { window.openAiWithPrompt(msg); }
       else if (typeof toggleAiChat === 'function') { toggleAiChat(); }
       closeDemoModal();
-      alert('Hedef ön analiziniz oluşturuldu! Klinik Destek asistanımız yanıtı hazırladı.');
+      dkNotify('Hedef ön analiziniz oluşturuldu! Klinik Destek asistanımız yanıtı hazırladı.');
     }
 
     /* İLETİŞİM & Online Destek Masası MODALI JS */
@@ -9978,7 +9976,7 @@ function closeDirectCheckout() {
 
       var msg = 'Merhaba DiyetKalfa Ekibi, adım ' + name + '. ' + subject + ' konusunda bilgi almak ve aranmak istiyorum. Telefonum: ' + phone + (note ? '. Not: ' + note : '');
       closeContactModal();
-      alert('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nKlinik danışmanımız 15 dakika içinde ' + phone + ' numarasından sizi arayacaktır. Dilerseniz WhatsApp üzerinden de hemen yazabilirsiniz.');
+      dkNotify('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nKlinik danışmanımız 15 dakika içinde ' + phone + ' numarasından sizi arayacaktır. Dilerseniz WhatsApp üzerinden de hemen yazabilirsiniz.');
       if(typeof toggleAiChat === 'function') { toggleAiChat(); }
     }
 
@@ -10358,14 +10356,14 @@ function handleModalLogin(e) {
     if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.loginExistingOrAuthorizedUser === 'function') {
       var res = window.DiyetKalfaDB.loginExistingOrAuthorizedUser(email || pass, pass);
       if (res && res.ok === false) {
-        alert(res.error || 'Giriş bilgileri doğrulanamadı.');
+        dkNotify(res.error || 'Giriş bilgileri doğrulanamadı.');
         return;
       }
       window.DiyetKalfaDB.launchPanelWithTransition('login', (res && res.user) ? res.user : res);
       return;
     }
   }
-  alert('Lütfen geçerli e-posta ve şifrenizi (veya lisans kodunuzu) girin.');
+  dkNotify('Lütfen geçerli e-posta ve şifrenizi (veya lisans kodunuzu) girin.');
 }
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }

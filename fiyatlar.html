@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
+  <script src="diyetkalfa_notify.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>Fiyatlar &amp; Paket Karşılaştırması | DiyetKalfa</title>
   <meta name="description" content="DiyetKalfa lisans paketleri (Aylık ve Yıllık 2 Ay Ücretsiz avantajıyla), 7 gün ücretsiz deneme, interaktif zaman tasarrufu hesaplayıcı ve detaylı karşılaştırma tablosu.">
@@ -2380,14 +2381,14 @@ function handleModalLogin(e) {
     if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.loginExistingOrAuthorizedUser === 'function') {
       var res = window.DiyetKalfaDB.loginExistingOrAuthorizedUser(email || pass, pass);
       if (res && res.ok === false) {
-        alert(res.error || 'Giriş bilgileri doğrulanamadı.');
+        dkNotify(res.error || 'Giriş bilgileri doğrulanamadı.');
         return;
       }
       window.DiyetKalfaDB.launchPanelWithTransition('login', (res && res.user) ? res.user : res);
       return;
     }
   }
-  alert('Lütfen geçerli e-posta ve şifrenizi (veya lisans kodunuzu) girin.');
+  dkNotify('Lütfen geçerli e-posta ve şifrenizi (veya lisans kodunuzu) girin.');
 }
 
 window.addEventListener('DOMContentLoaded', function() {
@@ -2426,7 +2427,7 @@ function handleContactCallbackSubmit(e) {
   if (typeof window.openAiWithPrompt === 'function') {
     window.openAiWithPrompt('Geri arama talebi: ' + name + ' (' + phone + '), Konu: ' + subject + (note ? ', Not: ' + note : ''));
   }
-  alert('Talebiniz alındı Sn. ' + (name || 'Kullanıcımız') + '. Klinik destek asistanımız size anında yanıt verecektir.');
+  dkNotify('Talebiniz alındı Sn. ' + (name || 'Kullanıcımız') + '. Klinik destek asistanımız size anında yanıt verecektir.');
 }
 function openDemoModal() {
   var modal = document.getElementById('modal-demo');
@@ -2472,16 +2473,14 @@ function handleExpertDemoSubmit(e) {
   if (typeof window.openAiWithPrompt === 'function') {
     window.openAiWithPrompt('Demo talebi: ' + name + ' (' + phone + ', ' + (city || 'Online') + ', ' + time + ')');
   }
-  if (confirm('Demo talebiniz alındı Sn. ' + (name || 'Kullanıcımız') + '! Hemen 7 günlük ücretsiz denemeyi başlatmak ister misiniz?')) {
-    window.location.href = 'kayit.html';
-  }
+  dkConfirm('Demo talebiniz alındı Sn. ' + (name || 'Kullanıcımız') + '! Hemen 7 günlük ücretsiz denemeyi başlatmak ister misiniz?', { title: 'Talebiniz Alındı', okText: 'Ücretsiz Denemeyi Başlat', cancelText: 'Daha Sonra' }).then(function(ok) { if (ok) window.location.href = 'kayit.html'; });
 }
 function handleClientMatchingSubmit(e) {
   if (e) e.preventDefault();
   var name = document.getElementById('client-match-name') ? document.getElementById('client-match-name').value.trim() : '';
   if (typeof toggleAiChat === 'function') toggleAiChat();
   if (typeof closeDemoModal === 'function') closeDemoModal();
-  alert((name ? name + ', ' : '') + 'yapay zeka ön analiziniz oluşturuldu. Detaylı beslenme programı sorularınız için 7/24 Klinik Destek asistanımızı kullanabilirsiniz.');
+  dkNotify((name ? name + ', ' : '') + 'yapay zeka ön analiziniz oluşturuldu. Detaylı beslenme programı sorularınız için 7/24 Klinik Destek asistanımızı kullanabilirsiniz.');
 }
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }

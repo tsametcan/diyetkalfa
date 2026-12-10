@@ -595,7 +595,7 @@
     if (typeof window.showToastNotification === 'function') {
       window.showToastNotification('Tercih ve analitik çerez onayları geri çekildi.');
     } else {
-      alert('Tercih ve analitik çerez onaylarınız sıfırlandı.');
+      dkNotify('Tercih ve analitik çerez onaylarınız sıfırlandı.');
     }
   };
 

@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
+  <script src="diyetkalfa_notify.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>7 Gün Ücretsiz Başla &amp; Kayıt Ol | DiyetKalfa</title>
   <meta name="description" content="Kredi kartı gerekmeden 7 günlük ücretsiz tam yetkili DiyetKalfa lisansınızı saniyeler içinde başlatın.">
@@ -1295,7 +1296,7 @@ body {
       var note = document.getElementById('cb-note') ? document.getElementById('cb-note').value : '';
       var msg = 'Merhaba DiyetKalfa Ekibi, adım ' + name + '. ' + subject + ' konusunda bilgi almak ve aranmak istiyorum. Telefonum: ' + phone + (note ? '. Not: ' + note : '');
       closeContactModal();
-      alert('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nKlinik danışmanımız 15 dakika içinde ' + phone + ' numarasından sizi arayacaktır. Dilerseniz WhatsApp üzerinden de hemen yazabilirsiniz.');
+      dkNotify('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nKlinik danışmanımız 15 dakika içinde ' + phone + ' numarasından sizi arayacaktır. Dilerseniz WhatsApp üzerinden de hemen yazabilirsiniz.');
       if(typeof toggleAiChat === 'function') { toggleAiChat(); }
     }
 
@@ -1813,7 +1814,7 @@ function handleExpertDemoSubmit(e) {
 function handleClientMatchingSubmit(e) {
   if (e) e.preventDefault();
   var name = document.getElementById('client-match-name') ? document.getElementById('client-match-name').value.trim() : '';
-  alert((name ? name + ', ' : '') + 'yapay zeka ön analiziniz oluşturuldu. Detaylı beslenme programı sorularınız için 7/24 Klinik Destek asistanımızı kullanabilirsiniz.');
+  dkNotify((name ? name + ', ' : '') + 'yapay zeka ön analiziniz oluşturuldu. Detaylı beslenme programı sorularınız için 7/24 Klinik Destek asistanımızı kullanabilirsiniz.');
   if (typeof closeDemoModal === 'function') closeDemoModal();
 }
 function openLoginModal() { window.location.href = "giris.html"; }
@@ -1834,14 +1835,14 @@ function handleModalLogin(e) {
     if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.loginExistingOrAuthorizedUser === 'function') {
       var res = window.DiyetKalfaDB.loginExistingOrAuthorizedUser(email || pass, pass);
       if (res && res.ok === false) {
-        alert(res.error || 'Giriş bilgileri doğrulanamadı.');
+        dkNotify(res.error || 'Giriş bilgileri doğrulanamadı.');
         return;
       }
       window.DiyetKalfaDB.launchPanelWithTransition('login', (res && res.user) ? res.user : res, redirectTab);
       return;
     }
   }
-  alert('Lütfen geçerli e-posta ve şifrenizi (veya lisans kodunuzu) girin.');
+  dkNotify('Lütfen geçerli e-posta ve şifrenizi (veya lisans kodunuzu) girin.');
 }
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }

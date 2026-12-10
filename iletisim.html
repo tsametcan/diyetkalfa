@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
+  <script src="diyetkalfa_notify.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>İletişim &amp; 7/24 Destek | DiyetKalfa</title>
   <meta name="description" content="DiyetKalfa ürün uzmanları ve teknik destek ekibiyle iletişime geçin. 7/24 akıllı destek asistanı, destek@diyetkalfa.com ve kurumsal iletişim formu.">
@@ -842,14 +843,14 @@ function handleModalLogin(e) {
     if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.loginExistingOrAuthorizedUser === 'function') {
       var res = window.DiyetKalfaDB.loginExistingOrAuthorizedUser(email || pass, pass);
       if (res && res.ok === false) {
-        alert(res.error || 'Giriş bilgileri doğrulanamadı.');
+        dkNotify(res.error || 'Giriş bilgileri doğrulanamadı.');
         return;
       }
       window.DiyetKalfaDB.launchPanelWithTransition('login', (res && res.user) ? res.user : res);
       return;
     }
   }
-  alert('Lütfen geçerli e-posta ve şifrenizi (veya lisans kodunuzu) girin.');
+  dkNotify('Lütfen geçerli e-posta ve şifrenizi (veya lisans kodunuzu) girin.');
 }
 
 function handleContactSubmit(e) {
@@ -861,7 +862,7 @@ function handleContactSubmit(e) {
   var msg = document.getElementById('contact-msg').value.trim();
 
   if (!name || !email) {
-    alert('Lütfen adınızı ve e-posta adresinizi girin.');
+    dkNotify('Lütfen adınızı ve e-posta adresinizi girin.');
     return;
   }
 

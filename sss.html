@@ -2,6 +2,7 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
+  <script src="diyetkalfa_notify.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sıkça Sorulan Sorular &amp; Destek Rehberi | DiyetKalfa</title>
   <meta name="description" content="DiyetKalfa beslenme planlama algoritması, DSÖ 2024 standartları, 7 günlük kartsız deneme, 14 gün iade koşulları, meslek etiği ve KVKK veri güvenliği hakkında merak edilen tüm sorular.">
@@ -1784,9 +1785,7 @@ a.dk-brand-pod, .dk-brand-pod {
       if (typeof window.openAiWithPrompt === 'function') { window.openAiWithPrompt(msg); }
       else if (typeof toggleAiChat === 'function') { toggleAiChat(); }
       closeDemoModal();
-      if (confirm('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nHemen 7 günlük ücretsiz klinik denemesini başlatmak ister misiniz?')) {
-        window.location.href = 'kayit.html';
-      }
+      dkConfirm('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nHemen 7 günlük ücretsiz klinik denemesini başlatmak ister misiniz?', { title: 'Talebiniz Alındı', okText: 'Ücretsiz Denemeyi Başlat', cancelText: 'Daha Sonra' }).then(function(ok) { if (ok) window.location.href = 'kayit.html'; });
     }
     function handleClientMatchingSubmit(e) {
       e.preventDefault();
@@ -1797,7 +1796,7 @@ a.dk-brand-pod, .dk-brand-pod {
       var msg = 'Merhaba DiyetKalfa Yapay Zeka Asistanı, adım ' + name + '. \'' + goal + '\' hedefim için ' + city + ' lokasyonunda/online bana en uygun DiyetKalfa lisanslı uzman diyetisyenle eşleşmek ve ücretsiz ön değerlendirme almak istiyorum. Tel: ' + phone;
       if(typeof toggleAiChat === 'function') { toggleAiChat(); }
       closeDemoModal();
-      alert('Talebiniz Hedef ön analiziniz oluşturuldu! Detaylı destek ve 7/24 sorularınız için Klinik Destek asistanımızı kullanabilirsiniz.');
+      dkNotify('Talebiniz Hedef ön analiziniz oluşturuldu! Detaylı destek ve 7/24 sorularınız için Klinik Destek asistanımızı kullanabilirsiniz.');
     }
     /* İLETİŞİM & Online Destek Masası MODALI JS */
     function openContactModal() {
@@ -1816,7 +1815,7 @@ a.dk-brand-pod, .dk-brand-pod {
       var note = document.getElementById('cb-note') ? document.getElementById('cb-note').value : '';
       var msg = 'Merhaba DiyetKalfa Ekibi, adım ' + name + '. ' + subject + ' konusunda bilgi almak ve aranmak istiyorum. Telefonum: ' + phone + (note ? '. Not: ' + note : '');
       closeContactModal();
-      alert('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nKlinik danışmanımız 15 dakika içinde ' + phone + ' numarasından sizi arayacaktır. Dilerseniz WhatsApp üzerinden de hemen yazabilirsiniz.');
+      dkNotify('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nKlinik danışmanımız 15 dakika içinde ' + phone + ' numarasından sizi arayacaktır. Dilerseniz WhatsApp üzerinden de hemen yazabilirsiniz.');
       if(typeof toggleAiChat === 'function') { toggleAiChat(); }
     }
 
@@ -2195,14 +2194,14 @@ function handleModalLogin(e) {
     if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.loginExistingOrAuthorizedUser === 'function') {
       var res = window.DiyetKalfaDB.loginExistingOrAuthorizedUser(email || pass, pass);
       if (res && res.ok === false) {
-        alert(res.error || 'Giriş bilgileri doğrulanamadı.');
+        dkNotify(res.error || 'Giriş bilgileri doğrulanamadı.');
         return;
       }
       window.DiyetKalfaDB.launchPanelWithTransition('login', (res && res.user) ? res.user : res);
       return;
     }
   }
-  alert('Lütfen geçerli e-posta ve şifrenizi (veya lisans kodunuzu) girin.');
+  dkNotify('Lütfen geçerli e-posta ve şifrenizi (veya lisans kodunuzu) girin.');
 }
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }

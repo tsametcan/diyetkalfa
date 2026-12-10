@@ -6,6 +6,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <meta charset="UTF-8">
+  <script src="diyetkalfa_notify.js"></script>
   <script>
     (function dkPanelRouteGuard() {
       try {
@@ -6028,7 +6029,7 @@ a.dk-brand-pod, .dk-brand-pod {
       return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    function addQuickCrmClient(e) {
+    async function addQuickCrmClient(e) {
       if (e) e.preventDefault();
       const nameEl = document.getElementById('crm-quick-name');
       const phoneEl = document.getElementById('crm-quick-phone');
@@ -6042,7 +6043,7 @@ a.dk-brand-pod, .dk-brand-pod {
         return;
       }
       if (savedClientsData[name]) {
-        if (!window.confirm(`"${name}" adlı danışan zaten kasada kayıtlı. Bilgilerini güncellemek ister misiniz?`)) {
+        if (!(await dkConfirm(`"${name}" adlı danışan zaten kasada kayıtlı. Bilgilerini güncellemek ister misiniz?`, { okText: 'Güncelle' }))) {
           return;
         }
       }
@@ -6088,12 +6089,12 @@ a.dk-brand-pod, .dk-brand-pod {
       }
     }
 
-    function editClientFromCRM(name) {
+    async function editClientFromCRM(name) {
       const c = savedClientsData[name];
       if (!c) return;
-      const newW = window.prompt(`${name} güncel kilo (kg):`, String(c.weight || '70'));
+      const newW = await dkPrompt(`${name} güncel kilo (kg):`, String(c.weight || ''), { title: 'Danışan Bilgisi Güncelle', placeholder: 'Örn: 70.0' });
       if (newW === null) return;
-      const newPhone = window.prompt(`${name} telefon numarası:`, String(c.phone || ''));
+      const newPhone = await dkPrompt(`${name} telefon numarası:`, String(c.phone || ''), { title: 'Danışan Bilgisi Güncelle', placeholder: '05XX XXX XX XX' });
       if (newPhone === null) return;
       const parsedW = parseFloat(String(newW).replace(',', '.'));
       if (!isNaN(parsedW) && parsedW >= 30 && parsedW <= 250) {
@@ -6198,7 +6199,8 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
     function deleteClientFromCRM(name) {
-      if (confirm(`"${name}" adlı danışanı silmek istediğinize emin misiniz?`)) {
+      dkConfirm(`"${name}" adlı danışanı silmek istediğinize emin misiniz?`, { danger: true, okText: 'Sil' }).then(function(ok) {
+        if (!ok) return;
         delete savedClientsData[name];
         try {
           localStorage.setItem('diyetkalfa_clients', JSON.stringify(savedClientsData));
@@ -6206,7 +6208,7 @@ a.dk-brand-pod, .dk-brand-pod {
         if (typeof refreshSavedClientsDropdown === 'function') refreshSavedClientsDropdown();
         renderClientVault();
         showToastNotification(`"${name}" başarıyla silindi.`);
-      }
+      });
     }
 
     function exportClientsJSON() {
@@ -6235,7 +6237,7 @@ a.dk-brand-pod, .dk-brand-pod {
             showToastNotification("Danışan yedekleri başarıyla yüklendi!");
           }
         } catch (err) {
-          alert("Geçersiz JSON dosyası!");
+          dkNotify("Geçersiz JSON dosyası!");
         }
       };
       reader.readAsText(file);
@@ -6244,7 +6246,7 @@ a.dk-brand-pod, .dk-brand-pod {
     function exportClientsCSV() {
       const keys = Object.keys(savedClientsData);
       if (keys.length === 0) {
-        alert("Dışa aktarılacak kayıtlı danışan yok.");
+        dkNotify("Dışa aktarılacak kayıtlı danışan yok.");
         return;
       }
       let csv = "Isim,Telefon,Cinsiyet,Yas,Boy,Kilo,Hedef,Tarih\n";
@@ -7663,7 +7665,7 @@ a.dk-brand-pod, .dk-brand-pod {
       if (detected.length > 0) {
         pantryItems = [...new Set([...pantryItems, ...detected])];
         renderPantryChips();
-        alert(`${detected.length} malzeme ayıklandı ve listeye eklendi.`);
+        dkNotify(`${detected.length} malzeme ayıklandı ve listeye eklendi.`);
       }
     }
 
@@ -7706,7 +7708,7 @@ a.dk-brand-pod, .dk-brand-pod {
         function saveCurrentClient() {
       const name = document.getElementById('inp-name').value.trim();
       if (!name) {
-        alert("Lütfen önce danışanın Adını ve Soyadını yazın.");
+        dkNotify("Lütfen önce danışanın Adını ve Soyadını yazın.");
         return;
       }
 
@@ -8145,12 +8147,13 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
     function deleteExcelRow(id) {
-      if (confirm("Bu danışan satırını Excel tablosundan silmek istediğinize emin misiniz?")) {
+      dkConfirm("Bu danışan satırını Excel tablosundan silmek istediğinize emin misiniz?", { danger: true, okText: 'Sil' }).then(function(ok) {
+        if (!ok) return;
         excelClientsList = excelClientsList.filter(x => x.id !== id);
         saveExcelClients();
         renderExcelSheet();
         showToastNotification("Satır silindi.");
-      }
+      });
     }
 
     function filterExcelSheet() {
@@ -8170,7 +8173,7 @@ a.dk-brand-pod, .dk-brand-pod {
 
     function exportExcelSpreadsheet() {
       if (excelClientsList.length === 0) {
-        alert("Dışa aktarılacak Excel kaydı yok.");
+        dkNotify("Dışa aktarılacak Excel kaydı yok.");
         return;
       }
       let csv = "Sira No,Danisan Adi Soyadi,Telefon,Yas Cinsiyet,Ilk Kilo,Guncel Kilo,Hedef Kilo,Net Degisim,Diyet Protokolu,Sonraki Randevu,Kalan Seans,Odeme Durumu,Notlar\n";
@@ -8216,7 +8219,7 @@ a.dk-brand-pod, .dk-brand-pod {
           const text = e.target.result;
           const rows = text.split(/\r?\n/).filter(r => r.trim().length > 0);
           if (rows.length <= 1) {
-            alert("Yüklenen dosya boş veya geçersiz format.");
+            dkNotify("Yüklenen dosya boş veya geçersiz format.");
             return;
           }
           let count = 0;
@@ -8246,7 +8249,7 @@ a.dk-brand-pod, .dk-brand-pod {
           renderExcelSheet();
           showToastNotification(`Excel dosyasından ${count} danışan başarıyla aktarıldı!`);
         } catch (err) {
-          alert("Dosya okunurken hata oluştu. Lütfen CSV veya metin formatında deneyiniz.");
+          dkNotify("Dosya okunurken hata oluştu. Lütfen CSV veya metin formatında deneyiniz.");
         }
       };
       reader.readAsText(file);
@@ -8265,7 +8268,7 @@ a.dk-brand-pod, .dk-brand-pod {
     function applyExcelPaste() {
       const area = document.getElementById('txt-excel-paste');
       if (!area || !area.value.trim()) {
-        alert("Lütfen Excel'den kopyaladığınız satırları yapıştırın.");
+        dkNotify("Lütfen Excel'den kopyaladığınız satırları yapıştırın.");
         return;
       }
       const lines = area.value.trim().split(/\r?\n/).filter(l => l.trim().length > 0);
@@ -8907,10 +8910,10 @@ a.dk-brand-pod, .dk-brand-pod {
             showToastNotification(`Cihaz rehberinden ${contacts.length} kişi aktarıldı!`);
           }
         } catch(ex) {
-          alert("Rehber erişimine izin verilmedi veya iptal edildi.");
+          dkNotify("Rehber erişimine izin verilmedi veya iptal edildi.");
         }
       } else {
-        alert("Tarayıcınız doğrudan telefon rehberi API'sini desteklemiyor. Aşağıdaki 'VCF Rehber Dosyası Yükle' veya mevcut CRM danışan listesini kullanabilirsiniz.");
+        dkNotify("Tarayıcınız doğrudan telefon rehberi API'sini desteklemiyor. Aşağıdaki 'VCF Rehber Dosyası Yükle' veya mevcut CRM danışan listesini kullanabilirsiniz.");
       }
     }
 
@@ -8950,7 +8953,7 @@ a.dk-brand-pod, .dk-brand-pod {
           renderPhonebookContactsList();
           showToastNotification(`VCF dosyasından ${count} rehber kişisi aktarıldı!`);
         } catch(err) {
-          alert("VCF dosyası okunurken hata oluştu.");
+          dkNotify("VCF dosyası okunurken hata oluştu.");
         }
       };
       reader.readAsText(file);
@@ -9035,7 +9038,7 @@ a.dk-brand-pod, .dk-brand-pod {
         renderTimeSlots();
         showToastNotification(`Excel tablosundaki ${count} randevu takvime aktarıldı!`);
       } else {
-        alert("Excel tablonuzda 'Sonraki Randevu' sütununda tarih/saat bilgisi olan yeni bir randevu bulunamadı.");
+        dkNotify("Excel tablonuzda 'Sonraki Randevu' sütununda tarih/saat bilgisi olan yeni bir randevu bulunamadı.");
       }
     }
 
@@ -9075,12 +9078,13 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
     function clearSmsLogs() {
-      if (confirm("Tüm SMS gönderim geçmişini temizlemek istediğinize emin misiniz?")) {
+      dkConfirm("Tüm hatırlatma geçmişini temizlemek istediğinize emin misiniz?", { danger: true, okText: 'Temizle' }).then(function(ok) {
+        if (!ok) return;
         smsLogsList = [];
         saveSmsLogs();
         renderSmsLogs();
-        showToastNotification("SMS günlüğü temizlendi.");
-      }
+        showToastNotification("Hatırlatma geçmişi temizlendi.");
+      });
     }
 
     function openSmsSettingsModal() {
@@ -9126,13 +9130,14 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
     function clearAllAppointments() {
-      if (confirm("Tüm randevu takvimini temizlemek istediğinize emin misiniz?")) {
+      dkConfirm("Tüm randevu takvimini temizlemek istediğinize emin misiniz?", { danger: true, okText: 'Temizle' }).then(function(ok) {
+        if (!ok) return;
         appointmentsList = [];
         localStorage.setItem('diyetkalfa_appointments', JSON.stringify(appointmentsList));
         renderAppointments();
         renderTimeSlots();
         showToastNotification("Randevular temizlendi.");
-      }
+      });
     }
 
     function sendAppointmentWhatsApp(id) {
@@ -10845,11 +10850,12 @@ Sen hangi semptomla en çok zorlanıyorsun? Yorumda paylaş #diyetkalfa #diyetis
     }
 
     function deleteAgendaItem(idx) {
-      if (confirm('Bu videoyu ajandanızdan silmek istediğinize emin misiniz?')) {
+      dkConfirm('Bu videoyu ajandanızdan silmek istediğinize emin misiniz?', { danger: true, okText: 'Sil' }).then(function(ok) {
+        if (!ok) return;
         reelsAgenda.splice(idx, 1);
         try { localStorage.setItem('diyetkalfa_reels_agenda', JSON.stringify(reelsAgenda)); } catch(e) {}
         renderAgendaList();
-      }
+      });
     }
 
     function loadAgendaItem(idx) {
@@ -10962,9 +10968,9 @@ function orderPlanWhatsApp(planName) {
   var waUrl = "mailto:destek@diyetkalfa.com?subject=DiyetKalfa%20Lisans&body=" + encodedMsg;
   
   // Kullanıcıya bildirim modalı veya direkt yönlendirme
-  if (window.confirm("DiyetKalfa " + planName + " (" + cycleStr + ") için 7 günlük ücretsiz denemenizi başlatmak üzere WhatsApp aktivasyon hattına yönlendiriliyorsunuz. Devam edilsin mi?")) {
-    window.open(waUrl, '_blank');
-  }
+  dkConfirm("DiyetKalfa " + planName + " (" + cycleStr + ") için 7 günlük ücretsiz deneme talebiniz e-posta destek hattına iletilecek. Devam edilsin mi?", { okText: 'Devam Et' }).then(function(ok) {
+    if (ok) window.location.href = waUrl;
+  });
 }
 
 
@@ -11025,14 +11031,14 @@ function handlePortalLogin(e) {
     if (email) localStorage.setItem('diyetkalfa_user_email', email);
   } catch(err) {}
 
-  alert('Giriş Başarılı!\n\nHoş geldiniz ' + greeting + '.\nDiyetKalfa Klinik Paneli açılıyor...');
+  dkNotify('Giriş Başarılı!\n\nHoş geldiniz ' + greeting + '.\nDiyetKalfa Klinik Paneli açılıyor...');
   
   // Diyet planlayıcıya ve klinik arayüzüne geçir
   switchAppTab('diet');
 }
 
 function launchLiveDemo() {
-  alert('DiyetKalfa Canlı Demo Başlatıldı!\n\nDiyet planlayıcıyı, HOMA-IR laboratuvar analizini ve Türkomp besin veritabanını dilediğiniz gibi deneyebilirsiniz.');
+  dkNotify('DiyetKalfa Canlı Demo Başlatıldı!\n\nDiyet planlayıcıyı, HOMA-IR laboratuvar analizini ve Türkomp besin veritabanını dilediğiniz gibi deneyebilirsiniz.');
   switchAppTab('diet');
 }
 
@@ -11087,7 +11093,7 @@ function unlockApplication(planName, isTrial) {
     "Giriş Başarılı!\n\nHoş geldiniz. DiyetKalfa Klinik Paneli açıldı.";
   
   setTimeout(function() {
-    alert(msg);
+    dkNotify(msg);
   }, 100);
 }
 
@@ -11373,9 +11379,9 @@ function orderPlanWhatsApp(planName) {
   var encodedMsg = encodeURIComponent(msg);
   var waUrl = "mailto:destek@diyetkalfa.com?subject=DiyetKalfa%20Lisans&body=" + encodedMsg;
   
-  if (window.confirm("DiyetKalfa " + planName + " (" + cycleStr + ") siparişi ve lisans aktivasyonu için WhatsApp hattına yönlendiriliyorsunuz. Devam edilsin mi?")) {
-    window.open(waUrl, '_blank');
-  }
+  dkConfirm("DiyetKalfa " + planName + " (" + cycleStr + ") siparişi ve lisans aktivasyonu için e-posta destek hattına yönlendiriliyorsunuz. Devam edilsin mi?", { okText: 'Devam Et' }).then(function(ok) {
+    if (ok) window.location.href = waUrl;
+  });
 }
 
 
@@ -11694,8 +11700,8 @@ function handleCheckoutWhatsAppOrder(e) {
   var phone = document.getElementById('co-phone') ? document.getElementById('co-phone').value.trim() : '7/24 Canlı Destek Masası';
   var city = document.getElementById('co-city') ? document.getElementById('co-city').value.trim() : '';
 
-  if (!name) { alert('Lütfen Adınızı ve Soyadınızı giriniz.'); return; }
-  if (!phone) { alert('Lütfen WhatsApp Telefon Numaranızı giriniz.'); return; }
+  if (!name) { dkNotify('Lütfen Adınızı ve Soyadınızı giriniz.'); return; }
+  if (!phone) { dkNotify('Lütfen WhatsApp Telefon Numaranızı giriniz.'); return; }
 
   // Lisansı hemen aktifleştir
   var months = parseInt(activeCheckoutCycle) || 12;
@@ -11727,7 +11733,7 @@ function handleCheckoutBankOrder(e) {
   var clinic = document.getElementById('co-clinic') ? document.getElementById('co-clinic').value.trim() : 'Diyet Kliniği';
   var phone = document.getElementById('co-phone') ? document.getElementById('co-phone').value.trim() : '7/24 Canlı Destek Masası';
 
-  if (!name) { alert('Lütfen Adınızı ve Soyadınızı giriniz.'); return; }
+  if (!name) { dkNotify('Lütfen Adınızı ve Soyadınızı giriniz.'); return; }
 
   var months = parseInt(activeCheckoutCycle) || 12;
   var lic = DiyetKalfaLicenseEngine.activateLicense(activeCheckoutPlan, months, name, clinic, phone);
@@ -11739,7 +11745,7 @@ function handleCheckoutKeyActivation(e) {
   var keyInput = document.getElementById('co-license-key');
   var key = keyInput ? keyInput.value.trim().toUpperCase() : '';
 
-  if (!key) { alert('Lütfen geçerli bir lisans kodu giriniz.'); return; }
+  if (!key) { dkNotify('Lütfen geçerli bir lisans kodu giriniz.'); return; }
 
   var plan = 'Profesyonel Paket';
   var months = 12;
@@ -11778,9 +11784,9 @@ function showCheckoutSuccess(lic) {
 function copyIban() {
   var iban = "TR56 0006 2000 0001 2345 6789 01";
   navigator.clipboard.writeText(iban.replace(/\s+/g, '')).then(function() {
-    alert("IBAN Numarası Panoya Kopyalandı:\n" + iban);
+    dkNotify("IBAN Numarası Panoya Kopyalandı:\n" + iban);
   }).catch(function() {
-    alert("IBAN: " + iban);
+    dkNotify("IBAN: " + iban);
   });
 }
 
@@ -11804,13 +11810,13 @@ function openLicenseRenewalWhatsApp() {
 function testAddDays(d) {
   DiyetKalfaLicenseEngine.renewLicense(d);
   initLicenseUI();
-  alert('Lisansınıza +' + d + ' gün başarıyla eklendi!');
+  dkNotify('Lisansınıza +' + d + ' gün başarıyla eklendi!');
 }
 
 function testSetDays(d) {
   DiyetKalfaLicenseEngine.setTestDaysLeft(d);
   initLicenseUI();
-  alert('Test Modu: Kalan gün ' + d + ' gün olarak ayarlandı. Bildirim bandını kontrol ediniz!');
+  dkNotify('Test Modu: Kalan gün ' + d + ' gün olarak ayarlandı. Bildirim bandını kontrol ediniz!');
 }
 
 function testSwitchTier(tierName, months) {
@@ -11822,7 +11828,7 @@ function testSwitchTier(tierName, months) {
   initLicenseUI();
   if (typeof applyPackagePermissionsToPanel === 'function') applyPackagePermissionsToPanel();
   if (typeof window.syncHeaderSessionBadge === 'function') window.syncHeaderSessionBadge();
-  alert('👑 Paketiniz "' + tierName + '" olarak güncellendi!');
+  dkNotify('👑 Paketiniz "' + tierName + '" olarak güncellendi!');
 }
 
 function initLicenseUI() {
