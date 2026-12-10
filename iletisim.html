@@ -609,8 +609,8 @@ body {
         </p>
 
         <!-- 1. 7/24 Akıllı Asistan -->
-        <a href="javascript:void(0)" onclick="if(typeof toggleAiChat==='function')toggleAiChat();return false;" style="text-decoration: none;">
-          <div class="contact-item" style="border: 1.5px solid #a7f3d0; background: #f0fdf4;">
+        <a href="javascript:void(0)" role="button" onclick="openPlatformSupportWidget(); return false;" style="text-decoration: none; cursor: pointer; display: block;">
+          <div class="contact-item" style="border: 1.5px solid #a7f3d0; background: #f0fdf4; cursor: pointer;">
             <div class="contact-icon-bubble" style="width: 46px; height: 46px; border-radius: 12px; background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.22); color: #059669;">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>
             </div>
@@ -645,8 +645,8 @@ body {
             <div class="contact-lbl" style="color: #0f172a !important;">KURUMSAL FİRMA BİLGİLERİ</div>
             <div class="contact-val" style="color: #0f172a; font-size: 13.5px;">DiyetKalfa Yazılım ve Teknoloji Hizmetleri</div>
             <div class="contact-sub" style="color: #334155; font-size: 12px; line-height: 1.55; margin-top: 4px;">
-              <strong>Vergi Dairesi / VKN:</strong> [Vergi Bilgisi Eklenecek]<br>
-              <strong>Açık Adres:</strong> [Ticari Adres Eklenecek] • İstanbul, Türkiye<br>
+              <strong>Ticari &amp; Fatura Bilgileri:</strong> Kurumsal fatura ve resmi şirket bilgileri lisanslama/talep sürecinde e-posta ile paylaşılmaktadır.<br>
+              <strong>Hizmet Merkezi:</strong> İstanbul / Türkiye • Çevrimiçi SaaS Altyapısı<br>
               <strong>Kurumsal Destek:</strong> destek@diyetkalfa.com (7/24 Çevrimiçi)
             </div>
           </div>
@@ -662,7 +662,7 @@ body {
         <p style="font-size: 13px; color: #475569; margin-top: 4px;">Formu doldurduğunuzda temsilcimiz en kısa sürede sizinle iletişime geçer.</p>
       </div>
 
-      <form id="contact-vip-form" onsubmit="handleContactSubmit(event)">
+      <form id="contact-vip-form" onsubmit="handleContactSubmit(event)" novalidate>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
           <div class="form-group">
             <label for="contact-name">Adınız Soyadınız *</label>
@@ -685,19 +685,25 @@ body {
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="contact-subject">Konu / İhtiyacınız</label>
-          <select id="contact-subject" class="form-control">
-            <option value="lisans">Platform Lisansı Satın Alma &amp; Paket Detayları</option>
-            <option value="demo">Özel Birebir Canlı Demo Sunumu Talebi</option>
-            <option value="destek">Teknik Destek &amp; Biyokimya / Excel Aktarımı</option>
-            <option value="ozel">Özel Kurumsal ve Çoklu Diyetisyen Entegrasyonu</option>
-          </select>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+          <div class="form-group">
+            <label for="contact-phone">Telefon / WhatsApp Numaranız (Opsiyonel)</label>
+            <input type="tel" id="contact-phone" class="form-control" placeholder="05XX XXX XX XX">
+          </div>
+          <div class="form-group">
+            <label for="contact-subject">Konu / İhtiyacınız</label>
+            <select id="contact-subject" class="form-control">
+              <option value="Platform Lisansı Satın Alma & Paket Detayları">Platform Lisansı Satın Alma &amp; Paket Detayları</option>
+              <option value="Özel Birebir Canlı Demo Sunumu Talebi">Özel Birebir Canlı Demo Sunumu Talebi</option>
+              <option value="Teknik Destek & Biyokimya / Excel Aktarımı">Teknik Destek &amp; Biyokimya / Excel Aktarımı</option>
+              <option value="Özel Kurumsal ve Çoklu Diyetisyen Entegrasyonu">Özel Kurumsal ve Çoklu Diyetisyen Entegrasyonu</option>
+            </select>
+          </div>
         </div>
 
         <div class="form-group">
-          <label for="contact-msg">Mesajınız</label>
-          <textarea id="contact-msg" class="form-control" rows="4" placeholder="Merkeziniz veya platform kullanımı hakkında sormak istediğiniz soruları buraya yazabilirsiniz..." style="resize: vertical;"></textarea>
+          <label for="contact-msg">Mesajınız *</label>
+          <textarea id="contact-msg" class="form-control" rows="4" placeholder="Merkeziniz veya platform kullanımı hakkında sormak istediğiniz soruları buraya yazabilirsiniz..." style="resize: vertical;" required></textarea>
         </div>
 
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 12.5px; color: #475569;">
@@ -709,18 +715,41 @@ body {
 
         <label style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 14px; font-size: 12px; color: #334155; line-height: 1.45; cursor: pointer;">
           <input type="checkbox" id="contact-kvkk-consent" required style="margin-top: 2px; width: 16px; height: 16px; accent-color: #059669; flex-shrink: 0;">
-          <span><a href="javascript:void(0)" onclick="openLegalModal('kvkk')" style="color: #059669; font-weight: 800; text-decoration: underline;">KVKK Aydınlatma Metni</a> kapsamında iletişim ve talep verilerimin yanıtlanması amacıyla işlenmesini kabul ediyorum. *</span>
+          <span><a href="javascript:void(0)" onclick="openContactKvkkModal(event)" style="color: #059669; font-weight: 800; text-decoration: underline;">KVKK Aydınlatma Metni</a> kapsamında iletişim ve talep verilerimin yanıtlanması amacıyla işlenmesini kabul ediyorum. *</span>
         </label>
 
         <button type="submit" class="btn-submit-contact" id="btn-contact-send">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           <span>Mesajı İlet &amp; VIP Destek Başlat</span>
         </button>
-
-        <div id="contact-alert-box" style="display: none; margin-top: 14px; padding: 14px; border-radius: 12px; background: #ecfdf5; border: 1.5px solid #10b981; color: #065f46; font-size: 13px; font-weight: 700; line-height: 1.5;">
-          ✓ Talebiniz başarıyla alındı! Platform koordinatörümüz e-posta adresiniz üzerinden en kısa sürede sizinle iletişime geçecektir.
-        </div>
       </form>
+
+      <div id="contact-success-card" style="display: none; background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 100%); border: 1.5px solid #059669; border-radius: 18px; padding: 26px 22px; color: #0f172a;">
+      </div>
+    </div>
+
+    <!-- İLETİŞİM KVKK AYDINLATMA MODALI -->
+    <div id="modal-contact-kvkk" class="modal-backdrop" style="display: none; position: fixed; inset: 0; z-index: 10020; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);" onclick="if(event.target===this) closeContactKvkkModal();">
+      <div style="background: #ffffff; border-radius: 20px; max-width: 560px; width: 100%; padding: 26px 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); border: 1px solid #e2e8f0; color: #0f172a;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="width: 36px; height: 36px; border-radius: 10px; background: #ecfdf5; border: 1px solid rgba(5,150,105,0.22); display: inline-flex; align-items: center; justify-content: center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3 style="margin: 0; font-size: 16px; font-weight: 800;">İletişim Formu KVKK Aydınlatma Metni</h3>
+          </div>
+          <button type="button" onclick="closeContactKvkkModal()" style="background: #f1f5f9; border: 1px solid #e2e8f0; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: 800; color: #475569;">✕</button>
+        </div>
+        <div style="font-size: 13px; color: #334155; line-height: 1.65;">
+          <p style="margin: 0 0 10px;"><strong>Veri Sorumlusu:</strong> DiyetKalfa Yazılım ve Teknoloji Hizmetleri (<code style="font-size:12px;">destek@diyetkalfa.com</code>)</p>
+          <p style="margin: 0 0 10px;">6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca iletişim formunda paylaştığınız ad soyad, mesleki unvan, e-posta, telefon (opsiyonel) ve mesaj içerikleriniz; yalnızca destek talebinizi değerlendirmek, demo/lisanslama sorularınızı yanıtlamak ve tarafınıza geri dönüş sağlamak amacıyla işlenmektedir.</p>
+          <p style="margin: 0 0 14px;">Verileriniz üçüncü taraflarla pazarlama amacıyla paylaşılmaz. KVKK m.11 kapsamındaki haklarınız için <code style="font-size:12px;">destek@diyetkalfa.com</code> adresine başvurabilirsiniz.</p>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 8px;">
+          <button type="button" onclick="closeContactKvkkModal(); if(typeof openLegalModal==='function') openLegalModal('kvkk');" style="background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; padding: 9px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;">Tam KVKK Metnini Aç</button>
+          <button type="button" onclick="closeContactKvkkModal()" style="background: #059669; color: #ffffff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;">Anladım, Kapat</button>
+        </div>
+      </div>
     </div>
   </div>
 </main>
@@ -858,40 +887,173 @@ function handleModalLogin(e) {
   dkNotify('Lütfen geçerli e-posta ve şifrenizi (veya lisans kodunuzu) girin.');
 }
 
-function handleContactSubmit(e) {
-  if (e) e.preventDefault();
-  var name = document.getElementById('contact-name').value.trim();
-  var city = document.getElementById('contact-city') ? document.getElementById('contact-city').value.trim() : '';
-  var email = document.getElementById('contact-email').value.trim();
-  var subj = document.getElementById('contact-subject').value;
-  var msg = document.getElementById('contact-msg').value.trim();
+function openPlatformSupportWidget() {
+  if (typeof window.toggleAiChat === 'function') {
+    window.toggleAiChat();
+  } else {
+    var w = document.getElementById('diyetkalfa-ai-widget');
+    if (w) w.style.display = (w.style.display === 'flex' ? 'none' : 'flex');
+  }
+}
 
-  if (!name || !email) {
-    dkNotify('Lütfen adınızı ve e-posta adresinizi girin.');
+function openContactKvkkModal(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  if (e && e.stopPropagation) e.stopPropagation();
+  var m = document.getElementById('modal-contact-kvkk');
+  if (m) m.style.display = 'flex';
+}
+
+function closeContactKvkkModal() {
+  var m = document.getElementById('modal-contact-kvkk');
+  if (m) m.style.display = 'none';
+}
+
+function resetContactFormView() {
+  var form = document.getElementById('contact-vip-form');
+  var card = document.getElementById('contact-success-card');
+  var btn = document.getElementById('btn-contact-send');
+  if (card) card.style.display = 'none';
+  if (form) {
+    form.reset();
+    form.style.display = 'block';
+  }
+  if (btn) {
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span>Mesajı İlet &amp; VIP Destek Başlat</span>';
+  }
+}
+
+function escContactHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+async function handleContactSubmit(e) {
+  if (e) e.preventDefault();
+  var nameEl = document.getElementById('contact-name');
+  var titleEl = document.getElementById('contact-title');
+  var cityEl = document.getElementById('contact-city');
+  var emailEl = document.getElementById('contact-email');
+  var phoneEl = document.getElementById('contact-phone');
+  var subjEl = document.getElementById('contact-subject');
+  var msgEl = document.getElementById('contact-msg');
+  var kvkkEl = document.getElementById('contact-kvkk-consent');
+
+  var name = nameEl ? nameEl.value.trim() : '';
+  var title = titleEl ? titleEl.value.trim() : '';
+  var city = cityEl ? cityEl.value.trim() : '';
+  var email = emailEl ? emailEl.value.trim() : '';
+  var phone = phoneEl ? phoneEl.value.trim() : '';
+  var subj = subjEl ? subjEl.value : 'Genel Destek';
+  var msg = msgEl ? msgEl.value.trim() : '';
+
+  if (!name) {
+    dkNotify('Lütfen adınızı ve soyadınızı girin.', 'warning', { focus: 'contact-name' });
+    return;
+  }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    dkNotify('Lütfen geçerli bir e-posta adresi girin.', 'warning', { focus: 'contact-email' });
+    return;
+  }
+  if (!msg) {
+    dkNotify('Lütfen iletmek istediğiniz mesajı yazın.', 'warning', { focus: 'contact-msg' });
+    return;
+  }
+  if (!kvkkEl || !kvkkEl.checked) {
+    dkNotify('Devam etmek için KVKK Aydınlatma Metni onay kutusunu işaretleyin.', 'warning', { focus: 'contact-kvkk-consent' });
     return;
   }
 
+  var btn = document.getElementById('btn-contact-send');
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<span>Gönderiliyor...</span>';
+  }
+
+  var trackingCode = '#DK-' + new Date().getFullYear() + '-' + String(Math.floor(1000 + Math.random() * 9000));
+  var kvkkTimestamp = new Date().toISOString();
+
   try {
     var inquiries = JSON.parse(localStorage.getItem('diyetkalfa_contact_inquiries') || '[]');
-    inquiries.push({ name: name, city: city, email: email, subject: subj, message: msg, date: new Date().toISOString() });
+    inquiries.push({ code: trackingCode, name: name, title: title, city: city, email: email, phone: phone, subject: subj, message: msg, kvkkTimestamp: kvkkTimestamp });
     localStorage.setItem('diyetkalfa_contact_inquiries', JSON.stringify(inquiries));
-  } catch(err) {}
+  } catch (err) {}
 
-  var btn = document.getElementById('btn-contact-send');
-  var alertBox = document.getElementById('contact-alert-box');
+  var payload = {
+    _subject: 'DiyetKalfa İletişim (' + trackingCode + '): ' + subj,
+    Talep_Kodu: trackingCode,
+    Gonderen_Ad: name,
+    Unvan: title || '-',
+    Merkez_Sehir: city || '-',
+    E_Posta: email,
+    Telefon: phone || '-',
+    Konu: subj,
+    Mesaj: msg,
+    KVKK_Onay_Zamani: kvkkTimestamp
+  };
 
-  if (btn) {
-    btn.innerHTML = '<span>✓ Mesajınız Kaydedildi — Yeni Mesaj Gönder</span>';
-    btn.style.background = '#059669';
+  var delivered = false;
+  try {
+    var resp = await fetch('https://formsubmit.co/ajax/destek@diyetkalfa.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (resp.ok) {
+      var data = await resp.json().catch(function() { return {}; });
+      if (data && (data.success === true || data.success === 'true')) {
+        delivered = true;
+      }
+    }
+  } catch (netErr) {
+    delivered = false;
   }
 
-  if (alertBox) {
-    alertBox.innerHTML = '✓ Talebiniz kaydedildi (<strong>' + email.replace(/</g, '&lt;') + '</strong>). E-posta ile göndermek için <a href="mailto:destek@diyetkalfa.com?subject=' + encodeURIComponent('DiyetKalfa Destek: ' + subj) + '&body=' + encodeURIComponent('Ad: ' + name + '\nE-posta: ' + email + '\n\n' + msg) + '" style="color:#047857;text-decoration:underline;font-weight:900;">destek@diyetkalfa.com</a> bağlantısını açabilir veya 7/24 Platform Destek Asistanından anında yanıt alabilirsiniz.';
-    alertBox.style.display = 'block';
+  var mailBody =
+    'Talep Kodu: ' + trackingCode + '\n' +
+    'Gönderen: ' + name + (title ? (' (' + title + ')') : '') + '\n' +
+    'Merkez / Şehir: ' + (city || '-') + '\n' +
+    'E-Posta: ' + email + '\n' +
+    'Telefon: ' + (phone || '-') + '\n' +
+    'Konu: ' + subj + '\n' +
+    'KVKK Onay Zamanı: ' + kvkkTimestamp + '\n\n' +
+    'Mesaj:\n' + msg;
+
+  var mailtoHref = 'mailto:destek@diyetkalfa.com?subject=' + encodeURIComponent('DiyetKalfa Destek (' + trackingCode + '): ' + subj) + '&body=' + encodeURIComponent(mailBody);
+
+  if (!delivered) {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(mailBody); } catch (ce) {}
+    try { window.location.href = mailtoHref; } catch (me) {}
+    dkNotify('Mesajınız panoya kopyalandı ve e-posta uygulamanız yedek gönderim için hazırlandı.', 'info');
+  } else {
+    dkNotify('Mesajınız başarıyla destek@diyetkalfa.com adresine iletildi.', 'success');
   }
 
-  if (typeof window.openAiWithPrompt === 'function' && msg) {
-    window.openAiWithPrompt(msg);
+  var form = document.getElementById('contact-vip-form');
+  var card = document.getElementById('contact-success-card');
+  if (form) form.style.display = 'none';
+  if (card) {
+    card.innerHTML =
+      '<div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">' +
+        '<div style="width:44px;height:44px;border-radius:12px;background:#059669;color:#ffffff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">' +
+          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' +
+        '</div>' +
+        '<div>' +
+          '<div style="font-size:11px;font-weight:800;color:#059669;text-transform:uppercase;letter-spacing:0.06em;">Talebiniz Alındı</div>' +
+          '<h3 style="margin:2px 0 0;font-size:19px;font-weight:900;color:#0f172a;">Talep Takip Kodu: ' + escContactHtml(trackingCode) + '</h3>' +
+        '</div>' +
+      '</div>' +
+      '<div style="background:#ffffff;border:1px solid #d1fae5;border-radius:12px;padding:14px;font-size:13px;color:#334155;line-height:1.6;margin-bottom:16px;">' +
+        '<div><strong>Gönderen:</strong> ' + escContactHtml(name) + ' (' + escContactHtml(email) + ')</div>' +
+        '<div><strong>Konu:</strong> ' + escContactHtml(subj) + '</div>' +
+        '<div style="margin-top:6px;color:#065f46;font-weight:700;">' + (delivered ? 'Mesajınız doğrudan destek@diyetkalfa.com e-posta kutusuna iletildi.' : 'Mesajınız panoya kopyalandı; dilerseniz aşağıdaki bağlantıdan e-posta uygulamanızla doğrudan gönderebilirsiniz.') + '</div>' +
+      '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
+        '<button type="button" onclick="resetContactFormView()" style="background:#059669;color:#ffffff;border:none;padding:10px 18px;border-radius:11px;font-size:13px;font-weight:800;cursor:pointer;">Yeni Mesaj Gönder</button>' +
+        (!delivered ? ('<a href="' + mailtoHref + '" style="background:#ffffff;color:#059669;border:1.5px solid #059669;padding:10px 16px;border-radius:11px;font-size:13px;font-weight:700;text-decoration:none;">E-Posta Uygulamasını Aç</a>') : '') +
+      '</div>';
+    card.style.display = 'block';
   }
 }
 </script>
