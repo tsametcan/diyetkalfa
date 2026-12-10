@@ -791,84 +791,102 @@ body:not(.app-locked) .header-landing-actions {
     .who-metric .guideline { font-size: 9px; color: #94a3b8; }
 
     /* Öğün Kartları */
-    .meals-stack { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    .meals-stack { display: flex; flex-direction: column; gap: 14px; width: 100%; }
     .meal-card {
-      background: var(--surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #059669;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px -4px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: all 0.15s ease;
-      border-left: 4px solid var(--dusty-pink);
+      gap: 10px;
+      transition: all 0.2s ease;
       width: 100%;
     }
-    .meal-card.snack-card { border-left-color: #f59e0b; }
-    .meal-card.night-card { border-left-color: #8b5cf6; background: #faf8fe; }
-    .meal-card.detox-card { border-left-color: #065f46; background: #f0fdf9; }
-    .meal-card.dessert-card { border-left-color: #ec4899; background: #fff5f8; }
+    .meal-card:hover {
+      border-color: rgba(5, 150, 105, 0.45);
+      box-shadow: 0 8px 24px -6px rgba(5, 150, 105, 0.10);
+    }
+    .meal-card.snack-card { border-left-color: #0f172a; }
+    .meal-card.night-card { border-left-color: #059669; background: #ffffff; }
+    .meal-card.detox-card { border-left-color: #059669; background: #ffffff; }
+    .meal-card.dessert-card { border-left-color: #d97706; background: #ffffff; }
 
     .meal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 10px;
     }
-    .meal-tag-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .meal-tag-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .meal-type-pill {
-      font-size: 9px;
-      font-weight: 900;
-      text-transform: uppercase;
-      padding: 2px 6px;
-      border-radius: 5px;
-    }
-    .meal-type-pill.breakfast { background: #eef2ff; color: #743f29; }
-    .meal-type-pill.lunch { background: #ecfdf5; color: #075985; }
-    .meal-type-pill.dinner { background: #ffedd5; color: #9a3412; }
-    .meal-type-pill.snack { background: #fef3c7; color: #92400e; }
-    .meal-type-pill.night { background: #ede9fe; color: #5b21b6; }
-    .meal-type-pill.detox { background: #ecfdf5; color: #0f172a; }
-    .meal-type-pill.dessert { background: #fce7f3; color: #9d174d; }
-
-    .meal-title { font-size: 13px; font-weight: 800; color: var(--dark-slate); }
-    .meal-cals { font-size: 12px; font-weight: 900; color: var(--dusty-pink-dark); }
-    .meal-ingredients { font-size: 10px; color: #64748b; background: #ffffff; padding: 6px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); }
-    .meal-recipe { font-size: 11px; color: #1e1b22; line-height: 1.5; background: #ffffff; padding: 8px; border-radius: var(--radius-sm); border: 1px solid #cbd5e1; }
-    .meal-synergy {
-      font-size: 10px;
+      font-size: 11.5px;
       font-weight: 700;
-      color: #743f29;
-      background: #eef2ff;
-      border: 1px solid #e6d3c9;
-      padding: 5px 8px;
-      border-radius: var(--radius-sm);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: #ecfdf5;
+      color: #059669;
+      padding: 4px 10px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .meal-type-pill.breakfast,
+    .meal-type-pill.lunch,
+    .meal-type-pill.dinner,
+    .meal-type-pill.snack,
+    .meal-type-pill.night,
+    .meal-type-pill.detox,
+    .meal-type-pill.dessert { background: #ecfdf5; color: #059669; }
+
+    .meal-title { font-size: 16.5px; font-weight: 700; color: #0f172a; line-height: 1.4; }
+    .meal-cals {
+      background: #f0fdf4;
+      color: #065f46;
+      border: 1px solid #bbf7d0;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .meal-ingredients { font-size: 14px; line-height: 1.6; color: #334155; }
+    .meal-recipe { font-size: 13.5px; color: #334155; line-height: 1.6; background: #f8fafc; padding: 12px 14px; border-radius: 10px; }
+    .meal-synergy {
+      font-size: 13px;
+      font-weight: 500;
+      color: #475569;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      line-height: 1.5;
     }
 
-        /* Lüks Mini Değiştir Butonu & Toast Bildirimi */
+    /* Mini Değiştir Butonu */
     .btn-swap-mini {
-      background: #ecfdf5 !important;
-      color: #065f46 !important;
-      border: 1.5px solid #6366f1 !important;
-      padding: 4px 12px !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      padding: 5px 12px !important;
       border-radius: 999px !important;
-      font-size: 11px !important;
-      font-weight: 800 !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
       cursor: pointer !important;
       display: inline-flex !important;
       align-items: center !important;
       gap: 5px !important;
       transition: all 0.2s ease !important;
       white-space: nowrap !important;
-      box-shadow: 0 2px 6px rgba(184, 107, 59, 0.15) !important;
     }
     .btn-swap-mini:hover {
-      background: linear-gradient(135deg, #1e3a8a 0%, #6366f1 100%) !important;
+      background: #059669 !important;
       color: #ffffff !important;
-      border-color: #d4af37 !important;
-      transform: translateY(-1.5px) !important;
-      box-shadow: 0 4px 12px rgba(184, 107, 59, 0.35) !important;
+      border-color: #059669 !important;
     }
     .app-toast {
       position: fixed;
@@ -1249,9 +1267,9 @@ body:not(.app-locked) .header-landing-actions {
       margin: 0 8px;
       overflow: hidden;
     }
-    .macro-fill-protein { height: 100%; background: #3b82f6; border-radius: 3px; }
-    .macro-fill-carb { height: 100%; background: #f59e0b; border-radius: 3px; }
-    .macro-fill-fat { height: 100%; background: #ef4444; border-radius: 3px; }
+    .macro-fill-protein { height: 100%; background: #059669; border-radius: 3px; }
+    .macro-fill-carb { height: 100%; background: #0f172a; border-radius: 3px; }
+    .macro-fill-fat { height: 100%; background: #d97706; border-radius: 3px; }
 
     /* Alışveriş Listesi Kartları */
     .grocery-grid {
@@ -1499,11 +1517,11 @@ body:not(.app-locked) .header-landing-actions {
 
     /* İnteraktif Su Takip Çubuğu */
     .water-tracker-card {
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
-      border: 1px solid #bae6fd;
+      background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+      border: 1px solid #bbf7d0;
       border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-top: 10px;
+      padding: 14px 16px;
+      margin-top: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -2926,12 +2944,12 @@ a.dk-brand-pod, .dk-brand-pod {
                 <span style="font-size: 10px; color: var(--text-muted); font-weight: normal;">Çoklu seçilebilir</span>
               </label>
               <div class="allergen-chip-group" id="allergen-chips-container">
-                <span class="allergen-chip" onclick="toggleAllergenChip(this, 'Glütensiz')">🌾 Glütensiz</span>
+                <span class="allergen-chip" onclick="toggleAllergenChip(this, 'Glütensiz')">Glütensiz</span>
                 <span class="allergen-chip" onclick="toggleAllergenChip(this, 'Laktozsuz')">Laktozsuz</span>
                 <span class="allergen-chip" onclick="toggleAllergenChip(this, 'Yumurtasız')">Yumurtasız</span>
                 <span class="allergen-chip" onclick="toggleAllergenChip(this, 'Kuruyemişsiz')">Kuruyemiş</span>
-                <span class="allergen-chip" onclick="toggleAllergenChip(this, 'Deniz Ürünsüz')">🦐 Deniz Ürünleri</span>
-                <span class="allergen-chip" onclick="toggleAllergenChip(this, 'Vejetaryen')">🌱 Vejetaryen</span>
+                <span class="allergen-chip" onclick="toggleAllergenChip(this, 'Deniz Ürünsüz')">Deniz Ürünleri</span>
+                <span class="allergen-chip" onclick="toggleAllergenChip(this, 'Vejetaryen')">Vejetaryen</span>
               </div>
             </div>
 
@@ -2958,19 +2976,19 @@ a.dk-brand-pod, .dk-brand-pod {
             <!-- Makro Besin Dağılım Çubukları -->
             <div class="macro-bar-container">
               <div class="macro-row">
-                <span style="font-weight: 700; color: #1e40af;">🥩 Protein:</span>
+                <span style="font-weight: 700; color: #059669;">Protein:</span>
                 <div class="macro-track"><div class="macro-fill-protein" id="macro-bar-protein" style="width: 25%;"></div></div>
-                <span id="macro-val-protein" style="font-weight: 800;">100g (%25)</span>
+                <span id="macro-val-protein" style="font-weight: 800; color: #059669;">100g (%25)</span>
               </div>
               <div class="macro-row">
-                <span style="font-weight: 700; color: #b45309;">Karbonhidrat:</span>
+                <span style="font-weight: 700; color: #0f172a;">Karbonhidrat:</span>
                 <div class="macro-track"><div class="macro-fill-carb" id="macro-bar-carb" style="width: 45%;"></div></div>
-                <span id="macro-val-carb" style="font-weight: 800;">180g (%45)</span>
+                <span id="macro-val-carb" style="font-weight: 800; color: #0f172a;">180g (%45)</span>
               </div>
               <div class="macro-row">
-                <span style="font-weight: 700; color: #b91c1c;">🫒 Sağlıklı Yağ:</span>
+                <span style="font-weight: 700; color: #d97706;">Sağlıklı Yağ:</span>
                 <div class="macro-track"><div class="macro-fill-fat" id="macro-bar-fat" style="width: 30%;"></div></div>
-                <span id="macro-val-fat" style="font-weight: 800;">53g (%30)</span>
+                <span id="macro-val-fat" style="font-weight: 800; color: #d97706;">53g (%30)</span>
               </div>
             </div>
 
@@ -3015,7 +3033,7 @@ a.dk-brand-pod, .dk-brand-pod {
                   <span class="grp-desc">285 kcal</span>
                 </div>
                 <div class="exchange-item">
-                  <span class="grp-name">🥩 Et/Yumurta</span>
+                  <span class="grp-name">Et/Yumurta</span>
                   <span class="grp-val" id="ex-meat">5.0 Değişim</span>
                   <span class="grp-desc">345 kcal</span>
                 </div>
@@ -3035,7 +3053,7 @@ a.dk-brand-pod, .dk-brand-pod {
                   <span class="grp-desc">180 kcal</span>
                 </div>
                 <div class="exchange-item">
-                  <span class="grp-name">🫒 Yağ</span>
+                  <span class="grp-name">Yağ</span>
                   <span class="grp-val" id="ex-fat">4.0 Değişim</span>
                   <span class="grp-desc">180 kcal</span>
                 </div>
@@ -3168,7 +3186,7 @@ a.dk-brand-pod, .dk-brand-pod {
                   DSÖ Standartları
                 </button>
                 <button onclick="openPortionModal()" class="btn btn-swap-mini" title="Ev Tipi El Porsiyon Rehberini Aç">
-                  🖐️ Porsiyon Rehberi
+                  <span>Porsiyon Rehberi</span>
                 </button>
               </div>
             </div>
@@ -7621,24 +7639,25 @@ a.dk-brand-pod, .dk-brand-pod {
       document.getElementById('active-day-subheading').innerText = `${clientHeading} • ${targetCal} • 6 Öğün + Detoks + Tatlı`;
 
       const container = document.getElementById('meals-container');
+      const stripCodes = (s) => String(s || '').replace(/\[Algoritmik[^\]]*\]/gi, '').trim();
+      const swapIco = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
+      const noteIco = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
       let html = '';
 
       html += `
         <div class="meal-card detox-card">
           <div class="meal-header">
             <div class="meal-tag-group">
-              <span class="meal-type-pill detox">🥒 DETOKS SUYU</span>
-              <span class="meal-title">${dayData.detoxWater.title}</span>
+              <span class="meal-type-pill detox">DETOKS SUYU</span>
+              <span class="meal-title">${stripCodes(dayData.detoxWater.title)}</span>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span style="font-size: 10px; font-weight: 800; color: #0f172a;">${dayData.detoxWater.time}</span>
-              <button onclick="swapDetoxWater()" class="btn-swap-mini" title="Farklı bir detoks suyu seç">Değiştir</button>
+              <span class="meal-cals">${stripCodes(dayData.detoxWater.time)}</span>
+              <button onclick="swapDetoxWater()" class="btn-swap-mini" title="Farklı bir detoks suyu seç">${swapIco}<span>Değiştir</span></button>
             </div>
           </div>
-          <div class="meal-recipe"><b>Hazırlanışı:</b> ${dayData.detoxWater.recipe}</div>
-          <div class="meal-synergy">
-            <span><b>Klinik Etki:</b> ${dayData.detoxWater.benefit}</span>
-          </div>
+          <div class="meal-recipe"><b style="color:#0f172a;">Hazırlanışı:</b> ${stripCodes(dayData.detoxWater.recipe)}</div>
+          <div class="meal-synergy">${noteIco}<span><b style="color:#059669;">Beslenme Katkısı:</b> ${stripCodes(dayData.detoxWater.benefit)}</span></div>
         </div>
       `;
 
@@ -7651,19 +7670,17 @@ a.dk-brand-pod, .dk-brand-pod {
           <div class="${cardClass}">
             <div class="meal-header">
               <div class="meal-tag-group">
-                <span class="meal-type-pill ${m.typeClass}">${m.type}</span>
-                <span class="meal-title">${m.title}</span>
+                <span class="meal-type-pill ${m.typeClass}">${stripCodes(m.type)}</span>
+                <span class="meal-title">${stripCodes(m.title)}</span>
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
                 <span class="meal-cals">${m.calories} kcal</span>
-                <button onclick="swapSingleMeal(${idx})" class="btn-swap-mini" title="Bu öğünü yeni bir alternatifle değiştir">Değiştir</button>
+                <button onclick="swapSingleMeal(${idx})" class="btn-swap-mini" title="Bu öğünü yeni bir alternatifle değiştir">${swapIco}<span>Değiştir</span></button>
               </div>
             </div>
-            <div class="meal-ingredients"><b>Malzemeler:</b> ${m.usedPantry.join(', ')}</div>
-            <div class="meal-recipe"><b>Tarif:</b> ${m.recipe}</div>
-            <div class="meal-synergy">
-              <span><b>Sinerji:</b> ${m.synergy}</span>
-            </div>
+            <div class="meal-ingredients"><span style="color:#059669;font-weight:600;">Malzemeler:</span> ${stripCodes(m.usedPantry.join(', '))}</div>
+            <div class="meal-recipe"><b style="color:#0f172a;">Hazırlanışı:</b> ${stripCodes(m.recipe)}</div>
+            <div class="meal-synergy">${noteIco}<span><b style="color:#059669;">Beslenme Notu:</b> ${stripCodes(m.synergy)}</span></div>
           </div>
         `;
       });
@@ -7672,18 +7689,16 @@ a.dk-brand-pod, .dk-brand-pod {
         <div class="meal-card dessert-card">
           <div class="meal-header">
             <div class="meal-tag-group">
-              <span class="meal-type-pill dessert">🍓 SAĞLIKLI TATLI</span>
-              <span class="meal-title">${dayData.healthyDessert.title}</span>
+              <span class="meal-type-pill dessert">SAĞLIKLI TATLI</span>
+              <span class="meal-title">${stripCodes(dayData.healthyDessert.title)}</span>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span style="font-size: 11px; font-weight: 800; color: #9d174d;">${dayData.healthyDessert.calories} kcal</span>
-              <button onclick="swapDessert()" class="btn-swap-mini" title="Farklı bir sağlıklı tatlı seç">Değiştir</button>
+              <span class="meal-cals">${dayData.healthyDessert.calories} kcal</span>
+              <button onclick="swapDessert()" class="btn-swap-mini" title="Farklı bir sağlıklı tatlı seç">${swapIco}<span>Değiştir</span></button>
             </div>
           </div>
-          <div class="meal-recipe"><b>Hazırlanışı (${dayData.healthyDessert.time}):</b> ${dayData.healthyDessert.recipe}</div>
-          <div class="meal-synergy">
-            <span><b>Özellik:</b> ${dayData.healthyDessert.benefit}</span>
-          </div>
+          <div class="meal-recipe"><b style="color:#0f172a;">Hazırlanışı (${stripCodes(dayData.healthyDessert.time)}):</b> ${stripCodes(dayData.healthyDessert.recipe)}</div>
+          <div class="meal-synergy">${noteIco}<span><b style="color:#059669;">Beslenme Notu:</b> ${stripCodes(dayData.healthyDessert.benefit)}</span></div>
         </div>
       `;
 
@@ -14682,9 +14697,11 @@ body.theme-dark .food-gi-pill.dk-gi-high { background: rgba(239,68,68,0.16) !imp
       html += '<table class="dk-a4-table" style="width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:12px;">' +
         '<thead><tr style="background:#f8fafc;"><th style="text-align:left;padding:7px 9px;border:1px solid #cbd5e1;width:24%;">Öğün</th><th style="text-align:left;padding:7px 9px;border:1px solid #cbd5e1;">Plan İçeriği &amp; Tarif</th><th style="text-align:right;padding:7px 9px;border:1px solid #cbd5e1;width:12%;">Enerji</th></tr></thead><tbody>';
       dayObj.meals.forEach(function(m) {
+        var cleanTitle = String(m.title || '').replace(/\[Algoritmik[^\]]*\]/gi, '').trim();
+        var cleanRec = String(m.recipe || '').replace(/\[Algoritmik[^\]]*\]/gi, '').trim();
         html += '<tr class="dk-a4-row">' +
           '<td style="padding:7px 9px;border:1px solid #e2e8f0;font-weight:700;color:' + accent + ';vertical-align:top;">' + escA4(m.type) + '</td>' +
-          '<td style="padding:7px 9px;border:1px solid #e2e8f0;"><div style="font-weight:700;margin-bottom:2px;">' + escA4(m.title) + '</div><div style="color:#475569;font-size:10.5px;">' + escA4(m.recipe || '') + '</div></td>' +
+          '<td style="padding:7px 9px;border:1px solid #e2e8f0;"><div style="font-weight:700;margin-bottom:2px;">' + escA4(cleanTitle) + '</div><div style="color:#475569;font-size:10.5px;">' + escA4(cleanRec) + '</div></td>' +
           '<td style="padding:7px 9px;border:1px solid #e2e8f0;text-align:right;font-weight:700;vertical-align:top;">' + escA4(m.calories) + ' kcal</td>' +
           '</tr>';
       });
