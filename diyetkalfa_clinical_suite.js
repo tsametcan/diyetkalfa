@@ -411,7 +411,7 @@
         delete paidEl.dataset.manual;
         if (priceEl) paidEl.value = priceEl.value;
       }
-      this.notify(`${client} için ${branch} adisyonu kesildi (Tahsilat: ₺${paidAmount.toLocaleString('tr-TR')}${remainingBalance > 0 ? ' • Kalan: ₺' + remainingBalance.toLocaleString('tr-TR') : ''}).`);
+      this.notify(`${client} için ${branch} tahsilat kaydı oluşturuldu (Tahsilat: ₺${paidAmount.toLocaleString('tr-TR')}${remainingBalance > 0 ? ' • Kalan: ₺' + remainingBalance.toLocaleString('tr-TR') : ''}).`);
     },
 
     useSession: function(id) {
@@ -496,7 +496,7 @@
 
     exportCSV: function() {
       if (this.adisyons.length === 0) {
-        this.notify('Dışa aktarılacak adisyon kaydı bulunmuyor.');
+        this.notify('Dışa aktarılacak tahsilat kaydı bulunmuyor.');
         return;
       }
       let csv = 'sep=;\nFis No;Tarih;Danisan;Hizmet/Brans;Kalan Seans;Toplam Seans;Toplam Tutar (TL);Odenen (TL);Kalan Borc (TL);Odeme Sekli;Durum\n';
@@ -524,7 +524,7 @@
       link.click();
       link.remove();
       setTimeout(function() { URL.revokeObjectURL(blobUrl); }, 2500);
-      this.notify('Klinik Kasa & Adisyon Raporu Excel (CSV) olarak indirildi.');
+      this.notify('Kasa & Seans Tahsilat Raporu Excel (CSV) olarak indirildi.');
     },
 
     printReceipt: function(id) {
@@ -1108,25 +1108,25 @@
         const giColor = f.gi <= 35 ? '#065f46' : (f.gi <= 55 ? '#b45309' : '#b91c1c');
         const giBg = f.gi <= 35 ? '#ecfdf5' : (f.gi <= 55 ? '#fffbeb' : '#fef2f2');
         return `
-        <div class="food-card" style="background: var(--surface); border: 1.5px solid var(--border-color); border-radius: 14px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s;">
+        <div class="food-card" style="background: var(--surface); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.2s;">
           <div>
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; margin-bottom: 6px;">
-              <span class="food-card-title" style="font-size: 13px; font-weight: 800; color: var(--dark-slate); line-height: 1.35;">${f.name}</span>
-              <span class="food-card-unit" style="background: var(--bg-page); color: var(--text-muted); border: 1px solid var(--border-color); font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 5px; white-space: nowrap;">${f.unit}</span>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px;">
+              <span class="food-card-title" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14.5px; font-weight: 700; color: #0f172a; line-height: 1.35;">${f.name}</span>
+              <span class="food-card-unit" style="background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; white-space: nowrap;">${f.unit}</span>
             </div>
-            <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px;">
-              <div class="food-card-kcal" style="font-size: 19px; font-weight: 900; color: var(--dk-theme-primary);">
-                ${f.cal} <span style="font-size: 11px; font-weight: 700; color: var(--text-muted);">kcal</span>
+            <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px;">
+              <div class="food-card-kcal" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 700; color: var(--dk-primary); font-variant-numeric: tabular-nums;">
+                ${f.cal} <span style="font-size: 12px; font-weight: 600; color: #64748b;">kcal</span>
               </div>
-              <span class="food-gi-pill ${giCls}" style="background: ${giBg}; color: ${giColor}; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px;">Gİ: ${f.gi}</span>
+              <span class="food-gi-pill ${giCls}" style="background: ${giBg}; color: ${giColor}; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px;">Gİ: ${f.gi}</span>
             </div>
-            <div style="display: flex; gap: 6px; font-size: 10.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 11px;">
-              <span class="food-macro-pill" style="background: var(--bg-page); border: 1px solid var(--border-color); padding: 2px 6px; border-radius: 4px;">P: ${f.p}g</span>
-              <span class="food-macro-pill" style="background: var(--bg-page); border: 1px solid var(--border-color); padding: 2px 6px; border-radius: 4px;">K: ${f.c}g</span>
-              <span class="food-macro-pill" style="background: var(--bg-page); border: 1px solid var(--border-color); padding: 2px 6px; border-radius: 4px;">Y: ${f.f}g</span>
+            <div style="display: flex; gap: 6px; font-size: 12.5px; font-weight: 600; color: #475569; margin-bottom: 14px; flex-wrap: wrap;">
+              <span class="food-macro-pill" style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 4px 8px; border-radius: 6px;">P: ${f.p}g</span>
+              <span class="food-macro-pill" style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 4px 8px; border-radius: 6px;">K: ${f.c}g</span>
+              <span class="food-macro-pill" style="background: #f8fafc; border: 1px solid #e2e8f0; padding: 4px 8px; border-radius: 6px;">Y: ${f.f}g</span>
             </div>
           </div>
-          <button type="button" onclick="FoodDatabaseEngine.addFoodToPlan('${safeName}', ${f.cal})" class="btn btn-secondary" style="width: 100%; font-size: 11.5px; padding: 6px 10px; font-weight: 800;" title="Günün Beslenme Planına Ekle">
+          <button type="button" onclick="FoodDatabaseEngine.addFoodToPlan('${safeName}', ${f.cal})" class="btn dk-btn-soft-accent" style="width: 100%; font-size: 13px; padding: 9px 14px; font-weight: 700;" title="Günün Beslenme Planına Ekle">
             + Plana Ekle
           </button>
         </div>`;
@@ -1149,7 +1149,7 @@
       var parsedCal = parseInt(cal, 10) || 120;
       if (typeof sevenDayPlanData !== 'undefined' && typeof activeDay !== 'undefined' && sevenDayPlanData[activeDay] && Array.isArray(sevenDayPlanData[activeDay].meals)) {
         sevenDayPlanData[activeDay].meals.push({
-          type: '➕ İLAVE BESİN',
+          type: 'İLAVE BESİN',
           typeClass: 'snack',
           title: name,
           calories: parsedCal,
@@ -1159,7 +1159,7 @@
         });
         if (typeof renderDayMeals === 'function') renderDayMeals();
         if (typeof showToastNotification === 'function') {
-          showToastNotification(`➕ "${name}" (${parsedCal} kcal) ${activeDay}. Gün beslenme planına eklendi!`);
+          showToastNotification(`"${name}" (${parsedCal} kcal) ${activeDay}. Gün beslenme planına eklendi!`);
         }
       } else if (typeof showToastNotification === 'function') {
         showToastNotification(`"${name}" (${parsedCal} kcal) seçildi.`);
