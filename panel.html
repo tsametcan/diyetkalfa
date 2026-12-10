@@ -2,6 +2,12 @@
 <html lang="tr">
 <head>
   <style id="dk-fouc-guard">
+    :root {
+      --dk-primary: #059669;
+      --dk-primary-dark: color-mix(in srgb, var(--dk-primary) 82%, #000000);
+      --dk-primary-soft: color-mix(in srgb, var(--dk-primary) 10%, #ffffff);
+      --dk-primary-border: color-mix(in srgb, var(--dk-primary) 28%, transparent);
+    }
     [id^="view-"] { display: none !important; }
     [id^="view-"].is-active { display: block !important; }
     html.dk-booting .saas-nav-dock,
@@ -15,12 +21,31 @@
       letter-spacing: -0.01em !important;
     }
     .dk-btn-copy-plan:hover {
-      border-color: #059669 !important;
-      color: #065f46 !important;
-      background: #f0fdf4 !important;
+      border-color: var(--dk-primary) !important;
+      color: var(--dk-primary-dark) !important;
+      background: var(--dk-primary-soft) !important;
     }
   </style>
   <script>
+    (function dkBootBrandColor() {
+      try {
+        var c = localStorage.getItem('dk_brand_color');
+        if (!c || !/^#[0-9a-fA-F]{6}$/.test(c)) {
+          var cp = JSON.parse(localStorage.getItem('diyetkalfa_clinic_profile') || 'null');
+          if (cp && cp.customColor && /^#[0-9a-fA-F]{6}$/.test(cp.customColor)) {
+            c = cp.customColor;
+          } else if (cp && cp.theme) {
+            var map = { default: '#059669', sapphire: '#1e40af', rose: '#9d4b63', emerald: '#0f766e', dark: '#059669' };
+            c = map[cp.theme] || '#059669';
+          } else {
+            c = '#059669';
+          }
+        }
+        var rootStyle = document.documentElement.style;
+        rootStyle.setProperty('--dk-primary', c);
+        rootStyle.setProperty('--dk-theme-primary', c);
+      } catch (e) {}
+    })();
     document.documentElement.classList.add('dk-booting');
     window.addEventListener('DOMContentLoaded', function() {
       requestAnimationFrame(function() { document.documentElement.classList.remove('dk-booting'); });
@@ -2607,21 +2632,21 @@ a.dk-brand-pod, .dk-brand-pod {
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="13.5" cy="6.5" r=".5" fill="#059669"/><circle cx="17.5" cy="10.5" r=".5" fill="#059669"/><circle cx="8.5" cy="7.5" r=".5" fill="#059669"/><circle cx="6.5" cy="12.5" r=".5" fill="#059669"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
           <span>Merkez &amp; Marka Ayarları</span>
         </button>
-        <button id="header-license-btn" onclick="openLicenseModal()" title="Kurumsal Lisans ve Paket Bitiş Tarihi Detayları" style="display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #ffffff 0%, #f7f9f8 100%) !important; border: 1px solid #d1d5db !important; box-shadow: 0 2px 8px rgba(6, 78, 59, 0.06), inset 0 1px 0 #ffffff !important; padding: 5px 12px 5px 10px !important; border-radius: 999px !important; cursor: pointer; transition: all 0.2s ease;">
-          <span style="width: 24px; height: 24px; border-radius: 50%; background: #fffbeb; border: 1px solid #b45309; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+        <button id="header-license-btn" onclick="openLicenseModal()" title="Kurumsal Lisans ve Paket Bitiş Tarihi Detayları" style="display: inline-flex; align-items: center; gap: 10px; background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important; border: 1px solid #e2e8f0 !important; box-shadow: 0 2px 6px rgba(0,0,0,0.04) !important; padding: 5px 12px 5px 10px !important; border-radius: 999px !important; cursor: pointer; transition: all 0.2s ease;">
+          <span style="width: 24px; height: 24px; border-radius: 50%; background: var(--dk-primary-soft); border: 1px solid var(--dk-primary-border); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--dk-primary)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
           </span>
           <span id="header-license-tier" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; color: #1c1917 !important;">Kurumsal Lisans</span>
-          <span style="display:inline-flex;align-items:center;gap:5px;background: #ecfdf5 !important; border: 1px solid #a7f3d0 !important; padding: 3px 10px; border-radius: 999px;">
-            <span style="width:6px;height:6px;border-radius:50%;background:#059669;display:inline-block;"></span>
-            <span id="header-license-days" style="font-variant-numeric: tabular-nums; font-size: 11.5px; font-weight: 700; color: #065f46 !important;">365 Gün Kaldı</span>
+          <span style="display:inline-flex;align-items:center;gap:5px;background: var(--dk-primary-soft) !important; border: 1px solid var(--dk-primary-border) !important; padding: 3px 10px; border-radius: 999px;">
+            <span style="width:6px;height:6px;border-radius:50%;background:var(--dk-primary);display:inline-block;"></span>
+            <span id="header-license-days" style="font-variant-numeric: tabular-nums; font-size: 11.5px; font-weight: 700; color: var(--dk-primary-dark) !important;">365 Gün Kaldı</span>
           </span>
         </button>
-        <button onclick="printClinicalDossier()" style="background: #059669; color: #ffffff !important; border: 1px solid rgba(125, 211, 252, 0.35); padding: 7px 14px; border-radius: 9px; font-weight: 600; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 10px rgba(2, 132, 199, 0.3); transition: all 0.2s ease;">
+        <button id="btn-header-pdf" onclick="printClinicalDossier()" style="background: var(--dk-primary) !important; color: #ffffff !important; border: 1px solid var(--dk-primary-dark); padding: 7px 14px; border-radius: 9px; font-weight: 600; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease;">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
           <span>PDF / Yazdır</span>
         </button>
-        <button onclick="saveCurrentClient()" style="background: #059669; color: #ffffff !important; border: 1px solid rgba(147, 197, 253, 0.35); padding: 7px 14px; border-radius: 9px; font-weight: 600; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 10px rgba(37, 99, 235, 0.3); transition: all 0.2s ease;">
+        <button id="btn-header-save" onclick="saveCurrentClient()" style="background: var(--dk-primary) !important; color: #ffffff !important; border: 1px solid var(--dk-primary-dark); padding: 7px 14px; border-radius: 9px; font-weight: 600; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease;">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
           <span>Kaydet</span>
         </button>
@@ -3134,7 +3159,7 @@ a.dk-brand-pod, .dk-brand-pod {
 
                         <!-- BUTONLAR (MOBİLDE TAM UYUMLU) -->
             <div class="action-button-group">
-              <button onclick="changeCurrentDayDiet()" class="btn btn-pastel-green" style="background: #059669 !important; color: #ffffff !important; border: 1px solid #059669 !important; box-shadow: 0 3px 10px rgba(5, 150, 105, 0.25) !important;" title="Bu gün için farklı bir alternatif menü üret">
+              <button onclick="changeCurrentDayDiet()" class="btn btn-pastel-green" title="Bu gün için farklı bir alternatif menü üret">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
                 <span>Menüyü Değiştir</span>
               </button>
@@ -3144,7 +3169,7 @@ a.dk-brand-pod, .dk-brand-pod {
                 <span>7 Günü Yenile</span>
               </button>
 
-              <button onclick="shareActiveDayWhatsApp()" class="btn btn-whatsapp-pastel dk-btn-copy-plan" style="background: #ffffff !important; color: #1c1917 !important; border: 1.5px solid #d6d3d1 !important; box-shadow: 0 1px 3px rgba(0,0,0,0.04); font-weight: 700 !important;">
+              <button onclick="shareActiveDayWhatsApp()" class="btn btn-whatsapp-pastel dk-btn-copy-plan">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span>Metin Olarak Kopyala</span>
               </button>
@@ -3811,7 +3836,7 @@ a.dk-brand-pod, .dk-brand-pod {
           <button onclick="downloadSampleExcelTemplate()" class="btn btn-secondary" title="Diyetisyenler için hazırlanmış standart Excel şablonunu indirin">
             <span>📑 Standart Danışan Şablonu İndir</span>
           </button>
-          <button onclick="addNewExcelRow()" class="btn btn-pastel-green" style="background: #059669; color:#ffffff;" title="Tabloya yeni danışan satırı ekle">
+          <button onclick="addNewExcelRow()" class="btn btn-pastel-green" style="" title="Tabloya yeni danışan satırı ekle">
             <span>Yeni Danışan Satırı</span>
           </button>
         </div>
@@ -3868,7 +3893,7 @@ a.dk-brand-pod, .dk-brand-pod {
       <!-- Randevu Takvimi Hızlı Aksiyon Araç Çubuğu -->
       <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 12px 18px; margin-bottom: 16px;">
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-          <button onclick="openPhonebookModal()" class="btn btn-pastel-green" style="background: #059669; color:#ffffff;" title="Telefon rehberinden veya VCF dosyasından danışan aktarın">
+          <button onclick="openPhonebookModal()" class="btn btn-pastel-green" style="" title="Telefon rehberinden veya VCF dosyasından danışan aktarın">
             <span>Rehberden Danışan Aktar</span>
           </button>
           <button onclick="importAptsFromExcel()" class="btn btn-pastel-sage" title="Excel tablonuzdaki randevuları tek tıkla takvime aktarın">
@@ -4055,7 +4080,7 @@ a.dk-brand-pod, .dk-brand-pod {
           </div>
 
           <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
-            <button onclick="createNewAppointment()" class="btn btn-pastel-green" style="background: #059669; color:#ffffff; padding: 10px 20px; font-weight: 800;">
+            <button onclick="createNewAppointment()" class="btn btn-pastel-green" style=" padding: 10px 20px; font-weight: 800;">
               <span>Randevuyu Kaydet & Hatırlatma Hazırla</span>
             </button>
           </div>
@@ -5456,6 +5481,11 @@ a.dk-brand-pod, .dk-brand-pod {
 
       const root = document.documentElement;
       const activeFg = dkHexLuminance(pal.primary) > 0.62 ? '#0f172a' : '#ffffff';
+      root.style.setProperty('--dk-primary', pal.primary);
+      root.style.setProperty('--dk-primary-dark', pal.primaryDark);
+      root.style.setProperty('--dk-primary-soft', dkMixHex(pal.primary, '#ffffff', 0.10));
+      root.style.setProperty('--dk-primary-border', dkMixHex(pal.primary, '#ffffff', 0.28));
+      try { localStorage.setItem('dk_brand_color', pal.primary); } catch (bce) {}
       root.style.setProperty('--dk-theme-primary', pal.primary);
       root.style.setProperty('--dk-theme-primary-dark', pal.primaryDark);
       root.style.setProperty('--dk-theme-accent', pal.accent);
@@ -12197,7 +12227,7 @@ setTimeout(initLicenseUI, 300);
     <textarea id="txt-excel-paste" placeholder="Klinik Danışan Formatı:&#10;Klinik Danışan Dosyası #104	05551234567	32 / E	88	84	78	Kilo Verme&#10;Ayşe Kaya	05329876543	28 / K	65	62	58	HOMA-IR" style="width: 100%; height: 160px; padding: 12px; border-radius: 10px; border: 1.5px solid #94a3b8; font-size: 12.5px; font-family: monospace; outline: none; box-sizing: border-box;"></textarea>
     <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px;">
       <button onclick="closeExcelPasteModal()" class="btn btn-secondary">İptal</button>
-      <button onclick="applyExcelPaste()" class="btn btn-pastel-green" style="background: #059669; color:#ffffff; font-weight: 800;">
+      <button onclick="applyExcelPaste()" class="btn btn-pastel-green" style=" font-weight: 800;">
         <span>✓ Tabloya Aktar</span>
       </button>
     </div>
@@ -12293,7 +12323,7 @@ setTimeout(initLicenseUI, 300);
     <textarea id="sms-modal-text" style="width: 100%; height: 110px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #94a3b8; font-size: 13px; font-family: inherit; margin-top: 6px; box-sizing: border-box;"></textarea>
 
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px;">
-      <button onclick="executeSendSms('gateway')" class="btn btn-pastel-green" style="background: #059669; color:#ffffff; padding: 12px; font-weight: 800;">
+      <button onclick="executeSendSms('gateway')" class="btn btn-pastel-green" style=" padding: 12px; font-weight: 800;">
         <span>SMS API ile İlet</span>
       </button>
       <button onclick="executeSendSms('device')" class="btn btn-pastel-sage" style="padding: 12px; font-weight: 800;">
@@ -12358,7 +12388,7 @@ setTimeout(initLicenseUI, 300);
 
     <div style="display: flex; justify-content: flex-end; gap: 10px;">
       <button onclick="closeSmsSettingsModal()" class="btn btn-secondary">Kapat</button>
-      <button onclick="saveSmsSettings()" class="btn btn-pastel-green" style="background: #059669; color:#ffffff; font-weight:800;">Kaydet</button>
+      <button onclick="saveSmsSettings()" class="btn btn-pastel-green" style=" font-weight:800;">Kaydet</button>
     </div>
   </div>
 </div>
@@ -13126,13 +13156,63 @@ body {
   color: var(--dk-theme-text) !important;
   transition: background-color 0.22s ease, color 0.22s ease;
 }
-.btn-pastel-green, .btn-primary {
-  background: var(--dk-theme-primary) !important;
-  border-color: var(--dk-theme-primary-dark) !important;
+.btn-pastel-green, .btn-primary, #btn-header-pdf, #btn-header-save {
+  background: var(--dk-primary) !important;
+  border-color: var(--dk-primary-dark) !important;
   color: #ffffff !important;
 }
-.btn-pastel-green:hover, .btn-primary:hover {
-  background: var(--dk-theme-primary-dark) !important;
+.btn-pastel-green:hover, .btn-primary:hover, #btn-header-pdf:hover, #btn-header-save:hover {
+  background: var(--dk-primary-dark) !important;
+}
+.saas-nav-dock .saas-tab-btn.active {
+  background: var(--dk-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--dk-primary-dark) !important;
+}
+.saas-nav-dock .saas-tab-btn:not(.active) .dk-tab-ico svg {
+  color: var(--dk-primary) !important;
+  stroke: var(--dk-primary) !important;
+}
+.clinical-cockpit-box.dk-exec-hero {
+  border-top: 3px solid var(--dk-primary) !important;
+}
+.day-pill.active {
+  background: var(--dk-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--dk-primary-dark) !important;
+}
+.dk-btn-copy-plan, .btn-pastel-sage {
+  background: #ffffff !important;
+  color: var(--dk-primary) !important;
+  border: 1.5px solid var(--dk-primary-border) !important;
+}
+.dk-btn-copy-plan:hover, .btn-pastel-sage:hover {
+  background: var(--dk-primary-soft) !important;
+  color: var(--dk-primary-dark) !important;
+  border-color: var(--dk-primary) !important;
+}
+#btn-support-assistant {
+  background: var(--dk-primary) !important;
+  color: #ffffff !important;
+  border-color: var(--dk-primary-dark) !important;
+}
+.meal-card {
+  border-left: 4px solid var(--dk-primary) !important;
+}
+.meal-cals, .meal-type-pill {
+  background: var(--dk-primary-soft) !important;
+  color: var(--dk-primary-dark) !important;
+  border-color: var(--dk-primary-border) !important;
+}
+.who-audit-bar {
+  background: var(--dk-primary-dark) !important;
+  border-color: var(--dk-primary-border) !important;
+}
+#header-license-btn {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
+  color: #1c1917 !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
 }
 .hero-banner {
   background: var(--dk-theme-hero-grad) !important;
@@ -14274,7 +14354,7 @@ body.theme-dark .food-gi-pill.dk-gi-high { background: rgba(239,68,68,0.16) !imp
       <button type="submit" style="background: #047857; color: #ffffff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 14px; cursor: pointer;">➔</button>
     </form>
   </div>
-  <button type="button" onclick="toggleAiChat()" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: 1px solid rgba(255,255,255,0.22); padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(6,95,70,0.28);">
+  <button id="btn-support-assistant" type="button" onclick="toggleAiChat()" style="background: var(--dk-primary); color: #ffffff; border: 1px solid var(--dk-primary-dark); padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(15,23,42,0.16);">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     <span>Destek Asistanı</span>
   </button>
