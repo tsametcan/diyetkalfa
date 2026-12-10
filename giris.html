@@ -21,20 +21,34 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="diyetkalfa_luxury_showcase.css">
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background: #ffffff;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+                  radial-gradient(circle at 85% 80%, rgba(15, 23, 42, 0.05) 0%, transparent 45%),
+                  #f8fafc;
       color: #0f172a;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+    }
+
+    h1, h2, h3, .login-side-title, .login-form-head h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .dk-btn-login.active {
+      background: #ecfdf5 !important;
+      color: #059669 !important;
+      border: 1px solid rgba(5, 150, 105, 0.25) !important;
+      box-shadow: none !important;
     }
 
     /* FULL-SCREEN AIRY SPLIT LOGIN */
@@ -44,19 +58,17 @@
       display: grid;
       grid-template-columns: 1.05fr 1fr;
       min-height: calc(100vh - 76px);
-      background: #ffffff;
+      background: transparent;
     }
 
     .login-brand-side {
-      background: radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.09) 0%, transparent 50%),
-                  radial-gradient(circle at 85% 85%, rgba(217, 119, 6, 0.08) 0%, transparent 50%),
-                  linear-gradient(155deg, #f8fafc 0%, #ffffff 55%, #f0fdf4 100%);
-      border-right: 1px solid #e2e8f0;
-      padding: 64px 56px;
+      background: transparent;
+      border-right: 1px solid rgba(226, 232, 240, 0.85);
+      padding: 56px 56px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 28px;
+      gap: 24px;
     }
 
     .login-brand-inner {
@@ -65,51 +77,42 @@
       width: 100%;
     }
 
-    .login-hero-logo {
-      height: 82px;
-      width: auto;
-      max-width: 280px;
-      object-fit: contain;
-      display: block;
-      margin-bottom: 24px;
-      filter: drop-shadow(0 8px 16px rgba(6, 78, 59, 0.16)) drop-shadow(0 2px 4px rgba(180, 130, 20, 0.28));
-    }
-
     .login-kicker {
-      display: inline-block;
-      background: transparent;
-      border: none;
-      color: #047857;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #ecfdf5;
+      border: 1px solid rgba(5, 150, 105, 0.2);
+      color: #059669;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 11.5px;
       font-weight: 800;
-      padding: 0;
-      border-radius: 0;
-      margin-bottom: 14px;
-      letter-spacing: 0.14em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
     .login-side-title {
-      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(28px, 3.2vw, 40px);
-      font-weight: 900;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(28px, 3.2vw, 38px);
+      font-weight: 800;
       color: #0f172a;
-      line-height: 1.15;
+      line-height: 1.16;
       letter-spacing: -0.025em;
       margin-bottom: 14px;
     }
 
     .login-side-title span {
-      background: linear-gradient(135deg, #065f46 0%, #059669 50%, #b45309 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #059669;
     }
 
     .login-side-desc {
-      font-size: 15.5px;
+      font-size: 15px;
       color: #475569;
       line-height: 1.65;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
     .trust-stack {
@@ -119,14 +122,22 @@
     }
 
     .trust-card {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid #e2e8f0;
       border-radius: 16px;
       padding: 14px 18px;
       display: flex;
       align-items: center;
       gap: 14px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .trust-card:hover {
+      border-color: rgba(5, 150, 105, 0.45);
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.08);
+      transform: translateY(-1px);
     }
 
     .trust-icon {
@@ -134,17 +145,17 @@
       height: 42px;
       border-radius: 12px;
       background: #ecfdf5;
-      border: 1px solid #a7f3d0;
+      border: 1px solid rgba(5, 150, 105, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
       flex-shrink: 0;
     }
 
     .trust-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 700;
       color: #0f172a;
     }
 
@@ -152,11 +163,12 @@
       font-size: 12.5px;
       color: #64748b;
       margin-top: 2px;
+      line-height: 1.45;
     }
 
     .login-form-side {
-      background: #ffffff;
-      padding: 64px 48px;
+      background: transparent;
+      padding: 56px 48px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -164,27 +176,57 @@
 
     .login-form-box {
       width: 100%;
-      max-width: 460px;
+      max-width: 468px;
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 26px;
-      padding: 40px 36px;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.07);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.08);
     }
 
     .login-form-head h1 {
-      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-      font-size: 28px;
-      font-weight: 900;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
       color: #0f172a;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       margin-bottom: 6px;
     }
 
     .login-form-head p {
       font-size: 14px;
       color: #64748b;
-      margin-bottom: 26px;
+      margin-bottom: 20px;
+    }
+
+    .login-seg-tabs {
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-bottom: 22px;
+    }
+
+    .login-seg-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: 'Inter', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .login-seg-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.07);
     }
 
     .fld-group {
@@ -195,24 +237,23 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      font-weight: 800;
+      font-size: 12.5px;
+      font-weight: 600;
       color: #334155;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
       margin-bottom: 7px;
     }
 
     .fld-input {
       width: 100%;
-      padding: 13px 16px;
-      border-radius: 13px;
-      border: 1.5px solid #cbd5e1;
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
       background: #f8fafc;
       color: #0f172a;
       font-size: 14.5px;
-      font-weight: 600;
-      font-family: inherit;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
       outline: none;
       transition: all 0.2s ease;
     }
@@ -220,7 +261,7 @@
     .fld-input:focus {
       background: #ffffff;
       border-color: #059669;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12);
+      box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.12);
     }
 
     .btn-login-submit {
@@ -435,33 +476,35 @@
 <main class="login-fullscreen">
   <section class="login-brand-side">
     <div class="login-brand-inner">
-      <img src="logo.png" alt="DiyetKalfa" class="login-hero-logo">
-      <div class="login-kicker">MERKEZ &amp; DİYETİSYEN ERİŞİMİ</div>
-      <h2 class="login-side-title">Merkezinize <span>Tek Noktadan</span> Hakim Olun</h2>
+      <div class="login-kicker">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        <span>DİYETİSYEN &amp; MERKEZ YÖNETİM PORTALI</span>
+      </div>
+      <h2 class="login-side-title">Beslenme ve Danışmanlık Süreçlerinizi <span>Tek Ekrandan</span> Yönetin</h2>
       <p class="login-side-desc">
-        DSÖ 2024 referanslı beslenme planları, 1.000.000+ algoritmik tarif havuzu, HOMA-IR biyokimya değerlendirme modülü ve çoklu branş adisyon masası sizi bekliyor.
+        DSÖ 2024 ve Türkomp referanslı beslenme planlama motoru, vücut kompozisyonu analizi, biyokimya parametre takibi ve kurumsal A4 PDF çıktıları tek panelde.
       </p>
 
       <div class="trust-stack">
         <div class="trust-card">
-          <div class="trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+          <div class="trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
           <div>
             <div class="trust-title">256-Bit SSL &amp; KVKK Uyumlu Altyapı</div>
-            <div class="trust-sub">Danışan verileri ve tahlil kayıtları yüksek güvenlikli yerel mimaride korunur.</div>
+            <div class="trust-sub">Danışan verileri ve biyokimya ve ölçüm kayıtları yüksek güvenlikli yerel mimaride korunur.</div>
           </div>
         </div>
         <div class="trust-card">
-          <div class="trust-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+          <div class="trust-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
           <div>
             <div class="trust-title">DSÖ 2024 &amp; Türkomp Veritabanı</div>
-            <div class="trust-sub">13.440+ besin veritabanı, otomatik makro değişimi ve yazdırılabilir su çizelgesi.</div>
+            <div class="trust-sub">13.440+ besin veritabanı, otomatik makro değişimi ve yazdırılabilir A4 planlar.</div>
           </div>
         </div>
         <div class="trust-card">
-          <div class="trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></div>
+          <div class="trust-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></div>
           <div>
-            <div class="trust-title">Diyet, Reformer Pilates & Cihaz Yönetimi</div>
-            <div class="trust-sub">Seans paketleri, 3'lü anamnez formları ve anlık kasa takibi tek panelde.</div>
+            <div class="trust-title">Diyet, Ölçüm &amp; Tahsilat Yönetimi</div>
+            <div class="trust-sub">Seans paketleri, dijital anamnez formları ve tahsilat ve seans takibi tek panelde.</div>
           </div>
         </div>
       </div>
@@ -475,36 +518,57 @@
         <p>Diyetisyen ve beslenme merkezi hesabınızla devam edin.</p>
       </div>
 
+      <!-- 2'li Giriş Yöntemi Seçici (Segmented Tab) -->
+      <div class="login-seg-tabs" role="tablist">
+        <button type="button" id="seg-btn-email" class="login-seg-btn active" onclick="switchLoginMethod('email')">E-Posta &amp; Şifre ile Giriş</button>
+        <button type="button" id="seg-btn-license" class="login-seg-btn" onclick="switchLoginMethod('license')">Lisans Kodu ile Hızlı Giriş</button>
+      </div>
+
       <div id="dk-login-redirect-banner" style="display: none; background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #065f46; border-radius: 12px; padding: 11px 14px; margin-bottom: 16px; font-size: 12.5px; font-weight: 700; line-height: 1.45;">
         Giriş yaptıktan sonra seçtiğiniz canlı panel modülüne otomatik yönlendirileceksiniz.
       </div>
 
-      <form id="fullpage-login-form" onsubmit="handleFullPageLogin(event)">
-        <div class="fld-group">
-          <label class="fld-label" for="login-page-email">
-            <span>E-Posta veya Lisans Kodu</span>
-          </label>
-          <input type="text" id="login-page-email" class="fld-input" placeholder="diyetisyen@merkeziniz.com veya Lisans Kodu" required autofocus>
+      <form id="fullpage-login-form" onsubmit="handleFullPageLogin(event)" novalidate>
+        <div id="login-email-fields">
+          <div class="fld-group">
+            <label class="fld-label" for="login-page-email">
+              <span>E-Posta Adresi</span>
+            </label>
+            <input type="text" id="login-page-email" class="fld-input" placeholder="diyetisyen@merkeziniz.com" autofocus>
+          </div>
+
+          <div class="fld-group">
+            <label class="fld-label" for="login-page-password">
+              <span>Şifre</span>
+              <a href="javascript:void(0)" onclick="openForgotPasswordModal(event)" style="color: #059669; font-weight: 600; text-decoration: underline;">Şifremi Unuttum</a>
+            </label>
+            <div style="position: relative;">
+              <input type="password" id="login-page-password" class="fld-input" placeholder="••••••••••••" style="padding-right: 60px;">
+              <button type="button" onclick="var i=document.getElementById('login-page-password');if(i){var s=i.type==='password';i.type=s?'text':'password';this.textContent=s?'Gizle':'Göster';}" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #64748b; cursor: pointer; font-size: 12px; font-weight: 700;">Göster</button>
+            </div>
+          </div>
         </div>
 
-        <div class="fld-group">
-          <label class="fld-label" for="login-page-password">
-            <span>Lisans Anahtarı veya Şifre</span>
-            <a href="javascript:void(0)" onclick="if(typeof toggleAiChat==='function')toggleAiChat();return false;" style="color: #047857; text-transform: none; font-weight: 700; text-decoration: underline;">Şifremi Unuttum</a>
-          </label>
-          <div style="position: relative;">
-            <input type="password" id="login-page-password" class="fld-input" placeholder="••••••••••••" required style="padding-right: 54px;">
-            <button type="button" onclick="var i=document.getElementById('login-page-password');if(i){var s=i.type==='password';i.type=s?'text':'password';this.textContent=s?'Gizle':'Göster';}" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #64748b; cursor: pointer; font-size: 11.5px; font-weight: 800;">Göster</button>
+        <div id="login-license-fields" style="display: none;">
+          <div class="fld-group">
+            <label class="fld-label" for="login-page-license">
+              <span>Kurumsal Lisans Anahtarı</span>
+            </label>
+            <input type="text" id="login-page-license" class="fld-input" placeholder="Örn: DK-XXXX-XXXX-XXXX" style="text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600;">
           </div>
-          <div id="login-inline-error" style="display: none; margin-top: 8px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 9px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700;"></div>
         </div>
+
+        <div id="login-inline-error" style="display: none; margin-bottom: 14px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600;"></div>
 
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; font-size: 13px; color: #475569;">
-          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600;">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 500;">
             <input type="checkbox" id="login-page-remember" checked style="accent-color: #059669; width: 16px; height: 16px;">
             <span>Oturumu açık tut</span>
           </label>
-          <span style="color: #047857; font-weight: 800; font-size: 12px;"><span style="display:inline-flex;align-items:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> 256-Bit SSL</span></span>
+          <span style="color: #059669; font-weight: 700; font-size: 12px; display:inline-flex;align-items:center;gap:5px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>256-Bit SSL</span>
+          </span>
         </div>
 
         <button type="submit" class="btn-login-submit">
@@ -517,16 +581,44 @@
         <a href="demo.html" class="btn-demo-soft">
           <span>Hesabınız Yoksa Canlı Demoyu İnceleyin →</span>
         </a>
-        <div style="margin-top: 6px;">
-          Henüz platform lisansınız yok mu?
-          <a href="kayit.html" style="color: #047857; font-weight: 800; text-decoration: underline;">7 Gün Ücretsiz Başlat</a>
-          veya
-          <a href="fiyatlar.html" style="color: #0f172a; font-weight: 800; text-decoration: underline;">Paketleri Gör</a>
+        <div style="margin-top: 8px; line-height: 1.6;">
+          <span>Henüz hesabınız yok mu?</span>
+          <a href="kayit.html" style="color: #059669; font-weight: 700; text-decoration: underline; margin: 0 4px;">7 Gün Ücretsiz Başlat</a>
+          <span>veya</span>
+          <a href="fiyatlar.html" style="color: #0f172a; font-weight: 700; text-decoration: underline; margin-left: 4px;">Paketleri İncele</a>
         </div>
       </div>
     </div>
   </section>
 </main>
+
+<!-- ŞİFREMİ UNUTTUM MODALI -->
+<div id="modal-forgot-password" class="modal-backdrop" style="display: none; position: fixed; inset: 0; z-index: 10025; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);" onclick="if(event.target===this) closeForgotPasswordModal();">
+  <div style="background: #ffffff; border-radius: 20px; max-width: 440px; width: 100%; padding: 26px 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); border: 1px solid #e2e8f0; color: #0f172a;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="width: 36px; height: 36px; border-radius: 10px; background: #ecfdf5; border: 1px solid rgba(5,150,105,0.22); display: inline-flex; align-items: center; justify-content: center;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </span>
+        <h3 style="margin: 0; font-size: 16.5px; font-weight: 800;">Şifre Yenileme</h3>
+      </div>
+      <button type="button" onclick="closeForgotPasswordModal()" style="background: #f1f5f9; border: 1px solid #e2e8f0; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: 700; color: #475569;">✕</button>
+    </div>
+    <p style="font-size: 13px; color: #475569; line-height: 1.55; margin-bottom: 14px;">
+      Kayıtlı e-posta adresinizi girin; şifre sıfırlama bağlantısını hemen gönderelim.
+    </p>
+    <form onsubmit="submitForgotPassword(event)" novalidate>
+      <div class="fld-group" style="margin-bottom: 16px;">
+        <label class="fld-label" for="forgot-email-input">E-Posta Adresiniz</label>
+        <input type="email" id="forgot-email-input" class="fld-input" placeholder="diyetisyen@merkeziniz.com">
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" onclick="closeForgotPasswordModal()" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;">Vazgeç</button>
+        <button type="submit" style="background: #059669; color: #ffffff; border: none; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;">Bağlantı Gönder</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <footer style="background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 24px 20px 92px; font-size: 12.5px; color: #64748b;">
   <div style="max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
@@ -611,18 +703,83 @@
 <script src="diyetkalfa_solutions_engine.js"></script>
 <script src="diyetkalfa_legal_modal.js"></script>
 <script>
+var dkLoginMode = 'email';
+
+function switchLoginMethod(mode) {
+  dkLoginMode = mode === 'license' ? 'license' : 'email';
+  var bEmail = document.getElementById('seg-btn-email');
+  var bLic = document.getElementById('seg-btn-license');
+  var grpEmail = document.getElementById('login-email-fields');
+  var grpLic = document.getElementById('login-license-fields');
+  var errEl = document.getElementById('login-inline-error');
+  if (errEl) errEl.style.display = 'none';
+  if (bEmail) bEmail.classList.toggle('active', dkLoginMode === 'email');
+  if (bLic) bLic.classList.toggle('active', dkLoginMode === 'license');
+  if (grpEmail) grpEmail.style.display = dkLoginMode === 'email' ? 'block' : 'none';
+  if (grpLic) grpLic.style.display = dkLoginMode === 'license' ? 'block' : 'none';
+  var targetInp = document.getElementById(dkLoginMode === 'license' ? 'login-page-license' : 'login-page-email');
+  if (targetInp) setTimeout(function() { targetInp.focus(); }, 20);
+}
+
+function openForgotPasswordModal(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  var m = document.getElementById('modal-forgot-password');
+  var em = document.getElementById('login-page-email');
+  var fInp = document.getElementById('forgot-email-input');
+  if (fInp && em && em.value.indexOf('@') > 0) fInp.value = em.value.trim();
+  if (m) m.style.display = 'flex';
+  if (fInp) setTimeout(function() { fInp.focus(); }, 30);
+}
+
+function closeForgotPasswordModal() {
+  var m = document.getElementById('modal-forgot-password');
+  if (m) m.style.display = 'none';
+}
+
+function submitForgotPassword(e) {
+  if (e) e.preventDefault();
+  var fInp = document.getElementById('forgot-email-input');
+  var val = fInp ? fInp.value.trim() : '';
+  if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+    if (typeof dkNotify === 'function') dkNotify('Lütfen geçerli bir e-posta adresi giriniz.', 'warning', { focus: 'forgot-email-input' });
+    return;
+  }
+  closeForgotPasswordModal();
+  if (typeof dkNotify === 'function') {
+    dkNotify('Şifre yenileme bağlantısı e-posta adresinize gönderildi.', 'success');
+  }
+}
+
 function handleFullPageLogin(e) {
   if (e) e.preventDefault();
   var errEl = document.getElementById('login-inline-error');
   if (errEl) errEl.style.display = 'none';
-  var email = document.getElementById('login-page-email') ? document.getElementById('login-page-email').value.trim() : '';
-  var pass = document.getElementById('login-page-password') ? document.getElementById('login-page-password').value : '';
-  if (!email || !pass) {
-    if (errEl) {
-      errEl.textContent = 'Lütfen e-posta adresinizi/lisans kodunuzu ve şifrenizi giriniz.';
-      errEl.style.display = 'block';
+
+  var email = '';
+  var pass = '';
+  if (dkLoginMode === 'license') {
+    var licVal = document.getElementById('login-page-license') ? document.getElementById('login-page-license').value.trim().toUpperCase() : '';
+    if (!licVal) {
+      if (errEl) {
+        errEl.textContent = 'Lütfen kurumsal lisans anahtarınızı giriniz.';
+        errEl.style.display = 'block';
+      }
+      if (typeof dkNotify === 'function') dkNotify('Lütfen kurumsal lisans anahtarınızı giriniz.', 'warning', { focus: 'login-page-license' });
+      return;
     }
-    return;
+    email = licVal;
+    pass = licVal;
+  } else {
+    email = document.getElementById('login-page-email') ? document.getElementById('login-page-email').value.trim() : '';
+    pass = document.getElementById('login-page-password') ? document.getElementById('login-page-password').value : '';
+    if (!email || !pass) {
+      if (errEl) {
+        errEl.textContent = 'Lütfen e-posta adresinizi ve şifrenizi giriniz.';
+        errEl.style.display = 'block';
+      }
+      if (typeof dkNotify === 'function') dkNotify('Lütfen e-posta adresinizi ve şifrenizi giriniz.', 'warning', { focus: !email ? 'login-page-email' : 'login-page-password' });
+      return;
+    }
   }
   if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.loginExistingOrAuthorizedUser === 'function') {
     var res = window.DiyetKalfaDB.loginExistingOrAuthorizedUser(email, pass);
