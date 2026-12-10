@@ -3096,7 +3096,6 @@ a.dk-brand-pod, .dk-brand-pod {
             <div>
               <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                 <span style="font-size: 15px; font-weight: 900; color: var(--dark-slate);" id="active-day-heading">1. Gün (Pazartesi) Beslenme Planı</span>
-                <span class="logo-badge dynamic-clinic-name">Beslenme ve Diyet Merkezi</span>
               </div>
               <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;" id="active-day-subheading">
                 <span class="dynamic-clinic-sub">Kişiselleştirilmiş 7 Günlük Liste • 1.940 kcal • 6 Öğün</span>
@@ -7618,7 +7617,7 @@ a.dk-brand-pod, .dk-brand-pod {
       const targetCal = document.getElementById('stat-target-cal').innerText;
       const dayData = sevenDayPlanData[activeDay];
 
-      document.getElementById('active-day-heading').innerText = `${activeDay}. Gün (${dayData.dayName})`;
+      document.getElementById('active-day-heading').innerText = `${activeDay}. Gün (${dayData.dayName}) Beslenme Planı`;
       document.getElementById('active-day-subheading').innerText = `${clientHeading} • ${targetCal} • 6 Öğün + Detoks + Tatlı`;
 
       const container = document.getElementById('meals-container');
@@ -12415,7 +12414,7 @@ window.addEventListener('DOMContentLoaded', function() {
   if (typeof switchAppTab === 'function') {
     switchAppTab(resolvedTab);
   }
-  document.title = "DiyetKalfa - Klinik İşletim Sistemi & Diyetisyen Paneli";
+  document.title = "DiyetKalfa - Diyetisyen Yönetim ve Beslenme Planlama Paneli";
 });
 </script>
 <!-- ========================================================================== -->
