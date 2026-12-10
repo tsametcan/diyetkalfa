@@ -21,16 +21,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="diyetkalfa_luxury_showcase.css">
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
-                  radial-gradient(circle at 85% 15%, rgba(217, 119, 6, 0.05) 0%, transparent 45%),
-                  linear-gradient(180deg, #ffffff 0%, #f8fafc 60%, #ffffff 100%);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.10) 0%, transparent 60%), #f8fafc;
       color: #0f172a;
       min-height: 100vh;
       display: flex;
@@ -39,38 +37,53 @@
       overflow-x: hidden;
     }
 
+    h1, h2, h3, .demo-title, .demo-card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .dk-btn-sim.active {
+      background: #ecfdf5 !important;
+      color: #059669 !important;
+      border: 1px solid rgba(5, 150, 105, 0.25) !important;
+      box-shadow: none !important;
+    }
+
     .demo-main {
       flex: 1;
       max-width: 1180px;
       margin: 0 auto;
-      padding: 56px 24px 80px;
+      padding: 64px 24px 80px;
       width: 100%;
     }
 
     .demo-hero {
       text-align: center;
       max-width: 780px;
-      margin: 0 auto 48px;
+      margin: 0 auto 44px;
     }
 
     .demo-badge {
-      display: inline-block;
-      background: transparent;
-      border: none;
-      color: #047857;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #ecfdf5;
+      color: #059669;
+      border: 1px solid rgba(5, 150, 105, 0.22);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 11.5px;
-      font-weight: 800;
-      padding: 0;
-      border-radius: 0;
-      margin-bottom: 14px;
-      letter-spacing: 0.14em;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
     .demo-title {
-      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(32px, 4.4vw, 48px);
-      font-weight: 900;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(32px, 4.4vw, 46px);
+      font-weight: 800;
       color: #0f172a;
       line-height: 1.15;
       letter-spacing: -0.025em;
@@ -78,60 +91,109 @@
     }
 
     .demo-title span {
-      background: linear-gradient(135deg, #065f46 0%, #059669 55%, #b45309 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #059669;
     }
 
     .demo-subtitle {
       font-size: 16px;
       color: #475569;
       line-height: 1.65;
+      margin-bottom: 22px;
+    }
+
+    .demo-trust-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .demo-trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 999px;
     }
 
     .demo-action-cards {
+      max-width: 1080px;
+      margin: 0 auto 48px;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 24px;
-      margin-bottom: 42px;
+      align-items: stretch;
     }
 
     .demo-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 24px;
-      padding: 34px 32px;
+      border-radius: 22px;
+      padding: 32px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 24px;
-      box-shadow: 0 18px 46px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.06);
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
     .demo-card:hover {
-      transform: translateY(-3px);
-      border-color: #a7f3d0;
-      box-shadow: 0 24px 54px rgba(6, 95, 70, 0.09);
+      transform: translateY(-2px);
+      border-color: #0f172a;
     }
 
-    .demo-card-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
+    .demo-card-trial {
+      background: linear-gradient(155deg, #ffffff 0%, #f0fdf4 100%);
+      border: 1.5px solid rgba(5, 150, 105, 0.32);
+      box-shadow: 0 20px 40px -15px rgba(5, 150, 105, 0.12);
+    }
+
+    .demo-card-trial:hover {
+      border-color: #059669;
+      box-shadow: 0 24px 48px -15px rgba(5, 150, 105, 0.18);
+    }
+
+    .demo-card-top {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 26px;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 18px;
     }
 
+    .demo-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #ecfdf5;
+      border: 1px solid rgba(5, 150, 105, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .demo-card-pill {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
     .demo-card-title {
-      font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
-      font-size: 23px;
-      font-weight: 900;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
       color: #0f172a;
       margin-bottom: 10px;
     }
@@ -140,23 +202,44 @@
       font-size: 14.5px;
       color: #475569;
       line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .demo-card-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .demo-card-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.45;
+      font-weight: 500;
     }
 
     .demo-card-btn {
       width: 100%;
-      padding: 15px 20px;
-      border-radius: 14px;
+      height: 50px;
+      padding: 0 20px;
+      border-radius: 12px;
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 600;
       border: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       text-decoration: none;
       transition: all 0.2s ease;
-      font-family: inherit;
+      font-family: 'Inter', sans-serif;
     }
 
     .btn-panel-direct {
@@ -343,7 +426,7 @@
 
 <header class="app-header dk-top-architecture">
   <div class="dk-command-inner">
-    <a href="index.html" class="dk-brand-pod" title="DiyetKalfa Klinik Yönetim Sistemi">
+    <a href="index.html" class="dk-brand-pod" title="DiyetKalfa Beslenme ve Danışan Yönetim Sistemi">
       <img src="logo.png" alt="DiyetKalfa" class="dk-embossed-logo">
     </a>
 
@@ -399,48 +482,74 @@
 
 <main class="demo-main">
   <div class="demo-hero">
-    <div class="demo-badge">CANLI PLATFORM DENEYİMİ</div>
+    <div class="demo-badge">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      <span>CANLI PLATFORM DENEYİMİ</span>
+    </div>
     <h1 class="demo-title">DiyetKalfa'yı <span>Canlı Deneyimleyin</span></h1>
     <p class="demo-subtitle">
       Aşağıdaki interaktif modülleri sayfa içinde test edin; merkezinizde kullanmak için 7 günlük ücretsiz denemenizi başlatın veya paketinizi seçin.
     </p>
+    <div class="demo-trust-pills">
+      <span class="demo-trust-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Kredi Kartı Gerekmez</span>
+      <span class="demo-trust-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Kurulumsuz Tarayıcı Erişimi</span>
+      <span class="demo-trust-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Anında Antetli PDF Çıktısı</span>
+    </div>
   </div>
 
   <div class="demo-action-cards">
-    <div class="demo-card">
+    <!-- Sol Kart: Öne Çıkan Ücretsiz Deneme Kartı -->
+    <div class="demo-card demo-card-trial">
       <div>
-        <div class="demo-card-icon" style="background: #ecfdf5; border-color: #6ee7b7;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+        <div class="demo-card-top">
+          <div class="demo-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+          <span class="demo-card-pill" style="background: #d1fae5; color: #065f46;">EN HIZLI BAŞLANGIÇ • 0 TL</span>
+        </div>
         <h2 class="demo-card-title">7 Gün Ücretsiz Denemeyi Başlat</h2>
         <p class="demo-card-desc">
-          Kredi kartı bilgisi girmeden 30 saniyede hesabınızı oluşturun; sistem 7 günlük ücretsiz denemenizi anında tanısın ve kişisel Yönetim Panelinize geçiş yapın.
+          Kredi kartı bilgisi girmeden 30 saniyede hesabınızı oluşturun; 7 günlük ücretsiz denemenizi anında başlatıp Yönetim Panelinize geçin.
         </p>
+        <ul class="demo-card-list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>7 gün boyunca tüm modüllere sınırsız erişim</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>Kendi merkez logonuzla kurumsal A4 PDF üretimi</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>Deneme sonunda otomatik ücret çekimi yapılmaz</span></li>
+        </ul>
       </div>
-      <a href="kayit.html" class="demo-card-btn btn-panel-direct" style="text-decoration: none; border-radius: 12px;">
+      <a href="kayit.html" class="demo-card-btn btn-panel-direct">
         <span>7 Gün Ücretsiz Başlat (0 TL)</span>
-        <span>→</span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
     </div>
 
+    <!-- Sağ Kart: Lisans & Paket Karşılaştırma Kartı -->
     <div class="demo-card">
       <div>
-        <div class="demo-card-icon" style="background: #f1f5f9; border: 1px solid #cbd5e1;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+        <div class="demo-card-top">
+          <div class="demo-card-icon" style="background: #f1f5f9; border: 1px solid #cbd5e1;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+          <span class="demo-card-pill" style="background: #f1f5f9; color: #334155;">YILLIK ALIMDA 2 AY ÜCRETSİZ</span>
+        </div>
         <h2 class="demo-card-title">Lisans Paketlerini İncele &amp; Satın Al</h2>
         <p class="demo-card-desc">
-          Aylık veya yıllık (2 ay ücretsiz avantajlı) esnek dönemlerle merkezinize uygun olanı seçin; ödemeniz onaylandığı anda tam yetkili yönetim paneliniz açılsın.
+          Aylık veya yıllık esnek dönemlerle merkezinize uygun olanı seçin; ödemeniz onaylandığı anda tam yetkili yönetim paneliniz açılsın.
         </p>
+        <ul class="demo-card-list">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>Bireysel uzmanlardan çok şubeli merkezlere 4 esnek paket</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>Anlaşmalı kredi kartlarına taksit ve kurumsal fatura</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>14 gün koşulsuz lisans iade güvencesi</span></li>
+        </ul>
       </div>
-      <a href="fiyatlar.html" class="demo-card-btn btn-trial-gold" style="text-decoration: none; border-radius: 12px;">
-        <span>Paketleri &amp; Fiyatları Gör</span>
-        <span>→</span>
+      <a href="fiyatlar.html" class="demo-card-btn btn-trial-gold">
+        <span>Paketleri &amp; Fiyatları İncele</span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
       </a>
     </div>
   </div>
 
-  <div class="demo-bench-box">
+  <div class="demo-bench-box" style="border-top: 1px solid #e2e8f0; padding-top: 40px;">
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
       <div>
-        <span style="font-size: 11px; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.06em;">İNTERAKTİF MODÜL VİTRİNİ</span>
-        <h3 style="font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 900; color: #0f172a; margin-top: 4px;">Modülleri Şimdi Sayfa İçinde Test Edin</h3>
+        <span style="font-size: 11px; font-weight: 800; color: #059669; text-transform: uppercase; letter-spacing: 0.06em;">İNTERAKTİF MODÜL VİTRİNİ</span>
+        <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; color: #0f172a; margin-top: 4px;">Modülleri Şimdi Sayfa İçinde Test Edin</h3>
       </div>
       <span style="font-size: 12.5px; color: #64748b; font-weight: 600;">Tıklayarak anlık deneyimleyin</span>
     </div>
@@ -522,14 +631,14 @@
         <div style="width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; font-size: 18px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
         <div>
           <div style="font-weight: 800; font-size: 13.5px;">DiyetKalfa Asistanı</div>
-          <div style="font-size: 11px; color: #d1fae5;">7/24 Canlı Klinik Destek</div>
+          <div style="font-size: 11px; color: #d1fae5;">7/24 Canlı Platform Desteği</div>
         </div>
       </div>
       <button type="button" onclick="toggleAiChat()" style="background: rgba(255,255,255,0.16); border: none; width: 28px; height: 28px; border-radius: 50%; color: #ffffff; font-size: 14px; cursor: pointer;">✕</button>
     </div>
     <div id="ai-chat-messages" style="flex: 1; padding: 14px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: #0f172a;">
       <div style="background: #ffffff; border: 1px solid #e2e8f0; padding: 10px 12px; border-radius: 12px;">
-        Merhaba! Canlı demo, paketler veya klinik özellikler hakkında her şeyi sorabilirsiniz.
+        Merhaba! Canlı demo, paketler veya platform özellikler hakkında her şeyi sorabilirsiniz.
       </div>
       <div id="ai-quick-chips" style="display: flex; flex-direction: column; gap: 6px;">
         <button type="button" onclick="triggerQuickPrompt('Paketler ve fiyatlar ne kadar?')" style="text-align:left; background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; padding:8px 10px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer;">Paketler ve Fiyatlar</button>
