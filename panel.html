@@ -1306,19 +1306,32 @@ body:not(.app-locked) .header-landing-actions {
     .macro-fill-carb { height: 100%; background: #0f172a; border-radius: 3px; }
     .macro-fill-fat { height: 100%; background: #d97706; border-radius: 3px; }
 
-    /* Alışveriş Listesi Kartları */
+    /* Alışveriş Listesi Kartları (CSS Multi-Column Masonry) */
     .grocery-grid {
-      display: grid !important;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important;
-      gap: 20px !important;
+      display: block !important;
+      column-count: 3;
+      column-gap: 20px;
       margin-top: 18px !important;
     }
+    @media (max-width: 1100px) {
+      .grocery-grid { column-count: 2; }
+    }
+    @media (max-width: 700px) {
+      .grocery-grid { column-count: 1; }
+    }
     .grocery-card {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      display: inline-block;
+      width: 100%;
+      margin-bottom: 20px;
+      height: auto !important;
+      min-height: 0 !important;
       background: #ffffff !important;
       border: 1px solid rgba(15, 23, 42, 0.08) !important;
       border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
       border-radius: 18px !important;
-      padding: 22px !important;
+      padding: 20px !important;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
     }
     .grocery-card-head {
@@ -1378,7 +1391,7 @@ body:not(.app-locked) .header-landing-actions {
     }
     .dk-groc-row {
       cursor: pointer;
-      padding: 9px 10px;
+      padding: 7px 10px;
       border-radius: 10px;
       border: 1px solid transparent;
       background: transparent;
@@ -6474,53 +6487,55 @@ a.dk-brand-pod, .dk-brand-pod {
     function classifyGroceryCategory(itemName) {
       const lower = String(itemName || '').toLocaleLowerCase('tr-TR');
 
-      // 1. Önce Kuruyemiş, Tohum & Bitki Çayları (kabak çekirdeği, keten tohumu, zeytin vb. yanlış sınıflanmasın)
+      // 1. Kuruyemiş, Tohum & Bitki Çayları (zeytinyağı hariç zeytin, bitki çayları, tohumlar)
       if (
-        lower.includes('ceviz') || lower.includes('badem') && !lower.includes('süt') ||
-        lower.includes('fındık') || lower.includes('kabak çekirdeği') || lower.includes('çekirdek') ||
-        lower.includes('keten tohumu') || lower.includes('chia') || lower.includes('çörek otu') ||
+        lower.includes('çay') || lower.includes('ıhlamur') || lower.includes('melisa') ||
+        lower.includes('kuşburnu') || lower.includes('rezene') || lower.includes('papatya') ||
+        lower.includes('kahve') || lower.includes('maden suyu') ||
+        lower.includes('ceviz') || (lower.includes('badem') && !lower.includes('süt')) ||
+        lower.includes('fındık') || lower.includes('fıstık') ||
+        lower.includes('çekirdek') || lower.includes('tohum') || lower.includes('chia') || lower.includes('çörek otu') ||
         (lower.includes('zeytin') && !lower.includes('zeytinyağı')) ||
-        lower.includes('gün kurusu') || lower.includes('kuru kayısı') || lower.includes('kuru incir') || lower.includes('hurma') ||
-        lower.includes('tarçın') || lower.includes('zencefil') || lower.includes('zerdeçal') ||
-        lower.includes('yeşil çay') || lower.includes('papatya') || lower.includes('bitki çay') ||
-        lower.includes('kahve') || lower.includes('maden suyu') || lower.includes('fıstık')
+        lower.includes('kuru erik') || lower.includes('kuru kayısı') || lower.includes('gün kurusu') ||
+        lower.includes('kuru incir') || lower.includes('hurma') ||
+        lower.includes('tarçın') || lower.includes('zencefil') || lower.includes('zerdeçal')
       ) {
         return 'superfood';
       }
 
       // 2. Bakliyat, Tahıl & Sağlıklı Yağlar
       if (
-        lower.includes('zeytinyağı') || lower.includes('tahin') ||
-        lower.includes('yulaf') || lower.includes('karabuğday') || lower.includes('greçka') ||
-        lower.includes('mercimek') || lower.includes('bulgur') || lower.includes('fasulye') ||
-        lower.includes('nohut') || lower.includes('kinoa') || lower.includes('ekmek') ||
-        lower.includes('siyez') || lower.includes('makarna') || lower.includes('pirinç')
+        lower.includes('ekmek') || lower.includes('tam buğday') || lower.includes('yulaf') ||
+        lower.includes('karabuğday') || lower.includes('greçka') || lower.includes('mercimek') ||
+        lower.includes('bulgur') || lower.includes('fasulye') || lower.includes('nohut') ||
+        lower.includes('kinoa') || lower.includes('zeytinyağı') || lower.includes('makarna') ||
+        lower.includes('pirinç') || lower.includes('siyez') || lower.includes('tahin')
       ) {
         return 'pantry';
       }
 
-      // 3. Süt, Peynir & Probiyotikler
+      // 3. Et, Balık & Yumurta (kelime sınırı ile; bitkisel ürünler asla girmez)
       if (
-        lower.includes('yoğurt') || lower.includes('kefir') || lower.includes('peynir') ||
-        lower.includes('lor') || lower.includes('süt') || lower.includes('ayran') ||
-        lower.includes('labne') || lower.includes('çökelek')
-      ) {
-        return 'dairy';
-      }
-
-      // 4. Et, Balık & Yumurta (kelime sınırı ile; keten/ceviz/zeytin/elma/kabak asla girmez)
-      if (
-        lower.includes('yumurta') || lower.includes('somon') || lower.includes('levrek') ||
-        lower.includes('çipura') || lower.includes('hamsi') || lower.includes('balık') ||
-        lower.includes('tavuk') || lower.includes('hindi') || lower.includes('kıyma') ||
-        lower.includes('köfte') || lower.includes('dana') || lower.includes('bonfile') ||
-        lower.includes('biftek') || lower.includes('ton balığı') ||
-        /(^|[^a-zçğıöşü])(et|eti)([^a-zçğıöşü]|$)/i.test(lower)
+        lower.includes('yumurta') || lower.includes('tavuk') || lower.includes('hindi') ||
+        lower.includes('balık') || lower.includes('levrek') || lower.includes('somon') ||
+        lower.includes('çipura') || lower.includes('hamsi') ||
+        lower.includes('kıyma') || lower.includes('köfte') || lower.includes('dana') ||
+        lower.includes('bonfile') || lower.includes('biftek') ||
+        /(^|[^a-zçğıöşü])(ton|et|eti)([^a-zçğıöşü]|$)/i.test(lower)
       ) {
         return 'protein';
       }
 
-      // 5. Manav & Taze Yeşillikler (varsayılan taze sebze/meyve/yeşillik)
+      // 4. Süt, Peynir & Probiyotikler
+      if (
+        lower.includes('süt') || lower.includes('yoğurt') || lower.includes('lor') ||
+        lower.includes('peynir') || lower.includes('kefir') || lower.includes('ayran') ||
+        lower.includes('cacık') || lower.includes('labne') || lower.includes('çökelek')
+      ) {
+        return 'dairy';
+      }
+
+      // 5. Manav & Taze Yeşillikler (yukarıdaki 4 gruba girmeyen taze sebze, meyve ve yeşillikler)
       return 'produce';
     }
 
