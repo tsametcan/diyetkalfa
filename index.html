@@ -2886,192 +2886,241 @@ body:not(.app-locked) .header-clinical-actions {
 <!-- ============================================================== -->
 <!-- DIYETKALFA LÜKS MULTI-DEVICE ETKİLEŞİMLİ SHOWCASE (IMAGE 3)     -->
 <!-- ============================================================== -->
-<section class="dk-showcase-section" id="dk-live-showcase">
-  <div class="dk-showcase-header">
-    <div class="dk-showcase-badge">
-      <span>DANIŞAN VE KLİNİK DENEYİMİ</span>
+<section id="dk-live-showcase" style="background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #ecfdf5 100%); padding: 72px 24px;">
+  <style>
+    .dk-wf-wrap { max-width: 1180px; margin: 0 auto; }
+    .dk-wf-head { text-align: center; max-width: 780px; margin: 0 auto 30px; }
+    .dk-wf-badge { display: inline-flex; align-items: center; gap: 7px; background: #d1fae5; color: #065f46; font-size: 11.5px; font-weight: 800; padding: 6px 14px; border-radius: 999px; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 14px; }
+    .dk-wf-title { font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif; font-size: clamp(26px, 3.6vw, 38px); font-weight: 900; color: #0f172a; line-height: 1.18; margin: 0 0 12px; letter-spacing: -0.02em; }
+    .dk-wf-sub { font-size: 15.5px; color: #475569; line-height: 1.6; margin: 0; }
+    .dk-wf-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .dk-wf-tab { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 700; cursor: pointer; border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f172a; transition: all 0.2s ease; }
+    .dk-wf-tab:hover { border-color: #059669; color: #059669; }
+    .dk-wf-tab.active { background: #059669; color: #ffffff; border-color: #059669; box-shadow: 0 8px 20px -4px rgba(5, 150, 105, 0.35); }
+    .dk-wf-stage { display: grid; grid-template-columns: 1fr auto 1.15fr; gap: 20px; align-items: center; }
+    .dk-wf-ctrl { background: #0f172a; color: #ffffff; border-radius: 20px; padding: 28px; box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.3); }
+    .dk-wf-ctrl-head { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .dk-wf-opt-lbl { font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .dk-wf-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .dk-wf-pill { background: rgba(255,255,255,0.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.16); padding: 8px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+    .dk-wf-pill.active { background: #059669; color: #ffffff; border-color: #10b981; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); }
+    .dk-wf-bridge { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 4px; }
+    .dk-wf-line { width: 96px; height: 2px; border-top: 2px dashed #059669; animation: dkDashPulse 1.6s ease-in-out infinite; }
+    .dk-wf-bridge-pill { display: inline-flex; align-items: center; gap: 6px; background: #ecfdf5; color: #065f46; border: 1px solid rgba(5, 150, 105, 0.3); padding: 7px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; white-space: nowrap; box-shadow: 0 6px 14px rgba(5, 150, 105, 0.12); }
+    .dk-wf-a4 { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 16px; box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.12); padding: 28px; color: #0f172a; }
+    @keyframes dkDashPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    @media (max-width: 960px) {
+      .dk-wf-stage { grid-template-columns: 1fr; }
+      .dk-wf-line { width: 2px; height: 26px; border-top: none; border-left: 2px dashed #059669; }
+    }
+  </style>
+
+  <div class="dk-wf-wrap">
+    <div class="dk-wf-head">
+      <div class="dk-wf-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>CANLI PLATFORM DENEYİMİ • TEK EKRANDA DÖNÜŞÜM</span>
+      </div>
+      <h2 class="dk-wf-title">Ham Veriden Kurumsal Danışan Çıktısına Saniyeler İçinde Geçin</h2>
+      <p class="dk-wf-sub">
+        Aşağıdaki senaryolardan birini seçin; diyetisyen çalışma ekranında yaptığınız seçimin danışana teslim edilecek antetli A4 plana ve takip özetine nasıl dönüştüğünü canlı test edin.
+      </p>
     </div>
-    <h2 class="dk-showcase-title">Klinik Yönetimi ve Danışan Takibi Tek Ekranda</h2>
-    <p class="dk-showcase-subtitle">
-      Danışanlarınız cep telefonundan öğünlerini ve suyunu anlık işaretlesin; kliniğinizin gelir, uyum ve randevu verileri tek panelde otomatik güncellensin.
+
+    <div class="dk-wf-tabs" role="tablist">
+      <button type="button" class="dk-wf-tab active" data-wf-tab="plan" onclick="dkSelectWfTab('plan')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>7 Günlük Beslenme Planı</span>
+      </button>
+      <button type="button" class="dk-wf-tab" data-wf-tab="body" onclick="dkSelectWfTab('body')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Vücut Kompozisyonu &amp; Ölçüm Özeti</span>
+      </button>
+      <button type="button" class="dk-wf-tab" data-wf-tab="reels" onclick="dkSelectWfTab('reels')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="m10 8 6 4-6 4V8z"/></svg>
+        <span>Viral Reels &amp; İçerik Senaryosu</span>
+      </button>
+    </div>
+
+    <div class="dk-wf-stage">
+      <!-- SOL KART: Diyetisyen Kontrol Ekranı -->
+      <div class="dk-wf-ctrl">
+        <div class="dk-wf-ctrl-head">
+          <div style="width: 36px; height: 36px; border-radius: 10px; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.35); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </div>
+          <div>
+            <div style="font-size: 15px; font-weight: 800; color: #ffffff;">Diyetisyen Kontrol Ekranı</div>
+            <div style="font-size: 12px; color: #94a3b8;">Seçim yapın, sağdaki A4 belge anında güncellensin</div>
+          </div>
+        </div>
+        <div id="dk-wf-controls-body"></div>
+      </div>
+
+      <!-- ORTA KÖPRÜ -->
+      <div class="dk-wf-bridge" aria-hidden="true">
+        <div class="dk-wf-line"></div>
+        <div class="dk-wf-bridge-pill">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          <span>Anında A4 &amp; Dijital Çıktı</span>
+        </div>
+        <div class="dk-wf-line"></div>
+      </div>
+
+      <!-- SAĞ KART: Kurumsal A4 Belge Önizlemesi -->
+      <div class="dk-wf-a4">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 14px; border-bottom: 2px solid #059669; margin-bottom: 16px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 36px; height: 36px; border-radius: 9px; background: #059669; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; flex-shrink: 0;">DL</div>
+            <div>
+              <div style="font-size: 13.5px; font-weight: 800; color: #0f172a;">Dengeli Yaşam Beslenme Merkezi • Dyt. Ayşe Yılmaz</div>
+              <div style="font-size: 11px; color: #64748b;">Kurumsal Antetli Çıktı Önizlemesi</div>
+            </div>
+          </div>
+          <span style="background: #ecfdf5; color: #059669; border: 1px solid rgba(5, 150, 105, 0.28); font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap;">KURUMSAL A4 ÇIKTI</span>
+        </div>
+
+        <div id="dk-wf-a4-body"></div>
+
+        <div style="margin-top: 16px; padding-top: 10px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #64748b;">
+          <span>Kişiye Özel Beslenme Planı • Bilgilendirme amaçlıdır.</span>
+          <span style="font-weight: 700; color: #0f172a;">Dyt. Ayşe Yılmaz</span>
+        </div>
+      </div>
+    </div>
+
+    <p style="text-align: center; font-size: 12px; color: #64748b; margin-top: 22px; font-weight: 600;">
+      Not: Etkileşimli önizlemede gösterilen değerler platformun çalışma mantığını tanıtmak amacıyla hazırlanmış temsili senaryolardır.
     </p>
   </div>
 
-  <div class="dk-device-stage">
-    
-    <!-- SOL CİHAZ: Danışan Mobil Uygulaması - Öğün Takibi -->
-    <div class="dk-phone-mockup">
-      <div class="dk-phone-notch"></div>
-      <div class="dk-phone-content">
-        <div class="dk-meal-header-date">BUGÜN, 28 ŞUBAT</div>
-        <div class="dk-meal-header-title">
-          <span>BUGÜNÜN ÖĞÜNLERİ</span>
-          <span class="dk-meal-header-badge" id="dk-meal-badge-count">2/4 Tamamlandı</span>
-        </div>
+  <script>
+  (function() {
+    var st = { tab: 'plan', cal: 1550, pattern: 'standard', body: 'start', reels: 'insulin' };
+    var PLANS = {
+      1550: { standard: [ ['Kahvaltı','Haşlanmış yumurta (2 adet), az tuzlu lor (40g), tam tahıllı ekmek (1 dilim), yeşillik','360 kcal'], ['Ara Öğün','Yeşil çay, 10 adet çiğ badem, 1 küçük yeşil elma','140 kcal'], ['Öğle','Izgara tavuk göğüs (120g), 4 YK kinoa salatası, zeytinyağlı semizotu','460 kcal'], ['İkindi','1 kase probiyotik yoğurt, 1 YK chia tohumu, tarçın','180 kcal'], ['Akşam','Fırında somon (130g), buharda brokoli & kabak, yeşil salata','410 kcal'] ],
+              if168:    [ ['1. Öğün (11:30)','Avokadolu & lorlu 2 yumurtalı omlet, bol roka, 5 zeytin, 1 dilim siyez ekmeği','520 kcal'], ['Ara Öğün (15:00)','Şekersiz Türk kahvesi, 2 tam ceviz, 1 küçük armut','210 kcal'], ['2. Öğün (18:30)','Izgara levrek (160g), zeytinyağlı enginar, bol limonlu mevsim salatası','820 kcal'] ], macros: [40, 30, 30] },
+      1850: { standard: [ ['Kahvaltı','Menemen (2 yumurta), 50g beyaz peynir, 2 dilim tam çavdar ekmeği, ceviz','460 kcal'], ['Ara Öğün','1 su bardağı kefir, 8 adet çiğ fındık','170 kcal'], ['Öğle','Izgara köfte (150g), 5 YK bulgur pilavı, cacık, mevsim salata','560 kcal'], ['İkindi','Tam tahıllı galeta (2 adet), 1 yemek kaşığı fıstık ezmesi','190 kcal'], ['Akşam','Zeytinyağlı barbunya, fırın sebze sote, 1 kase yoğurt','470 kcal'] ],
+              if168:    [ ['1. Öğün (11:30)','2 yumurtalı ıspanaklı omlet, 50g peynir, 2 dilim siyez ekmeği, avokado','650 kcal'], ['Ara Öğün (15:00)','1 kase yoğurt, 2 YK yulaf, yaban mersini, tarçın','280 kcal'], ['2. Öğün (18:30)','Izgara somon (180g), fırın tatlı patates, zeytinyağlı yeşil salata','920 kcal'] ], macros: [42, 28, 30] },
+      2100: { standard: [ ['Kahvaltı','3 yumurtalı sebzeli omlet, 60g peynir, 2 dilim tam buğday ekmeği, bal','540 kcal'], ['Ara Öğün','1 muz, 12 adet çiğ badem, filtre kahve','220 kcal'], ['Öğle','Izgara somon (160g), 6 YK karabuğday, bol yeşillik, 1 kase yoğurt','620 kcal'], ['İkindi','Ev yapımı yulaf bar, 1 bardak süt','240 kcal'], ['Akşam','Fırın hindi bonfile (160g), sebzeli kinoa tabağı, ayran','480 kcal'] ],
+              if168:    [ ['1. Öğün (11:30)','Yulaflı meyveli kase + 2 haşlanmış yumurta + 60g peynir, tam tahıllı ekmek','780 kcal'], ['Ara Öğün (15:00)','1 avuç karışık çiğ kuruyemiş + 1 su bardağı kefir','320 kcal'], ['2. Öğün (18:30)','Izgara dana bonfile (180g), 6 YK bulgur pilavı, ızgara kuşkonmaz & salata','1.000 kcal'] ], macros: [45, 27, 28] }
+    };
+    var BODIES = {
+      start: { title: 'Başlangıç Vücut Analizi Özeti', badge: '1. Ölçüm', rows: [['Toplam Ağırlık','78.4 kg'],['Vücut Yağ Oranı','%31.2 (24.5 kg)'],['İskelet Kası Kütlesi','29.8 kg'],['Toplam Vücut Sıvısı','%51.4']], bars: [['Yağ Oranı Hedef Uyumu',62],['Kas Kütlesi Koruma',74]] },
+      week4: { title: '4. Hafta Kontrol Ölçüm Özeti', badge: '-3.2 kg Net Değişim', rows: [['Toplam Ağırlık','75.2 kg (-3.2 kg)'],['Vücut Yağ Oranı','%27.8 (20.9 kg)'],['İskelet Kası Kütlesi','30.1 kg (+0.3 kg)'],['Toplam Vücut Sıvısı','%54.8']], bars: [['Yağ Oranı Hedef Uyumu',88],['Kas Kütlesi Koruma',94]] }
+    };
+    var REELS = {
+      insulin: { title: 'Reels Senaryosu: İnsülin Direnci & Akşam Öğünü', hook: '“Akşam 7’den sonra bunları yiyorsanız sabah yorgun uyanmanız tesadüf değil.”', steps: [['0–3 sn (Kanca)','Masada akşam tabağı gösterilerek ilk cümle net söylenir.'],['3–18 sn (Ana Mesaj)','Basit karbonhidrat yerine lif + kaliteli protein eşleştirmesi anlatılır.'],['18–30 sn (Çağrı)','“Örnek akşam tabağı listesi için yorumlara AKŞAM yazabilirsiniz.”']], tags: ['#insulindirenci','#dengelibeslenme','#aksamogunu'] },
+      edema:   { title: 'Reels Senaryosu: Ödem Atıcı Sabah Rutini', hook: '“Sabah yüzünüzde ve parmaklarınızda şişlikle uyanıyorsanız bu 3 adımı deneyin.”', steps: [['0–3 sn (Kanca)','Bir bardak ılık su ve taze yeşillikler kadrajda açılır.'],['3–18 sn (Ana Mesaj)','Yüksek sodyumlu akşam öğünlerini azaltma ve potasyum dengesi açıklanır.'],['18–30 sn (Çağrı)','“3 günlük su ve sebze planı için videoyu kaydedin.”']], tags: ['#odematma','#sabahrutini','#saglikliyasam'] }
+    };
 
-        <div class="dk-meal-list">
-          <div class="dk-meal-item checked" onclick="toggleMealCheck(this)">
-            <div class="dk-meal-checkbox">✓</div>
-            <div>
-              <div>Chia Tohumlu Yeşil Smoothie</div>
-              <div style="font-size: 11px; color: #64748b; font-weight: 500;">Sabah • 320 kcal</div>
-            </div>
-          </div>
+    window.dkSelectWfTab = function(t) {
+      st.tab = t;
+      document.querySelectorAll('.dk-wf-tab').forEach(function(b) {
+        b.classList.toggle('active', b.getAttribute('data-wf-tab') === t);
+      });
+      renderWf();
+    };
+    window.dkSetWfOpt = function(k, v) { st[k] = v; renderWf(); };
 
-          <div class="dk-meal-item checked" onclick="toggleMealCheck(this)">
-            <div class="dk-meal-checkbox">✓</div>
-            <div>
-              <div>Fırın Somon & Kinoa Kasesi</div>
-              <div style="font-size: 11px; color: #64748b; font-weight: 500;">Öğle • 480 kcal</div>
-            </div>
-          </div>
+    function renderWf() {
+      var cb = document.getElementById('dk-wf-controls-body');
+      var ab = document.getElementById('dk-wf-a4-body');
+      if (!cb || !ab) return;
 
-          <div class="dk-meal-item" onclick="toggleMealCheck(this)">
-            <div class="dk-meal-checkbox"></div>
-            <div>
-              <div>Kefir & Yaban Mersini</div>
-              <div style="font-size: 11px; color: #64748b; font-weight: 500;">Ara Öğün • 190 kcal</div>
-            </div>
-          </div>
+      if (st.tab === 'plan') {
+        cb.innerHTML =
+          '<div class="dk-wf-opt-lbl">Hedef Kalori Seçimi</div>' +
+          '<div class="dk-wf-pills">' +
+            [1550, 1850, 2100].map(function(c) {
+              return '<button type="button" class="dk-wf-pill ' + (st.cal === c ? 'active' : '') + '" onclick="dkSetWfOpt(\'cal\',' + c + ')">' + c.toLocaleString('tr-TR') + ' kcal</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="dk-wf-opt-lbl">Öğün Düzeni</div>' +
+          '<div class="dk-wf-pills">' +
+            '<button type="button" class="dk-wf-pill ' + (st.pattern === 'standard' ? 'active' : '') + '" onclick="dkSetWfOpt(\'pattern\',\'standard\')">3 Ana + 2 Ara Öğün</button>' +
+            '<button type="button" class="dk-wf-pill ' + (st.pattern === 'if168' ? 'active' : '') + '" onclick="dkSetWfOpt(\'pattern\',\'if168\')">Aralıklı Beslenme 16:8</button>' +
+          '</div>' +
+          '<div style="font-size:12px;color:#94a3b8;line-height:1.5;">Seçilen kalori ve öğün şablonu kurumsal A4 tablosuna ve makro dağılım çubuklarına otomatik işlenir.</div>';
 
-          <div class="dk-meal-item" onclick="toggleMealCheck(this)">
-            <div class="dk-meal-checkbox"></div>
-            <div>
-              <div>Avokadolu Akdeniz Salatası</div>
-              <div style="font-size: 11px; color: #64748b; font-weight: 500;">Akşam • 240 kcal</div>
-            </div>
-          </div>
-        </div>
+        var p = PLANS[st.cal] || PLANS[1550];
+        var rows = p[st.pattern] || p.standard;
+        ab.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
+            '<div style="font-size:14px;font-weight:800;color:#0f172a;">Örnek Günlük Beslenme Planı</div>' +
+            '<span style="font-size:11.5px;font-weight:800;color:#059669;">' + st.cal.toLocaleString('tr-TR') + ' kcal</span>' +
+          '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:7px;margin-bottom:14px;">' +
+            rows.map(function(r) {
+              return '<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-left:3px solid #059669;border-radius:8px;font-size:12px;">' +
+                '<div><strong style="color:#059669;">' + r[0] + ':</strong> <span style="color:#334155;">' + r[1] + '</span></div>' +
+                '<span style="font-weight:800;color:#0f172a;white-space:nowrap;">' + r[2] + '</span>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">' +
+            [['Karbonhidrat', p.macros[0]], ['Protein', p.macros[1]], ['Sağlıklı Yağ', p.macros[2]]].map(function(m) {
+              return '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 9px;">' +
+                '<div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:4px;"><span>' + m[0] + '</span><span style="color:#059669;">%' + m[1] + '</span></div>' +
+                '<div style="height:5px;background:#e2e8f0;border-radius:999px;overflow:hidden;"><div style="height:100%;width:' + m[1] + '%;background:#059669;border-radius:999px;"></div></div>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+      } else if (st.tab === 'body') {
+        cb.innerHTML =
+          '<div class="dk-wf-opt-lbl">Örnek Ölçüm Profili</div>' +
+          '<div class="dk-wf-pills">' +
+            '<button type="button" class="dk-wf-pill ' + (st.body === 'start' ? 'active' : '') + '" onclick="dkSetWfOpt(\'body\',\'start\')">Başlangıç Ölçümü</button>' +
+            '<button type="button" class="dk-wf-pill ' + (st.body === 'week4' ? 'active' : '') + '" onclick="dkSetWfOpt(\'body\',\'week4\')">4. Hafta Kontrolü</button>' +
+          '</div>' +
+          '<div style="font-size:12px;color:#94a3b8;line-height:1.5;">Yağ oranı ve iskelet kası değişimi karşılaştırmalı ölçüm raporuna anında yansır.</div>';
 
-        <div style="margin-top: auto; padding-top: 14px; text-align: center; font-size: 11px; color: #94a3b8; font-weight: 600;">
-          Öğünlere dokunarak durumu değiştirin
-        </div>
-      </div>
-    </div>
+        var b = BODIES[st.body];
+        ab.innerHTML =
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
+            '<div style="font-size:14px;font-weight:800;color:#0f172a;">' + b.title + '</div>' +
+            '<span style="font-size:11px;font-weight:800;color:#059669;background:#ecfdf5;padding:3px 9px;border-radius:999px;">' + b.badge + '</span>' +
+          '</div>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">' +
+            b.rows.map(function(r) {
+              return '<div style="padding:9px 11px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;">' +
+                '<div style="font-size:11px;color:#64748b;font-weight:600;">' + r[0] + '</div>' +
+                '<div style="font-size:13.5px;font-weight:800;color:#0f172a;margin-top:2px;">' + r[1] + '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+          b.bars.map(function(br) {
+            return '<div style="margin-bottom:8px;">' +
+              '<div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-bottom:4px;"><span>' + br[0] + '</span><span style="color:#059669;">%' + br[1] + '</span></div>' +
+              '<div style="height:7px;background:#e2e8f0;border-radius:999px;overflow:hidden;"><div style="height:100%;width:' + br[1] + '%;background:#059669;border-radius:999px;transition:width .3s ease;"></div></div>' +
+            '</div>';
+          }).join('');
+      } else {
+        cb.innerHTML =
+          '<div class="dk-wf-opt-lbl">İçerik Konusu Seçimi</div>' +
+          '<div class="dk-wf-pills">' +
+            '<button type="button" class="dk-wf-pill ' + (st.reels === 'insulin' ? 'active' : '') + '" onclick="dkSetWfOpt(\'reels\',\'insulin\')">İnsülin Direnci &amp; Akşam Öğünü</button>' +
+            '<button type="button" class="dk-wf-pill ' + (st.reels === 'edema' ? 'active' : '') + '" onclick="dkSetWfOpt(\'reels\',\'edema\')">Ödem Atıcı Sabah Rutini</button>' +
+          '</div>' +
+          '<div style="font-size:12px;color:#94a3b8;line-height:1.5;">Seçilen başlığa göre ilk 3 saniye kancası, akış planı ve etiketler tek tıkla hazırlanır.</div>';
 
-    <!-- ORTA CİHAZ: Diyetisyen Web Paneli (Dashboard Ekranı) -->
-    <div class="dk-desktop-mockup">
-      <div class="dk-desktop-bar">
-        <div class="dk-window-dots">
-          <span class="dk-dot dk-dot-red"></span>
-          <span class="dk-dot dk-dot-yellow"></span>
-          <span class="dk-dot dk-dot-green"></span>
-        </div>
-        <div class="dk-desktop-address">app.diyetkalfa.com/klinik/dashboard</div>
-      </div>
-
-      <div class="dk-desktop-body">
-        <div class="dk-dashboard-head">
-          <h3 class="dk-dashboard-title">DiyetKalfa Klinik Özeti</h3>
-          <p class="dk-dashboard-sub">Klinik özetiniz • Bugün 12 aktif danışan görüşmesi planlandı</p>
-        </div>
-
-        <!-- 3 Metrik Kartı -->
-        <div class="dk-metric-row">
-          <div class="dk-metric-card">
-            <div class="dk-metric-lbl">
-              <span>TOPLAM DANIŞAN</span>
-              <span class="dk-badge-pos">↗ +24%</span>
-            </div>
-            <div class="dk-metric-val">168</div>
-          </div>
-
-          <div class="dk-metric-card">
-            <div class="dk-metric-lbl">
-              <span>RANDEVULAR</span>
-              <span style="font-size: 13px;">👥</span>
-            </div>
-            <div class="dk-metric-val">12</div>
-          </div>
-
-          <div class="dk-metric-card">
-            <div class="dk-metric-lbl">
-              <span>UYUM ORANI</span>
-              <span style="color: #0284c7; font-size: 13px;">📈</span>
-            </div>
-            <div class="dk-metric-val">94%</div>
-          </div>
-        </div>
-
-        <!-- Haftalık Gelir ve 7 Gün Bar Grafiği -->
-        <div class="dk-chart-card">
-          <div class="dk-chart-head">
-            <div>
-              <div class="dk-chart-rev-title" id="dk-chart-rev-day">Haftalık Gelir</div>
-              <div class="dk-chart-rev-val" id="dk-chart-rev-number">₺34.800</div>
-            </div>
-            <div class="dk-chart-rev-sub">Geçen haftaya göre +%26 artış</div>
-          </div>
-
-          <div class="dk-bars-container">
-            <div class="dk-bar-col" onclick="selectRevenueBar('Pazartesi', 4200, this.querySelector('.dk-bar'))">
-              <div class="dk-bar" style="height: 52%;"></div>
-              <span class="dk-bar-lbl">PZT</span>
-            </div>
-            <div class="dk-bar-col" onclick="selectRevenueBar('Salı', 4800, this.querySelector('.dk-bar'))">
-              <div class="dk-bar" style="height: 60%;"></div>
-              <span class="dk-bar-lbl">SAL</span>
-            </div>
-            <div class="dk-bar-col" onclick="selectRevenueBar('Çarşamba', 5600, this.querySelector('.dk-bar'))">
-              <div class="dk-bar" style="height: 72%;"></div>
-              <span class="dk-bar-lbl">ÇAR</span>
-            </div>
-            <div class="dk-bar-col" onclick="selectRevenueBar('Perşembe', 5100, this.querySelector('.dk-bar'))">
-              <div class="dk-bar" style="height: 65%;"></div>
-              <span class="dk-bar-lbl">PER</span>
-            </div>
-            <div class="dk-bar-col" onclick="selectRevenueBar('Cuma', 6200, this.querySelector('.dk-bar'))">
-              <div class="dk-bar" style="height: 82%;"></div>
-              <span class="dk-bar-lbl">CUM</span>
-            </div>
-            <div class="dk-bar-col" onclick="selectRevenueBar('Cumartesi', 7100, this.querySelector('.dk-bar'))">
-              <div class="dk-bar active" style="height: 96%;"></div>
-              <span class="dk-bar-lbl">CMT</span>
-            </div>
-            <div class="dk-bar-col" onclick="selectRevenueBar('Pazar', 1800, this.querySelector('.dk-bar'))">
-              <div class="dk-bar" style="height: 28%;"></div>
-              <span class="dk-bar-lbl">PAZ</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- SAĞ CİHAZ: Danışan Mobil Uygulaması - Su Takibi -->
-    <div class="dk-phone-mockup">
-      <div class="dk-phone-notch"></div>
-      <div class="dk-phone-content" style="align-items: center; justify-content: space-between;">
-        <div class="dk-water-header">
-          <div class="dk-water-icon">💧</div>
-          <h4 class="dk-water-title">Su Takibi</h4>
-          <div class="dk-water-sub">Günlük Hedef: 2.800 ml</div>
-        </div>
-
-        <div class="dk-water-gauge-container">
-          <svg class="dk-water-gauge-svg" viewBox="0 0 160 160">
-            <circle class="dk-water-gauge-bg" cx="80" cy="80" r="65"></circle>
-            <circle class="dk-water-gauge-fill" id="dk-water-fill" cx="80" cy="80" r="65" style="stroke-dashoffset: 73.44px;"></circle>
-          </svg>
-          <div class="dk-water-gauge-text">
-            <span class="dk-water-pct" id="dk-water-pct-num">82%</span>
-            <span class="dk-water-amount" id="dk-water-amt-text">2.300 / 2.800 ml</span>
-          </div>
-        </div>
-
-        <div style="width: 100%;">
-          <button type="button" class="dk-water-btn" id="dk-water-add-btn" onclick="addWaterIntake(250)">
-            <span>+250 ml Su Ekle</span>
-          </button>
-          <div style="text-align: center; margin-top: 8px; font-size: 11px; color: #94a3b8; font-weight: 600;">
-            Butona basarak su tüketimini artırın
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-  <p style="text-align: center; font-size: 11.5px; color: #94a3b8; margin-top: 16px; font-weight: 600;">Not: Arayüz görsellerindeki rakam ve veriler temsili örnek klinik senaryosudur.</p>
+        var rl = REELS[st.reels];
+        ab.innerHTML =
+          '<div style="font-size:14px;font-weight:800;color:#0f172a;margin-bottom:10px;">' + rl.title + '</div>' +
+          '<div style="background:#ecfdf5;border:1px solid rgba(5,150,105,0.22);border-left:3px solid #059669;border-radius:9px;padding:10px 12px;font-size:12.5px;color:#065f46;font-weight:700;margin-bottom:12px;">' + rl.hook + '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:7px;margin-bottom:10px;">' +
+            rl.steps.map(function(s) {
+              return '<div style="padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:12px;"><strong style="color:#059669;">' + s[0] + ':</strong> <span style="color:#334155;">' + s[1] + '</span></div>';
+            }).join('') +
+          '</div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+            rl.tags.map(function(tg) { return '<span style="font-size:11px;font-weight:700;background:#f1f5f9;color:#0f172a;padding:3px 9px;border-radius:999px;">' + tg + '</span>'; }).join('') +
+          '</div>';
+      }
+    }
+    renderWf();
+  })();
+  </script>
 </section>
 
 <!-- ============================================================== -->
@@ -3084,7 +3133,7 @@ body:not(.app-locked) .header-clinical-actions {
     
     <!-- KART 1: Verimlilik -->
     <div class="dk-bento-card">
-      <div class="dk-bento-icon-circle">⏱️</div>
+      <div class="dk-bento-icon-circle" style="background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.18);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
       <h3 class="dk-bento-card-title">Verimlilik</h3>
       <p class="dk-bento-card-desc">Karmaşadan kurtulun, odağınızı sadece beslenmeye ve danışan sağlığına verin.</p>
 
@@ -3111,7 +3160,7 @@ body:not(.app-locked) .header-clinical-actions {
 
     <!-- KART 2: Sürdürülebilirlik -->
     <div class="dk-bento-card">
-      <div class="dk-bento-icon-circle" style="background: #fdf2f8; color: #db2777;">🤝</div>
+      <div class="dk-bento-icon-circle" style="background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.18);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
       <h3 class="dk-bento-card-title">Sürdürülebilirlik</h3>
       <p class="dk-bento-card-desc">Danışan her gün öğün ve su kaydı girer; kimin koptuğunu erkenden görürsünüz.</p>
 
@@ -3132,7 +3181,7 @@ body:not(.app-locked) .header-clinical-actions {
 
     <!-- KART 3: Kanıta Dayalı Güven -->
     <div class="dk-bento-card">
-      <div class="dk-bento-icon-circle" style="background: #eff6ff; color: #1e3a8a;">🛡️</div>
+      <div class="dk-bento-icon-circle" style="background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.18);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
       <h3 class="dk-bento-card-title">Kanıta Dayalı Güven</h3>
       <p class="dk-bento-card-desc">Dünya Sağlık Örgütü (DSÖ 2024) ve TÜBER klinik beslenme standartlarıyla %100 uyumlu altyapı.</p>
 
@@ -3150,7 +3199,7 @@ body:not(.app-locked) .header-clinical-actions {
 
     <!-- KART 4: Kolay Geçiş & Esnek Yönetim -->
     <div class="dk-bento-card">
-      <div class="dk-bento-icon-circle" style="background: #ecfdf5; color: #059669;">🚀</div>
+      <div class="dk-bento-icon-circle" style="background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.18);"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
       <h3 class="dk-bento-card-title">Kolay Geçiş &amp; Esnek Yönetim</h3>
       <p class="dk-bento-card-desc">Mevcut Excel ve PDF danışan kayıtlarınızı dakikalar içinde sisteme aktarın, iş akışınızı kesintisiz sürdürün.</p>
 
@@ -3344,7 +3393,7 @@ body:not(.app-locked) .header-clinical-actions {
   <section style="max-width: 1140px; margin: 40px auto 60px; padding: 0 16px;">
     <div style="text-align: center; margin-bottom: 36px;">
       <div style="display: inline-flex; align-items: center; gap: 6px; background: #eff6ff; color: #1e3a8a; font-size: 11.5px; font-weight: 800; padding: 5px 14px; border-radius: 999px; border: 1px solid #3b82f6; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px;">
-        <span>⚡ İŞ AKIŞI</span> • <span>DİJİTAL BESLENME MERKEZİ METODOLOJİSİ</span>
+        <span style="display: inline-flex; align-items: center; gap: 5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>İŞ AKIŞI</span> • <span>DİJİTAL BESLENME MERKEZİ METODOLOJİSİ</span>
       </div>
       <h2 style="font-size: 32px; font-weight: 900; color: #0f172a; margin: 0 0 10px 0; letter-spacing: -0.02em;">
         3 Adımda Dijital Beslenme Merkezi Dönüşümü
@@ -3359,8 +3408,8 @@ body:not(.app-locked) .header-clinical-actions {
       <!-- Adım 1 -->
       <div style="background: #ffffff; border-radius: 20px; border: 1.5px solid #e2e8f0; padding: 30px 26px; box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.06); position: relative;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
-          <div style="width: 48px; height: 48px; border-radius: 14px; background: #eff6ff; border: 1px solid #bfdbfe; display: flex; align-items: center; justify-content: center; font-size: 22px;">
-            🧪
+          <div style="width: 48px; height: 48px; border-radius: 14px; background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.22); display: flex; align-items: center; justify-content: center;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M7.5 14h9"/></svg>
           </div>
           <span style="font-size: 32px; font-weight: 900; color: #cbd5e1; font-family: monospace;">01</span>
         </div>
@@ -3385,8 +3434,8 @@ body:not(.app-locked) .header-clinical-actions {
       <!-- Adım 3 -->
       <div style="background: #ffffff; border-radius: 20px; border: 1.5px solid #e2e8f0; padding: 30px 26px; box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.06); position: relative;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
-          <div style="width: 48px; height: 48px; border-radius: 14px; background: #fef3c7; border: 1px solid #fde68a; display: flex; align-items: center; justify-content: center; font-size: 22px;">
-            📲
+          <div style="width: 48px; height: 48px; border-radius: 14px; background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.22); display: flex; align-items: center; justify-content: center;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           </div>
           <span style="font-size: 32px; font-weight: 900; color: #cbd5e1; font-family: monospace;">03</span>
         </div>
@@ -3403,89 +3452,89 @@ body:not(.app-locked) .header-clinical-actions {
   <!-- 4. KLİNİK VAKA TELEMETRİSİ & BİYOKİMYASAL İYİLEŞME SİMÜLATÖRÜ   -->
   <!-- ============================================================== -->
   <section style="max-width: 1140px; margin: 0 auto 60px; padding: 0 16px;">
-    <div style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-radius: 26px; padding: 40px 32px; color: #ffffff; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); border: 1.5px solid rgba(16, 185, 129, 0.28);">
+    <div style="background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 100%); border: 1px solid rgba(5, 150, 105, 0.22); border-radius: 24px; padding: 40px 32px; color: #334155; box-shadow: 0 18px 46px rgba(15, 23, 42, 0.05);">
       
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 36px; align-items: center;">
         
         <div>
-          <span style="background: rgba(5, 150, 105, 0.2); color: #34d399; font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(52, 211, 153, 0.35); text-transform: uppercase;">
+          <span style="display: inline-block; background: #ecfdf5; color: #065f46; font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(5, 150, 105, 0.22); text-transform: uppercase;">
             ÖRNEK BESLENME &amp; ÖLÇÜM TAKİP GÖRÜNÜMÜ
           </span>
-          <h2 style="font-size: 28px; font-weight: 900; color: #ffffff; margin: 12px 0 14px 0; line-height: 1.25;">
+          <h2 style="font-size: 28px; font-weight: 900; color: #0f172a; margin: 12px 0 14px 0; line-height: 1.25;">
             Danışan İlerleme ve Parametre Takip Ekranı <br>
-            <span style="color: #34d399;">(Örnek Simülasyon)</span>
+            <span style="color: #059669;">(Örnek Simülasyon)</span>
           </h2>
-          <p style="font-size: 14.5px; color: #cbd5e1; line-height: 1.6; margin-bottom: 22px;">
+          <p style="font-size: 14.5px; color: #475569; line-height: 1.6; margin-bottom: 22px;">
             DiyetKalfa DSÖ 2024 referanslı beslenme planlama motoru ve HOMA-IR parametre değerlendirme modülü ile hazırlanan örnek danışan takip ekranı görünümü.
           </p>
 
-          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; color: #e2e8f0;">
+          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; color: #334155;">
             <div style="display: flex; align-items: center; gap: 8px;">
-              <span style="color: #34d399;">✓</span> <span>HOMA-IR, açlık glukozu ve lipid parametrelerinin haftalık grafik takibi.</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"/></svg> <span>HOMA-IR, açlık glukozu ve lipid parametrelerinin haftalık grafik takibi.</span>
             </div>
             <div style="display: flex; align-items: center; gap: 8px;">
-              <span style="color: #34d399;">✓</span> <span>Vücut yağ, kas ve sıvı değişimlerinin tek ekranda karşılaştırmalı analizi.</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"/></svg> <span>Vücut yağ, kas ve sıvı değişimlerinin tek ekranda karşılaştırmalı analizi.</span>
             </div>
             <div style="display: flex; align-items: center; gap: 8px;">
-              <span style="color: #34d399;">✓</span> <span>Danışan uyum oranını artıran kişiselleştirilmiş Türk mutfağı beslenme planları.</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"/></svg> <span>Danışan uyum oranını artıran kişiselleştirilmiş Türk mutfağı beslenme planları.</span>
             </div>
           </div>
         </div>
 
         <!-- Telemetri Gösterge Tablosu -->
-        <div style="background: rgba(6, 21, 15, 0.75); border-radius: 20px; border: 1px solid rgba(16, 185, 129, 0.28); padding: 24px;">
-          <div style="font-size: 12.5px; font-weight: 800; color: #10b981; text-transform: uppercase; margin-bottom: 16px; letter-spacing: 0.05em;">
+        <div style="background: #ffffff; border-radius: 20px; border: 1px solid #e2e8f0; padding: 24px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);">
+          <div style="font-size: 12.5px; font-weight: 800; color: #059669; text-transform: uppercase; margin-bottom: 16px; letter-spacing: 0.05em;">
             ÖRNEK PARAMETRE TAKİP GÖRÜNÜMÜ (12 HAFTA)
           </div>
 
           <!-- Metrik 1: HOMA-IR -->
           <div style="margin-bottom: 16px;">
             <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px;">
-              <span>HOMA-IR İnsülin Skoru</span>
-              <span style="color: #10b981;">4.1 ➔ 1.6 (Normal Aralık)</span>
+              <span style="color: #0f172a;">HOMA-IR İnsülin Skoru</span>
+              <span style="color: #059669;">4.1 → 1.6 (Normal Aralık)</span>
             </div>
-            <div style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden;">
-              <div style="width: 39%; height: 100%; background: linear-gradient(90deg, #f59e0b, #10b981); border-radius: 999px;"></div>
+            <div style="height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
+              <div style="width: 39%; height: 100%; background: #059669; border-radius: 999px;"></div>
             </div>
           </div>
 
           <!-- Metrik 2: Açlık Glukozu -->
           <div style="margin-bottom: 16px;">
             <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px;">
-              <span>Açlık Kan Şekeri (Glukoz)</span>
-              <span style="color: #10b981;">108 mg/dL ➔ 88 mg/dL</span>
+              <span style="color: #0f172a;">Açlık Kan Şekeri (Glukoz)</span>
+              <span style="color: #059669;">108 mg/dL → 88 mg/dL</span>
             </div>
-            <div style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden;">
-              <div style="width: 81%; height: 100%; background: #10b981; border-radius: 999px;"></div>
+            <div style="height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
+              <div style="width: 81%; height: 100%; background: #059669; border-radius: 999px;"></div>
             </div>
           </div>
 
           <!-- Metrik 3: Visseral Yağ Seviyesi -->
           <div style="margin-bottom: 16px;">
             <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px;">
-              <span>Visseral (İç Organ) Yağ Seviyesi</span>
-              <span style="color: #10b981;">Seviye 11 ➔ Seviye 6</span>
+              <span style="color: #0f172a;">Visseral (İç Organ) Yağ Seviyesi</span>
+              <span style="color: #059669;">Seviye 11 → Seviye 6</span>
             </div>
-            <div style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden;">
-              <div style="width: 55%; height: 100%; background: linear-gradient(90deg, #ef4444, #10b981); border-radius: 999px;"></div>
+            <div style="height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
+              <div style="width: 55%; height: 100%; background: #059669; border-radius: 999px;"></div>
             </div>
           </div>
 
           <!-- Metrik 4: Danışan Memnuniyet Skoru -->
           <div>
             <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px;">
-              <span>Danışan Plan Uyum Oranı</span>
-              <span style="color: #fcd34d;">⭐ 9.9 / 10</span>
+              <span style="color: #0f172a;">Danışan Plan Uyum Oranı</span>
+              <span style="color: #059669; display: inline-flex; align-items: center; gap: 5px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>9.9 / 10</span></span>
             </div>
-            <div style="height: 8px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden;">
-              <div style="width: 99%; height: 100%; background: #fcd34d; border-radius: 999px;"></div>
+            <div style="height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
+              <div style="width: 99%; height: 100%; background: #059669; border-radius: 999px;"></div>
             </div>
           </div>
 
         </div>
 
       </div>
-      <p style="margin: 20px 0 0; padding-top: 14px; border-top: 1px solid rgba(148,163,184,0.2); font-size: 11.5px; color: #94a3b8; text-align: center;">Not: Gösterilen veriler yazılım arayüzünü tanıtmak amacıyla oluşturulmuş temsili simülasyon değerleridir.</p>
+      <p style="margin: 20px 0 0; padding-top: 14px; border-top: 1px solid rgba(5, 150, 105, 0.18); font-size: 11.5px; color: #475569; text-align: center;">Not: Gösterilen veriler yazılım arayüzünü tanıtmak amacıyla oluşturulmuş temsili simülasyon değerleridir.</p>
 
     </div>
   </section>
@@ -3633,7 +3682,7 @@ body:not(.app-locked) .header-clinical-actions {
       <!-- AI Input Alanı -->
       <form onsubmit="handleAiChatSubmit(event)" style="display: flex; align-items: center; gap: 6px; padding: 10px; background: #ffffff; border-top: 1px solid #e2e8f0; margin: 0;">
         <input type="text" id="ai-chat-input" placeholder="Bir soru sorun veya konu yazın..." style="flex: 1; padding: 9px 12px; border-radius: 999px; border: 1.5px solid #cbd5e1; font-size: 13px; outline: none; font-family: inherit;">
-        <button type="submit" style="background: #0284c7; color: #ffffff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);">➔</button>
+        <button type="submit" style="background: #0284c7; color: #ffffff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);">→</button>
       </form>
     </div>
 
@@ -9659,11 +9708,12 @@ function closeDirectCheckout() {
     <!-- Mobil Kullanıcılar İçin Lüks Alt Eylem Çubuğu (Sadece Mobilde) -->
   <div class="landing-mobile-bar">
     <a href="fiyatlar.html" style="flex: 1; background: #ffffff; color: #1e3a8a; border: 1.5px solid #1e3a8a; padding: 11px 14px; border-radius: 999px; font-weight: 800; font-size: 13px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px;">
-      <span>💳 Fiyatlar</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>Fiyatlar</span>
       <span style="font-size: 12px;">→</span>
     </a>
     <a href="kayit.html" style="flex: 1.3; background: #1e3a8a; color: #ffffff; border: none; padding: 11px 16px; border-radius: 999px; font-weight: 800; font-size: 13px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 14px rgba(30, 58, 138, 0.3);">
-      <span>✨ 7 Gün Ücretsiz Başla</span>
+      <span>7 Gün Ücretsiz Başla →</span>
     </a>
   </div>
 
@@ -9701,10 +9751,10 @@ function closeDirectCheckout() {
             <div>
               <label style="font-size: 12px; font-weight: 700; color: #334155; display: block; margin-bottom: 4px;">Görüşmek İstediğiniz Konu</label>
               <select id="cb-subject" style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 14px; outline: none; font-family: inherit; background: #ffffff;">
-                <option value="Paketler & Lisanslama">💎 Paketler & Lisans Satın Alma</option>
-                <option value="Demo Tanıtımı">🖥️ Canlı Klinik Demo Tanıtımı</option>
+                <option value="Paketler & Lisanslama">Paketler & Lisans Satın Alma</option>
+                <option value="Demo Tanıtımı">Canlı Klinik Demo Tanıtımı</option>
                 <option value="7 Günlük Ücretsiz Deneme">7 Günlük Deneme Aktivasyonu</option>
-                <option value="Teknik Destek">🛠️ 7/24 Teknik Destek & Kurulum</option>
+                <option value="Teknik Destek">7/24 Teknik Destek & Kurulum</option>
               </select>
             </div>
             <div>
@@ -9712,7 +9762,7 @@ function closeDirectCheckout() {
               <textarea id="cb-note" rows="2" placeholder="Klinik ihtiyaçlarınız veya sorularınız..." style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13.5px; outline: none; font-family: inherit; resize: none;"></textarea>
             </div>
             <button type="submit" style="background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: #ffffff; border: none; padding: 14px; border-radius: 12px; font-weight: 800; font-size: 14.5px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35); transition: transform 0.15s; margin-top: 4px;">
-              <span>🚀 Talebi İlet & Başla</span>
+              <span>Talebi İlet & Başla</span>
               <span>→</span>
             </button>
           </form>
@@ -9722,8 +9772,8 @@ function closeDirectCheckout() {
         <div style="padding: 36px 32px; background: #0f172a; color: #ffffff; display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px;">
-              <div style="width: 42px; height: 42px; border-radius: 12px; background: rgba(2, 132, 199, 0.35); border: 1px solid #0284c7; display: flex; align-items: center; justify-content: center; font-size: 20px;">
-                📞
+              <div style="width: 42px; height: 42px; border-radius: 12px; background: rgba(5, 150, 105, 0.16); border: 1px solid rgba(5, 150, 105, 0.35); display: flex; align-items: center; justify-content: center;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               </div>
               <div>
                 <h4 style="font-size: 18px; font-weight: 900; margin: 0; color: #ffffff;">Doğrudan İletişim</h4>
@@ -9735,7 +9785,7 @@ function closeDirectCheckout() {
               <!-- Telefon & WhatsApp Kartı -->
               <a href="javascript:void(0)" onclick="if(typeof toggleAiChat==='function')toggleAiChat();return false;" style="background: rgba(255, 255, 255, 0.06); border: 1.5px solid rgba(2, 132, 199, 0.5); padding: 16px 18px; border-radius: 16px; text-decoration: none; color: #ffffff; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s;">
                 <div style="display: flex; align-items: center; gap: 12px;">
-                  <span style="font-size: 26px;">💬</span>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                   <div>
                     <div style="font-size: 11px; color: #38bdf8; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;">7/24 WHATSAPP & ÇAĞRI MERKEZİ</div>
                     <div style="font-size: 19px; font-weight: 900; color: #ffffff; letter-spacing: 0.03em; margin-top: 2px;">7/24 Canlı Destek Masası</div>
@@ -9746,7 +9796,7 @@ function closeDirectCheckout() {
 
               <!-- E-posta Kartı -->
               <a href="mailto:destek@diyetkalfa.com" style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); padding: 14px 18px; border-radius: 16px; text-decoration: none; color: #ffffff; display: flex; align-items: center; gap: 12px;">
-                <span style="font-size: 22px;">📧</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                 <div>
                   <div style="font-size: 11px; color: #94a3b8; font-weight: 700; text-transform: uppercase;">KURUMSAL E-POSTA</div>
                   <div style="font-size: 14.5px; font-weight: 800; color: #ffffff; margin-top: 2px;">destek@diyetkalfa.com</div>
@@ -9755,7 +9805,7 @@ function closeDirectCheckout() {
 
               <!-- 7/24 Canlı Destek Vurgusu -->
               <div style="background: rgba(14, 165, 233, 0.1); border: 1px solid rgba(14, 165, 233, 0.25); padding: 14px 18px; border-radius: 16px; display: flex; align-items: flex-start; gap: 10px;">
-                <span style="font-size: 20px;">⚡</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
                 <div>
                   <div style="font-size: 13px; font-weight: 800; color: #38bdf8;">7/24 Kesintisiz Canlı Destek</div>
                   <div style="font-size: 12px; color: #94a3b8; line-height: 1.4; margin-top: 2px;">
@@ -9767,7 +9817,7 @@ function closeDirectCheckout() {
           </div>
 
           <div style="margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 12px; color: #64748b; text-align: center;">
-            🛡️ Tüm danışan ve lisans verileri 256-Bit SSL ile korunmaktadır.
+            <span style="display: inline-flex; align-items: center; gap: 6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span>Tüm danışan ve lisans verileri 256-Bit SSL ile korunmaktadır.</span></span>
           </div>
         </div>
 
@@ -9792,10 +9842,10 @@ function closeDirectCheckout() {
       <!-- Tab Seçicisi -->
       <div style="display: flex; border-bottom: 1.5px solid #cbd5e1; background: #ffffff;">
         <button type="button" id="tab-demo-expert" onclick="switchDemoTab('expert')" style="flex: 1; padding: 13px; background: #f0f9ff; border: none; font-size: 14px; font-weight: 800; color: #1e3a8a; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 2.5px solid #1e3a8a;">
-          <span>🩺</span> <span>Uzmanım (Diyetisyen)</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> <span>Uzmanım (Diyetisyen)</span>
         </button>
         <button type="button" id="tab-demo-client" onclick="switchDemoTab('client')" style="flex: 1; padding: 13px; background: transparent; border: none; font-size: 14px; font-weight: 800; color: #64748b; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 2.5px solid transparent;">
-          <span>👥</span> <span>Danışanım (Bireysel)</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> <span>Danışanım (Bireysel)</span>
         </button>
       </div>
 
@@ -9804,10 +9854,10 @@ function closeDirectCheckout() {
         <!-- HIZLI DEMO PANELİ BAŞLATMA KARTI -->
         <div style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff; padding: 14px 16px; border-radius: 14px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 4px 14px rgba(30, 58, 138, 0.25);">
           <div>
-            <div style="font-weight: 800; font-size: 13.5px; color: #d4af37;">⚡ Beklemeden Canlı Deneyin</div>
+            <div style="font-weight: 800; font-size: 13.5px; color: #d4af37; display: flex; align-items: center; gap: 6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Beklemeden Canlı Deneyin</span></div>
             <div style="font-size: 11.5px; color: #eff6ff; margin-top: 2px;">Kurulum veya şifre gerekmeden klinik demo panelini anında açın.</div>
           </div>
-          <a href="kayit.html" style="background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: #ffffff; font-weight: 900; font-size: 12px; padding: 8px 14px; border-radius: 8px; text-decoration: none; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 6px rgba(2,132,199,0.3);">🚀 7 Gün Ücretsiz Başlat</a>
+          <a href="kayit.html" style="background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: #ffffff; font-weight: 900; font-size: 12px; padding: 8px 14px; border-radius: 8px; text-decoration: none; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 6px rgba(2,132,199,0.3);">7 Gün Ücretsiz Başlat</a>
         </div>
 
         <p style="font-size: 13px; color: #475569; margin-bottom: 16px; line-height: 1.45;">
@@ -9831,14 +9881,14 @@ function closeDirectCheckout() {
           <div style="margin-bottom: 16px;">
             <label style="font-size: 12px; font-weight: 800; color: #0f172a; display: block; margin-bottom: 4px;">Tercih Edilen Demo Saati</label>
             <select id="demo-expert-time" style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13px; font-family: inherit; background: #fff;">
-              <option value="Hemen / En Kısa Sürede">⚡ Hemen / En Kısa Sürede</option>
+              <option value="Hemen / En Kısa Sürede">Hemen / En Kısa Sürede</option>
               <option value="Bugün 14:00 - 16:00">Bugün 14:00 - 16:00</option>
               <option value="Bugün 16:00 - 18:00">Bugün 16:00 - 18:00</option>
               <option value="Yarın Sabah (10:00 - 12:00)">Yarın Sabah (10:00 - 12:00)</option>
             </select>
           </div>
           <button type="submit" style="width: 100%; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff; border: none; padding: 13px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);">
-            🚀 Canlı Diyetisyen Demosunu Planla
+            Canlı Diyetisyen Demosunu Planla
           </button>
         </form>
       </div>
@@ -9847,7 +9897,7 @@ function closeDirectCheckout() {
       <div id="demo-content-client" style="padding: 22px; display: none;">
         <div style="background: #eff6ff; border: 1px solid #bae6fd; border-radius: 14px; padding: 14px; margin-bottom: 16px;">
           <div style="display: flex; align-items: center; gap: 8px; font-weight: 800; color: #1e3a8a; font-size: 13px;">
-            <span>🤝</span> <span>Yapay Zeka Destekli Beslenme Ön Analizi</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> <span>Yapay Zeka Destekli Beslenme Ön Analizi</span>
           </div>
           <p style="font-size: 12px; color: #64748b; margin-top: 4px; line-height: 1.45;">
             Yapay zeka destekli DSÖ 2024 ve Türkomp altyapımızla kişiselleştirilmiş bilimsel beslenme programınızı saniyeler içinde simüle edin.
@@ -9858,11 +9908,11 @@ function closeDirectCheckout() {
           <div style="margin-bottom: 12px;">
             <label style="font-size: 12px; font-weight: 800; color: #0f172a; display: block; margin-bottom: 4px;">Beslenme & Sağlık Hedefiniz *</label>
             <select id="client-match-goal" style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13px; font-family: inherit; background: #fff;">
-              <option value="Kilo Verme & Yağ Yakımı">⚖️ Kilo Verme & İnatçı Yağ Yakımı</option>
-              <option value="İnsülin Direnci & HOMA-IR Dengeleme">🩸 İnsülin Direnci / HOMA-IR / Şeker Dengesi</option>
-              <option value="PCOS & Kadın Hormonal Beslenmesi">🌸 PCOS & Hormonal Denge Protokolü</option>
-              <option value="Sporcu Beslenmesi & Kas Kazanımı">🏃 Sporcu Beslenmesi & Hipertrofi</option>
-              <option value="Gastrointestinal & Bağırsak Sağlığı">🥑 Şişkinlik, İBS & Eliminasyon Diyeti</option>
+              <option value="Kilo Verme & Yağ Yakımı">Kilo Verme & İnatçı Yağ Yakımı</option>
+              <option value="İnsülin Direnci & HOMA-IR Dengeleme">İnsülin Direnci / HOMA-IR / Şeker Dengesi</option>
+              <option value="PCOS & Kadın Hormonal Beslenmesi">PCOS & Hormonal Denge Protokolü</option>
+              <option value="Sporcu Beslenmesi & Kas Kazanımı">Sporcu Beslenmesi & Hipertrofi</option>
+              <option value="Gastrointestinal & Bağırsak Sağlığı">Şişkinlik, İBS & Eliminasyon Diyeti</option>
             </select>
           </div>
 
@@ -9883,7 +9933,7 @@ function closeDirectCheckout() {
           </div>
 
           <button type="submit" style="width: 100%; background: linear-gradient(135deg, #6366f1 0%, #874921 100%); color: #ffffff; border: none; padding: 13px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: 0 4px 15px rgba(184, 107, 59, 0.35);">
-            🔍 Yapay Zeka ile Hedef Analizimi Oluştur
+            Yapay Zeka ile Hedef Analizimi Oluştur
           </button>
         </form>
       </div>
@@ -9999,7 +10049,7 @@ function closeDirectCheckout() {
       
       <!-- MODAL BAŞLIĞI -->
       <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-        <div style="width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%); display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);">👑</div>
+        <div style="width: 44px; height: 44px; border-radius: 12px; background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.22); display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
         <div>
           <h3 id="checkout-title" style="font-size: 20px; font-weight: 900; color: #1e3a8a; margin: 0; line-height: 1.2;">Profesyonel Paket Satın Al</h3>
           <div id="checkout-subtitle" style="font-size: 12.5px; color: #1d4ed8; font-weight: 700; margin-top: 3px;">12 Ay Yıllık Kampanyalı Plan • 0 Komisyon / Vergi Bariyersiz</div>
@@ -10013,17 +10063,17 @@ function closeDirectCheckout() {
           <div id="checkout-amount" style="font-size: 24px; font-weight: 900; color: #1e3a8a;">36.000 TL</div>
         </div>
         <div style="text-align: right;">
-          <span style="background: #1e3a8a; color: #d4af37; font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 3px !important; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
-            🔒 Anında Lisans Aktivasyonu
+          <span style="background: #1e3a8a; color: #d4af37; font-size: 11px; font-weight: 800; padding: 5px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);">
+            Anında Lisans Aktivasyonu
           </span>
-          <div style="font-size: 11px; color: #2563eb; font-weight: 700; margin-top: 4px;">✓ Sanal POS / Kart Bilgisi İstemez</div>
+          <div style="font-size: 11px; color: #2563eb; font-weight: 700; margin-top: 4px;">Sanal POS / Kart Bilgisi İstemez</div>
         </div>
       </div>
 
       <!-- DİYETİSYEN BİLGİLERİ FORMU -->
       <div style="background: #fbfbfa; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 16px;">
         <div style="font-size: 12px; font-weight: 800; color: #334155; margin-bottom: 10px; display: flex; align-items: center; gap: 6px;">
-          <span>👤</span> Diyetisyen & Lisans Sahibi Bilgileri
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Diyetisyen & Lisans Sahibi Bilgileri
         </div>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
           <div>
@@ -10050,24 +10100,24 @@ function closeDirectCheckout() {
       <!-- ÖDEME YÖNTEMİ SEÇİCİ SEKMELERİ -->
       <div style="display: flex; gap: 6px; margin-bottom: 14px;">
         <button type="button" id="tab-btn-whatsapp" onclick="switchCheckoutTab('whatsapp')" class="active" style="flex: 1; padding: 10px 8px; border-radius: 10px; border: 1.5px solid #1e3a8a; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; background: #1e3a8a; color: #ffffff;">
-          <span>💬</span> WhatsApp VIP Sipariş
+          WhatsApp VIP Sipariş
         </button>
         <button type="button" id="tab-btn-bank" onclick="switchCheckoutTab('bank')" style="flex: 1; padding: 10px 8px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; background: #ffffff; color: #475569;">
-          <span>🏦</span> Havale / EFT / FAST
+          Havale / EFT / FAST
         </button>
         <button type="button" id="tab-btn-key" onclick="switchCheckoutTab('key')" style="flex: 0.9; padding: 10px 8px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; background: #ffffff; color: #475569;">
-          <span>🔑</span> Lisans Kodu Gir
+          Lisans Kodu Gir
         </button>
       </div>
 
       <!-- SEÇENEK 1: WHATSAPP VIP SİPARİŞ & ANINDA AKTİVASYON -->
       <div id="checkout-section-whatsapp" style="display: block;">
         <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 14px; margin-bottom: 14px; font-size: 12.5px; color: #1e3a8a; line-height: 1.5;">
-          <strong>⚡ Doğrudan & Masrafsız Aktivasyon:</strong><br>
+          <strong>Doğrudan & Masrafsız Aktivasyon:</strong><br>
           Aşağıdaki butona bastığınızda sipariş detaylarınız doğrudan <strong>7/24 Canlı Destek Masası WhatsApp Lisans Hattımıza</strong> iletilir. Lisans kodunuz anında üretilir ve klinik paneliniz hemen tam lisanslı moda geçer.
         </div>
         <button type="button" onclick="handleCheckoutWhatsAppOrder(event)" style="width: 100%; background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); color: #ffffff; border: none; padding: 15px; border-radius: 14px; font-weight: 900; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 18px rgba(37, 211, 102, 0.35); transition: all 0.2s;">
-          <span style="font-size: 18px;">💬</span> WhatsApp ile Siparişi Tamamla & Lisansı Aktive Et →
+          WhatsApp ile Siparişi Tamamla & Lisansı Aktive Et →
         </button>
       </div>
 
@@ -10083,12 +10133,12 @@ function closeDirectCheckout() {
           <div style="font-size: 11.5px; color: #64748b; margin-bottom: 2px;">IBAN:</div>
           <div style="display: flex; align-items: center; gap: 8px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; margin-bottom: 8px;">
             <code style="font-size: 13px; font-weight: 800; color: #0f172a; flex: 1; letter-spacing: 0.04em;">TR56 0006 2000 0001 2345 6789 01</code>
-            <button type="button" onclick="copyIban()" style="background: #1e3a8a; color: #fff; border: none; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer;">📋 Kopyala</button>
+            <button type="button" onclick="copyIban()" style="background: #1e3a8a; color: #fff; border: none; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; cursor: pointer;">Kopyala</button>
           </div>
           <div style="font-size: 11.5px; color: #64748b;">Açıklama Kodu: <strong id="checkout-desc-code" style="color: #1e3a8a; font-family: monospace;">DK-8492</strong> (veya Diyetisyen Adınız)</div>
         </div>
         <button type="button" onclick="handleCheckoutBankOrder(event)" style="width: 100%; background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff; border: none; padding: 15px; border-radius: 14px; font-weight: 900; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 18px rgba(30, 58, 138, 0.35);">
-          <span>✓</span> Havale / EFT Yaptım, Lisansımı Aktive Et & Panele Geç →
+          Havale / EFT Yaptım, Lisansımı Aktive Et & Panele Geç →
         </button>
       </div>
 
@@ -10101,7 +10151,7 @@ function closeDirectCheckout() {
           <input type="text" id="co-license-key" placeholder="DK-2026-PRO-9841" style="width: 100%; padding: 12px 14px; border-radius: 10px; border: 2px solid #1e3a8a; font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-family: monospace; box-sizing: border-box;">
         </div>
         <button type="button" onclick="handleCheckoutKeyActivation(event)" style="width: 100%; background: linear-gradient(135deg, #d4af37 0%, #b89320 100%); color: #1e3a8a; border: none; padding: 15px; border-radius: 14px; font-weight: 900; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);">
-          <span>🔑</span> Lisans Kodunu Doğrula ve Sistemi Aç →
+          Lisans Kodunu Doğrula ve Sistemi Aç →
         </button>
       </div>
 
@@ -10135,7 +10185,7 @@ function closeDirectCheckout() {
       </div>
 
       <a href="kayit.html?trial=1&amp;redirect_tab=diet" onclick="if(window.dkNavigateToPanel){window.dkNavigateToPanel('diet');return false;}" style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff; padding: 16px 32px; border-radius: 14px; font-weight: 900; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 4px 18px rgba(30, 58, 138, 0.4);">
-        <span>🚀</span> Klinik Paneline Giriş Yap →
+        Klinik Paneline Giriş Yap →
       </a>
     </div>
 
@@ -10240,8 +10290,8 @@ function closeDirectCheckout() {
 
       <!-- Modal Başlık Alanı -->
       <div style="display: flex; align-items: center; gap: 14px; padding-right: 36px;">
-        <div id="sol-modal-icon-badge" style="width: 50px; height: 50px; border-radius: 16px; background: #eff6ff; color: #1e3a8a; font-size: 26px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #3b82f6; flex-shrink: 0;">
-          🥗
+        <div id="sol-modal-icon-badge" style="width: 50px; height: 50px; border-radius: 16px; background: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(5, 150, 105, 0.22); flex-shrink: 0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
         </div>
         <div>
           <div style="font-size: 11px; font-weight: 800; color: #4f46e5; text-transform: uppercase; letter-spacing: 0.06em;">DİYETKALFA KLİNİK ÇÖZÜMÜ</div>
@@ -10263,7 +10313,7 @@ function closeDirectCheckout() {
     <!-- Alt Çubuk: Lisans Başlatma & Aksiyon Butonları -->
     <div class="dk-modal-footer" style="padding: 16px 26px; border-top: 1.5px solid #e2e8f0; background: #f8fafc; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
       <div style="font-size: 12px; color: #475569; display: flex; align-items: center; gap: 6px;">
-        <span>🛡️</span> <span>7 gün ücretsiz deneyin. Kredi kartı gerekmez.</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> <span>7 gün ücretsiz deneyin. Kredi kartı gerekmez.</span>
       </div>
       <div style="display: flex; gap: 10px;">
         <button type="button" onclick="startClinicTrialOrRegister('Profesyonel Paket');" style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);">
@@ -10288,8 +10338,8 @@ function closeDirectCheckout() {
 
     <!-- Modal Başlık Alanı -->
     <div style="text-align: center; margin-bottom: 22px;">
-      <div style="width: 54px; height: 54px; border-radius: 18px; background: #eff6ff; color: #1e3a8a; font-size: 26px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #3b82f6; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);">
-        🔐
+      <div style="width: 54px; height: 54px; border-radius: 18px; background: #ecfdf5; color: #059669; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(5, 150, 105, 0.22); margin-bottom: 12px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.12);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </div>
       <h2 style="font-size: 22px; font-weight: 900; color: #0f172a; margin: 0 0 6px 0; letter-spacing: -0.02em;">
         Klinik & Diyetisyen Girişi
@@ -10319,7 +10369,7 @@ function closeDirectCheckout() {
           <input type="checkbox" id="modal-login-remember" checked style="accent-color: #1e3a8a;">
           <span>Beni Hatırla</span>
         </label>
-        <span style="color: #2563eb; font-weight: 700; display: inline-flex; align-items: center; gap: 3px !important;">🛡️ 256-Bit SSL</span>
+        <span style="color: #059669; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span>256-Bit SSL</span></span>
       </div>
 
       <button type="submit" style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff; border: none; padding: 13px; border-radius: 14px; font-weight: 800; font-size: 14.5px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 18px rgba(30, 58, 138, 0.35); margin-top: 2px;">

@@ -35,6 +35,37 @@
         if (localStorage.getItem('diyetkalfa_dietitian_name') === 'Uzm. Dyt. Klinik Danışan Dosyası #101') {
           localStorage.removeItem('diyetkalfa_dietitian_name');
         }
+        // Eski test/seed kayıtlarını temizle (dk_user_session korunur)
+        (function purgeSeedData() {
+          var SEED_RE = /(samet|cengiz taşçı|cengiz tasci|zehra bölük|zehra boluk|ayşe demir|caner kara|zeynep kaya|murat korkmaz|danışan dosyası #10\d)/i;
+          var SEED_PHONE_RE = /^(\+?90)?0?(532|530|544|533|555)\s?\d{3}\s?\d{2}\s?\d{2}$/;
+          var SEED_IDS = ['sms_1','apt_1','apt_2','inb_1','lab_1','exc_1','exc_2','exc_3','exc_4','exc_5'];
+          var isSeed = function(it) {
+            if (!it || typeof it !== 'object') return false;
+            if (it.id && SEED_IDS.indexOf(it.id) >= 0) return true;
+            var nm = String(it.name || it.clientName || it.recipient || it.client || '');
+            if (SEED_RE.test(nm)) return true;
+            var ph = String(it.phone || '').replace(/[^0-9+]/g, '');
+            return Boolean(ph && SEED_PHONE_RE.test(ph) && /(4567|6543|7890|1234|4567)$/.test(ph));
+          };
+          ['diyetkalfa_appointments','diyetkalfa_sms_logs','diyetkalfa_inbody_history','diyetkalfa_lab_results','diyetkalfa_excel_clients'].forEach(function(k) {
+            try {
+              var arr = JSON.parse(localStorage.getItem(k) || 'null');
+              if (Array.isArray(arr)) {
+                var c = arr.filter(function(x) { return !isSeed(x); });
+                if (c.length !== arr.length) localStorage.setItem(k, JSON.stringify(c));
+              }
+            } catch (e2) {}
+          });
+          try {
+            var cl = JSON.parse(localStorage.getItem('diyetkalfa_clients') || 'null');
+            if (cl && typeof cl === 'object' && !Array.isArray(cl)) {
+              var ch = false;
+              Object.keys(cl).forEach(function(n) { if (SEED_RE.test(n)) { delete cl[n]; ch = true; } });
+              if (ch) localStorage.setItem('diyetkalfa_clients', JSON.stringify(cl));
+            }
+          } catch (e3) {}
+        })();
       } catch (e) {
         document.documentElement.style.display = 'none';
         window.location.replace('kayit.html?auth_required=1');
@@ -45,7 +76,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>DiyetKalfa - Diyetisyen Çalışma Alanı &amp; Yönetim Paneli</title>
+  <title>DiyetKalfa - Diyetisyen Yönetim ve Beslenme Planlama Paneli</title>
   <meta name="description" content="DiyetKalfa akıllı beslenme planlayıcısı, Türkomp 13.440+ besin veritabanı, HOMA-IR değerlendirme, randevu ve tahsilat yönetim paneli.">
   <meta property="og:title" content="DiyetKalfa - Diyetisyen Çalışma Alanı &amp; Yönetim Paneli">
   <meta property="og:description" content="Beslenme merkezinizin 7 günlük planlama, biyokimya değerlendirme, pazar listesi ve danışan takip paneli.">
@@ -3189,7 +3220,7 @@ a.dk-brand-pod, .dk-brand-pod {
       <div class="reels-studio-header">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
           <div>
-            <div class="hero-tag" style="margin-bottom: 6px;">Instagram Reels & Video İçerik Stüdyosu • Yapay Zeka Motoru</div>
+            <div class="hero-tag dk-reels-hero-tag" style="display: inline-flex; align-items: center; gap: 6px; background: #065f46 !important; color: #ffffff !important; border: 1px solid #047857 !important; padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; opacity: 1 !important; margin-bottom: 6px; text-transform: uppercase;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="m10 8 6 4-6 4V8z"/></svg>INSTAGRAM REELS & VİDEO İÇERİK STÜDYOSU • YAPAY ZEKA MOTORU</div>
             <h2 style="font-size: 21px; font-weight: 900; color: var(--dusty-pink-dark); margin-bottom: 4px;">Viral Reels Fikirleri, Çekim Senaryoları & Fit Tarif Motoru</h2>
             <p style="font-size: 13px; color: var(--text-muted); margin: 0; max-width: 850px;">
               Takipçileri danışana dönüştüren ilk 3 saniye kancaları (Hook), B-Roll kamera planları, konuşma metinleri, etkileşim mıknatısı Instagram açıklamaları ve denenmiş fit tariflerle hesabınızı profesyonelce büyütün.
@@ -3197,7 +3228,7 @@ a.dk-brand-pod, .dk-brand-pod {
           </div>
           <button onclick="randomizeReelsTopic()" class="btn btn-pastel-green" style="box-shadow: 0 4px 10px rgba(110,231,183,0.3); padding: 10px 16px;">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-            <span>🎲 Rastgele İlham Patlaması</span>
+            <span>Rastgele İlham Patlaması</span>
           </button>
         </div>
       </div>
@@ -3820,8 +3851,8 @@ a.dk-brand-pod, .dk-brand-pod {
           <div style="font-size: 22px; font-weight: 900; color: #047857; margin-top: 2px;" id="stat-today-appointments">0</div>
         </div>
         <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 14px; text-align: center;">
-          <div style="font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">İletilen SMS Bildirimi</div>
-          <div style="font-size: 22px; font-weight: 900; color: #059669; margin-top: 2px;" id="stat-total-sms-sent">0 SMS</div>
+          <div style="font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Hazırlanan Hatırlatma</div>
+          <div style="font-size: 22px; font-weight: 900; color: #059669; margin-top: 2px;" id="stat-total-sms-sent">0 Taslak</div>
         </div>
         <div style="background: #ffffff; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 14px; text-align: center;">
           <div style="font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase;">Randevu Takvimi &amp; SMS</div>
@@ -3904,7 +3935,7 @@ a.dk-brand-pod, .dk-brand-pod {
               <select id="apt-type" class="form-select" onchange="updateSmsLivePreview()">
                 <optgroup label="Diyet & Beslenme Danışmanlığı">
                   <option value="Online Beslenme Danışmanlığı (Meet/Zoom)">Online Beslenme Danışmanlığı (Meet/Zoom)</option>
-                  <option value="Yüz Yüze Klinik Muayene & Diyet">Yüz Yüze Klinik Muayene & Diyet Planı</option>
+                  <option value="Yüz Yüze Beslenme Danışmanlığı">Yüz Yüze Beslenme Danışmanlığı</option>
                   <option value="Haftalık Vücut Analizi & Tartı">Haftalık Vücut Analizi & Tartı Seansı</option>
                   <option value="Fonksiyonel Tıp & Eliminasyon Seansı">Fonksiyonel Tıp & Eliminasyon Seansı</option>
                   <option value="Sporcu Performans Beslenmesi">Sporcu Performans Beslenmesi Seansı</option>
@@ -3926,8 +3957,8 @@ a.dk-brand-pod, .dk-brand-pod {
                   <option value="Lenf Drenaj & Presoterapi (Ödem Atma)">Lenf Drenaj & Presoterapi (Ödem Atma)</option>
                   <option value="Andulasyon Bütünsel Dolaşım Terapisi">Andulasyon Bütünsel Dolaşım Terapisi</option>
                 </optgroup>
-                <optgroup label="Klinik Ön Görüşme & Vücut Analizi">
-                  <option value="Ücretsiz Klinik Ön Görüşme (15 Dk)">Ücretsiz Klinik Ön Görüşme (15 Dk)</option>
+                <optgroup label="Ön Görüşme & Vücut Analizi">
+                  <option value="Ücretsiz Ön Görüşme (15 Dk)">Ücretsiz Ön Görüşme (15 Dk)</option>
                   <option value="Tanita / InBody Detaylı Vücut Analizi">Tanita / InBody Detaylı Vücut Analizi</option>
                   <option value="Laboratuvar Tahlili Ön İncelemesi">Laboratuvar Tahlili Ön İncelemesi</option>
                 </optgroup>
@@ -3957,8 +3988,8 @@ a.dk-brand-pod, .dk-brand-pod {
               </div>
             </div>
             <div class="form-group" style="grid-column: span 2;">
-              <label class="form-label">Görüşme / Klinik Konum Linki</label>
-              <input type="text" id="apt-link" class="form-input" placeholder="https://meet.google.com/xyz ya da Klinik Adresi" oninput="updateSmsLivePreview()">
+              <label class="form-label">GÖRÜŞME BAĞLANTISI / MERKEZ ADRESİ</label>
+              <input type="text" id="apt-link" class="form-input" placeholder="https://meet.google.com/xyz veya Merkez Adresi" oninput="updateSmsLivePreview()">
             </div>
           </div>
 
@@ -3967,18 +3998,18 @@ a.dk-brand-pod, .dk-brand-pod {
             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; color: #065f46; flex-wrap: wrap; gap: 6px;">
               <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                 <input type="checkbox" id="chk-auto-sms" checked style="width: 17px; height: 17px; accent-color: #065f46;">
-                <span>Randevu Kaydedildiğinde Danışana Otomatik Kısa SMS Bildirimi Gönder</span>
+                <span>Randevu Kaydedildiğinde Hatırlatma Mesajı Taslağı Oluştur</span>
               </label>
               <span id="sms-char-counter" style="color: #64748b; font-size: 11px;">0 Karakter • 1 SMS</span>
             </div>
             <div class="sms-bubble" id="sms-live-preview-text">
-              Sayın Danışanımız, Diyetisyeniniz ile randevunuz oluşturulmuştur...
+              Sayın Danışanımız, randevunuz oluşturulmuştur...
             </div>
           </div>
 
           <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px;">
             <button onclick="createNewAppointment()" class="btn btn-pastel-green" style="background: #059669; color:#ffffff; padding: 10px 20px; font-weight: 800;">
-              <span>Randevuyu Kaydet & SMS Bildirimi Gönder</span>
+              <span>Randevuyu Kaydet & Hatırlatma Hazırla</span>
             </button>
           </div>
         </div>
@@ -3989,7 +4020,7 @@ a.dk-brand-pod, .dk-brand-pod {
         <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
           <span class="card-title"><span>Planlanan Seanslar & Hatırlatıcılar</span></span>
           <div style="display: flex; gap: 8px;">
-            <button onclick="openSmsLogsModal()" class="btn btn-secondary" style="font-size: 10px; padding: 4px 8px;">SMS Geçmişi</button>
+            <button onclick="openSmsLogsModal()" class="btn btn-secondary" style="font-size: 10px; padding: 4px 8px;">Hatırlatma Geçmişi</button>
             <button onclick="clearAllAppointments()" class="btn btn-secondary" style="font-size: 10px; padding: 4px 8px;">Tümünü Temizle</button>
           </div>
         </div>
@@ -4003,7 +4034,7 @@ a.dk-brand-pod, .dk-brand-pod {
       <!-- Canlı SMS Gönderim Geçmişi (Sayfa İçi Görünür) -->
       <div class="card" style="margin-top: 18px;">
         <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
-          <span class="card-title"><span>Son Gönderilen SMS Kayıtları</span></span>
+          <span class="card-title"><span>Hazırlanan Hatırlatma Geçmişi</span></span>
           <button type="button" onclick="clearSmsLogs()" class="btn btn-secondary" style="font-size: 10.5px; padding: 4px 10px;">Geçmişi Temizle</button>
         </div>
         <div class="card-body" style="overflow-x: auto;">
@@ -4056,19 +4087,19 @@ a.dk-brand-pod, .dk-brand-pod {
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label">Ağırlık (kg)</label>
-                <input type="number" id="inbody-weight" step="0.1" value="74.5" class="form-input" oninput="recalcInbodyMetrics()">
+                <input type="number" id="inbody-weight" step="0.1" value="" placeholder="Örn: 70.0" class="form-input" oninput="recalcInbodyMetrics()">
               </div>
               <div class="form-group">
                 <label class="form-label">Vücut Yağ Oranı (%)</label>
-                <input type="number" id="inbody-fat-pct" step="0.1" value="23.2" class="form-input" oninput="recalcInbodyMetrics()">
+                <input type="number" id="inbody-fat-pct" step="0.1" value="" placeholder="Örn: 24.0" class="form-input" oninput="recalcInbodyMetrics()">
               </div>
               <div class="form-group">
                 <label class="form-label">İskelet Kası (kg)</label>
-                <input type="number" id="inbody-muscle-kg" step="0.1" value="31.8" class="form-input" oninput="recalcInbodyMetrics()">
+                <input type="number" id="inbody-muscle-kg" step="0.1" value="" placeholder="Örn: 30.0" class="form-input" oninput="recalcInbodyMetrics()">
               </div>
               <div class="form-group">
                 <label class="form-label">Vücut Sıvısı (%)</label>
-                <input type="number" id="inbody-water-pct" step="0.1" value="56.4" class="form-input" oninput="recalcInbodyMetrics()">
+                <input type="number" id="inbody-water-pct" step="0.1" value="" placeholder="Örn: 55.0" class="form-input" oninput="recalcInbodyMetrics()">
               </div>
             </div>
 
@@ -4088,7 +4119,7 @@ a.dk-brand-pod, .dk-brand-pod {
               </div>
               <div class="form-group" style="grid-column: span 2;">
                 <label class="form-label">Bel / Kalça Oranı (WHR)</label>
-                <input type="number" id="inbody-whr" step="0.01" value="0.82" class="form-input">
+                <input type="number" id="inbody-whr" step="0.01" value="" placeholder="Örn: 0.85" class="form-input">
               </div>
             </div>
 
@@ -4108,36 +4139,36 @@ a.dk-brand-pod, .dk-brand-pod {
           <div class="card">
             <div class="card-header">
               <span class="card-title"><span>Klinik Biyometri Paneli</span></span>
-              <span class="logo-badge" id="inbody-status-badge">Normal & Dengeli</span>
+              <span class="logo-badge" id="inbody-status-badge">Ölçüm Bekleniyor</span>
             </div>
             <div class="card-body">
               <div class="inbody-metrics-grid">
                 
                 <div class="inbody-metric-box">
                   <div class="inbody-metric-title">Toplam Yağ Kütlesi</div>
-                  <div class="inbody-metric-value" id="calc-fat-mass">17.2 kg</div>
+                  <div class="inbody-metric-value" id="calc-fat-mass">0.0 kg</div>
                   <div class="inbody-range-bar">
-                    <div class="inbody-range-fill" id="bar-fat" style="width: 55%;"></div>
+                    <div class="inbody-range-fill" id="bar-fat" style="width: 0%;"></div>
                   </div>
                 </div>
 
                 <div class="inbody-metric-box">
                   <div class="inbody-metric-title">Yağsız Vücut Kütlesi</div>
-                  <div class="inbody-metric-value" id="calc-lean-mass">57.3 kg</div>
+                  <div class="inbody-metric-value" id="calc-lean-mass">0.0 kg</div>
                   <div class="inbody-range-bar">
-                    <div class="inbody-range-fill" id="bar-muscle" style="width: 70%; background: #10b981;"></div>
+                    <div class="inbody-range-fill" id="bar-muscle" style="width: 0%; background: #059669;"></div>
                   </div>
                 </div>
 
                 <div class="inbody-metric-box">
                   <div class="inbody-metric-title">İç Organ Riski</div>
-                  <div class="inbody-metric-value" id="disp-visceral-level">Seviye 4</div>
+                  <div class="inbody-metric-value" id="disp-visceral-level">—</div>
                   <div style="font-size: 10px; color: #065f46; font-weight: 800; margin-top: 4px;">✓ Kalp-Damar Güvenli</div>
                 </div>
 
                 <div class="inbody-metric-box">
                   <div class="inbody-metric-title">Ödem / Sıvı İndeksi</div>
-                  <div class="inbody-metric-value" id="disp-hydration-status">%56.4 (İdeal)</div>
+                  <div class="inbody-metric-value" id="disp-hydration-status">%0.0</div>
                   <div style="font-size: 10px; color: #059669; font-weight: 800; margin-top: 4px;">Hücre İçi Sıvı Yeterli</div>
                 </div>
 
@@ -8343,23 +8374,28 @@ a.dk-brand-pod, .dk-brand-pod {
       gateway: "default",
       apiKey: "",
       autoSmsEnabled: true,
-      template: "Sayın {name}, Diyetisyen {dietitian} ile {date} saat {time}'de {type} randevunuz oluşturulmuştur. Görüşme/Konum: {link}. İletişim: 7/24 Canlı Destek Masası. Sağlıklı günler dileriz."
+      template: "Sayın {name}, {dietitian} ile {date} saat {time}'de {type} randevunuz oluşturulmuştur. Görüşme/Adres: {link}. Sağlıklı günler dileriz."
     };
 
     function saveSmsLogs() {
       localStorage.setItem('diyetkalfa_sms_logs', JSON.stringify(smsLogsList));
       const el = document.getElementById('stat-total-sms-sent');
-      if (el) el.innerText = smsLogsList.length + ' SMS';
+      if (el) el.innerText = smsLogsList.length + ' Taslak';
       if (typeof renderSmsLogs === 'function') renderSmsLogs();
     }
 
     function buildSmsText(apt) {
       const p = clinicProfile;
-      const dietitianName = p.dietitianName || "Uzman Diyetisyen";
-      let tpl = smsSettings.template || "Sayın {name}, Diyetisyen {dietitian} ile {date} saat {time}'de {type} randevunuz oluşturulmuştur. İletişim: 7/24 Canlı Destek Masası.";
+      // Tek unvan: kayıtlı unvan varsa o, yoksa "Diyetisyen"; isimdeki unvan ön ekleri temizlenir
+      const rawName = String(p.dietitianName || '').replace(/^(uzm\.?\s*dyt\.?|dyt\.?|uzman\s+diyetisyen|diyetisyen)\s*/i, '').trim();
+      const titleWord = (p.title && String(p.title).trim()) || 'Diyetisyen';
+      const dietitianName = rawName && rawName !== 'Adınız Soyadınız' ? rawName : '';
+      let tpl = smsSettings.template || "Sayın {name}, {dietitian} ile {date} saat {time}'de {type} randevunuz oluşturulmuştur. Sağlıklı günler dileriz.";
+      tpl = tpl.replace(/Diyetisyen\s+\{dietitian\}/g, '{dietitian}');
+      const signer = dietitianName ? (titleWord + ' ' + dietitianName) : titleWord;
       return tpl
+        .replace('{dietitian}', signer)
         .replace('{name}', apt.name || 'Danışanımız')
-        .replace('{dietitian}', dietitianName)
         .replace('{clinic}', p.clinicName || 'DiyetKalfa')
         .replace('{date}', apt.date || '')
         .replace('{time}', apt.time || '')
@@ -8372,7 +8408,7 @@ a.dk-brand-pod, .dk-brand-pod {
       const phone = (document.getElementById('apt-phone') ? document.getElementById('apt-phone').value.trim() : '') || '05xx xxx xx xx';
       const date = (document.getElementById('apt-date') ? document.getElementById('apt-date').value : '') || '2026-11-26';
       const time = (document.getElementById('apt-time') ? document.getElementById('apt-time').value : '') || '14:00';
-      const type = (document.getElementById('apt-type') ? document.getElementById('apt-type').value : '') || 'Klinik Seansı';
+      const type = (document.getElementById('apt-type') ? document.getElementById('apt-type').value : '') || 'Beslenme Danışmanlığı';
       const link = (document.getElementById('apt-link') ? document.getElementById('apt-link').value.trim() : '');
 
       const text = buildSmsText({ name, phone, date, time, type, link });
@@ -8705,7 +8741,7 @@ a.dk-brand-pod, .dk-brand-pod {
           recipient: recipientName || 'Danışan',
           phone: intlPhone,
           text: cleanText,
-          status: 'WhatsApp Açıldı',
+          status: 'Cihaz Mesaj Uygulamasına Aktarıldı',
           gateway: 'WhatsApp Doğrudan İletim'
         });
         saveSmsLogs();
@@ -8741,7 +8777,7 @@ a.dk-brand-pod, .dk-brand-pod {
               recipient: recipientName || 'Danışan',
               phone: intlPhone,
               text: cleanText,
-              status: ok ? 'API İletildi (✓)' : 'API Hatası (' + resp.status + ')',
+              status: ok ? 'Cihaz Mesaj Uygulamasına Aktarıldı' : 'Aktarım Hatası (' + resp.status + ')',
               gateway: 'SMS Webhook API'
             });
             saveSmsLogs();
@@ -8758,30 +8794,31 @@ a.dk-brand-pod, .dk-brand-pod {
               recipient: recipientName || 'Danışan',
               phone: intlPhone,
               text: cleanText,
-              status: 'API Erişim Hatası',
+              status: 'Aktarım Hatası',
               gateway: 'Webhook CORS/Ağ Hatası'
             });
             saveSmsLogs();
             const fallbackMsg = `SMS API sunucusuna tarayıcıdan ulaşılamadı (CORS/ağ hatası). Aşağıdaki QR kodu telefonunuzla okutarak hemen SMS gönderebilirsiniz.`;
             showToastNotification(fallbackMsg);
-            return { ok: true, delivered: false, channel: 'QR / Cihaz SMS', message: fallbackMsg };
+            return { ok: true, delivered: false, channel: 'Panoya Kopyalandı', message: fallbackMsg };
           }
         }
 
         renderQuickSmsDispatchPanel(intlPhone, normalized, cleanText);
+        try { if (navigator.clipboard) navigator.clipboard.writeText(cleanText); } catch (e) {}
         smsLogsList.unshift({
           id: 'sms_' + Date.now(),
           date: new Date().toISOString().replace('T', ' ').slice(0, 16),
           recipient: recipientName || 'Danışan',
           phone: intlPhone,
           text: cleanText,
-          status: 'Gateway Bekliyor (QR/Cihaz Hazır)',
+          status: 'Panoya Kopyalandı',
           gateway: 'Tarayıcı Doğrudan Çıkış'
         });
         saveSmsLogs();
         const notice = `Otomatik GSM SMS için "SMS Gateway Bağla" üzerinden Webhook URL (NetGSM Proxy veya Android SIM Gateway) tanımlanmalıdır. Aşağıdaki QR kodu telefon kameranızla okutarak ${intlPhone} numarasına anında SMS gönderebilirsiniz.`;
         showToastNotification(notice);
-        return { ok: true, delivered: false, channel: 'QR / Cihaz SMS', message: notice };
+        return { ok: true, delivered: false, channel: 'Panoya Kopyalandı', message: notice };
       }
 
       // Default: 'device' real native SMS protocol + scannable QR code for desktop
@@ -8795,6 +8832,8 @@ a.dk-brand-pod, .dk-brand-pod {
         document.body.appendChild(a);
         try { a.click(); } catch (e) {}
         setTimeout(() => a.remove(), 300);
+      } else {
+        try { if (navigator.clipboard) navigator.clipboard.writeText(cleanText); } catch (e) {}
       }
 
       renderQuickSmsDispatchPanel(intlPhone, normalized, cleanText);
@@ -8804,7 +8843,7 @@ a.dk-brand-pod, .dk-brand-pod {
         recipient: recipientName || 'Danışan',
         phone: intlPhone,
         text: cleanText,
-        status: isMobile ? 'Telefon SMS Açıldı' : 'QR / Cihaz Hazırlandı',
+        status: isMobile ? 'Cihaz Mesaj Uygulamasına Aktarıldı' : 'Panoya Kopyalandı',
         gateway: isMobile ? 'Mobil Cihaz SMS' : 'Masaüstü QR / Phone Link'
       });
       saveSmsLogs();
@@ -8812,7 +8851,7 @@ a.dk-brand-pod, .dk-brand-pod {
         ? `${intlPhone} için telefonunuzun SMS uygulaması açıldı. Gönder tuşuna basarak iletebilirsiniz.`
         : `Bilgisayardan doğrudan operatör SMS'i atmak için telefon kameranızla aşağıdaki QR kodu okutun, "Cihaz SMS Uygulamasını Aç" (Telefon Bağlantısı) kullanın veya "SMS Gateway Bağla" ile otomatik API tanımlayın.`;
       showToastNotification(infoText);
-      return { ok: true, delivered: isMobile, channel: isMobile ? 'Mobil SMS' : 'QR / Cihaz SMS', message: infoText };
+      return { ok: true, delivered: isMobile, channel: isMobile ? 'Cihaz Mesaj Uygulaması' : 'Panoya Kopyalandı', message: infoText };
     }
 
     async function sendQuickRealSms(method) {
@@ -9179,19 +9218,7 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
     // 2. INBODY & VÜCUT ANALİZİ MOTORU
-    let inbodyHistory = JSON.parse(localStorage.getItem('diyetkalfa_inbody_history')) || [
-      {
-        id: "inb_1",
-        date: "2026-11-20",
-        name: "Klinik Danışan Dosyası #101",
-        weight: 74.5,
-        fatPct: 23.2,
-        muscleKg: 31.8,
-        waterPct: 56.4,
-        visceral: 4,
-        whr: 0.82
-      }
-    ];
+    let inbodyHistory = (function() { try { const a = JSON.parse(localStorage.getItem('diyetkalfa_inbody_history')); return Array.isArray(a) ? a : []; } catch(e) { return []; } })();
 
     function initInbodyModule() {
       const inbDateEl = document.getElementById('inbody-date');
@@ -9203,34 +9230,55 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
     function recalcInbodyMetrics() {
-      const weight = parseFloat(document.getElementById('inbody-weight').value) || 70;
-      const fatPct = parseFloat(document.getElementById('inbody-fat-pct').value) || 20;
-      const muscleKg = parseFloat(document.getElementById('inbody-muscle-kg').value) || 30;
-      const waterPct = parseFloat(document.getElementById('inbody-water-pct').value) || 55;
-      const visceral = parseInt(document.getElementById('inbody-visceral').value) || 4;
-
-      const fatMass = (weight * (fatPct / 100)).toFixed(1);
-      const leanMass = (weight - parseFloat(fatMass)).toFixed(1);
+      const wRaw = (document.getElementById('inbody-weight') && document.getElementById('inbody-weight').value || '').trim();
+      const fRaw = (document.getElementById('inbody-fat-pct') && document.getElementById('inbody-fat-pct').value || '').trim();
+      const mRaw = (document.getElementById('inbody-muscle-kg') && document.getElementById('inbody-muscle-kg').value || '').trim();
+      const wtRaw = (document.getElementById('inbody-water-pct') && document.getElementById('inbody-water-pct').value || '').trim();
 
       const fatMassEl = document.getElementById('calc-fat-mass');
       const leanMassEl = document.getElementById('calc-lean-mass');
       const visceralEl = document.getElementById('disp-visceral-level');
       const waterEl = document.getElementById('disp-hydration-status');
+      const barFat = document.getElementById('bar-fat');
+      const barMuscle = document.getElementById('bar-muscle');
+      const badgeEl = document.getElementById('inbody-status-badge');
+      const verdictEl = document.getElementById('inbody-clinical-verdict');
+
+      if (!wRaw && !fRaw && !mRaw && !wtRaw) {
+        if (fatMassEl) fatMassEl.innerText = '0.0 kg';
+        if (leanMassEl) leanMassEl.innerText = '0.0 kg';
+        if (visceralEl) visceralEl.innerText = '—';
+        if (waterEl) waterEl.innerText = '%0.0';
+        if (barFat) barFat.style.width = '0%';
+        if (barMuscle) barMuscle.style.width = '0%';
+        if (badgeEl) badgeEl.innerText = 'Ölçüm Bekleniyor';
+        if (verdictEl) verdictEl.innerHTML = '<b>Ölçüm Özeti:</b> Soldaki alanlara kilo, yağ oranı ve sıvı değerlerini girdiğinizde otomatik analiz oluşturulur.';
+        return;
+      }
+
+      const weight = parseFloat(wRaw) || 70;
+      const fatPct = parseFloat(fRaw) || 20;
+      const muscleKg = parseFloat(mRaw) || 30;
+      const waterPct = parseFloat(wtRaw) || 55;
+      const visceral = parseInt(document.getElementById('inbody-visceral').value) || 4;
+
+      const fatMass = (weight * (fatPct / 100)).toFixed(1);
+      const leanMass = (weight - parseFloat(fatMass)).toFixed(1);
 
       if (fatMassEl) fatMassEl.innerText = `${fatMass} kg`;
       if (leanMassEl) leanMassEl.innerText = `${leanMass} kg`;
       if (visceralEl) visceralEl.innerText = `Seviye ${visceral}`;
       if (waterEl) waterEl.innerText = `%${waterPct} (${waterPct >= 50 ? 'İdeal' : 'Düşük / Su İhtiyacı'})`;
 
-      const barFat = document.getElementById('bar-fat');
       if (barFat) barFat.style.width = `${Math.min(100, fatPct * 2.5)}%`;
+      if (barMuscle) barMuscle.style.width = `${Math.min(100, (muscleKg / Math.max(weight, 1)) * 140)}%`;
+      if (badgeEl) badgeEl.innerText = fatPct > 28 ? 'Yüksek Yağ Oranı' : 'Normal & Dengeli';
 
-      const verdictEl = document.getElementById('inbody-clinical-verdict');
       if (verdictEl) {
         if (fatPct > 28) {
-          verdictEl.innerHTML = `⚠️ <b>Klinik Değerlendirme:</b> Vücut yağ oranı yüksek seyrediyor. Hedefimiz DSÖ Akdeniz protokolü ile kas kütlesi (${muscleKg} kg) korunurken yağ kütlesinden (${fatMass} kg) haftalık 0.5-0.8 kg kayıp sağlamaktır.`;
+          verdictEl.innerHTML = `<b>Değerlendirme Özeti:</b> Vücut yağ oranı yüksek seyrediyor. Kas kütlesi (${muscleKg} kg) korunurken yağ kütlesinden (${fatMass} kg) dengeli kayıp hedeflenir.`;
         } else {
-          verdictEl.innerHTML = `<b>Klinik Değerlendirme:</b> Vücut kompozisyonu dengeli; iskelet kası kütlesi (${muscleKg} kg) metabolizma hızını destekliyor. İç organ yağlanması (Seviye ${visceral}) kardiyovasküler açıdan güvenli bölgede.`;
+          verdictEl.innerHTML = `<b>Değerlendirme Özeti:</b> Vücut kompozisyonu dengeli; iskelet kası kütlesi (${muscleKg} kg) metabolizma hızını destekliyor. İç organ yağlanması (Seviye ${visceral}) güvenli bölgede.`;
         }
       }
     }
@@ -9522,29 +9570,7 @@ a.dk-brand-pod, .dk-brand-pod {
     /* DiyetKalfa - KLİNİK TAHLİL & KAN LABORATUVARI MOTORU  */
     /* ============================================================ */
 
-    let labResultsHistory = JSON.parse(localStorage.getItem('diyetkalfa_lab_results')) || [
-      {
-        id: "lab_1",
-        date: "2026-11-21",
-        clientName: "Klinik Danışan Dosyası #101",
-        glucose: 94,
-        insulin: 7.2,
-        hba1c: 5.4,
-        homaIr: 1.67,
-        totalChol: 188,
-        triglycerides: 110,
-        hdl: 58,
-        ldl: 108,
-        tgHdlRatio: 1.90,
-        alt: 22,
-        ast: 20,
-        tsh: 1.85,
-        b12: 440,
-        d3: 42,
-        ferritin: 55,
-        verdict: "Metabolik profil ve insülin duyarlılığı optimal bölgede. Trigliserid/HDL oranı (1.90) kardiyovasküler açıdan mükemmel. Akdeniz diyeti protokolüne devam edilebilir."
-      }
-    ];
+    let labResultsHistory = (function() { try { const a = JSON.parse(localStorage.getItem('diyetkalfa_lab_results')); return Array.isArray(a) ? a : []; } catch(e) { return []; } })();
 
     function calculateHomaIr(glucose, insulin) {
       if (!glucose || !insulin) return 0;
@@ -10588,7 +10614,7 @@ Sen hangi semptomla en çok zorlanıyorsun? Yorumda paylaş #diyetkalfa #diyetis
         html += `
           <div class="reels-card-box" style="border-left: 4px solid var(--dk-theme-primary);">
             <div class="reels-box-header">
-              <span class="badge-reels-tag badge-hook">İLK 3 SANİYE KANCASI (HOOK)</span>
+              <span class="badge-reels-tag badge-hook" style="background: #fef3c7 !important; color: #92400e !important; border-color: #fde68a !important;">İLK 3 SANİYE KANCASI (HOOK)</span>
               <button type="button" onclick="copyReelsBlock('hook', this)" class="btn btn-outline-pink" style="padding: 3px 8px; font-size: 10.5px;">Kancayı Kopyala</button>
             </div>
             <div style="font-size: 14px; font-weight: 800; color: #b91c1c; margin-bottom: 6px;">"${dkEscapeHtml(data.hook)}"</div>
@@ -14507,6 +14533,192 @@ body.theme-dark .food-gi-pill.dk-gi-high { background: rgba(239,68,68,0.16) !imp
       }
     } catch(e) {}
   });
+})();
+</script>
+
+<!-- ==================================================================== -->
+<!-- KURUMSAL ANTETLİ A4 PDF ÇIKTISI (@media print & #printable-a4-document) -->
+<!-- ==================================================================== -->
+<style id="dk-a4-print-styles">
+  #printable-a4-document {
+    display: none;
+  }
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  @media print {
+    html, body {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      height: auto !important;
+    }
+    body > *:not(#printable-a4-document) {
+      display: none !important;
+    }
+    header, nav, .saas-nav-dock, .action-button-group, .btn, button, input, select, textarea,
+    #diyetkalfa-ai-widget, .modal-backdrop, #dk-toast-stack, #dk-confirm-overlay {
+      display: none !important;
+    }
+    #printable-a4-document {
+      display: block !important;
+      width: 100%;
+      max-width: 100%;
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .dk-a4-card, .dk-a4-row, .dk-a4-table tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+
+<div id="printable-a4-document" aria-hidden="true"></div>
+
+<script>
+(function() {
+  function escA4(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function getActiveTabId() {
+    var tabs = ['diet', 'inbody', 'grocery', 'appointments', 'lab', 'crm', 'excel', 'reels', 'foods', 'biolink'];
+    for (var i = 0; i < tabs.length; i++) {
+      var el = document.getElementById('view-' + tabs[i]);
+      if (el && el.style.display !== 'none' && getComputedStyle(el).display !== 'none') return tabs[i];
+    }
+    return 'diet';
+  }
+
+  function buildA4BodyHtml(tab, accent) {
+    var clientName = (document.getElementById('inp-name') && document.getElementById('inp-name').value.trim()) || '';
+    if (tab === 'inbody') {
+      var w = (document.getElementById('inbody-weight') && document.getElementById('inbody-weight').value) || '—';
+      var f = (document.getElementById('inbody-fat-pct') && document.getElementById('inbody-fat-pct').value) || '—';
+      var m = (document.getElementById('inbody-muscle-kg') && document.getElementById('inbody-muscle-kg').value) || '—';
+      var wt = (document.getElementById('inbody-water-pct') && document.getElementById('inbody-water-pct').value) || '—';
+      var fm = (document.getElementById('calc-fat-mass') && document.getElementById('calc-fat-mass').innerText) || '0.0 kg';
+      var lm = (document.getElementById('calc-lean-mass') && document.getElementById('calc-lean-mass').innerText) || '0.0 kg';
+      var visc = (document.getElementById('disp-visceral-level') && document.getElementById('disp-visceral-level').innerText) || '—';
+      var ibName = (document.getElementById('inbody-name') && document.getElementById('inbody-name').value.trim()) || clientName || 'Danışan';
+      return '<h2 style="font-size:15px;font-weight:800;margin:0 0 10px 0;color:#0f172a;">Vücut Kompozisyonu &amp; Ölçüm Özeti — ' + escA4(ibName) + '</h2>' +
+        '<table class="dk-a4-table" style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:14px;">' +
+        '<thead><tr style="background:#f8fafc;"><th style="text-align:left;padding:8px 10px;border:1px solid #cbd5e1;">Parametre</th><th style="text-align:left;padding:8px 10px;border:1px solid #cbd5e1;">Ölçülen Değer</th></tr></thead>' +
+        '<tbody>' +
+        '<tr><td style="padding:8px 10px;border:1px solid #e2e8f0;">Ağırlık</td><td style="padding:8px 10px;border:1px solid #e2e8f0;font-weight:700;">' + escA4(w) + ' kg</td></tr>' +
+        '<tr><td style="padding:8px 10px;border:1px solid #e2e8f0;">Vücut Yağ Oranı / Kütlesi</td><td style="padding:8px 10px;border:1px solid #e2e8f0;font-weight:700;">%' + escA4(f) + ' (' + escA4(fm) + ')</td></tr>' +
+        '<tr><td style="padding:8px 10px;border:1px solid #e2e8f0;">İskelet Kası / Yağsız Kütle</td><td style="padding:8px 10px;border:1px solid #e2e8f0;font-weight:700;">' + escA4(m) + ' kg (' + escA4(lm) + ')</td></tr>' +
+        '<tr><td style="padding:8px 10px;border:1px solid #e2e8f0;">Toplam Sıvı Oranı</td><td style="padding:8px 10px;border:1px solid #e2e8f0;font-weight:700;">%' + escA4(wt) + '</td></tr>' +
+        '<tr><td style="padding:8px 10px;border:1px solid #e2e8f0;">İç Organ Yağlanma Düzeyi</td><td style="padding:8px 10px;border:1px solid #e2e8f0;font-weight:700;">' + escA4(visc) + '</td></tr>' +
+        '</tbody></table>';
+    }
+
+    if (tab === 'appointments') {
+      var list = (typeof appointmentsList !== 'undefined' && Array.isArray(appointmentsList)) ? appointmentsList : [];
+      var rows = list.length ? list.map(function(a) {
+        return '<tr><td style="padding:7px 9px;border:1px solid #e2e8f0;">' + escA4(a.date || '') + ' ' + escA4(a.time || '') + '</td><td style="padding:7px 9px;border:1px solid #e2e8f0;font-weight:700;">' + escA4(a.name || '') + '</td><td style="padding:7px 9px;border:1px solid #e2e8f0;">' + escA4(a.type || '') + '</td></tr>';
+      }).join('') : '<tr><td colspan="3" style="padding:10px;border:1px solid #e2e8f0;color:#64748b;text-align:center;">Kayıtlı randevu bulunmamaktadır.</td></tr>';
+      return '<h2 style="font-size:15px;font-weight:800;margin:0 0 10px 0;">Planlı Randevu Çizelgesi</h2>' +
+        '<table class="dk-a4-table" style="width:100%;border-collapse:collapse;font-size:11.5px;"><thead><tr style="background:#f8fafc;"><th style="text-align:left;padding:7px 9px;border:1px solid #cbd5e1;">Tarih / Saat</th><th style="text-align:left;padding:7px 9px;border:1px solid #cbd5e1;">Danışan</th><th style="text-align:left;padding:7px 9px;border:1px solid #cbd5e1;">Seans Türü</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    }
+
+    if (tab === 'grocery') {
+      var gCards = document.querySelectorAll('#grocery-cards-container .card');
+      var gHtml = '<h2 style="font-size:15px;font-weight:800;margin:0 0 10px 0;">Haftalık Pazar &amp; Alışveriş Listesi</h2>';
+      if (gCards.length) {
+        gHtml += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">';
+        gCards.forEach(function(c) {
+          var ttl = c.querySelector('.card-title') ? c.querySelector('.card-title').innerText : 'Kategori';
+          var items = [];
+          c.querySelectorAll('label, li, .grocery-item-name').forEach(function(it) {
+            var tx = (it.innerText || '').trim();
+            if (tx) items.push('<li style="margin-bottom:3px;">' + escA4(tx) + '</li>');
+          });
+          gHtml += '<div class="dk-a4-card" style="border:1px solid #cbd5e1;border-radius:8px;padding:10px;"><div style="font-weight:800;font-size:12px;color:' + accent + ';margin-bottom:6px;">' + escA4(ttl) + '</div><ul style="margin:0;padding-left:16px;font-size:11px;line-height:1.5;">' + (items.join('') || '<li>Liste boş</li>') + '</ul></div>';
+        });
+        gHtml += '</div>';
+      } else {
+        gHtml += '<p style="font-size:12px;color:#64748b;">Pazar listesi henüz oluşturulmadı.</p>';
+      }
+      return gHtml;
+    }
+
+    // Varsayılan: 7 Günlük Beslenme Planı (veya aktif gün)
+    var plan = (typeof sevenDayPlanData !== 'undefined') ? sevenDayPlanData : null;
+    var curDay = (typeof activeDay !== 'undefined' && plan && plan[activeDay]) ? activeDay : 1;
+    var dayObj = plan && plan[curDay] ? plan[curDay] : null;
+    var targetCal = (document.getElementById('stat-target-cal') && document.getElementById('stat-target-cal').innerText) || '1.680 kcal';
+    var directive = (document.getElementById('inp-clinical-directive') && document.getElementById('inp-clinical-directive').value.trim()) || '';
+
+    var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
+      '<h2 style="font-size:15px;font-weight:800;margin:0;color:#0f172a;">' + (dayObj ? escA4(curDay + '. Gün (' + dayObj.dayName + ') Beslenme Planı') : 'Kişiselleştirilmiş Beslenme Planı') + (clientName ? (' — ' + escA4(clientName)) : '') + '</h2>' +
+      '<span style="font-size:11px;font-weight:800;color:' + accent + ';background:#ecfdf5;border:1px solid ' + accent + ';padding:3px 9px;border-radius:999px;">Günlük Hedef: ' + escA4(targetCal) + '</span>' +
+      '</div>';
+
+    if (dayObj && Array.isArray(dayObj.meals)) {
+      html += '<table class="dk-a4-table" style="width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:12px;">' +
+        '<thead><tr style="background:#f8fafc;"><th style="text-align:left;padding:7px 9px;border:1px solid #cbd5e1;width:24%;">Öğün</th><th style="text-align:left;padding:7px 9px;border:1px solid #cbd5e1;">Plan İçeriği &amp; Tarif</th><th style="text-align:right;padding:7px 9px;border:1px solid #cbd5e1;width:12%;">Enerji</th></tr></thead><tbody>';
+      dayObj.meals.forEach(function(m) {
+        html += '<tr class="dk-a4-row">' +
+          '<td style="padding:7px 9px;border:1px solid #e2e8f0;font-weight:700;color:' + accent + ';vertical-align:top;">' + escA4(m.type) + '</td>' +
+          '<td style="padding:7px 9px;border:1px solid #e2e8f0;"><div style="font-weight:700;margin-bottom:2px;">' + escA4(m.title) + '</div><div style="color:#475569;font-size:10.5px;">' + escA4(m.recipe || '') + '</div></td>' +
+          '<td style="padding:7px 9px;border:1px solid #e2e8f0;text-align:right;font-weight:700;vertical-align:top;">' + escA4(m.calories) + ' kcal</td>' +
+          '</tr>';
+      });
+      html += '</tbody></table>';
+    }
+    if (directive) {
+      html += '<div class="dk-a4-card" style="background:#f8fafc;border-left:3px solid ' + accent + ';padding:9px 12px;font-size:11px;margin-bottom:10px;"><strong>Diyetisyen Notu:</strong> ' + escA4(directive) + '</div>';
+    }
+    return html;
+  }
+
+  window.printClinicalDossier = function() {
+    var box = document.getElementById('printable-a4-document');
+    if (!box) { window.print(); return; }
+    var p = (typeof clinicProfile !== 'undefined' && clinicProfile) ? clinicProfile : {};
+    var cName = p.clinicName || 'Beslenme ve Diyet Merkezi';
+    var dName = p.dietitianName || 'Dyt. Adınız Soyadınız';
+    var title = p.title || 'Diyetisyen';
+    var phone = p.phone || '';
+    var addr = p.address || 'İstanbul, Türkiye';
+    var slogan = p.slogan || 'Kişiye Özel Dengeli Beslenme ve Sağlıklı Yaşam Planı';
+    var accent = p.customColor || '#059669';
+    var mono = cName.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(function(w) { return w[0]; }).join('').toUpperCase() || 'DK';
+    var logoHtml = p.logoDataUrl
+      ? '<img src="' + p.logoDataUrl + '" alt="Logo" style="width:42px;height:42px;object-fit:contain;border-radius:8px;border:1px solid #e2e8f0;">'
+      : '<div style="width:42px;height:42px;border-radius:10px;background:' + accent + ';color:#ffffff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;">' + escA4(mono) + '</div>';
+    var todayStr = new Date().toLocaleDateString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric' });
+    var tab = getActiveTabId();
+
+    box.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;margin-bottom:16px;border-bottom:2.5px solid ' + accent + ';">' +
+        '<div style="display:flex;align-items:center;gap:12px;">' + logoHtml +
+          '<div>' +
+            '<div style="font-size:16px;font-weight:900;color:#0f172a;">' + escA4(cName) + '</div>' +
+            '<div style="font-size:12px;font-weight:700;color:' + accent + ';">' + escA4(dName) + ' • ' + escA4(title) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="text-align:right;font-size:10.5px;color:#475569;line-height:1.45;">' +
+          (phone ? ('<div>' + escA4(phone) + '</div>') : '') +
+          '<div>' + escA4(addr) + '</div>' +
+          '<div style="font-weight:700;color:#0f172a;">Belge Tarihi: ' + escA4(todayStr) + '</div>' +
+        '</div>' +
+      '</div>' +
+      buildA4BodyHtml(tab, accent) +
+      '<div style="margin-top:22px;padding-top:10px;border-top:1.5px solid #cbd5e1;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;font-size:10.5px;color:#475569;" class="dk-a4-card">' +
+        '<div><div style="font-style:italic;margin-bottom:4px;">' + escA4(slogan) + '</div><div style="font-size:9.5px;color:#64748b;">Bu doküman bilgilendirme ve beslenme planlama amaçlıdır; tıbbi tanı yerine geçmez.</div></div>' +
+        '<div style="text-align:right;flex-shrink:0;"><div style="font-weight:800;color:#0f172a;">' + escA4(dName) + '</div><div>' + escA4(title) + '</div></div>' +
+      '</div>';
+
+    window.print();
+  };
 })();
 </script>
 </body>

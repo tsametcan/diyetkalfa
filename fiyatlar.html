@@ -615,6 +615,53 @@
   }
 </style>
   <link rel="stylesheet" href="diyetkalfa_luxury_showcase.css">
+  <style id="dk-fiyatlar-emerald-theme">
+    .dk-details-trigger {
+      color: #059669;
+    }
+    .dk-details-trigger:hover {
+      color: #047857;
+      text-decoration: underline;
+    }
+    .dk-pcard .dk-pcard-title {
+      color: #0f172a;
+    }
+    .dk-btn-cyan-outline {
+      background: #ecfdf5;
+      color: #059669;
+      border: 1.5px solid #059669;
+      font-weight: 700;
+    }
+    .dk-btn-cyan-outline:hover {
+      background: #059669;
+      color: #ffffff;
+      border-color: #059669;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
+    }
+    .dk-pcard.dk-pcard-pro-featured {
+      background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+      border: 2px solid #059669;
+      box-shadow: 0 20px 40px -12px rgba(5, 150, 105, 0.25);
+      color: #ffffff;
+    }
+    .dk-pcard.dk-pcard-pro-featured:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 24px 48px -12px rgba(5, 150, 105, 0.35);
+    }
+    .dk-pcard.dk-pcard-pro-featured .dk-pcard-title {
+      color: #ffffff;
+    }
+    .dk-btn-orange-solid {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -4px rgba(5, 150, 105, 0.4);
+    }
+    .dk-btn-orange-solid:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #047857 0%, #065f46 100%);
+      box-shadow: 0 12px 24px -4px rgba(5, 150, 105, 0.5);
+    }
+  </style>
 
 <style id="dk-service-title-only-css">
 .dk-service-title-only {
@@ -794,9 +841,9 @@
     border-color: rgba(255, 255, 255, 0.08);
   }
   .dk-nav-pill.active {
-    background: rgba(56, 189, 248, 0.12);
-    color: #38bdf8 !important;
-    border-color: rgba(56, 189, 248, 0.28);
+    background: #ecfdf5 !important;
+    color: #059669 !important;
+    border: 1px solid rgba(5, 150, 105, 0.35) !important;
     font-weight: 700;
   }
   .dk-action-pod {
@@ -1006,7 +1053,7 @@
 <section class="dk-pricing-suite-section" id="section-saas-pricing">
   
   <div id="dk-expired-license-banner" style="display: none; max-width: 960px; margin: 0 auto 18px; background: linear-gradient(135deg, #fffbeb 0%, #fef2f2 100%); border: 1.5px solid #f59e0b; color: #92400e; border-radius: 14px; padding: 14px 18px; font-size: 13.5px; line-height: 1.5; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.12);">
-    <strong>⏳ Deneme veya Lisans Süreniz Sona Erdi:</strong> Danışan kayıtlarınıza kesintisiz devam etmek için aşağıdan size uygun paketi seçerek lisansınızı anında yenileyebilirsiniz.
+    <strong><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:5px;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Deneme veya Lisans Süreniz Sona Erdi:</strong> Danışan kayıtlarınıza kesintisiz devam etmek için aşağıdan size uygun paketi seçerek lisansınızı anında yenileyebilirsiniz.
   </div>
 
   <!-- Üst Bilgi Bandı -->
@@ -1028,7 +1075,9 @@
 
     <div>
       <button type="button" class="dk-details-trigger" id="dk-details-trigger-btn" onclick="togglePricingMatrix()">
-        ▽ Paket detaylarını görüntüle ▽
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        <span>Paket detaylarını görüntüle</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
     </div>
   </div>
@@ -1044,9 +1093,9 @@
         <span class="dk-pcard-unit">/ Ay</span>
       </div>
       <div class="dk-pcard-kdv" data-yearly-note="* Yıllık alımda ₺15.700 / Yıl">* KDV Dahildir</div>
-      <p class="dk-pcard-desc">Bireysel başlangıç ihtiyaçlarını karşılayan klinik paket</p>
+      <p class="dk-pcard-desc">Bireysel başlangıç ihtiyaçlarını karşılayan bireysel paket</p>
       <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
-        <a href="kayit.html?plan=Başlangıç%20Paketi" class="dk-btn-cyan-outline" style="margin-top:0;display:block;text-align:center;text-decoration:none;background:#0891b2;color:#ffffff;border-color:#0891b2;">
+        <a href="kayit.html?plan=Başlangıç%20Paketi" class="dk-btn-cyan-outline" style="margin-top:0;display:block;text-align:center;text-decoration:none;">
           7 GÜN ÜCRETSİZ DENE
         </a>
         <button type="button" onclick="openCheckoutModal('Başlangıç Paketi')" style="background:transparent;border:none;font-size:12px;font-weight:800;color:#047857;cursor:pointer;text-align:center;padding:6px;font-family:inherit;">
@@ -1063,9 +1112,9 @@
         <span class="dk-pcard-unit">/ Ay</span>
       </div>
       <div class="dk-pcard-kdv" data-yearly-note="* Yıllık alımda ₺22.800 / Yıl">* KDV Dahildir</div>
-      <p class="dk-pcard-desc">Tahlil Labı, SMS ve White-Label PDF dahil kapsamlı paket</p>
+      <p class="dk-pcard-desc">Biyokimya Takibi, Hatırlatma Mesajları ve Özel Antetli PDF dahil kapsamlı paket</p>
       <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
-        <a href="kayit.html?plan=Standart%20Paketi" class="dk-btn-cyan-outline" style="margin-top:0;display:block;text-align:center;text-decoration:none;background:#0891b2;color:#ffffff;border-color:#0891b2;">
+        <a href="kayit.html?plan=Standart%20Paketi" class="dk-btn-cyan-outline" style="margin-top:0;display:block;text-align:center;text-decoration:none;">
           7 GÜN ÜCRETSİZ DENE
         </a>
         <button type="button" onclick="openCheckoutModal('Standart Paket')" style="background:transparent;border:none;font-size:12px;font-weight:800;color:#047857;cursor:pointer;text-align:center;padding:6px;font-family:inherit;">
@@ -1076,14 +1125,14 @@
 
     <!-- 3. PROFESYONEL (ÖNE ÇIKAN KART) -->
     <div class="dk-pcard dk-pcard-pro-featured">
-      <div style="display:inline-block;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#ffffff;font-size:10.5px;font-weight:900;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;box-shadow:0 4px 12px rgba(234,88,12,0.35);">En Çok Tercih Edilen</div>
+      <div style="display:inline-block;background:#10b981;color:#064e3b;font-size:10.5px;font-weight:700;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">En Çok Tercih Edilen</div>
       <h3 class="dk-pcard-title">Profesyonel</h3>
       <div class="dk-pcard-price-row">
         <span class="dk-pcard-price" data-monthly="₺2.930" data-yearly="₺2.440">₺2.930</span>
         <span class="dk-pcard-unit">/ Ay</span>
       </div>
       <div class="dk-pcard-kdv" data-yearly-note="* Yıllık alımda ₺29.300 / Yıl">* KDV Dahildir</div>
-      <p class="dk-pcard-desc">Sınırsız Danışan, Kasa/Adisyon, Reels ve Bio Link tam paket</p>
+      <p class="dk-pcard-desc">Sınırsız Danışan, Tahsilat &amp; Seans Kasası, Reels Stüdyosu ve Bio Link tam paket</p>
       <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
         <a href="kayit.html?plan=Profesyonel%20Paket" class="dk-btn-orange-solid" style="margin-top:0;display:block;text-align:center;text-decoration:none;">
           7 GÜN ÜCRETSİZ DENE
@@ -1102,9 +1151,9 @@
         <span class="dk-pcard-unit">/ Ay</span>
       </div>
       <div class="dk-pcard-kdv" data-yearly-note="* Yıllık alımda ₺47.400 / Yıl">* KDV Dahildir</div>
-      <p class="dk-pcard-desc">Çok şubeli klinikler ve ekipler için sınırsız kurumsal paket</p>
+      <p class="dk-pcard-desc">Çok şubeli merkezler ve ekipler için sınırsız kurumsal paket</p>
       <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
-        <a href="kayit.html?plan=Kurumsal%20Paket" class="dk-btn-cyan-outline" style="margin-top:0;display:block;text-align:center;text-decoration:none;background:#0891b2;color:#ffffff;border-color:#0891b2;">
+        <a href="kayit.html?plan=Kurumsal%20Paket" class="dk-btn-cyan-outline" style="margin-top:0;display:block;text-align:center;text-decoration:none;">
           7 GÜN ÜCRETSİZ DENE
         </a>
         <button type="button" onclick="openCheckoutModal('Kurumsal Paket')" style="background:transparent;border:none;font-size:12px;font-weight:800;color:#047857;cursor:pointer;text-align:center;padding:6px;font-family:inherit;">
@@ -1681,10 +1730,10 @@
             <div>
               <label style="font-size: 12px; font-weight: 700; color: #334155; display: block; margin-bottom: 4px;">Görüşmek İstediğiniz Konu</label>
               <select id="cb-subject" style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 14px; outline: none; font-family: inherit; background: #ffffff;">
-                <option value="Paketler & Lisanslama">💎 Paketler & Lisans Satın Alma</option>
-                <option value="Demo Tanıtımı">🖥️ Canlı Klinik Demo Tanıtımı</option>
+                <option value="Paketler & Lisanslama">Paketler &amp; Lisans Satın Alma</option>
+                <option value="Demo Tanıtımı">Canlı Klinik Demo Tanıtımı</option>
                 <option value="7 Günlük Ücretsiz Deneme">7 Günlük Deneme Aktivasyonu</option>
-                <option value="Teknik Destek">🛠️ 7/24 Teknik Destek & Kurulum</option>
+                <option value="Teknik Destek">7/24 Teknik Destek &amp; Kurulum</option>
               </select>
             </div>
             <div>
@@ -1692,7 +1741,7 @@
               <textarea id="cb-note" rows="2" placeholder="Klinik ihtiyaçlarınız veya sorularınız..." style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13.5px; outline: none; font-family: inherit; resize: none;"></textarea>
             </div>
             <button type="submit" style="background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: #ffffff; border: none; padding: 14px; border-radius: 12px; font-weight: 800; font-size: 14.5px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35); transition: transform 0.15s; margin-top: 4px;">
-              <span>🚀 Talebi İlet & Başla</span>
+              <span>Talebi İlet &amp; Başla</span>
               <span>→</span>
             </button>
           </form>
@@ -1700,7 +1749,7 @@
         <div style="padding: 36px 32px; background: #0f172a; color: #ffffff; display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 18px;">
-              <div style="width: 42px; height: 42px; border-radius: 12px; background: rgba(2, 132, 199, 0.35); border: 1px solid #0284c7; display: flex; align-items: center; justify-content: center; font-size: 20px;">📞</div>
+              <div style="width: 42px; height: 42px; border-radius: 12px; background: rgba(5, 150, 105, 0.16); border: 1px solid #059669; display: flex; align-items: center; justify-content: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
               <div>
                 <h4 style="font-size: 18px; font-weight: 900; margin: 0; color: #ffffff;">Doğrudan İletişim</h4>
                 <p style="font-size: 12px; color: #94a3b8; margin: 2px 0 0 0;">7/24 Yetkili Klinik & Satış Hattı</p>
@@ -1709,7 +1758,7 @@
             <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 24px;">
               <a href="javascript:void(0)" onclick="toggleAiChat(); return false;" style="background: rgba(255, 255, 255, 0.06); border: 1.5px solid rgba(2, 132, 199, 0.5); padding: 16px 18px; border-radius: 16px; text-decoration: none; color: #ffffff; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s;">
                 <div style="display: flex; align-items: center; gap: 12px;">
-                  <span style="font-size: 26px;">💬</span>
+                  <span style="display:inline-flex;align-items:center;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
                   <div>
                     <div style="font-size: 11px; color: #38bdf8; font-weight: 800; text-transform: uppercase;">7/24 WHATSAPP & ÇAĞRI MERKEZİ</div>
                     <div style="font-size: 19px; font-weight: 900; color: #ffffff; margin-top: 2px;">7/24 Canlı Destek Masası</div>
@@ -1718,14 +1767,14 @@
                 <span style="font-size: 18px; color: #38bdf8;">→</span>
               </a>
               <a href="mailto:destek@diyetkalfa.com" style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); padding: 14px 18px; border-radius: 16px; text-decoration: none; color: #ffffff; display: flex; align-items: center; gap: 12px;">
-                <span style="font-size: 22px;">📧</span>
+                <span style="display:inline-flex;align-items:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
                 <div>
                   <div style="font-size: 11px; color: #94a3b8; font-weight: 700; text-transform: uppercase;">KURUMSAL E-POSTA</div>
                   <div style="font-size: 14.5px; font-weight: 800; color: #ffffff; margin-top: 2px;">destek@diyetkalfa.com</div>
                 </div>
               </a>
               <div style="background: rgba(14, 165, 233, 0.1); border: 1px solid rgba(14, 165, 233, 0.25); padding: 14px 18px; border-radius: 16px; display: flex; align-items: flex-start; gap: 10px;">
-                <span style="font-size: 20px;">⚡</span>
+                <span style="display:inline-flex;align-items:center;margin-top:2px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
                 <div>
                   <div style="font-size: 13px; font-weight: 800; color: #38bdf8;">7/24 Kesintisiz Canlı Destek</div>
                   <div style="font-size: 12px; color: #94a3b8; line-height: 1.4; margin-top: 2px;">
@@ -1735,8 +1784,9 @@
               </div>
             </div>
           </div>
-          <div style="margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 12px; color: #64748b; text-align: center;">
-            🛡️ Tüm danışan ve lisans verileri 256-Bit SSL ile korunmaktadır.
+          <div style="margin-top: 28px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 12px; color: #64748b; text-align: center; display: flex; align-items: center; justify-content: center; gap: 6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Tüm danışan ve lisans verileri 256-Bit SSL ile korunmaktadır.</span>
           </div>
         </div>
       </div>
@@ -1758,10 +1808,10 @@
       <!-- Tab Seçicisi -->
       <div style="display: flex; border-bottom: 1.5px solid #cbd5e1; background: #ffffff;">
         <button type="button" id="tab-demo-expert" onclick="switchDemoTab('expert')" style="flex: 1; padding: 13px; background: #f0f9ff; border: none; font-size: 14px; font-weight: 800; color: #1e3a8a; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 2.5px solid #1e3a8a;">
-          <span>🩺</span> <span>Uzmanım (Diyetisyen)</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg> <span>Uzmanım (Diyetisyen)</span>
         </button>
         <button type="button" id="tab-demo-client" onclick="switchDemoTab('client')" style="flex: 1; padding: 13px; background: transparent; border: none; font-size: 14px; font-weight: 800; color: #64748b; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 2.5px solid transparent;">
-          <span>👥</span> <span>Danışanım (Bireysel)</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> <span>Danışanım (Bireysel)</span>
         </button>
       </div>
 
@@ -1770,10 +1820,10 @@
         <!-- HIZLI DEMO PANELİ BAŞLATMA KARTI -->
         <div style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff; padding: 14px 16px; border-radius: 14px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 4px 14px rgba(30, 58, 138, 0.25);">
           <div>
-            <div style="font-weight: 800; font-size: 13.5px; color: #d4af37;">⚡ Beklemeden Canlı Deneyin</div>
+            <div style="font-weight: 800; font-size: 13.5px; color: #d4af37; display:flex; align-items:center; gap:6px;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Beklemeden Canlı Deneyin</span></div>
             <div style="font-size: 11.5px; color: #eff6ff; margin-top: 2px;">Kurulum veya şifre gerekmeden klinik demo panelini anında açın.</div>
           </div>
-          <a href="kayit.html" style="background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: #ffffff; font-weight: 900; font-size: 12px; padding: 8px 14px; border-radius: 8px; text-decoration: none; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 6px rgba(2,132,199,0.3);">🚀 7 Gün Ücretsiz Başlat</a>
+          <a href="kayit.html" style="background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%); color: #ffffff; font-weight: 900; font-size: 12px; padding: 8px 14px; border-radius: 8px; text-decoration: none; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 6px rgba(2,132,199,0.3);">7 Gün Ücretsiz Başlat</a>
         </div>
 
         <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 18px;">
@@ -1797,14 +1847,14 @@
           <div style="margin-bottom: 18px;">
             <label style="font-size: 12px; font-weight: 800; color: var(--text-main); display: block; margin-bottom: 4px;">Tercih Edilen Demo Saati</label>
             <select id="demo-expert-time" style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--cream-beige-border); font-size: 13.5px; font-family: inherit; background: #fff;">
-              <option value="Hemen / En Kısa Sürede">⚡ Hemen / En Kısa Sürede</option>
+              <option value="Hemen / En Kısa Sürede">Hemen / En Kısa Sürede</option>
               <option value="Bugün 14:00 - 16:00">Bugün 14:00 - 16:00</option>
               <option value="Bugün 16:00 - 18:00">Bugün 16:00 - 18:00</option>
               <option value="Yarın Sabah (10:00 - 12:00)">Yarın Sabah (10:00 - 12:00)</option>
             </select>
           </div>
           <button type="submit" style="width: 100%; background: linear-gradient(135deg, var(--luxury-green) 0%, var(--luxury-green-dark) 100%); color: #ffffff; border: none; padding: 13px; border-radius: 12px; font-weight: 900; font-size: 14.5px; cursor: pointer; box-shadow: 0 4px 15px rgba(30, 58, 138, 0.3);">
-            🚀 Canlı Diyetisyen Demosunu Planla
+            Canlı Diyetisyen Demosunu Planla
           </button>
         </form>
       </div>
@@ -1813,7 +1863,7 @@
       <div id="demo-content-client" style="padding: 24px; display: none;">
         <div style="background: #eff6ff; border: 1px solid #bae6fd; border-radius: 14px; padding: 14px; margin-bottom: 18px;">
           <div style="display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--luxury-green); font-size: 13.5px;">
-            <span>🤝</span> <span>Yapay Zeka Destekli Beslenme Ön Analizi</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> <span>Yapay Zeka Destekli Beslenme Ön Analizi</span>
           </div>
           <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.45;">
             Yapay zeka destekli DSÖ 2024 ve Türkomp altyapımızla kişiselleştirilmiş bilimsel beslenme programınızı saniyeler içinde simüle edin.
@@ -1824,11 +1874,11 @@
           <div style="margin-bottom: 14px;">
             <label style="font-size: 12px; font-weight: 800; color: var(--text-main); display: block; margin-bottom: 4px;">Beslenme & Sağlık Hedefiniz *</label>
             <select id="client-match-goal" style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--cream-beige-border); font-size: 13.5px; font-family: inherit; background: #fff;">
-              <option value="Kilo Verme & Yağ Yakımı">⚖️ Kilo Verme & İnatçı Yağ Yakımı</option>
-              <option value="İnsülin Direnci & HOMA-IR Dengeleme">🩸 İnsülin Direnci / HOMA-IR / Şeker Dengesi</option>
-              <option value="PCOS & Kadın Hormonal Beslenmesi">🌸 PCOS & Hormonal Denge Protokolü</option>
-              <option value="Sporcu Beslenmesi & Kas Kazanımı">🏃 Sporcu Beslenmesi & Hipertrofi</option>
-              <option value="Gastrointestinal & Bağırsak Sağlığı">🥑 Şişkinlik, İBS & Eliminasyon Diyeti</option>
+              <option value="Kilo Verme & Yağ Yakımı">Kilo Verme &amp; İnatçı Yağ Yakımı</option>
+              <option value="İnsülin Direnci & HOMA-IR Dengeleme">İnsülin Direnci / HOMA-IR / Şeker Dengesi</option>
+              <option value="PCOS & Kadın Hormonal Beslenmesi">PCOS &amp; Hormonal Denge Protokolü</option>
+              <option value="Sporcu Beslenmesi & Kas Kazanımı">Sporcu Beslenmesi &amp; Hipertrofi</option>
+              <option value="Gastrointestinal & Bağırsak Sağlığı">Şişkinlik, İBS &amp; Eliminasyon Diyeti</option>
             </select>
           </div>
           <div style="margin-bottom: 14px;">
@@ -1846,7 +1896,7 @@
             </div>
           </div>
           <button type="submit" style="width: 100%; background: linear-gradient(135deg, #6366f1 0%, #85461e 100%); color: #ffffff; border: none; padding: 13px; border-radius: 12px; font-weight: 900; font-size: 14.5px; cursor: pointer; box-shadow: 0 4px 15px rgba(184, 107, 59, 0.3);">
-            🔍 Yapay Zeka ile Hedef Analizimi Oluştur
+            Yapay Zeka ile Hedef Analizimi Oluştur
           </button>
         </form>
       </div>
@@ -1947,7 +1997,7 @@
     <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
       <img src="logo.png" alt="DiyetKalfa" style="height: 40px; width: auto; object-fit: contain;">
       <span style="border-left: 1.5px solid #cbd5e1; padding-left: 14px; font-size: 12.5px; font-weight: 800; color: #065f46; display: inline-flex; align-items: center; gap: 6px;">
-        <span>🔒</span> <span>256-Bit SSL Güvenli Ödeme &amp; Lisans Aktivasyonu</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>256-Bit SSL Güvenli Ödeme &amp; Lisans Aktivasyonu</span>
       </span>
     </div>
     <button type="button" onclick="closeCheckoutModal()" style="background: #f1f5f9; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 9px 16px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;">
@@ -2056,8 +2106,8 @@
 
           <!-- Banka Güvenlik Rozetleri -->
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px;">
-            <span class="dk-co-sec-badge" style="color: #065f46; border-color: #a7f3d0; background: #ecfdf5;">🔒 256-Bit EV SSL</span>
-            <span class="dk-co-sec-badge">🛡️ 3D Secure</span>
+            <span class="dk-co-sec-badge" style="color: #065f46; border-color: #a7f3d0; background: #ecfdf5;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> 256-Bit EV SSL</span>
+            <span class="dk-co-sec-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> 3D Secure</span>
             <span class="dk-co-sec-badge" style="color: #1d4ed8;">VISA</span>
             <span class="dk-co-sec-badge" style="color: #c2410c;">Mastercard</span>
             <span class="dk-co-sec-badge" style="color: #0e7490;">TROY</span>
@@ -2069,7 +2119,7 @@
           </label>
 
           <button type="button" id="btn-complete-card-purchase" onclick="handleCheckoutCardOrder(event)" style="width: 100%; background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: none; padding: 15px 18px; border-radius: 12px; font-weight: 900; font-size: 15px; cursor: pointer; box-shadow: 0 10px 24px rgba(6, 95, 70, 0.25);">
-            🔒 <span id="checkout-pay-btn-amount">₺2.930</span> Güvenle Öde ve Lisansı Başlat →
+            <span id="checkout-pay-btn-amount">₺2.930</span> Güvenle Öde ve Lisansı Başlat →
           </button>
         </div>
 
@@ -2155,10 +2205,10 @@
 
         <!-- 4 GÜVENCE ROZETİ -->
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px;">
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 10px; font-size: 11.5px; font-weight: 800; color: #0f172a;">⚡ Anında Aktivasyon</div>
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 10px; font-size: 11.5px; font-weight: 800; color: #0f172a;">🛡️ 14 Gün İade Garantisi</div>
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 10px; font-size: 11.5px; font-weight: 800; color: #0f172a;">🧾 Resmi e-Fatura</div>
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 10px; font-size: 11.5px; font-weight: 800; color: #0f172a;">💬 7/24 Teknik Destek</div>
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 10px; font-size: 11.5px; font-weight: 800; color: #0f172a; display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Anında Aktivasyon</span></div>
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 10px; font-size: 11.5px; font-weight: 800; color: #0f172a; display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span>14 Gün İade Garantisi</span></div>
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 10px; font-size: 11.5px; font-weight: 800; color: #0f172a; display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Resmi e-Fatura</span></div>
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 10px; font-size: 11.5px; font-weight: 800; color: #0f172a; display:flex; align-items:center; gap:6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>7/24 Teknik Destek</span></div>
         </div>
       </aside>
     </div>
@@ -2260,8 +2310,8 @@
 
       <!-- Modal Başlık Alanı -->
       <div style="display: flex; align-items: center; gap: 14px; padding-right: 36px;">
-        <div id="sol-modal-icon-badge" style="width: 50px; height: 50px; border-radius: 16px; background: #eff6ff; color: #1e3a8a; font-size: 26px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #3b82f6; flex-shrink: 0;">
-          🥗
+        <div id="sol-modal-icon-badge" style="width: 50px; height: 50px; border-radius: 16px; background: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center; border: 1.5px solid #059669; flex-shrink: 0;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
         </div>
         <div>
           <div style="font-size: 11px; font-weight: 800; color: #4f46e5; text-transform: uppercase; letter-spacing: 0.06em;">DİYETKALFA KLİNİK ÇÖZÜMÜ</div>
@@ -2283,7 +2333,7 @@
     <!-- Alt Çubuk: Lisans Başlatma & Aksiyon Butonları -->
     <div class="dk-modal-footer" style="padding: 16px 26px; border-top: 1.5px solid #e2e8f0; background: #f8fafc; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
       <div style="font-size: 12px; color: #475569; display: flex; align-items: center; gap: 6px;">
-        <span>🛡️</span> <span>7 gün ücretsiz deneyin. Kredi kartı gerekmez.</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> <span>7 gün ücretsiz deneyin. Kredi kartı gerekmez.</span>
       </div>
       <div style="display: flex; gap: 10px;">
         <button type="button" onclick="startClinicTrialOrRegister('Profesyonel Paket');" style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);">
@@ -2313,8 +2363,8 @@
 
     <!-- Modal Başlık Alanı -->
     <div style="text-align: center; margin-bottom: 22px;">
-      <div style="width: 54px; height: 54px; border-radius: 18px; background: #eff6ff; color: #1e3a8a; font-size: 26px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #3b82f6; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);">
-        🔐
+      <div style="width: 54px; height: 54px; border-radius: 18px; background: #ecfdf5; color: #059669; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #059669; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </div>
       <h2 style="font-size: 22px; font-weight: 900; color: #0f172a; margin: 0 0 6px 0; letter-spacing: -0.02em;">
         Klinik & Diyetisyen Girişi
@@ -2344,7 +2394,7 @@
           <input type="checkbox" id="modal-login-remember" checked style="accent-color: #1e3a8a;">
           <span>Beni Hatırla</span>
         </label>
-        <span style="color: #2563eb; font-weight: 700; display: inline-flex; align-items: center; gap: 3px !important;">🛡️ 256-Bit SSL</span>
+        <span style="color: #059669; font-weight: 700; display: inline-flex; align-items: center; gap: 4px !important;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> 256-Bit SSL</span>
       </div>
 
       <button type="submit" style="background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: #ffffff; border: none; padding: 13px; border-radius: 14px; font-weight: 800; font-size: 14.5px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 18px rgba(30, 58, 138, 0.35); margin-top: 2px;">
@@ -2487,6 +2537,25 @@ function quickDemoLogin() { window.location.href = "kayit.html"; }
 </script>
   <script src="diyetkalfa_legal_modal.js"></script>
   <script src="diyetkalfa_luxury_showcase.js"></script>
+  <script>
+    window.togglePricingMatrix = function () {
+      var matrix = document.getElementById('dk-pricing-matrix-table');
+      var btn = document.getElementById('dk-details-trigger-btn');
+      if (!matrix) return;
+      var isHidden = matrix.style.display === 'none' || matrix.style.display === '';
+      matrix.style.display = isHidden ? 'block' : 'none';
+      if (btn) {
+        var chevronSvg = isHidden
+          ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>'
+          : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+        var label = isHidden ? 'Paket detaylarını gizle' : 'Paket detaylarını görüntüle';
+        btn.innerHTML = chevronSvg + '<span>' + label + '</span>' + chevronSvg;
+      }
+      if (isHidden) {
+        matrix.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    };
+  </script>
 
 <!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-START -->
 <style id="dk-vivid-harmony-css">
