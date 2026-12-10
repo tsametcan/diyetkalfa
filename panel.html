@@ -1308,28 +1308,65 @@ body:not(.app-locked) .header-landing-actions {
 
     /* Alışveriş Listesi Kartları */
     .grocery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important;
+      gap: 20px !important;
+      margin-top: 18px !important;
     }
     .grocery-card {
-      background: var(--surface);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      box-shadow: var(--shadow-sm);
+      background: #ffffff !important;
+      border: 1px solid rgba(15, 23, 42, 0.08) !important;
+      border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+      border-radius: 18px !important;
+      padding: 22px !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
     }
-    .grocery-card h4 {
+    .grocery-card-head {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--dark-slate);
-      margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px dashed var(--border-color);
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 14px 0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    }
+    .grocery-card-title-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .grocery-card-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--dk-primary-soft);
+      color: var(--dk-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .grocery-card-ico svg {
+      stroke: var(--dk-primary);
+      stroke-width: 1.75;
+    }
+    .grocery-card-title {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.015em;
+    }
+    .grocery-card-count {
+      background: var(--dk-primary-soft);
+      color: var(--dk-primary-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .grocery-item-list {
       list-style: none;
@@ -1337,14 +1374,82 @@ body:not(.app-locked) .header-landing-actions {
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
-    .grocery-item-list li {
-      font-size: 11.5px;
-      color: var(--text-muted);
+    .dk-groc-row {
+      cursor: pointer;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .dk-groc-row:hover {
+      background: #f8fafc;
+      border-color: rgba(15, 23, 42, 0.06);
+    }
+    .dk-groc-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .dk-groc-chk {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .dk-groc-row.checked .dk-groc-chk {
+      background: var(--dk-primary);
+      border-color: var(--dk-primary);
+    }
+    .dk-groc-item-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1e293b;
+      line-height: 1.35;
+      transition: opacity 0.15s ease;
+    }
+    .dk-groc-row.checked .dk-groc-item-text {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+    .dk-groc-meta {
+      font-size: 12px;
+      font-weight: 500;
+      color: #64748b;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dk-groc-row.checked .dk-groc-meta {
+      opacity: 0.55;
+    }
+    body.theme-dark .grocery-card {
+      background: #0f172a !important;
+      border-color: #1e293b !important;
+    }
+    body.theme-dark .grocery-card-title,
+    body.theme-dark .dk-groc-item-text {
+      color: #f8fafc !important;
+    }
+    body.theme-dark .dk-groc-row:hover {
+      background: #1e293b !important;
+    }
+    body.theme-dark .dk-groc-chk {
+      background: #0f172a;
+      border-color: #475569;
     }
 
     /* Danışan Kasası & CRM Tablosu */
@@ -3480,58 +3585,51 @@ a.dk-brand-pod, .dk-brand-pod {
     <!-- 3. GÖRÜNÜM: HAFTALIK PAZAR & MARKET ALIŞVERİŞ LİSTESİ -->
     <div id="view-grocery" style="display: none;">
       <div class="card">
-        <div class="card-header" style="background: var(--surface); flex-wrap: wrap; gap: 12px;">
+        <div class="card-header" style="background: var(--surface); flex-wrap: wrap; gap: 12px; align-items: center;">
           <div>
-            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <span style="font-size: 17px; font-weight: 900; color: var(--dark-slate);">7 Günlük Akıllı Pazar &amp; Market Listesi</span>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <span style="font-size: 18px; font-weight: 700; color: var(--dark-slate);">7 Günlük Akıllı Pazar &amp; Market Listesi</span>
               <span class="logo-badge" id="grocery-active-client-badge">Sıfır İsraf • Danışana Hazır</span>
             </div>
-            <div style="font-size: 12px; color: var(--text-muted); margin-top: 3px;">
-              7 günlük plandaki tüm gıdalar görsel rozetlerle sınıflandırıldı. Aldıklarınızı işaretleyin veya danışana PDF / WhatsApp / SMS gönderin.
+            <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+              7 günlük menüdeki tüm malzemeler akıllı reyonlara göre tekilleştirildi. Aldıklarınızı işaretleyin, kopyalayın veya A4 PDF alın.
             </div>
           </div>
-          <div class="action-button-group" style="width: auto; flex-wrap: wrap;">
-            <button type="button" onclick="printClientGroceryHandout()" class="btn btn-primary" style="font-weight: 800;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-              <span>Danışana PDF / Yazdır</span>
+          <div class="action-button-group" style="width: auto; flex-wrap: wrap; gap: 8px;">
+            <button type="button" onclick="copyGroceryText(this)" class="btn dk-btn-secondary-clean" style="padding: 9px 16px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Listeyi Kopyala</span>
             </button>
-            <button type="button" onclick="shareGroceryWhatsApp()" class="btn btn-whatsapp-pastel">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span>WhatsApp Gönder</span>
-            </button>
-            <button type="button" onclick="sendGrocerySms()" class="btn btn-pastel-sage">
-              <span>SMS Hazırla</span>
-            </button>
-            <button type="button" onclick="copyGroceryText(this)" class="btn btn-pastel-green">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span>Kopyala</span>
+            <button type="button" onclick="printClientGroceryHandout()" class="btn btn-pastel-green dk-btn-primary-pdf" style="padding: 9px 18px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>A4 PDF Al</span>
             </button>
           </div>
         </div>
 
         <div class="card-body">
           <!-- Hazırlık Durumu + Özel Malzeme Ekleme Çubuğu -->
-          <div class="dk-grocery-toolbar" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--bg-page); border: 1.5px solid var(--border-color); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;">
+          <div class="dk-grocery-toolbar" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; background: #f8fafc; border: 1px solid rgba(15, 23, 42, 0.07); border-radius: 14px; padding: 14px 16px; margin-bottom: 18px;">
             <div style="flex: 1; min-width: 220px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 800; color: var(--dark-slate); margin-bottom: 5px;">
-                <span id="grocery-progress-label">0 / 0 Ürün Alındı</span>
-                <button type="button" onclick="resetGroceryChecks()" style="background: transparent; border: none; color: var(--dk-theme-primary); font-size: 11px; font-weight: 800; cursor: pointer; text-decoration: underline;">İşaretleri Sıfırla</button>
+              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 600; color: var(--dark-slate); margin-bottom: 6px;">
+                <span id="grocery-progress-label">0 / 0 Ürün Tamamlandı (%0)</span>
+                <button type="button" onclick="resetGroceryChecks()" style="background: transparent; border: none; color: var(--dk-primary); font-size: 12px; font-weight: 600; cursor: pointer;">İşaretleri Sıfırla</button>
               </div>
-              <div style="width: 100%; height: 7px; background: var(--border-color); border-radius: 999px; overflow: hidden;">
-                <div id="grocery-progress-bar" style="width: 0%; height: 100%; background: linear-gradient(90deg, var(--dk-theme-primary), var(--dk-theme-accent)); border-radius: 999px; transition: width 0.25s ease;"></div>
+              <div style="width: 100%; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
+                <div id="grocery-progress-bar" style="width: 0%; height: 100%; background: var(--dk-primary); border-radius: 999px; transition: width 0.25s ease;"></div>
               </div>
             </div>
 
             <form onsubmit="addCustomGroceryItem(event)" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; flex: 1.4; min-width: 260px;">
-              <input type="text" id="grocery-custom-item-input" class="form-input" placeholder="Özel malzeme ekle (ör. 1 demet semizotu, 500g lor)..." style="flex: 1; min-width: 170px;">
-              <select id="grocery-custom-cat" class="form-select" style="width: auto; min-width: 145px;">
-                <option value="produce">Manav &amp; Yeşillik</option>
-                <option value="protein">Kasap &amp; Balık</option>
-                <option value="dairy">Süt &amp; Peynir</option>
-                <option value="pantry">Bakliyat &amp; Tahıl</option>
-                <option value="superfood">Kuruyemiş &amp; Baharat</option>
+              <input type="text" id="grocery-custom-item-input" class="form-input" placeholder="Özel malzeme ekle (ör. Semizotu, Kefir)..." style="flex: 1; min-width: 170px;">
+              <select id="grocery-custom-cat" class="form-select" style="width: auto; min-width: 175px;">
+                <option value="produce">Manav &amp; Taze Yeşillikler</option>
+                <option value="protein">Et, Balık &amp; Yumurta</option>
+                <option value="dairy">Süt, Peynir &amp; Probiyotikler</option>
+                <option value="pantry">Bakliyat, Tahıl &amp; Sağlıklı Yağlar</option>
+                <option value="superfood">Kuruyemiş, Tohum &amp; Bitki Çayları</option>
               </select>
-              <button type="submit" class="btn btn-pastel-green" style="font-weight: 800; padding: 8px 14px;">+ Ekle</button>
+              <button type="submit" class="btn btn-pastel-green" style="font-weight: 600; padding: 9px 16px;">+ Ekle</button>
             </form>
           </div>
 
@@ -5813,11 +5911,11 @@ a.dk-brand-pod, .dk-brand-pod {
 
         // 4. Haftalık Pazar & Market Alışveriş Listesi Motoru
     const DK_GROCERY_CAT_META = {
-      produce:   { title: "Manav & Taze Yeşillikler", color: "#15803d", bg: "#dcfce7", iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>' },
-      protein:   { title: "Kasap, Balık & Saf Proteinler", color: "#b91c1c", bg: "#fee2e2", iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5"/></svg>' },
-      dairy:     { title: "Süt, Yoğurt & Probiyotikler", color: "#0369a1", bg: "#e0f2fe", iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 2h8"/><path d="M9 2v2.8l-2.4 3.5A2 2 0 0 0 6 9.6V20a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9.6a2 2 0 0 0-.6-1.3L15 4.8V2"/><path d="M6 14h12"/></svg>' },
-      pantry:    { title: "Bakliyat & Tam Tahıllar", color: "#b45309", bg: "#fef3c7", iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z"/><path d="M7 21h10"/><path d="M19.5 12 22 6"/></svg>' },
-      superfood: { title: "Kuruyemiş, Tohum & Baharat", color: "#7c2d12", bg: "#ffedd5", iconSvg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>' }
+      produce:   { title: "Manav & Taze Yeşillikler", iconSvg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>' },
+      protein:   { title: "Et, Balık & Yumurta", iconSvg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5"/></svg>' },
+      dairy:     { title: "Süt, Peynir & Probiyotikler", iconSvg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8"/><path d="M9 2v2.8l-2.4 3.5A2 2 0 0 0 6 9.6V20a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9.6a2 2 0 0 0-.6-1.3L15 4.8V2"/><path d="M6 14h12"/></svg>' },
+      pantry:    { title: "Bakliyat, Tahıl & Sağlıklı Yağlar", iconSvg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/></svg>' },
+      superfood: { title: "Kuruyemiş, Tohum & Bitki Çayları", iconSvg: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>' }
     };
 
     function getGroceryCustomItems() {
@@ -5833,77 +5931,152 @@ a.dk-brand-pod, .dk-brand-pod {
       try { localStorage.setItem('diyetkalfa_grocery_checks', JSON.stringify(obj || {})); } catch (e) {}
     }
 
-    function getGroceryItemThumbSvg(itemName, catKey) {
-      const s = String(itemName || '').toLocaleLowerCase('tr-TR');
-      let bg = '#ecfdf5', fg = '#047857';
-      let shape = '<circle cx="12" cy="12" r="7"/><path d="M12 5v14"/>';
-      if (s.includes('yumurta')) {
-        bg = '#fef9c3'; fg = '#ca8a04';
-        shape = '<path d="M12 3c-3.5 0-6 5.5-6 10a6 6 0 0 0 12 0c0-4.5-2.5-10-6-10Z"/>';
-      } else if (s.includes('somon') || s.includes('levrek') || s.includes('balık') || s.includes('ton') || s.includes('hamsi')) {
-        bg = '#e0f2fe'; fg = '#0284c7';
-        shape = '<path d="M6.5 12c1.5-3.5 5.2-5.5 9-5.5 2.8 0 4.8 2 6.5 5.5-1.7 3.5-3.7 5.5-6.5 5.5-3.8 0-7.5-2-9-5.5Z"/><path d="M6.5 12 2 8.5v7L6.5 12Z"/>';
-      } else if (s.includes('tavuk') || s.includes('hindi') || s.includes('et') || s.includes('köfte') || s.includes('kıyma') || catKey === 'protein') {
-        bg = '#fee2e2'; fg = '#dc2626';
-        shape = '<ellipse cx="11" cy="12" rx="7" ry="5"/><path d="M17.5 10.5 21 8"/><circle cx="10" cy="12" r="1.5"/>';
-      } else if (s.includes('elma') || s.includes('armut') || s.includes('muz') || s.includes('çilek') || s.includes('avokado') || s.includes('limon') || s.includes('portakal')) {
-        bg = '#ffe4e6'; fg = '#e11d48';
-        shape = '<path d="M12 20c3.5 0 6-4 6-8.5A4.5 4.5 0 0 0 13.5 7c-1 0-1.5.6-1.5.6S11.5 7 10.5 7A4.5 4.5 0 0 0 6 11.5C6 16 8.5 20 12 20Z"/><path d="M12 7c0-2 1-3.5 2.5-4"/>';
-      } else if (s.includes('süt') || s.includes('yoğurt') || s.includes('kefir') || s.includes('peynir') || s.includes('lor') || catKey === 'dairy') {
-        bg = '#eff6ff'; fg = '#2563eb';
-        shape = '<path d="M7 9h10l-1 11H8L7 9Z"/><path d="M8 9V5l4-2 4 2v4"/>';
-      } else if (s.includes('ceviz') || s.includes('badem') || s.includes('fındık') || s.includes('chia') || s.includes('keten') || s.includes('zeytin') || s.includes('tarçın') || catKey === 'superfood') {
-        bg = '#ffedd5'; fg = '#c2410c';
-        shape = '<path d="M12 21a6.5 6.5 0 0 0 6.5-6.5c0-3.8-3.5-7-6.5-10.5-3 3.5-6.5 6.7-6.5 10.5A6.5 6.5 0 0 0 12 21Z"/>';
-      } else if (s.includes('yulaf') || s.includes('ekmek') || s.includes('kinoa') || s.includes('mercimek') || s.includes('nohut') || s.includes('fasulye') || s.includes('karabuğday') || catKey === 'pantry') {
-        bg = '#fef3c7'; fg = '#b45309';
-        shape = '<path d="M4 13a8 8 0 0 0 16 0H4Z"/><path d="M7 10c1-2.5 3-4 5-4s4 1.5 5 4"/>';
-      } else {
-        bg = '#dcfce7'; fg = '#15803d';
-        shape = '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>';
+    function normalizeGroceryItemName(raw) {
+      let s = String(raw || '').replace(/\s*\([^)]*\)/g, '').trim();
+      s = s.replace(/^(\d+([.,/]\d+)?|yarım|çeyrek)\s*(adet|yk|yemek kaşığı|tk|tatlı kaşığı|çk|çay kaşığı|kase|su bardağı|çay bardağı|dilim|demet|dal|tutam|avuç|tam|gr|g|kg|ml|lt|l)?\s+/i, '').trim();
+      if (!s) s = String(raw || '').trim();
+      const lower = s.toLocaleLowerCase('tr-TR');
+
+      if (lower.includes('yumurta')) return 'Yumurta';
+      if (lower === 'lor' || lower.includes('lor peynir')) return 'Lor Peyniri';
+      if (lower.includes('beyaz peynir')) return 'Beyaz Peynir';
+      if (lower.includes('kaşar')) return 'Kaşar Peyniri';
+      if (lower.includes('süzme yoğurt')) return 'Süzme Yoğurt';
+      if (lower.includes('yoğurt')) return 'Yoğurt';
+      if (lower === 'süt' || lower.includes('yarım yağlı süt') || lower.includes('laktozsuz süt')) return 'Süt';
+      if (lower.includes('kefir')) return 'Kefir';
+      if (lower.includes('ayran')) return 'Ayran';
+      if (lower.includes('ceviz')) return 'Ceviz İçi';
+      if (lower.includes('badem') && !lower.includes('süt')) return 'Çiğ Badem';
+      if (lower.includes('fındık')) return 'Çiğ Fındık';
+      if (lower.includes('kabak çekirdeği')) return 'Kabak Çekirdeği';
+      if (lower.includes('keten tohumu')) return 'Keten Tohumu';
+      if (lower.includes('chia')) return 'Chia Tohumu';
+      if (lower.includes('zeytinyağı')) return 'Zeytinyağı';
+      if (lower.includes('zeytin')) return 'Zeytin';
+      if (lower.includes('yulaf')) return 'Yulaf Ezmesi';
+      if (lower.includes('karabuğday') || lower.includes('greçka')) return 'Karabuğday';
+      if (lower.includes('yeşil mercimek')) return 'Yeşil Mercimek';
+      if (lower.includes('mercimek')) return 'Mercimek';
+      if (lower.includes('bulgur')) return 'Bulgur';
+      if (lower.includes('taze fasulye')) return 'Taze Fasulye';
+      if (lower.includes('fasulye')) return 'Kuru Fasulye';
+      if (lower.includes('nohut')) return 'Nohut';
+      if (lower.includes('kinoa')) return 'Kinoa';
+      if (lower.includes('ekmek')) return 'Tam Tahıllı Ekmek';
+      if (lower.includes('tarçın')) return 'Tarçın';
+      if (lower.includes('yeşil çay')) return 'Yeşil Çay';
+      if (lower.includes('papatya')) return 'Papatya Çayı';
+      if (lower.includes('kahve')) return 'Filtre Kahve';
+      if (lower.includes('maden suyu')) return 'Maden Suyu';
+      if (lower.includes('kayısı')) return 'Gün Kurusu Kayısı';
+      if (lower.includes('elma')) return 'Yeşil Elma';
+      if (lower.includes('tavuk')) return 'Tavuk Göğsü';
+      if (lower.includes('hindi')) return 'Hindi Göğsü';
+      if (lower.includes('somon')) return 'Somon';
+      if (lower.includes('levrek')) return 'Levrek';
+      if (lower.includes('ton balığı')) return 'Ton Balığı';
+      if (lower.includes('kıyma')) return 'Dana Kıyma';
+      if (lower.includes('dana')) return 'Dana Eti';
+
+      return s.charAt(0).toLocaleUpperCase('tr-TR') + s.slice(1);
+    }
+
+    function classifyGroceryCategory(itemName) {
+      const lower = String(itemName || '').toLocaleLowerCase('tr-TR');
+
+      // 1. Önce Kuruyemiş, Tohum & Bitki Çayları (kabak çekirdeği, keten tohumu, zeytin vb. yanlış sınıflanmasın)
+      if (
+        lower.includes('ceviz') || lower.includes('badem') && !lower.includes('süt') ||
+        lower.includes('fındık') || lower.includes('kabak çekirdeği') || lower.includes('çekirdek') ||
+        lower.includes('keten tohumu') || lower.includes('chia') || lower.includes('çörek otu') ||
+        (lower.includes('zeytin') && !lower.includes('zeytinyağı')) ||
+        lower.includes('gün kurusu') || lower.includes('kuru kayısı') || lower.includes('kuru incir') || lower.includes('hurma') ||
+        lower.includes('tarçın') || lower.includes('zencefil') || lower.includes('zerdeçal') ||
+        lower.includes('yeşil çay') || lower.includes('papatya') || lower.includes('bitki çay') ||
+        lower.includes('kahve') || lower.includes('maden suyu') || lower.includes('fıstık')
+      ) {
+        return 'superfood';
       }
-      return `<span class="dk-groc-thumb" style="width:28px;height:28px;border-radius:8px;background:${bg};color:${fg};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid rgba(15,23,42,0.08);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${shape}</svg></span>`;
+
+      // 2. Bakliyat, Tahıl & Sağlıklı Yağlar
+      if (
+        lower.includes('zeytinyağı') || lower.includes('tahin') ||
+        lower.includes('yulaf') || lower.includes('karabuğday') || lower.includes('greçka') ||
+        lower.includes('mercimek') || lower.includes('bulgur') || lower.includes('fasulye') ||
+        lower.includes('nohut') || lower.includes('kinoa') || lower.includes('ekmek') ||
+        lower.includes('siyez') || lower.includes('makarna') || lower.includes('pirinç')
+      ) {
+        return 'pantry';
+      }
+
+      // 3. Süt, Peynir & Probiyotikler
+      if (
+        lower.includes('yoğurt') || lower.includes('kefir') || lower.includes('peynir') ||
+        lower.includes('lor') || lower.includes('süt') || lower.includes('ayran') ||
+        lower.includes('labne') || lower.includes('çökelek')
+      ) {
+        return 'dairy';
+      }
+
+      // 4. Et, Balık & Yumurta (kelime sınırı ile; keten/ceviz/zeytin/elma/kabak asla girmez)
+      if (
+        lower.includes('yumurta') || lower.includes('somon') || lower.includes('levrek') ||
+        lower.includes('çipura') || lower.includes('hamsi') || lower.includes('balık') ||
+        lower.includes('tavuk') || lower.includes('hindi') || lower.includes('kıyma') ||
+        lower.includes('köfte') || lower.includes('dana') || lower.includes('bonfile') ||
+        lower.includes('biftek') || lower.includes('ton balığı') ||
+        /(^|[^a-zçğıöşü])(et|eti)([^a-zçğıöşü]|$)/i.test(lower)
+      ) {
+        return 'protein';
+      }
+
+      // 5. Manav & Taze Yeşillikler (varsayılan taze sebze/meyve/yeşillik)
+      return 'produce';
     }
 
     function generateWeeklyGroceryList() {
       const categories = {
-        produce:   { key: 'produce',   title: DK_GROCERY_CAT_META.produce.title,   items: new Set() },
-        protein:   { key: 'protein',   title: DK_GROCERY_CAT_META.protein.title,   items: new Set() },
-        dairy:     { key: 'dairy',     title: DK_GROCERY_CAT_META.dairy.title,     items: new Set() },
-        pantry:    { key: 'pantry',    title: DK_GROCERY_CAT_META.pantry.title,    items: new Set() },
-        superfood: { key: 'superfood', title: DK_GROCERY_CAT_META.superfood.title, items: new Set() }
+        produce:   { key: 'produce',   title: DK_GROCERY_CAT_META.produce.title,   itemMap: new Map() },
+        protein:   { key: 'protein',   title: DK_GROCERY_CAT_META.protein.title,   itemMap: new Map() },
+        dairy:     { key: 'dairy',     title: DK_GROCERY_CAT_META.dairy.title,     itemMap: new Map() },
+        pantry:    { key: 'pantry',    title: DK_GROCERY_CAT_META.pantry.title,    itemMap: new Map() },
+        superfood: { key: 'superfood', title: DK_GROCERY_CAT_META.superfood.title, itemMap: new Map() }
       };
+
+      function upsertItem(catKey, canonicalName, isCustom) {
+        const targetCat = categories[catKey] || categories.produce;
+        const normKey = canonicalName.toLocaleLowerCase('tr-TR');
+        if (targetCat.itemMap.has(normKey)) {
+          const existing = targetCat.itemMap.get(normKey);
+          existing.count += 1;
+          if (isCustom) existing.isCustom = true;
+        } else {
+          targetCat.itemMap.set(normKey, { name: canonicalName, count: 1, isCustom: !!isCustom });
+        }
+      }
 
       for (let day = 1; day <= 7; day++) {
         const dData = sevenDayPlanData[day];
-        if (!dData) continue;
-
-        if (dData.meals) {
-          dData.meals.forEach(m => {
-            if (m.usedPantry) {
-              m.usedPantry.forEach(ing => {
-                const lower = String(ing).toLocaleLowerCase('tr-TR');
-                if (lower.includes('somon') || lower.includes('levrek') || lower.includes('balık') || lower.includes('kıyma') || lower.includes('köfte') || lower.includes('tavuk') || lower.includes('hindi') || lower.includes('et') || lower.includes('yumurta') || lower.includes('ton')) {
-                  categories.protein.items.add(ing);
-                } else if (lower.includes('yoğurt') || lower.includes('kefir') || lower.includes('peynir') || lower.includes('lor') || lower.includes('süt') || lower.includes('ayran')) {
-                  categories.dairy.items.add(ing);
-                } else if (lower.includes('nohut') || lower.includes('mercimek') || lower.includes('fasulye') || lower.includes('yulaf') || lower.includes('kinoa') || lower.includes('ekmek') || lower.includes('karabuğday') || lower.includes('greçka') || lower.includes('bulgur') || lower.includes('siyez')) {
-                  categories.pantry.items.add(ing);
-                } else if (lower.includes('ceviz') || lower.includes('badem') || lower.includes('fındık') || lower.includes('chia') || lower.includes('tarçın') || lower.includes('zencefil') || lower.includes('keten') || lower.includes('zeytin') || lower.includes('fıstık')) {
-                  categories.superfood.items.add(ing);
-                } else {
-                  categories.produce.items.add(ing);
-                }
-              });
-            }
+        if (!dData || !dData.meals) continue;
+        dData.meals.forEach(m => {
+          if (!m.usedPantry) return;
+          const seenInMeal = new Set();
+          m.usedPantry.forEach(ing => {
+            const canonical = normalizeGroceryItemName(ing);
+            const normKey = canonical.toLocaleLowerCase('tr-TR');
+            if (!canonical || seenInMeal.has(normKey)) return;
+            seenInMeal.add(normKey);
+            const catKey = classifyGroceryCategory(canonical);
+            upsertItem(catKey, canonical, false);
           });
-        }
+        });
       }
 
       const customArr = getGroceryCustomItems();
       customArr.forEach(c => {
         if (c && c.name && categories[c.cat]) {
-          categories[c.cat].items.add(c.name);
+          upsertItem(c.cat, c.name.trim(), true);
         }
       });
 
@@ -5966,49 +6139,55 @@ a.dk-brand-pod, .dk-brand-pod {
 
       const catData = generateWeeklyGroceryList();
       const checks = getGroceryChecksMap();
-      const customSet = new Set(getGroceryCustomItems().map(x => x.name));
       let html = '';
       let totalCount = 0;
       let checkedCount = 0;
 
       Object.values(catData).forEach(cat => {
-        if (cat.items.size === 0) return;
+        const entries = Array.from(cat.itemMap.values());
+        if (entries.length === 0) return;
         const meta = DK_GROCERY_CAT_META[cat.key] || DK_GROCERY_CAT_META.produce;
-        const listItems = Array.from(cat.items).map(item => {
+
+        const listItems = entries.map(entry => {
           totalCount++;
-          const isChecked = !!checks[item];
+          const isChecked = !!checks[entry.name];
           if (isChecked) checkedCount++;
-          const safeArg = item.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-          const thumb = getGroceryItemThumbSvg(item, cat.key);
-          const customDel = customSet.has(item)
-            ? `<button type="button" onclick="event.stopPropagation(); removeCustomGroceryItem('${safeArg}')" title="Özel ürünü kaldır" style="margin-left:auto;background:transparent;border:none;color:#dc2626;cursor:pointer;font-size:12px;font-weight:800;padding:2px 5px;">✕</button>`
+          const safeArg = entry.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+          const metaLabel = entry.isCustom ? 'Özel Eklendi' : `Haftalık ${entry.count} Öğün`;
+          const customDel = entry.isCustom
+            ? `<button type="button" onclick="event.stopPropagation(); removeCustomGroceryItem('${safeArg}')" title="Özel ürünü kaldır" style="background:transparent;border:none;color:#dc2626;cursor:pointer;font-size:12px;font-weight:700;padding:2px 4px;">✕</button>`
             : '';
+
           return `
-            <li onclick="toggleGroceryItemCheck('${safeArg}')" class="dk-groc-row ${isChecked ? 'checked' : ''}" style="cursor:pointer;padding:6px 8px;border-radius:10px;border:1px solid var(--border-color);background:var(--bg-page);display:flex;align-items:center;gap:8px;transition:all 0.15s;">
-              <span style="width:18px;height:18px;border-radius:5px;border:1.8px solid ${isChecked ? '#059669' : '#94a3b8'};background:${isChecked ? '#059669' : 'transparent'};color:#ffffff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0;">${isChecked ? '✓' : ''}</span>
-              ${thumb}
-              <span class="dk-groc-item-text" style="font-size:12.5px;font-weight:600;color:var(--dark-slate);line-height:1.35;${isChecked ? 'text-decoration:line-through;opacity:0.55;' : ''}">${dkEscapeHtml(item)}</span>
-              ${customDel}
+            <li onclick="toggleGroceryItemCheck('${safeArg}')" class="dk-groc-row ${isChecked ? 'checked' : ''}">
+              <span class="dk-groc-left">
+                <span class="dk-groc-chk">${isChecked ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}</span>
+                <span class="dk-groc-item-text">${dkEscapeHtml(entry.name)}</span>
+              </span>
+              <span style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0;">
+                <span class="dk-groc-meta">${metaLabel}</span>
+                ${customDel}
+              </span>
             </li>`;
         }).join('');
 
         html += `
           <div class="grocery-card">
-            <h4 style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-              <span style="display:inline-flex;align-items:center;gap:8px;">
-                <span style="width:28px;height:28px;border-radius:8px;background:${meta.bg};color:${meta.color};display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${meta.iconSvg}</span>
-                <span>${cat.title}</span>
+            <div class="grocery-card-head">
+              <span class="grocery-card-title-wrap">
+                <span class="grocery-card-ico">${meta.iconSvg}</span>
+                <span class="grocery-card-title">${dkEscapeHtml(cat.title)}</span>
               </span>
-              <span class="logo-badge" style="font-size:10.5px;">${cat.items.size} Çeşit</span>
-            </h4>
-            <ul class="grocery-item-list" style="gap:7px;">
+              <span class="grocery-card-count">${entries.length} Ürün</span>
+            </div>
+            <ul class="grocery-item-list">
               ${listItems}
             </ul>
           </div>
         `;
       });
 
-      container.innerHTML = html || '<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--text-muted);">Haftalık planda henüz malzeme bulunmuyor. Diyet Planlayıcı veya "+ Ekle" üzerinden malzeme oluşturabilirsiniz.</div>';
+      container.innerHTML = html || '<div style="grid-column:1/-1;text-align:center;padding:28px;color:var(--text-muted);">Haftalık planda henüz malzeme bulunmuyor. Diyet Planlayıcı veya "+ Ekle" üzerinden malzeme oluşturabilirsiniz.</div>';
       updateGroceryProgress(totalCount, checkedCount);
     }
 
@@ -6024,29 +6203,34 @@ a.dk-brand-pod, .dk-brand-pod {
       }
       let cardsHtml = '';
       Object.values(catData).forEach(cat => {
-        if (cat.items.size === 0) return;
-        const rows = Array.from(cat.items).map(item => `<li><span class="chk"></span>${dkEscapeHtml(item)}</li>`).join('');
-        cardsHtml += `<div class="box"><h3>${dkEscapeHtml(cat.title)} (${cat.items.size})</h3><ul>${rows}</ul></div>`;
+        const entries = Array.from(cat.itemMap.values());
+        if (entries.length === 0) return;
+        const rows = entries.map(entry => {
+          const badge = entry.isCustom ? 'Özel' : `Haftalık ${entry.count} Öğün`;
+          return `<li><span style="display:inline-flex;align-items:center;gap:8px;"><span class="chk"></span><span>${dkEscapeHtml(entry.name)}</span></span><span class="qty">${badge}</span></li>`;
+        }).join('');
+        cardsHtml += `<div class="box"><h3>${dkEscapeHtml(cat.title)} (${entries.length} Ürün)</h3><ul>${rows}</ul></div>`;
       });
       win.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>${dkEscapeHtml(clientName)} - Haftalık Alışveriş Listesi</title>
         <style>
-          body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #0f172a; max-width: 820px; margin: 0 auto; padding: 28px; }
-          .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #065f46; padding-bottom: 14px; margin-bottom: 18px; }
-          .brand { font-size: 18px; font-weight: 800; color: #065f46; }
+          body { font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: #0f172a; max-width: 820px; margin: 0 auto; padding: 28px; }
+          .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #059669; padding-bottom: 14px; margin-bottom: 18px; }
+          .brand { font-size: 18px; font-weight: 700; color: #059669; }
           .meta { font-size: 12px; color: #475569; text-align: right; }
           h1 { font-size: 20px; margin: 0 0 6px; }
           .sub { font-size: 13px; color: #475569; margin-bottom: 18px; }
           .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-          .box { border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; break-inside: avoid; }
-          .box h3 { font-size: 13.5px; color: #065f46; margin: 0 0 10px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 6px; }
-          ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
-          li { display: flex; align-items: center; gap: 8px; }
-          .chk { width: 13px; height: 13px; border: 1.5px solid #065f46; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+          .box { border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; break-inside: avoid; }
+          .box h3 { font-size: 13.5px; color: #0f172a; margin: 0 0 10px; border-bottom: 1px solid #f1f5f9; padding-bottom: 6px; }
+          ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; }
+          li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+          .qty { font-size: 11px; color: #64748b; }
+          .chk { width: 13px; height: 13px; border: 1.5px solid #059669; border-radius: 3px; display: inline-block; flex-shrink: 0; }
           .foot { margin-top: 22px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #64748b; display: flex; justify-content: space-between; }
           @media print { body { padding: 14px; } }
         </style></head><body>
         <div class="top">
-          <div><div class="brand">${dkEscapeHtml(p.clinicName || 'DiyetKalfa Kliniği')}</div><div style="font-size:12px;color:#475569;">${dkEscapeHtml(p.dietitianName || '')} • ${dkEscapeHtml(p.title || '')}</div></div>
+          <div><div class="brand">${dkEscapeHtml(p.clinicName || 'DiyetKalfa Merkezi')}</div><div style="font-size:12px;color:#475569;">${dkEscapeHtml(p.dietitianName || '')} • ${dkEscapeHtml(p.title || '')}</div></div>
           <div class="meta">Tarih: ${new Date().toLocaleDateString('tr-TR')}<br>${dkEscapeHtml(p.instagram || '')}</div>
         </div>
         <h1>7 Günlük Kişisel Pazar &amp; Market Listesi — ${dkEscapeHtml(clientName)}</h1>
@@ -6066,8 +6250,9 @@ a.dk-brand-pod, .dk-brand-pod {
       const catData = generateWeeklyGroceryList();
       const lines = [];
       Object.values(catData).forEach(cat => {
-        if (cat.items.size > 0) {
-          lines.push(cat.title + ': ' + Array.from(cat.items).slice(0, 6).join(', '));
+        const entries = Array.from(cat.itemMap.values());
+        if (entries.length > 0) {
+          lines.push(cat.title + ': ' + entries.slice(0, 6).map(e => e.name).join(', '));
         }
       });
       const text = `${clinicProfile.clinicName} • ${clientName} Haftalık Market Listesi:\n` + lines.join('\n');
@@ -6087,10 +6272,11 @@ a.dk-brand-pod, .dk-brand-pod {
       msg += `*Sevgili ${clientName}, 7 Günlük Pazar & Market Alışveriş Listeniz:*\n\n`;
 
       Object.values(catData).forEach(cat => {
-        if (cat.items.size > 0) {
+        const entries = Array.from(cat.itemMap.values());
+        if (entries.length > 0) {
           msg += `*${cat.title}:*\n`;
-          cat.items.forEach(item => {
-            msg += `- [ ] ${item}\n`;
+          entries.forEach(entry => {
+            msg += `- [ ] ${entry.name} (${entry.isCustom ? 'Özel' : 'Haftalık ' + entry.count + ' Öğün'})\n`;
           });
           msg += `\n`;
         }
@@ -6116,10 +6302,11 @@ a.dk-brand-pod, .dk-brand-pod {
 
       let text = `${p.clinicName} - 7 Günlük Pazar & Market Listesi (${clientName})\n\n`;
       Object.values(catData).forEach(cat => {
-        if (cat.items.size > 0) {
+        const entries = Array.from(cat.itemMap.values());
+        if (entries.length > 0) {
           text += `${cat.title}:\n`;
-          cat.items.forEach(item => {
-            text += `- ${item}\n`;
+          entries.forEach(entry => {
+            text += `- ${entry.name} (${entry.isCustom ? 'Özel' : 'Haftalık ' + entry.count + ' Öğün'})\n`;
           });
           text += `\n`;
         }
