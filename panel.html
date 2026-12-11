@@ -6368,7 +6368,12 @@ a.dk-brand-pod, .dk-brand-pod {
         if (typeof dkNotify === 'function') dkNotify('Lütfen geçerli formatta bir ürün anahtarı girin.');
         return;
       }
-      var res = window.DKLicense.activateLicenseSession(code);
+      var parsed = window.DKLicense.validateLicenseKey(code);
+      if (!parsed || !parsed.valid) {
+        if (typeof dkNotify === 'function') dkNotify('Geçersiz veya hatalı ürün anahtarı. Lütfen kodunuzu kontrol edin.');
+        return;
+      }
+      var res = window.DKLicense.activateLicenseSession(parsed);
       if (!res) {
         if (typeof dkNotify === 'function') dkNotify('Geçersiz veya hatalı ürün anahtarı. Lütfen kodunuzu kontrol edin.');
         return;
