@@ -676,4 +676,20 @@
   } else {
     injectCookieBannerIfNeeded();
   }
+
+  function syncArchitecturalHeaderScroll() {
+    var hdr = document.querySelector('header.app-header.dk-top-architecture');
+    if (!hdr) return;
+    if ((window.scrollY || window.pageYOffset || 0) > 20) {
+      hdr.classList.add('is-scrolled');
+    } else {
+      hdr.classList.remove('is-scrolled');
+    }
+  }
+  window.addEventListener('scroll', syncArchitecturalHeaderScroll, { passive: true });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', syncArchitecturalHeaderScroll);
+  } else {
+    syncArchitecturalHeaderScroll();
+  }
 })();
