@@ -2022,7 +2022,7 @@ body:not(.app-locked) .header-clinical-actions {
     .chip-fat { background: #fef3c7; color: #92400e; }
     .chip-fiber { background: #f3e8ff; color: #6b21a8; }
 
-    /* Klinik Tahlil & Kan Laboratuvarı */
+    /* Klinik Tahlil & Kan Parametre Merkezi */
     .lab-panels-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -2582,7 +2582,7 @@ body:not(.app-locked) .header-clinical-actions {
   <div class="dk-main-command-header">
     <div class="dk-command-inner">
             <!-- Orijinal Yüksek Çözünürlüklü Şeffaf DiyetKalfa Logosu -->
-      <a href="index.html" class="dk-brand-pod" title="DiyetKalfa Klinik Karar Destek Sistemi">
+      <a href="index.html" class="dk-brand-pod" title="DiyetKalfa Beslenme Merkezi Karar Destek Sistemi">
                 <img src="logo.png" alt="DiyetKalfa" class="dk-embossed-logo">
         
       </a>
@@ -2684,7 +2684,7 @@ body:not(.app-locked) .header-clinical-actions {
       </button>
       <button class="saas-tab-btn" id="btn-tab-lab" onclick="switchAppTab('lab')">
         <span>🧪</span>
-        <span>Tahlil & Kan Laboratuvarı</span>
+        <span>Tahlil & Kan Parametre Merkezi</span>
         <span class="badge-pill" style="background:#fef3c7; color:#b45309;">HOMA-IR</span>
       </button>
       <button class="saas-tab-btn" id="btn-tab-foods" onclick="switchAppTab('foods')">
@@ -2743,164 +2743,127 @@ body:not(.app-locked) .header-clinical-actions {
 
   <!-- 1. DIYETKALFA AI CANLI KLİNİK PLANLAMA VE SİMÜLATÖR HERO -->
   <!-- ============================================================== -->
-<!-- DIYETKALFA AI - YARATICI KLİNİK ASİSTAN VE SİMÜLATÖR HERO     -->
+<!-- DIYETKALFA - LÜKS SAAS HERO VE CANLI ÜRÜN VİTRİNİ              -->
 <!-- ============================================================== -->
-<section class="dk-white-luxury-hero" style="background: radial-gradient(circle at 12% 16%, rgba(16, 185, 129, 0.05) 0%, transparent 42%), radial-gradient(circle at 88% 14%, rgba(217, 119, 6, 0.04) 0%, transparent 42%), linear-gradient(180deg, #ffffff 0%, #fcfdfb 60%, #f8fafc 100%); padding: 52px 28px 76px; color: #0f172a; position: relative; overflow: hidden; border-bottom: 1px solid #e2e8f0; width: 100%; margin: 0;">
+<section class="dk-white-luxury-hero" style="background: radial-gradient(ellipse 80% 55% at 50% -10%, rgba(5, 150, 105, 0.09) 0%, transparent 65%), linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); padding: 64px 24px 80px; color: #0f172a; position: relative; overflow: hidden; border-bottom: 1px solid rgba(15, 23, 42, 0.06); width: 100%; margin: 0;">
 
-  <div style="max-width: 1260px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 52px; align-items: center; position: relative; z-index: 2;">
+  <div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 52px; align-items: center; position: relative; z-index: 2;">
 
-    <!-- Sol Kolon: Kabartmalı Logo, Net Yönetici Başlığı ve Klinik Simülatör -->
+    <!-- Sol Kolon: Editoryal Başlık, Açıklama & Net CTA Butonları (Çift Logo Yok) -->
     <div>
-      <!-- 3D Kabartmalı DiyetKalfa Logosu + Sade Editoryal Alt Başlık -->
-      <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 24px;">
-        <img src="logo.png" alt="DiyetKalfa" class="dk-hero-embossed-logo" style="height: 82px; width: auto; max-width: 280px; object-fit: contain; display: block; filter: drop-shadow(0 10px 22px rgba(6, 78, 59, 0.18)) drop-shadow(0 3px 6px rgba(180, 130, 20, 0.30));">
-        <div style="border-left: 2px solid #d1fae5; padding-left: 16px;">
-          <div style="font-size: 11px; font-weight: 800; color: #047857; text-transform: uppercase; letter-spacing: 0.14em; line-height: 1.4;">Beslenme Planlama ve</div>
-          <div style="font-size: 12px; font-weight: 700; color: #64748b; letter-spacing: 0.02em;">Danışan Yönetim Platformu</div>
-        </div>
+      <div style="display: inline-flex; align-items: center; gap: 7px; background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.22); color: #065f46; padding: 6px 14px; border-radius: 999px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 22px;">
+        <span style="width: 6px; height: 6px; border-radius: 50%; background: #059669; display: inline-block; flex-shrink: 0;"></span>
+        <span>DSÖ 2024 &amp; TÜRKOMP REFERANSLI BESLENME YÖNETİM PLATFORMU</span>
       </div>
 
-      <!-- Büyük Yönetici Başlığı -->
-      <h1 style="font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif; font-size: clamp(34px, 4.8vw, 52px); font-weight: 900; color: #0f172a; line-height: 1.13; margin-bottom: 18px; letter-spacing: -0.03em;">
-        Merkezinizi Akıllı Altyapı ile Yönetin,<br>
-        <span style="background: linear-gradient(135deg, #065f46 0%, #059669 52%, #b45309 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Danışanlarınıza Bilimsel Beslenme Planları</span> Hazırlayın
+      <h1 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(34px, 4vw, 50px); font-weight: 800; line-height: 1.12; letter-spacing: -0.035em; color: #0f172a; margin: 0 0 20px 0;">
+        Merkezinizi Akıllı Altyapı ile Yönetin, <span style="background: linear-gradient(135deg, #059669 0%, #047857 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Kişiye Özel Beslenme Planları</span> Hazırlayın
       </h1>
 
-      <!-- Açıklama -->
-      <p style="font-size: 16.5px; color: #475569; line-height: 1.68; margin-bottom: 22px; max-width: 550px; font-weight: 500;">
-        Diyetisyenlerin yeni nesil dijital kalfası: Saniyeler içinde DSÖ 2024 referanslı diyet programları, HOMA-IR ve biyokimya verisi değerlendirme, Türkomp besin veritabanı ve sınırsız beslenme planı oluşturma tek platformda.
+      <p style="font-family: 'Inter', sans-serif; font-size: 16.5px; line-height: 1.65; color: #475569; max-width: 540px; margin: 0;">
+        Saniyeler içinde DSÖ 2024 ve Türkomp referanslı 7 günlük beslenme programları oluşturun; biyokimya parametrelerini, vücut analizini, randevu ve tahsilat süreçlerini tek ekrandan yönetin.
       </p>
 
-      <!-- Hero Ana CTA Butonları -->
-      <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 26px;">
-        <a href="kayit.html" style="background: linear-gradient(135deg, #065f46 0%, #059669 100%); color: #ffffff; text-decoration: none; padding: 13px 24px; border-radius: 12px; font-weight: 800; font-size: 14.5px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 10px 24px rgba(5, 150, 105, 0.28); transition: transform 0.2s;">7 Gün Ücretsiz Dene →</a>
-        <a href="demo.html" style="background: #ffffff; color: #0f172a; text-decoration: none; border: 1.5px solid #cbd5e1; padding: 12px 22px; border-radius: 12px; font-weight: 800; font-size: 14.5px; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s;">Canlı Demo İncele</a>
-      </div>
-
-      <!-- Beslenme Programı SİMÜLATÖRÜ -->
-      <div style="background: #ffffff; border-radius: 22px; padding: 26px; max-width: 520px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.07), 0 3px 12px rgba(6, 95, 70, 0.04); border: 1px solid #e2e8f0; color: #0f172a;">
-
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-          <div style="display: flex; align-items: center; gap: 9px;">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-            <span style="font-size: 14px; font-weight: 800; color: #0f172a;">Beslenme Programı Simülatörü</span>
-          </div>
-          <span style="background: #f8fafc; color: #065f46; border: 1px solid #cbd5e1; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; letter-spacing: 0.03em;">DSÖ 2024</span>
-        </div>
-
-        <!-- Vaka Seçici Dropdown -->
-        <div style="margin-bottom: 14px;">
-          <label style="font-size: 11px; font-weight: 800; color: #64748b; display: block; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em;">Danışan Profili veya Klinik Vaka</label>
-          <div style="position: relative;">
-            <select id="sim-case-select" onchange="runLiveCaseSimulation()" style="width: 100%; padding: 12px 34px 12px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13.5px; font-weight: 700; color: #0f172a; outline: none; background: #f8fafc; cursor: pointer; appearance: none; font-family: inherit;">
-              <option value="insulin">İnsülin Direnci ve HOMA-IR &gt; 2.5 (32 Yaş - Masa Başı)</option>
-              <option value="kilo_verme">İnatçı Kilo ve Yavaş Metabolizma (38 Yaş - Kadın)</option>
-              <option value="sporcu">Sporcu Hipertrofi ve Kas Kazanımı (78 kg - Yüksek Efor)</option>
-              <option value="pcos">PCOS ve Hormonal Denge Protokolü (26 Yaş)</option>
-              <option value="keto">Aralıklı Oruç (IF 16:8) ve Düşük Karbonhidrat</option>
-            </select>
-            <div style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #64748b; font-size: 11px;">▾</div>
-          </div>
-        </div>
-
-        <!-- Canlı Simülasyon Sonuç Paneli -->
-        <div id="sim-result-box" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; margin-bottom: 16px; transition: all 0.25s ease;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px;">
-            <span id="sim-res-title" style="font-size: 13.5px; font-weight: 800; color: #065f46;">İnsülin Direnci ve Metabolik Protokol</span>
-            <span id="sim-res-cal" style="background: #065f46; color: #ffffff; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 6px; white-space: nowrap;">1.680 kcal</span>
-          </div>
-
-          <div style="font-size: 12.5px; color: #475569; margin-bottom: 8px;">
-            <strong style="color: #0f172a;">Makrolar:</strong> <span id="sim-res-macros" style="color: #065f46; font-weight: 800;">Karb: %40 / Prot: %28 / Yağ: %32</span>
-          </div>
-
-          <div style="font-size: 12px; color: #475569; line-height: 1.45; margin-bottom: 10px;">
-            <strong style="color: #0f172a;">Günlük Akşam Menüsü:</strong> <span id="sim-res-dinner" style="color: #b45309; font-weight: 700;">Fırında Somon ve Kuşkonmazlı Roka Salatası (Hafif Akşam Sindirimi)</span>
-          </div>
-
-          <div style="font-size: 11.5px; color: #047857; font-weight: 600; display: flex; align-items: center; gap: 7px;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg> <span id="sim-res-tip">HOMA-IR &gt; 2.5 için krom pikolinat ve tarçın desteği önerilir.</span>
-          </div>
-        </div>
-
-        <!-- Aksiyon Butonu: 7 Gün Ücretsiz Başla -->
-        <a href="kayit.html" style="width: 100%; background: linear-gradient(135deg, #065f46 0%, #059669 100%); color: #ffffff; text-decoration: none; border: none; padding: 14px 18px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; box-shadow: 0 10px 24px rgba(5, 150, 105, 0.24);">
-          <span>Bu Protokolü Kliniğimde Kullan (7 Gün Ücretsiz)</span>
-          <span style="font-size: 16px;">→</span>
+      <div style="margin-top: 28px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+        <a href="kayit.html" style="height: 48px; padding: 0 26px; border-radius: 12px; background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 12px 28px -8px rgba(5, 150, 105, 0.42); transition: transform 0.2s var(--dk-ease-luxury, ease);">
+          <span>7 Gün Ücretsiz Dene</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
-
+        <a href="demo.html" style="height: 48px; padding: 0 24px; border-radius: 12px; background: #ffffff; color: #0f172a; border: 1.5px solid #e2e8f0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s var(--dk-ease-luxury, ease);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Canlı Demoyu İncele</span>
+        </a>
       </div>
 
+      <div style="margin-top: 16px; font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 500; color: #64748b;">
+        Kredi kartı gerekmez &bull; Kurulumsuz tarayıcı erişimi &bull; KVKK uyumlu yerel güvenlik
+      </div>
     </div>
 
-    <!-- Sağ Kolon: SADE VE KURUMSAL KLİNİK MODÜL KARTLARI -->
-    <div style="position: relative; display: flex; flex-direction: column; gap: 16px;">
+    <!-- Sağ Kolon: Cam Çerçeveli Canlı Panel Önizleme Vitrin Kartı -->
+    <div style="background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 24px; padding: 26px; box-shadow: 0 28px 60px -15px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(255,255,255,0.8) inset;">
 
-      <!-- Kart 1: DSÖ 2024 Hesaplama Motoru -->
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 22px 24px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.045);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px;">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <div style="width: 42px; height: 42px; border-radius: 12px; background: #f0fdf4; border: 1px solid #bbf7d0; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            </div>
-            <div>
-              <div style="font-size: 15px; font-weight: 800; color: #0f172a;">DSÖ 2024 Beslenme Hesaplama Motoru</div>
-              <div style="font-size: 12px; color: #047857; font-weight: 700;">Türkomp 13.440+ Doğrulanmış Besin</div>
-            </div>
-          </div>
-          <span style="background: #f8fafc; color: #065f46; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 6px; border: 1px solid #cbd5e1; white-space: nowrap;">
-            Standart Uyumlu
-          </span>
-        </div>
-        <p style="font-size: 13.5px; color: #475569; line-height: 1.58; margin: 0;">
-          Danışanın BMR, Harris-Benedict ve PAL katsayılarını anında hesaplayarak bilimsel doğrulukla kişiye özel diyet listesi hazırlar.
-        </p>
-      </div>
-
-      <!-- Kart 2: Biyokimya & HOMA-IR Değerlendirme -->
-      <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 22px 24px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.045);">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px;">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <div style="width: 42px; height: 42px; border-radius: 12px; background: #fffbeb; border: 1px solid #fde68a; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M7.5 14h9"/></svg>
-            </div>
-            <div>
-              <div style="font-size: 15px; font-weight: 800; color: #0f172a;">Biyokimya ve HOMA-IR Değerlendirme</div>
-              <div style="font-size: 12px; color: #b45309; font-weight: 700;">Açlık Glukozu ve İnsülin Analizi</div>
-            </div>
-          </div>
-          <span style="background: #fffbeb; color: #92400e; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 6px; border: 1px solid #fde68a; white-space: nowrap;">
-            Laboratuvar
-          </span>
-        </div>
-        <div style="background: #f8fafc; border-radius: 10px; padding: 12px 14px; border: 1px solid #e2e8f0; font-size: 12.5px; color: #334155; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
-          <span style="font-weight: 700;">Kan Tahlili Girişi →</span>
-          <span style="color: #065f46; font-weight: 800;">Diyet Listesine Otomatik Besin Uyarlaması</span>
-        </div>
-      </div>
-
-      <!-- Kart 3: Türkomp Besin Veritabanı & White-Label PDF -->
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);">
-          <div style="width: 38px; height: 38px; border-radius: 10px; background: #f0fdf4; border: 1px solid #bbf7d0; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
-          <div style="font-size: 14px; font-weight: 800; color: #0f172a;">Türkomp 13.440+ Besin</div>
-          <div style="font-size: 12px; color: #64748b; margin-top: 5px; line-height: 1.48;">TÜBİTAK veritabanıyla gramaj ve porsiyon değişimi.</div>
-        </div>
-
-        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);">
-          <div style="width: 38px; height: 38px; border-radius: 10px; background: #fffbeb; border: 1px solid #fde68a; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
-          <div style="font-size: 14px; font-weight: 800; color: #0f172a;">White-Label PDF ve WhatsApp</div>
-          <div style="font-size: 12px; color: #64748b; margin-top: 5px; line-height: 1.48;">Kliniğinizin kendi logosu ve antetiyle anında çıktı.</div>
-        </div>
-      </div>
-
-      <!-- Güven ve İstatistik Barı -->
-      <div style="background: linear-gradient(135deg, #f8fafc 0%, #f0fdf4 100%); border: 1px solid #cbd5e1; border-radius: 16px; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+      <!-- Üst Pencere Çubuğu -->
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid rgba(15, 23, 42, 0.07); flex-wrap: wrap;">
         <div style="display: flex; align-items: center; gap: 10px;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-          <span style="font-size: 13.5px; font-weight: 800; color: #0f172a;">Yapay Zeka Destekli Klinik Karar &amp; Beslenme Altyapısı</span>
+          <div style="display: inline-flex; align-items: center; gap: 5px;" aria-hidden="true">
+            <span style="width: 9px; height: 9px; border-radius: 50%; background: #e2e8f0;"></span>
+            <span style="width: 9px; height: 9px; border-radius: 50%; background: #e2e8f0;"></span>
+            <span style="width: 9px; height: 9px; border-radius: 50%; background: #e2e8f0;"></span>
+          </div>
+          <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12.5px; font-weight: 700; color: #0f172a;">DiyetKalfa Yönetim Paneli &bull; Canlı Önizleme</span>
         </div>
-        <span style="font-size: 11.5px; font-weight: 800; color: #065f46; background: #ffffff; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 6px;">Bilimsel Standart</span>
+        <span style="display: inline-flex; align-items: center; gap: 6px; background: #ecfdf5; color: #065f46; border: 1px solid rgba(5, 150, 105, 0.2); font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;">
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: #059669;"></span>
+          <span>DSÖ 2024 &amp; Türkomp Aktif</span>
+        </span>
+      </div>
+
+      <!-- İçerik 1: İnteraktif Beslenme Planı Önizlemesi -->
+      <div style="margin-bottom: 14px;">
+        <label for="sim-case-select" style="display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px;">Hedef Danışan Profili Seçin</label>
+        <select id="sim-case-select" onchange="runLiveCaseSimulation()" style="width: 100%; height: 42px; font-size: 13.5px; font-weight: 600; color: #0f172a; background-color: #f8fafc;">
+          <option value="insulin">İnsülin Direnci ve HOMA-IR &gt; 2.5 (32 Yaş - Masa Başı)</option>
+          <option value="kilo_verme">İnatçı Kilo ve Yavaş Metabolizma (38 Yaş - Kadın)</option>
+          <option value="sporcu">Sporcu Hipertrofi ve Kas Kazanımı (78 kg - Yüksek Efor)</option>
+          <option value="pcos">PCOS ve Hormonal Denge Programı (26 Yaş)</option>
+          <option value="keto">Aralıklı Oruç (IF 16:8) ve Düşük Karbonhidrat</option>
+        </select>
+      </div>
+
+      <div id="sim-result-box" style="background: #f8fafc; border: 1px solid rgba(15, 23, 42, 0.07); border-radius: 16px; padding: 16px; margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+          <span id="sim-res-title" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; color: #0f172a;">İnsülin Direnci ve Metabolik Program</span>
+          <span id="sim-res-cal" style="background: #059669; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px; font-variant-numeric: tabular-nums;">1.680 kcal</span>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; color: #475569; margin-bottom: 8px; flex-wrap: wrap;">
+          <span style="font-weight: 600; color: #334155;">Makro Dağılımı</span>
+          <span id="sim-res-macros" style="color: #065f46; font-weight: 700; font-variant-numeric: tabular-nums;">K: %40 | P: %28 | Y: %32</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 40fr 28fr 32fr; gap: 3px; height: 6px; border-radius: 999px; overflow: hidden; margin-bottom: 12px;">
+          <span style="background: #059669;"></span>
+          <span style="background: #10b981;"></span>
+          <span style="background: #a7f3d0;"></span>
+        </div>
+
+        <div style="display: grid; gap: 6px; font-size: 12.5px; color: #334155; line-height: 1.45;">
+          <div><strong style="color: #0f172a;">Sabah (08:30):</strong> 2 Haşlanmış Yumurta, 60g Lor Peyniri, Bol Roka &amp; 1 Dilim Siyez Ekmeği</div>
+          <div><strong style="color: #0f172a;">Akşam (19:00):</strong> <span id="sim-res-dinner" style="color: #065f46; font-weight: 600;">Fırında Somon ve Kuşkonmazlı Roka Salatası (Hafif Akşam Sindirimi)</span></div>
+        </div>
+
+        <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(15, 23, 42, 0.06); font-size: 12px; color: #047857; font-weight: 600; display: flex; align-items: center; gap: 7px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          <span id="sim-res-tip">HOMA-IR &gt; 2.5 için düşük glisemik indeksli ve posa dengeli planlama.</span>
+        </div>
+      </div>
+
+      <!-- İçerik 2: 3 Eşit Alt Modül Kartı (Tek Renk & Tek Stil) -->
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+        <div style="background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 14px; padding: 14px;">
+          <div style="width: 36px; height: 36px; border-radius: 10px; background: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/></svg>
+          </div>
+          <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">Biyokimya &amp; HOMA-IR</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 12px; color: #64748b; line-height: 1.45;">Kan parametreleri ve insülin direnci referans takibi</div>
+        </div>
+
+        <div style="background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 14px; padding: 14px;">
+          <div style="width: 36px; height: 36px; border-radius: 10px; background: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">Türkomp 13.440+ Besin</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 12px; color: #64748b; line-height: 1.45;">Glisemik indeks ve otomatik porsiyon değişimi</div>
+        </div>
+
+        <div style="background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 14px; padding: 14px;">
+          <div style="width: 36px; height: 36px; border-radius: 10px; background: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </div>
+          <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">Marka Antetli A4 PDF</div>
+          <div style="font-family: 'Inter', sans-serif; font-size: 12px; color: #64748b; line-height: 1.45;">Kendi logonuzla tek tıkla kurumsal danışan çıktısı</div>
+        </div>
       </div>
 
     </div>
@@ -3530,7 +3493,7 @@ body:not(.app-locked) .header-clinical-actions {
   </section>
 
   <!-- ============================================================== -->
-  <!-- 4. KLİNİK VAKA TELEMETRİSİ & BİYOKİMYASAL İYİLEŞME SİMÜLATÖRÜ   -->
+  <!-- 4. Danışan Profili TELEMETRİSİ & BİYOKİMYASAL İYİLEŞME SİMÜLATÖRÜ   -->
   <!-- ============================================================== -->
   <section style="max-width: 1140px; margin: 0 auto 60px; padding: 0 16px;">
     <div style="background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 100%); border: 1px solid rgba(5, 150, 105, 0.22); border-radius: 24px; padding: 40px 32px; color: #334155; box-shadow: 0 18px 46px rgba(15, 23, 42, 0.05);">
@@ -4077,7 +4040,7 @@ body:not(.app-locked) .header-clinical-actions {
             <div>
               <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                 <span style="font-size: 15px; font-weight: 900; color: var(--dark-slate);" id="active-day-heading">1. Gün Beslenme Planı (Pazartesi)</span>
-                <span class="logo-badge dynamic-clinic-name">DiyetKalfa Klinik Paneli</span>
+                <span class="logo-badge dynamic-clinic-name">DiyetKalfa Beslenme Merkezi Paneli</span>
               </div>
               <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;" id="active-day-subheading">
                 <span class="dynamic-clinic-sub">Klinik Beslenme & Diyet Menüsü</span>
@@ -4197,7 +4160,7 @@ body:not(.app-locked) .header-clinical-actions {
 
             <!-- Klinik Diyetisyen İmzası -->
             <div style="background: #eef2ff; border: 1px solid #e6d3c9; border-radius: var(--radius-sm); padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 10px; color: #743f29; flex-wrap: wrap; gap: 3px !important;">
-              <span>🌸 <b class="dynamic-clinic-name">DiyetKalfa Klinik:</b> <b class="dynamic-dietitian-name">Uzman Diyetisyen</b> referanslı kişiye özel beslenme planıdır.</span>
+              <span>🌸 <b class="dynamic-clinic-name">DiyetKalfa Beslenme Merkezi:</b> <b class="dynamic-dietitian-name">Uzman Diyetisyen</b> referanslı kişiye özel beslenme planıdır.</span>
               <span class="clinic-signature dynamic-dietitian-name">Uzman Diyetisyen</span>
             </div>
 
@@ -4593,12 +4556,12 @@ body:not(.app-locked) .header-clinical-actions {
     </div>
 
     <!-- ============================================================ -->
-    <!-- 4. GÖRÜNÜM: INBODY & VÜCUT ANALİZ LABORATUVARI (TARTI/TANITA) -->
+    <!-- 4. GÖRÜNÜM: INBODY & VÜCUT ANALİZ Parametre Merkezi (TARTI/TANITA) -->
     <!-- ============================================================ -->
     <div id="view-inbody" style="display: none;">
       <div class="hero-banner">
         <div class="hero-tag">Tanita & InBody Biyoelektrik Empedans Motoru</div>
-        <h2 class="hero-title">⚖️ Vücut Kompozisyon & Laboratuvar Takibi</h2>
+        <h2 class="hero-title">⚖️ Vücut Kompozisyon & Biyokimya Parametre Takibi Takibi</h2>
         <p class="hero-desc">
           Danışanınızın <b>Kilo, Yağ Oranı, İskelet Kası, Vücut Sıvısı ve İç Organ Yağlanmasını</b> klinik hassasiyetle takip edin, tek tıkla resmi vücut analiz raporu üretin.
         </p>
@@ -4768,7 +4731,7 @@ body:not(.app-locked) .header-clinical-actions {
           <div class="biolink-avatar">🩺</div>
           <div>
             <h3 style="font-size: 20px; font-weight: 900; color: var(--dark-slate); margin-bottom: 2px;" class="dynamic-dietitian-name">Uzman Diyetisyen</h3>
-            <div style="font-size: 12px; color: var(--dusty-pink); font-weight: 800;" class="dynamic-clinic-sub">Klinik & Fonksiyonel Beslenme Uzmanı • DiyetKalfa Klinik</div>
+            <div style="font-size: 12px; color: var(--dusty-pink); font-weight: 800;" class="dynamic-clinic-sub">Klinik & Fonksiyonel Beslenme Uzmanı • DiyetKalfa Beslenme Merkezi</div>
           </div>
           <div class="biolink-trust-badge">
             <span class="pulsing-dot"></span>
@@ -4842,15 +4805,15 @@ body:not(.app-locked) .header-clinical-actions {
 
 
       <!-- ============================================================ -->
-    <!-- 6. GÖRÜNÜM: KLİNİK TAHLİL & BİYOKİMYA LABORATUVARI (YENİ!)   -->
+    <!-- 6. GÖRÜNÜM: KLİNİK TAHLİL & BİYOKİMYA Parametre Merkezi (YENİ!)   -->
     <!-- ============================================================ -->
     <!-- ============================================================== -->
 <div id="view-lab" style="display: none;">
       <div class="hero-banner">
-        <div class="hero-tag">Klinik Diyetisyen Tıbbi Laboratuvar Motoru</div>
+        <div class="hero-tag">Klinik Diyetisyen Tıbbi Biyokimya Parametre Takibi Motoru</div>
         <h2 class="hero-title">🧪 Tahlil Yorumlama & Biyokimya Paneli</h2>
         <p class="hero-desc">
-          Danışanınızın kan tahlili değerlerini girin; <b>HOMA-IR insülin direnci</b>, <b>Aterojenik kardiyovasküler indeks</b>, tiroid ve vitamin depoları uluslararası klinik kılavuzlara göre otomatik yorumlansın.
+          Danışanınızın Biyokimya Parametresi değerlerini girin; <b>HOMA-IR insülin direnci</b>, <b>Aterojenik kardiyovasküler indeks</b>, tiroid ve vitamin depoları uluslararası klinik kılavuzlara göre otomatik yorumlansın.
         </p>
       </div>
 
@@ -4858,7 +4821,7 @@ body:not(.app-locked) .header-clinical-actions {
         <!-- SOL: Tahlil Parametre Giriş Formu -->
         <div class="card" style="height: fit-content;">
           <div class="card-header">
-            <span class="card-title"><span>🔬 Yeni Kan Tahlili Verisi Ekle</span></span>
+            <span class="card-title"><span>🔬 Yeni Biyokimya Parametresi Verisi Ekle</span></span>
           </div>
           <div class="card-body">
             <div class="form-row">
@@ -5001,7 +4964,7 @@ body:not(.app-locked) .header-clinical-actions {
           <!-- Geçmiş Tahlil Kayıtları Tablosu -->
           <div class="card">
             <div class="card-header">
-              <span class="card-title"><span>📜 Kayıtlı Kan Tahlili Geçmişi</span></span>
+              <span class="card-title"><span>📜 Kayıtlı Biyokimya Parametresi Geçmişi</span></span>
             </div>
             <div class="card-body">
               <div style="overflow-x: auto;">
@@ -5080,7 +5043,7 @@ body:not(.app-locked) .header-clinical-actions {
         <span style="font-size: 22px;">⚙️</span>
         <div>
           <h3 style="font-size: 16px; font-weight: 900; color: var(--dark-slate);">Klinik & Marka Ayarları</h3>
-          <p style="font-size: 11px; color: var(--text-muted);">Tüm beslenme planlarını, WhatsApp ve PDF çıktılarını kendi kliniğinizin adıyla markalayın.</p>
+          <p style="font-size: 11px; color: var(--text-muted);">Tüm beslenme planlarını, WhatsApp ve PDF çıktılarını kendi Merkezinizin adıyla markalayın.</p>
         </div>
       </div>
 
@@ -5187,7 +5150,7 @@ body:not(.app-locked) .header-clinical-actions {
           <div style="width: 28px; height: 28px; border-radius: 8px; background: #8b5cf6; color: #fff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(139,92,246,0.3);">4</div>
           <div>
             <div style="font-size: 13.5px; font-weight: 700; color: #0f172a;">Danışanlarınıza Dünya Standartlarında Hizmet Verin</div>
-            <div style="font-size: 12px; color: #64748b;">HOMA-IR kan tahlili yorumlama, Türkomp besin veritabanı ve Instagram içerik üreticiyle kliniğinizi büyütün.</div>
+            <div style="font-size: 12px; color: #64748b;">HOMA-IR Biyokimya Parametresi yorumlama, Türkomp besin veritabanı ve Instagram içerik üreticiyle kliniğinizi büyütün.</div>
           </div>
         </div>
       </div>
@@ -5414,7 +5377,7 @@ body:not(.app-locked) .header-clinical-actions {
     // 1. Klinik & Marka Profili (White-Label State)
     const DEFAULT_CLINIC_PROFILE = {
       dietitianName: "Uzman Diyetisyen",
-      clinicName: "DiyetKalfa Klinik",
+      clinicName: "DiyetKalfa Beslenme Merkezi",
       title: "Uzman Klinik Diyetisyen",
       phone: "9destek@diyetkalfa.com",
       instagram: "@diyetkalfaklinik",
@@ -5510,7 +5473,7 @@ body:not(.app-locked) .header-clinical-actions {
     }
 
     function contactForSalesLicense() {
-      const msg = encodeURIComponent("Merhaba! DiyetKalfa Klinik Diyet & İçerik İşletim Sistemini kliniğime lisanslamak ve satın almak istiyorum. Bilgi alabilir miyim?");
+      const msg = encodeURIComponent("Merhaba! DiyetKalfa Beslenme Merkezi Diyet & İçerik İşletim Sistemini kliniğime lisanslamak ve satın almak istiyorum. Bilgi alabilir miyim?");
       if(typeof toggleAiChat === 'function') { toggleAiChat(); }
     }
 
@@ -7886,7 +7849,7 @@ body:not(.app-locked) .header-clinical-actions {
 
 
     /* ============================================================ */
-    /* DiyetKalfa - KLİNİK TAHLİL & KAN LABORATUVARI MOTORU  */
+    /* DiyetKalfa - KLİNİK TAHLİL & KAN Parametre Merkezi MOTORU  */
     /* ============================================================ */
 
     let labResultsHistory = JSON.parse(localStorage.getItem('diyetkalfa_lab_results')) || [
@@ -7960,7 +7923,7 @@ body:not(.app-locked) .header-clinical-actions {
 
 
     /* ============================================================ */
-    /* DiyetKalfa - ENTERPRISE GIDA & LABORATUVAR JS MOTORU  */
+    /* DiyetKalfa - ENTERPRISE GIDA & Biyokimya Parametre Takibi JS MOTORU  */
     /* ============================================================ */
 
     // 1. BESİN VERİTABANI MOTORU
@@ -8136,7 +8099,7 @@ body:not(.app-locked) .header-clinical-actions {
       tbody.innerHTML = '';
 
       if (labResultsHistory.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 14px; color: var(--text-muted);">Henüz kayıtlı kan tahlili bulunmuyor.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 14px; color: var(--text-muted);">Henüz kayıtlı Biyokimya Parametresi bulunmuyor.</td></tr>`;
         return;
       }
 
@@ -8175,7 +8138,7 @@ body:not(.app-locked) .header-clinical-actions {
       const p = clinicProfile;
 
       let msg = `🌸 *${p.clinicName} • ${p.dietitianName}*\n\n`;
-      msg += `🧪 *Sayın ${clientName}, ${date} Tarihli Kan Tahlili & Metabolik Analiz Raporunuz:*\n\n`;
+      msg += `🧪 *Sayın ${clientName}, ${date} Tarihli Biyokimya Parametresi & Metabolik Analiz Raporunuz:*\n\n`;
       msg += `🩸 *Açlık Glikoz:* ${glucose} mg/dL\n`;
       msg += `⚡ *Açlık İnsülin:* ${insulin} uIU/mL\n`;
       msg += `📊 *HOMA-IR İnsülin Skoru:* ${homa} (${parseFloat(homa) >= 2.5 ? 'İnsülin Direnci Mevcut' : 'İdeal Düzey'})\n`;
@@ -8657,7 +8620,7 @@ PCOS'TA 3 ALTIN KURAL:
         cta: `Siz ${clean} hakkında ne düşünüyorsunuz? Deneyenler yoruma yazsın, birlikte inceleyelim! 👇`,
         caption: `${clean} Hakkında Bilmeniz Gereken Tüm Gerçekler! 🌸✨
 
-Kliniğimde danışanlarımdan en sık duyduğum konulardan biri: "${clean}". 
+merkezimde danışanlarımdan en sık duyduğum konulardan biri: "${clean}". 
 
 Çoğu zaman kulaktan dolma bilgilerle yanlış uygulanıyor ve istenen sonuç alınamıyor.
 
@@ -9186,7 +9149,7 @@ function unlockApplication(planName, isTrial) {
   var planStr = planName ? planName : 'Pro Klinik AI';
   var msg = isTrial ? 
     "🎉 7 Günlük Ücretsiz Deneme Lisansınız Aktif Edildi!\n\nDiyetKalfa " + planStr + " sürümünün tüm özellikleri (Diyet Planlayıcı, Tahlil Lab, Besinler, CRM) tam yetkiyle açıldı." :
-    "✅ Giriş Başarılı!\n\nHoş geldiniz. DiyetKalfa Klinik Paneli açıldı.";
+    "✅ Giriş Başarılı!\n\nHoş geldiniz. DiyetKalfa Beslenme Merkezi Paneli açıldı.";
   
   setTimeout(function() {
     dkNotify(msg);
@@ -9462,7 +9425,7 @@ function unlockWithSimulatedCase() {
     var heightInp = document.getElementById('client-height');
     var genderInp = document.getElementById('client-gender');
 
-    if (nameInp) nameInp.value = c.title + " (Klinik Vaka)";
+    if (nameInp) nameInp.value = c.title + " (Danışan Profili)";
     if (ageInp) ageInp.value = c.age;
     if (weightInp) weightInp.value = c.weight;
     if (heightInp) heightInp.value = c.height;
@@ -9525,7 +9488,7 @@ var DiyetKalfaLicenseEngine = {
     // Fallback: Eğer diyetkalfa_licensed veya diyetkalfa_unlocked varsa otomatik 30 günlük aktif lisans başlat
     var isOldLicensed = (localStorage.getItem('diyetkalfa_licensed') === 'true' || localStorage.getItem('diyetkalfa_unlocked') === 'true');
     if (isOldLicensed) {
-      return this.activateLicense('Profesyonel Paket', 1, 'Uzman Diyetisyen', 'DiyetKalfa Klinik', 'destek@diyetkalfa.com');
+      return this.activateLicense('Profesyonel Paket', 1, 'Uzman Diyetisyen', 'DiyetKalfa Beslenme Merkezi', 'destek@diyetkalfa.com');
     }
     return null;
   },
@@ -10375,7 +10338,7 @@ function closeDirectCheckout() {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
         </div>
         <div>
-          <div style="font-size: 11px; font-weight: 800; color: #4f46e5; text-transform: uppercase; letter-spacing: 0.06em;">DİYETKALFA KLİNİK ÇÖZÜMÜ</div>
+          <div style="font-size: 11px; font-weight: 800; color: #4f46e5; text-transform: uppercase; letter-spacing: 0.06em;">DiyetKalfa Beslenme Merkezi ÇÖZÜMÜ</div>
           <h2 id="sol-modal-title" style="font-size: 22px; font-weight: 900; color: #0f172a; margin: 2px 0 0; letter-spacing: -0.02em;">
             Diyet Programı Hazırlama
           </h2>
