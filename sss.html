@@ -304,19 +304,19 @@
     }
     .faq-item {
       background: #ffffff;
-      border: 1.5px solid var(--cream-beige-border);
+      border: 1px solid rgba(15, 23, 42, 0.08);
       border-radius: 18px;
       overflow: hidden;
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
     }
     .faq-item:hover {
-      border-color: #cbd5e1;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      border-color: rgba(5, 150, 105, 0.24);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
     }
     .faq-item.open {
-      border-color: var(--luxury-green);
-      box-shadow: 0 8px 24px rgba(30, 58, 138, 0.08);
+      border: 1.5px solid rgba(5, 150, 105, 0.35);
+      box-shadow: 0 16px 36px -12px rgba(5, 150, 105, 0.12);
     }
     .faq-question-btn {
       width: 100%;
@@ -324,48 +324,108 @@
       background: none;
       border: none;
       padding: 22px 26px;
-      font-size: 16.5px;
-      font-weight: 800;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
       color: #0f172a;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      font-family: inherit;
     }
     .faq-toggle-icon {
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: var(--cream-beige);
-      border: 1px solid var(--cream-beige-border);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--luxury-green);
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
       flex-shrink: 0;
       transition: all 0.25s ease;
     }
     .faq-item.open .faq-toggle-icon {
-      background: var(--luxury-green);
+      background: #059669;
+      border-color: #059669;
       color: #ffffff;
       transform: rotate(45deg);
     }
     .faq-answer-body {
       display: none;
       padding: 0 26px 24px 26px;
-      font-size: 14.5px;
-      color: #475569;
-      line-height: 1.7;
-      border-top: 1px solid var(--cream-beige-border);
-      margin-top: 4px;
-      padding-top: 16px;
     }
     .faq-item.open .faq-answer-body {
       display: block;
+    }
+    .faq-answer-card {
+      background: linear-gradient(145deg, #f8fafc 0%, #f0fdf4 100%);
+      border-left: 3px solid #059669;
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-top: 4px;
+    }
+    .faq-cat-pill {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid rgba(5, 150, 105, 0.2);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .faq-answer-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #334155;
+      margin: 0;
+    }
+    .faq-answer-foot {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(15, 23, 42, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .faq-benefit-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .faq-benefit-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 1px solid rgba(5, 150, 105, 0.2);
+      color: #065f46;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .faq-cta-link {
+      color: #059669;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .faq-cta-link:hover {
+      text-decoration: underline;
     }
 
     /* 5. DIRECT HELP CALLOUT BANNER */
@@ -690,11 +750,11 @@ a.dk-brand-pod, .dk-brand-pod {
 }
 .dk-btn-sim:hover { color: #065f46 !important; background: #ecfdf5 !important; border-color: #a7f3d0 !important; }
 .dk-btn-login {
-  background: #fffbeb !important; color: #92400e !important; border: 1px solid #fde68a !important;
-  padding: 8px 15px !important; border-radius: 9px !important; font-weight: 800 !important; font-size: 13px !important;
+  background: #ffffff !important; color: #0f172a !important; border: 1px solid #e2e8f0 !important;
+  padding: 8px 15px !important; border-radius: 9px !important; font-weight: 700 !important; font-size: 13px !important;
   text-decoration: none !important; display: inline-flex !important; align-items: center !important; white-space: nowrap !important;
 }
-.dk-btn-login:hover { background: #fef3c7 !important; color: #78350f !important; border-color: #f59e0b !important; }
+.dk-btn-login:hover { background: #f8fafc !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
 .dk-btn-start {
   background: linear-gradient(135deg, #065f46 0%, #059669 100%) !important; color: #ffffff !important;
   text-decoration: none !important; padding: 8px 18px !important; border-radius: 9px !important;
@@ -1329,18 +1389,43 @@ a.dk-brand-pod, .dk-brand-pod {
         <span class="faq-toggle-icon">+</span>
       </button>
       <div class="faq-answer-body">
-        <strong>Asla kredi kartı gerekmez!</strong> 7 günlük ücretsiz deneme sürecini başlattığınızda hiçbir kredi kartı veya ödeme bilgisi girmeden anında tam yetkili klinik panelinize erişirsiniz. 7 gün boyunca tüm DSÖ 2024 AI beslenme planlarını, HOMA-IR değerlendirme araçlarını ve Türkomp besin kütüphanesini kısıtlamasız deneyimleyebilirsiniz. Süre bitiminde devam etmek isterseniz dilediğiniz paketi seçebilirsiniz; iptal için hiçbir işlem yapmanız gerekmez.
+        <div class="faq-answer-card">
+          <span class="faq-cat-pill">LİSANS &amp; DENEME</span>
+          <p class="faq-answer-text">
+            <strong>Asla kredi kartı gerekmez!</strong> 7 günlük ücretsiz deneme sürecini başlattığınızda hiçbir kredi kartı veya ödeme bilgisi girmeden anında tam yetkili beslenme yönetim panelinize erişirsiniz. 7 gün boyunca tüm DSÖ 2024 akıllı beslenme planlarını, HOMA-IR değerlendirme araçlarını ve Türkomp besin kütüphanesini kısıtlamasız deneyimleyebilirsiniz. Süre bitiminde devam etmek isterseniz dilediğiniz paketi seçebilirsiniz; iptal için hiçbir işlem yapmanız gerekmez.
+          </p>
+          <div class="faq-answer-foot">
+            <div class="faq-benefit-chips">
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Kredi Kartı Gerekmez</span>
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Otomatik Çekim Yok</span>
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tam Modül Erişimi</span>
+            </div>
+            <a href="kayit.html" class="faq-cta-link">7 Gün Ücretsiz Başlat →</a>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- SORU 2: DSÖ VE HOMA-IR -->
     <div class="faq-item" data-category="ai">
       <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>DSÖ 2024 ve HOMA-IR Yapay Zeka Protokolleri ne kadar güvenilirdir?</span>
+        <span>DSÖ 2024 ve HOMA-IR Akıllı Beslenme Motoru ne kadar güvenilirdir?</span>
         <span class="faq-toggle-icon">+</span>
       </button>
       <div class="faq-answer-body">
-        DiyetKalfa algoritması, Dünya Sağlık Örgütü'nün (DSÖ/WHO) 2024 Beslenme Kılavuzları ve Türkiye Beslenme Rehberi (TÜBER) referans alınarak geliştirilmiştir. Danışanınızın açlık glukozu ve insülin değerlerinden otomatik olarak HOMA-IR skorunu hesaplar; insülin direnci veya metabolik sendrom varlığında glisemik yükü optimize edilmiş bilimsel beslenme planları taslağını diyetisyen onayına sunar. Planlama motoru 42.000+ kombinasyon üzerinden çalışarak rastgele şablonlar yerine biyokimyasal olarak tutarlı beslenme planları oluşturur.
+        <div class="faq-answer-card">
+          <span class="faq-cat-pill">BESLENME MOTORU</span>
+          <p class="faq-answer-text">
+            DiyetKalfa algoritması, Dünya Sağlık Örgütü'nün (DSÖ/WHO) 2024 Beslenme Kılavuzları ve Türkiye Beslenme Rehberi (TÜBER) referans alınarak geliştirilmiştir. Danışanınızın açlık glukozu ve insülin değerlerinden otomatik olarak HOMA-IR skorunu hesaplar; glisemik yükü optimize edilmiş bilimsel beslenme planları taslağını diyetisyen onayına sunar. Planlama motoru 42.000+ kombinasyon üzerinden çalışarak rastgele şablonlar yerine tutarlı beslenme planları oluşturur.
+          </p>
+          <div class="faq-answer-foot">
+            <div class="faq-benefit-chips">
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>DSÖ 2024 &amp; TÜBER Referanslı</span>
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Otomatik HOMA-IR Hesabı</span>
+            </div>
+            <a href="demo.html" class="faq-cta-link">Canlı Demoyu İncele →</a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1351,7 +1436,19 @@ a.dk-brand-pod, .dk-brand-pod {
         <span class="faq-toggle-icon">+</span>
       </button>
       <div class="faq-answer-body">
-        <strong>%100 Evet.</strong> DiyetKalfa kurumsal prestijinize odaklanır. "Klinik Ayarları" panelinden kendi adınızı, uzmanlık unvanınızı, klinik logonuzu ve kurumsal iletişim bilgilerinizi tanımlayabilirsiniz. Çıkaracağınız tüm günlük ve 7 günlük beslenme planları, alışveriş listeleri ve danışan gelişim raporları DiyetKalfa logosu olmadan, doğrudan kliniğinizin kurumsal antetiyle yazdırılır ve PDF olarak danışana gönderilir.
+        <div class="faq-answer-card">
+          <span class="faq-cat-pill">KURUMSAL PDF</span>
+          <p class="faq-answer-text">
+            <strong>%100 Evet.</strong> DiyetKalfa kurumsal prestijinize odaklanır. "Merkez &amp; Marka Ayarları" panelinden kendi adınızı, uzmanlık unvanınızı, merkez logonuzu ve kurumsal iletişim bilgilerinizi tanımlayabilirsiniz. Çıkaracağınız tüm günlük ve 7 günlük beslenme planları, alışveriş listeleri ve danışan gelişim raporları DiyetKalfa logosu olmadan, doğrudan merkezinizin kurumsal antetiyle yazdırılır ve A4 PDF olarak hazırlanır.
+          </p>
+          <div class="faq-answer-foot">
+            <div class="faq-benefit-chips">
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Özel Logo &amp; Antet</span>
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Temiz A4 PDF Çıktısı</span>
+            </div>
+            <a href="fiyatlar.html" class="faq-cta-link">Paketleri Gör →</a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1362,18 +1459,42 @@ a.dk-brand-pod, .dk-brand-pod {
         <span class="faq-toggle-icon">+</span>
       </button>
       <div class="faq-answer-body">
-        Hayır; DiyetKalfa resmi bir Sağlık Bakanlığı (MBYS / e-Nabız) bildirim sistemi veya tıbbi teşhis cihazı değildir. 6698 sayılı KVKK ve diyetisyenlik meslek etiği kurallarına uygun olarak geliştirilmiş profesyonel bir klinik yönetim ve beslenme planlama yazılımıdır. Danışan kayıtları, anamnez notları ve biyokimya takip verileri kliniğinizin kendi sorumluluğunda şifreli ortamda yönetilir.
+        <div class="faq-answer-card">
+          <span class="faq-cat-pill">KVKK &amp; MEVZUAT</span>
+          <p class="faq-answer-text">
+            Hayır; DiyetKalfa resmi bir Sağlık Bakanlığı (MBYS / e-Nabız) bildirim sistemi veya tıbbi teşhis cihazı değildir. 6698 sayılı KVKK ve diyetisyenlik meslek etiği kurallarına uygun olarak geliştirilmiş profesyonel bir danışan yönetim ve beslenme planlama yazılımıdır. Danışan kayıtları, anamnez notları ve biyokimya ve ölçüm takip verileri merkezinizin kendi sorumluluğunda şifreli ortamda yönetilir.
+          </p>
+          <div class="faq-answer-foot">
+            <div class="faq-benefit-chips">
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>6698 Sayılı KVKK Uyumlu</span>
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Yerel Veri Sahipliği</span>
+            </div>
+            <a href="kayit.html" class="faq-cta-link">7 Gün Ücretsiz Başlat →</a>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- SORU 5: VERİ GÜVENLİĞİ & KVKK -->
     <div class="faq-item" data-category="compliance">
       <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>Danışanlarımın tahlil ve kişisel verileri KVKK kapsamında nasıl korunur?</span>
+        <span>Danışanlarımın biyokimya ve ölçüm ve kişisel verileri KVKK kapsamında nasıl korunur?</span>
         <span class="faq-toggle-icon">+</span>
       </button>
       <div class="faq-answer-body">
-        Tüm danışan verileri, laboratuvar tahlilleri ve anamnez kayıtları bankacılık standardı olan <strong>256-Bit SSL şifreleme</strong> ve izole veri tabanı mimarisiyle korunur. 6698 sayılı KVKK ve Avrupa Birliği GDPR sağlık verisi yönetmeliklerine tam uyumludur. Danışan verileri asla üçüncü şahıslarla, reklam ağlarıyla veya yapay zeka eğitim havuzlarıyla paylaşılmaz; mülkiyeti tamamen kliniğinize aittir.
+        <div class="faq-answer-card">
+          <span class="faq-cat-pill">KVKK &amp; MEVZUAT</span>
+          <p class="faq-answer-text">
+            Tüm danışan verileri, biyokimya ve ölçüm kayıtları ile anamnez notları <strong>256-Bit SSL şifreleme</strong> ve yerel tarayıcı belleği (Local Storage) mimarisiyle korunur. 6698 sayılı KVKK veri güvenliği ilkelerine tam uyumludur. Danışan verileri asla üçüncü şahıslarla, reklam ağlarıyla veya yapay zeka eğitim havuzlarıyla paylaşılmaz; mülkiyeti tamamen merkezinize aittir.
+          </p>
+          <div class="faq-answer-foot">
+            <div class="faq-benefit-chips">
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>256-Bit SSL Şifreleme</span>
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Üçüncü Tarafa Paylaşım Yok</span>
+            </div>
+            <a href="iletisim.html" class="faq-cta-link">Güvenlik Bilgisi Al →</a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1384,18 +1505,42 @@ a.dk-brand-pod, .dk-brand-pod {
         <span class="faq-toggle-icon">+</span>
       </button>
       <div class="faq-answer-body">
-        <strong>Hayır.</strong> DiyetKalfa modern bulut tabanlı bir klinik işletim sistemidir. Herhangi bir program indirmeniz, güncelleme beklemeniz veya sunucu satın almanız gerekmez. Windows, macOS, iPad, Android tablet veya akıllı telefonunuzun tarayıcısından şifrenizle anında bağlanıp saniyeler içinde beslenme planı hazırlamaya başlayabilirsiniz.
+        <div class="faq-answer-card">
+          <span class="faq-cat-pill">KURUMSAL PDF</span>
+          <p class="faq-answer-text">
+            <strong>Hayır.</strong> DiyetKalfa modern tarayıcı tabanlı bir beslenme yönetim platformudur. Herhangi bir program indirmeniz, güncelleme beklemeniz veya sunucu satın almanız gerekmez. Windows, macOS, iPad, Android tablet veya akıllı telefonunuzun tarayıcısından ürün anahtarınızla anında bağlanıp saniyeler içinde beslenme planı hazırlamaya başlayabilirsiniz.
+          </p>
+          <div class="faq-answer-foot">
+            <div class="faq-benefit-chips">
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Kurulumsuz Tarayıcı Erişimi</span>
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Bilgisayar, Tablet &amp; Mobil</span>
+            </div>
+            <a href="demo.html" class="faq-cta-link">Canlı Demoyu İncele →</a>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- SORU 7: REÇETE TEKRARLAMA SORUNU -->
+    <!-- SORU 7: TARİF TEKRARLAMA SORUNU -->
     <div class="faq-item" data-category="ai">
       <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
         <span>"Menüyü Değiştir" butonuna bastığımda aynı tarifler tekrar gelir mi?</span>
         <span class="faq-toggle-icon">+</span>
       </button>
       <div class="faq-answer-body">
-        Hayır. DiyetKalfa tescilli <em>AlgorithmicRecipeSynthesizer</em> ve <em>InfiniteRecipeEngine</em> motoruna sahiptir. Menüyü Değiştir butonuna her basışınızda veya tekil öğünlerde "Değiştir" tıklandığında; protein kaynakları, pişirme teknikleri, glisemik dengeleyiciler ve taze Akdeniz yeşillikleri matematiksel kombinasyonla eşleştirilir. Sistem son kullanılan tarif geçmişini belleğinde tuttuğu için aynı öğünler arka arkaya asla tekrarlamaz.
+        <div class="faq-answer-card">
+          <span class="faq-cat-pill">BESLENME MOTORU</span>
+          <p class="faq-answer-text">
+            Hayır. DiyetKalfa tescilli <em>AlgorithmicRecipeSynthesizer</em> ve <em>InfiniteRecipeEngine</em> motoruna sahiptir. Menüyü Değiştir butonuna her basışınızda veya tekil öğünlerde "Değiştir" tıklandığında; protein kaynakları, pişirme teknikleri, glisemik dengeleyiciler ve taze Akdeniz yeşillikleri matematiksel kombinasyonla eşleştirilir. Sistem son kullanılan tarif geçmişini belleğinde tuttuğu için aynı öğünler arka arkaya asla tekrarlamaz.
+          </p>
+          <div class="faq-answer-foot">
+            <div class="faq-benefit-chips">
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tekrarsız Öğün Motoru</span>
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tek Tıkla Alternatif</span>
+            </div>
+            <a href="demo.html" class="faq-cta-link">Canlı Demoyu İncele →</a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1406,7 +1551,19 @@ a.dk-brand-pod, .dk-brand-pod {
         <span class="faq-toggle-icon">+</span>
       </button>
       <div class="faq-answer-body">
-        Yabancı menşeili diyet programlarının en büyük sorunu danışanın Türkiye'deki marketlerde bulamayacağı yabancı gıdaları (örneğin kale yaprağı, özel tohumlar) önermesidir. DiyetKalfa, TÜBİTAK MAM tarafından hazırlanan <strong>Türkomp (Türkiye Ulusal Gıda Kompozisyon Veritabanı)</strong> referanslı kütüphanesini kullanır. Siyez bulgurundan lor peynirine, yerli levrekten mevsim sebzelerine kadar 13.440'tan fazla yerli gıdanın gramaj, makro ve mikronutriyen değerlerini hızlı ve tutarlı şekilde hesaplar.
+        <div class="faq-answer-card">
+          <span class="faq-cat-pill">BESLENME MOTORU</span>
+          <p class="faq-answer-text">
+            Yabancı menşeili diyet programlarının en büyük sorunu danışanın Türkiye'deki marketlerde bulamayacağı yabancı gıdaları önermesidir. DiyetKalfa, <strong>Türkomp (Türkiye Ulusal Gıda Kompozisyon Veritabanı)</strong> referanslı kütüphanesini kullanır. Siyez bulgurundan lor peynirine, yerli levrekten mevsim sebzelerine kadar 13.440'tan fazla yerli gıdanın gramaj, makro ve mikronutriyen değerlerini hızlı ve tutarlı şekilde hesaplar.
+          </p>
+          <div class="faq-answer-foot">
+            <div class="faq-benefit-chips">
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>13.440+ Yerli Besin</span>
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>10 Besin Grubu</span>
+            </div>
+            <a href="kayit.html" class="faq-cta-link">7 Gün Ücretsiz Başlat →</a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1417,7 +1574,19 @@ a.dk-brand-pod, .dk-brand-pod {
         <span class="faq-toggle-icon">+</span>
       </button>
       <div class="faq-answer-body">
-        Ödemesi onaylanmış lisansınızı ilk 14 gün içerisinde <strong>destek@diyetkalfa.com</strong> adresine bildirimde bulunarak iptal edebilir; varsa kullanılan SMS veya ek hizmet bedeli düşüldükten sonra kalan bakiyenizin iadesini onay tarihinden itibaren en geç 14 gün (banka süreçlerine bağlı olarak ortalama 3–7 iş günü) içinde ödeme kanalınıza alabilirsiniz.
+        <div class="faq-answer-card">
+          <span class="faq-cat-pill">LİSANS &amp; DENEME</span>
+          <p class="faq-answer-text">
+            Ödemesi onaylanmış lisansınızı ilk 14 gün içerisinde <strong>destek@diyetkalfa.com</strong> adresine bildirimde bulunarak koşulsuz iptal edebilir; 6502 sayılı Kanun kapsamında ücretinizin %100 iadesini onay tarihinden itibaren banka süreçlerine bağlı olarak 3–14 iş günü içinde ödeme kanalınıza alabilirsiniz.
+          </p>
+          <div class="faq-answer-foot">
+            <div class="faq-benefit-chips">
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>14 Gün %100 İade</span>
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>6502 Sayılı Kanun Güvencesi</span>
+            </div>
+            <a href="fiyatlar.html" class="faq-cta-link">Paketleri Gör →</a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1428,7 +1597,19 @@ a.dk-brand-pod, .dk-brand-pod {
         <span class="faq-toggle-icon">+</span>
       </button>
       <div class="faq-answer-body">
-        DiyetKalfa'da kredi kartı bürokrasisi, pos komisyonları veya şirket kurulum masrafları yoktur. Satın alma işlemini <strong>Kredi / Banka Kartı (3D Secure)</strong> ile anında ödeme yaparak veya şirket banka hesabımıza <strong>7/24 Havale / EFT / FAST</strong> ile masrafsız gerçekleştirebilirsiniz. Ödemeniz teyit edildiği anda benzersiz klinik lisans anahtarınız üretilir ve paneliniz anında tam yetkiyle çalışmaya başlar.
+        <div class="faq-answer-card">
+          <span class="faq-cat-pill">LİSANS &amp; DENEME</span>
+          <p class="faq-answer-text">
+            Satın alma işlemini seçtiğiniz paketin aylık veya yıllık planına göre <strong>7/24 Havale / EFT / FAST</strong> ile veya kurumsal ödeme talebi üzerinden kolayca gerçekleştirebilirsiniz. Ödemeniz teyit edildiği anda benzersiz imzalı ürün anahtarınız üretilir ve beslenme yönetim paneliniz anında tam yetkiyle çalışmaya başlar.
+          </p>
+          <div class="faq-answer-foot">
+            <div class="faq-benefit-chips">
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Anında Lisans Aktivasyonu</span>
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Esnek Aylık / Yıllık Plan</span>
+            </div>
+            <a href="fiyatlar.html" class="faq-cta-link">Paketleri Gör →</a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1439,7 +1620,19 @@ a.dk-brand-pod, .dk-brand-pod {
         <span class="faq-toggle-icon">+</span>
       </button>
       <div class="faq-answer-body">
-        DiyetKalfa, diyetisyenlerin Excel alışkanlığına %100 duyarlı olarak geliştirilmiştir. Klinik panelindeki <strong>"Excel Danışan Takip"</strong> sekmesinden mevcut .xlsx veya .csv dosyanızı doğrudan yükleyebilir ya da Google E-Tablolar/Excel'deki satırlarınızı kopyalayıp tek tıkla topluca yapıştırabilirsiniz. Sistem isim, telefon, başlangıç ve güncel kilo, seans paketlerini otomatik ayrıştırır. Tablo üzerinde tıpkı Excel gibi hücreleri canlı düzenleyebilir, net kilo kaybı değişimlerini anında görebilir ve tek tıkla seans planlayıp SMS gönderebilirsiniz.
+        <div class="faq-answer-card">
+          <span class="faq-cat-pill">KURUMSAL PDF</span>
+          <p class="faq-answer-text">
+            DiyetKalfa, diyetisyenlerin Excel alışkanlığına %100 duyarlı olarak geliştirilmiştir. Beslenme yönetim panelindeki <strong>"Excel Aktarım"</strong> sekmesinden mevcut .xlsx veya .csv dosyanızı doğrudan yükleyebilir ya da Google E-Tablolar/Excel'deki satırlarınızı kopyalayıp tek tıkla topluca yapıştırabilirsiniz. Sistem isim, telefon, başlangıç ve güncel kilo ile seans paketlerini otomatik ayrıştırır.
+          </p>
+          <div class="faq-answer-foot">
+            <div class="faq-benefit-chips">
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>XLSX &amp; CSV Desteği</span>
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Toplu Yapıştır &amp; Dışa Aktar</span>
+            </div>
+            <a href="demo.html" class="faq-cta-link">Canlı Demoyu İncele →</a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1450,7 +1643,19 @@ a.dk-brand-pod, .dk-brand-pod {
         <span class="faq-toggle-icon">+</span>
       </button>
       <div class="faq-answer-body">
-        Evet! DiyetKalfa Akıllı Randevu Takvimi modülü sayesinde tek tıkla danışan rehberinizi (veya .vcf rehber yedeğinizi) sisteme aktarabilirsiniz. Danışanınızın seansını saatlik takvimden seçip kaydettiğinizde, sistem danışanınızın cep telefonuna <strong>otomatik randevu onay ve seans hatırlatma SMS'i</strong> iletir. İster telefonunuzun kendi SMS uygulamasını, ister yerleşik SMS API gateway'ini (Netgsm, İletiMerkezi vb.) kullanabilirsiniz. Bu sayede danışanların seans kaçırma ve geç kalma oranı önemli ölçüde azalır.
+        <div class="faq-answer-card">
+          <span class="faq-cat-pill">KURUMSAL PDF</span>
+          <p class="faq-answer-text">
+            Evet! DiyetKalfa Randevu Takvimi modülü sayesinde tek tıkla danışan rehberinizi (veya .vcf rehber yedeğinizi) sisteme aktarabilirsiniz. Danışanınızın seansını saatlik takvimden seçip kaydettiğinizde, sistem danışanınızın cep telefonuna <strong>randevu onay ve seans hatırlatma mesajı</strong> hazırlar. İster telefonunuzun kendi SMS uygulamasını, ister yerleşik SMS API gateway'ini kullanabilirsiniz.
+          </p>
+          <div class="faq-answer-foot">
+            <div class="faq-benefit-chips">
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>VCF Rehber Aktarımı</span>
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>SMS &amp; WhatsApp Hatırlatma</span>
+            </div>
+            <a href="kayit.html" class="faq-cta-link">7 Gün Ücretsiz Başlat →</a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1461,18 +1666,42 @@ a.dk-brand-pod, .dk-brand-pod {
         <span class="faq-toggle-icon">+</span>
       </button>
       <div class="faq-answer-body">
-        Beslenme planı alanında "WhatsApp ile Gönder" butonuna bastığınızda, sistem danışanın adı, günlük öğün saatleri, porsiyon gramajları ve akıllı pazar alışveriş listesini içeren şık formatlı bir mesajı hazırlar ve danışanınızın WhatsApp sohbet penceresini tek tıkla açar. Danışanınız ek bir uygulama indirmeden listesine cep telefonundan anında ulaşır.
+        <div class="faq-answer-card">
+          <span class="faq-cat-pill">KURUMSAL PDF</span>
+          <p class="faq-answer-text">
+            Beslenme planı alanında "Metin Olarak Kopyala" veya Pazar Listesi bölümündeki "Listeyi Kopyala" butonuna bastığınızda, sistem danışanın adı, günlük öğün saatleri, porsiyon gramajları ve akıllı pazar alışveriş listesini içeren düzenli metni tek tıkla kopyalar; ayrıca A4 PDF çıktısını da danışanınızla paylaşabilirsiniz.
+          </p>
+          <div class="faq-answer-foot">
+            <div class="faq-benefit-chips">
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tek Tıkla Metin Kopyalama</span>
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Antetli A4 PDF</span>
+            </div>
+            <a href="demo.html" class="faq-cta-link">Canlı Demoyu İncele →</a>
+          </div>
+        </div>
       </div>
     </div>
 
     <!-- SORU 12: BİRDEN FAZLA CİHAZ -->
     <div class="faq-item" data-category="tech">
       <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>Aynı lisansı hem klinikteki bilgisayarımdan hem de evdeki tabletimden kullanabilir miyim?</span>
+        <span>Aynı lisansı hem ofisimdeki bilgisayarımdan hem de evdeki tabletimden kullanabilir miyim?</span>
         <span class="faq-toggle-icon">+</span>
       </button>
       <div class="faq-answer-body">
-        <strong>Evet.</strong> Bulut tabanlı mimari sayesinde lisansınız kullanıcı bazlıdır. Klinik ofisinizdeki masaüstü bilgisayardan, evdeki dizüstü bilgisayarınızdan veya seyahatteyken akıllı telefonunuzdan aynı kullanıcı bilgileriyle dilediğiniz an bağlanabilirsiniz. Tüm danışan ve randevu verileriniz cihazlar arasında gerçek zamanlı eşitlenir.
+        <div class="faq-answer-card">
+          <span class="faq-cat-pill">LİSANS &amp; DENEME</span>
+          <p class="faq-answer-text">
+            <strong>Evet.</strong> Kullanıcı bazlı lisans anahtarınızla ofisinizdeki masaüstü bilgisayardan, evdeki dizüstü bilgisayarınızdan veya seyahatteyken akıllı telefonunuzdan dilediğiniz an giriş yapabilirsiniz. Verilerinizi cihazlar arasında taşımak için Excel/JSON dışa aktarım araçlarını da tek tıkla kullanabilirsiniz.
+          </p>
+          <div class="faq-answer-foot">
+            <div class="faq-benefit-chips">
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Çoklu Cihaz Erişimi</span>
+              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>JSON &amp; Excel Yedekleme</span>
+            </div>
+            <a href="giris.html" class="faq-cta-link">Panele Giriş Yap →</a>
+          </div>
+        </div>
       </div>
     </div>
 
