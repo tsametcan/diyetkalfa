@@ -1085,23 +1085,35 @@ body.app-locked .main-container {
 }
 
 header.app-header.dk-top-architecture,
-.dk-top-architecture,
-.dk-main-command-header {
+.dk-top-architecture {
   position: sticky !important;
   top: 0 !important;
-  z-index: 9999 !important;
-  background: rgba(255, 255, 255, 0.97) !important;
-  backdrop-filter: blur(18px) !important;
-  -webkit-backdrop-filter: blur(18px) !important;
-  border-bottom: 1px solid #e2e8f0 !important;
-  box-shadow: 0 2px 18px rgba(15, 23, 42, 0.04) !important;
+  z-index: 1000 !important;
+  height: 74px !important;
+  min-height: 74px !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+  box-shadow: none !important;
   color: #0f172a !important;
+  padding: 0 !important;
+}
+
+.dk-main-command-header {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  height: 100% !important;
+  width: 100% !important;
+  padding: 0 !important;
 }
 
 .dk-command-inner {
-  max-width: 1320px !important;
+  max-width: 1240px !important;
   margin: 0 auto !important;
-  padding: 10px 24px !important;
+  padding: 0 24px !important;
+  height: 100% !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -1169,114 +1181,134 @@ a.dk-brand-pod:hover .dk-embossed-logo {
 }
 
 .dk-segmented-nav {
-  background: #f8fafc !important;
-  border: 1px solid #e2e8f0 !important;
-  border-radius: 12px !important;
-  padding: 4px 6px !important;
-  display: flex !important;
+  background: rgba(248, 250, 252, 0.9) !important;
+  border: 1px solid rgba(15, 23, 42, 0.07) !important;
+  border-radius: 999px !important;
+  padding: 5px !important;
+  display: inline-flex !important;
   align-items: center !important;
-  gap: 2px !important;
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03) !important;
+  gap: 4px !important;
+  box-shadow: none !important;
+  flex-wrap: nowrap !important;
 }
 
 .dk-nav-pill {
-  color: #334155 !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+  color: #475569 !important;
   text-decoration: none !important;
   font-size: 13.5px !important;
-  font-weight: 700 !important;
-  padding: 7px 14px !important;
-  border-radius: 9px !important;
+  font-weight: 500 !important;
+  padding: 8px 16px !important;
+  border-radius: 999px !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 5px !important;
-  transition: all 0.18s ease !important;
-  border: 1px solid transparent !important;
+  gap: 7px !important;
+  transition: all 0.2s ease !important;
+  border: none !important;
   background: transparent !important;
   cursor: pointer !important;
   white-space: nowrap !important;
-  font-family: inherit !important;
+  box-shadow: none !important;
 }
 .dk-nav-pill:hover {
-  color: #065f46 !important;
-  background: #ecfdf5 !important;
+  color: #0f172a !important;
+  background: rgba(255, 255, 255, 0.7) !important;
 }
 .dk-nav-pill.active {
-  background: #ecfdf5 !important;
+  background: #ffffff !important;
   color: #065f46 !important;
-  border-color: #a7f3d0 !important;
-  font-weight: 800 !important;
+  border: none !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(5, 150, 105, 0.14) !important;
+}
+.dk-nav-pill.active::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #059669;
+  display: inline-block;
+  flex-shrink: 0;
 }
 
 .dk-action-pod {
-  display: flex !important;
+  display: inline-flex !important;
   align-items: center !important;
-  gap: 8px !important;
+  gap: 10px !important;
+  white-space: nowrap !important;
   flex-shrink: 0 !important;
 }
 
 .dk-btn-sim {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
   background: transparent !important;
   color: #475569 !important;
-  border: 1px solid transparent !important;
-  padding: 8px 13px !important;
-  border-radius: 9px !important;
-  font-weight: 700 !important;
-  font-size: 13px !important;
+  border: none !important;
+  padding: 8px 10px !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
   cursor: pointer !important;
   text-decoration: none !important;
   white-space: nowrap !important;
-  transition: all 0.18s ease !important;
+  box-shadow: none !important;
+  transition: color 0.2s ease !important;
 }
 .dk-btn-sim:hover,
 .dk-btn-sim.active {
-  color: #065f46 !important;
-  background: #ecfdf5 !important;
-  border-color: #a7f3d0 !important;
+  color: #059669 !important;
+  background: transparent !important;
+  border: none !important;
 }
 
 .dk-btn-login {
-  background: #fffbeb !important;
-  color: #92400e !important;
-  border: 1px solid #fde68a !important;
-  padding: 8px 15px !important;
-  border-radius: 9px !important;
-  font-weight: 800 !important;
-  font-size: 13px !important;
+  height: 40px !important;
+  padding: 0 16px !important;
+  border-radius: 11px !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
   cursor: pointer !important;
   text-decoration: none !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   white-space: nowrap !important;
-  transition: all 0.18s ease !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease !important;
 }
 .dk-btn-login:hover,
 .dk-btn-login.active {
-  background: #fef3c7 !important;
-  color: #78350f !important;
-  border-color: #f59e0b !important;
-  transform: translateY(-1px) !important;
+  background: #f0fdf4 !important;
+  color: #065f46 !important;
+  border-color: #059669 !important;
 }
 
 .dk-btn-start {
-  background: linear-gradient(135deg, #065f46 0%, #059669 100%) !important;
+  height: 40px !important;
+  padding: 0 20px !important;
+  border-radius: 11px !important;
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
   color: #ffffff !important;
   text-decoration: none !important;
-  padding: 8px 18px !important;
-  border-radius: 9px !important;
-  font-weight: 800 !important;
-  font-size: 13px !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 13.5px !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  border: 1px solid rgba(6, 95, 70, 0.35) !important;
-  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.24) !important;
+  gap: 7px !important;
+  border: none !important;
+  box-shadow: 0 6px 18px -4px rgba(5, 150, 105, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
   white-space: nowrap !important;
-  transition: all 0.18s ease !important;
+  transition: all 0.2s ease !important;
 }
 .dk-btn-start:hover {
+  filter: brightness(1.04) !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 10px 22px rgba(5, 150, 105, 0.34) !important;
 }
 
 /* SOLUTIONS BENTO MEGA-MENU (UNIFIED ACROSS ALL PAGES) */
