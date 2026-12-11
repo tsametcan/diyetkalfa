@@ -89,36 +89,122 @@
     "Doğal Odun Ateşinde Izgara Edilmiş"
   ];
 
-  function generateMillionPermutationMeal(mealType, targetCalorie) {
-    const p = PROTEINS[Math.floor(Math.random() * PROTEINS.length)];
-    const c = CARBS[Math.floor(Math.random() * CARBS.length)];
+  function isRecipeSafeForAllergens(text, allergens) {
+    if (!allergens || !allergens.length) return true;
+    const t = String(text || '').toLocaleLowerCase('tr-TR');
+    for (let i = 0; i < allergens.length; i++) {
+      const a = String(allergens[i] || '').toLocaleLowerCase('tr-TR');
+      if (a.includes('yumurta') && /(yumurta|menemen|omlet|krep)/.test(t)) return false;
+      if (a.includes('laktoz')) {
+        const cleaned = t.replace(/badem sütü|hindistan cevizi sütü|yulaf sütü|soya sütü|laktozsuz/g, '');
+        if (/(süt\b|sütü|yoğurt|yogurt|peynir|lor|ezine|tulum|çeçil|hellim|kaşar|edam|gravyer|kefir|ayran|cacık|kazein)/.test(cleaned)) return false;
+      }
+      if (a.includes('glüten') || a.includes('gluten')) {
+        const cleaned = t.replace(/karabuğday|karabugday|glütensiz/g, '');
+        if (/(buğday|bugday|ekmek|siyez|çavdar|bulgur|makarna|yulaf|simit|lavaş|tarhana|kuskus|arpa|galeta)/.test(cleaned)) return false;
+      }
+      if (a.includes('kuruyemiş') && /(ceviz|badem|fındık|fıstık|antep|kaju)/.test(t)) return false;
+      if (a.includes('deniz') && /(balık|balik|levrek|somon|çipura|cupra|ton\b|karides|kalamar|midye|hamsi|palamut|uskumru|dil balığı)/.test(t)) return false;
+      if (a.includes('vejetaryen') && /(dana|kuzu|kıyma|köfte|biftek|bonfile|külbastı|tavuk|hindi|füme|sucuk|pastırma|balık|balik|levrek|somon|çipura|karides|ton\b|dil balığı)/.test(t)) return false;
+    }
+    return true;
+  }
+
+  const BREAKFAST_PROTEINS = [
+    { name: "Serbest Gezen Çiftlik Yumurtası (2 Adet)", cal100g: 143, p: 13, f: 9.5, c: 0.7, gram: 100, syn: "Kolin ve biyoyararlanımı yüksek protein ile sabah tokluğunu destekler." },
+    { name: "Lor Peyniri (Az Tuzlu)", cal100g: 98, p: 17, f: 2.5, c: 2, gram: 75, syn: "Hafif süt proteini ve kalsiyum ile dengeli kahvaltı." },
+    { name: "Ezine Beyaz Peynir", cal100g: 250, p: 18, f: 20, c: 1.5, gram: 50, syn: "Kalsiyum ve B12 desteğiyle uzun süreli tokluk sağlar." },
+    { name: "Süzme Yoğurt Kasesi", cal100g: 97, p: 7, f: 5, c: 4, gram: 180, syn: "Probiyotik bakteriler ile sindirim konforunu artırır." },
+    { name: "Izgara Hellim Peyniri", cal100g: 260, p: 21, f: 19, c: 2, gram: 50, syn: "Kahvaltıda yoğun kalsiyum ve protein dengesi." },
+    { name: "Füme Hindi & Sebze Tabağı", cal100g: 115, p: 22, f: 2, c: 1, gram: 70, syn: "Yumurtasız ve laktozsuz hafif kahvaltı proteini." },
+    { name: "Avokado & Nohut Humus Ezmesi", cal100g: 165, p: 7, f: 9, c: 14, gram: 110, syn: "Bitkisel protein ve tekli doymamış yağ asitleri." }
+  ];
+
+  const BREAKFAST_CARBS = [
+    { name: "Ekşi Mayalı Siyez Ekmeği", cal100g: 220, c: 42, p: 8, f: 3, gram: 40 },
+    { name: "Tam Çavdar Ekmeği", cal100g: 210, c: 40, p: 7.5, f: 2.5, gram: 40 },
+    { name: "Yulaf Ezmesi (Glütensiz/Sade)", cal100g: 150, c: 27, p: 5, f: 4, gram: 45 },
+    { name: "Karabuğday (Greçka) Patlağı", cal100g: 120, c: 24, p: 4, f: 2, gram: 40 },
+    { name: "Kinoa Gevreği & Taze Yeşillik", cal100g: 120, c: 21, p: 4.4, f: 2.2, gram: 50 }
+  ];
+
+  const BREAKFAST_SIDES = [
+    "Domates, Salatalık, Roka & 5 Yeşil Zeytin",
+    "Bol Maydanoz, Dereotu & Çeri Domates",
+    "Ispanak, Kapya Biber & Limonlu Yeşillik",
+    "Roka, Salatalık & Çörek Otu Serpilmiş Söğüş"
+  ];
+
+  function generateMillionPermutationMeal(mealType, targetCalorie, allergens, pantryList) {
+    const activeAllergens = Array.isArray(allergens) ? allergens : (window.selectedAllergens || []);
+    const slot = (mealType === 'breakfast' || mealType === 'dinner' || mealType === 'lunch') ? mealType : 'lunch';
+
+    if (slot === 'breakfast') {
+      const safeP = BREAKFAST_PROTEINS.filter(x => isRecipeSafeForAllergens(x.name, activeAllergens));
+      const safeC = BREAKFAST_CARBS.filter(x => isRecipeSafeForAllergens(x.name, activeAllergens));
+      const safeF = FATS_SEEDS.filter(x => isRecipeSafeForAllergens(x.name, activeAllergens));
+
+      const p = (safeP.length ? safeP : [BREAKFAST_PROTEINS[6]])[Math.floor(Math.random() * (safeP.length || 1))];
+      const c = (safeC.length ? safeC : [BREAKFAST_CARBS[3]])[Math.floor(Math.random() * (safeC.length || 1))];
+      const f = (safeF.length ? safeF : [FATS_SEEDS[0]])[Math.floor(Math.random() * (safeF.length || 1))];
+      const side = BREAKFAST_SIDES[Math.floor(Math.random() * BREAKFAST_SIDES.length)];
+
+      const calProt = Math.round((p.cal100g * p.gram) / 100);
+      const calCarb = Math.round((c.cal100g * c.gram) / 100);
+      const totalCal = Math.max(280, Math.min(480, calProt + calCarb + f.cal + 35));
+
+      return {
+        slot: 'breakfast',
+        title: `${p.name} & ${c.name}`,
+        calories: totalCal,
+        usedPantry: [p.name, c.name, side, f.name],
+        recipe: `${p.name} taze ${side.toLowerCase()} ile tabaklanır; yanında ${c.name} ve ${f.name} ile servis edilir.`,
+        synergy: p.syn,
+        typeClass: 'breakfast'
+      };
+    }
+
+    // Main dishes (lunch / dinner)
+    let safeP = PROTEINS.filter(x => isRecipeSafeForAllergens(x.name, activeAllergens));
+    let safeC = CARBS.filter(x => isRecipeSafeForAllergens(x.name, activeAllergens));
+    let safeF = FATS_SEEDS.filter(x => isRecipeSafeForAllergens(x.name, activeAllergens));
+
+    if (!safeP.length) safeP = [PROTEINS[18], PROTEINS[19], PROTEINS[20]]; // mercimek / nohut / fasulye fallback
+    if (!safeC.length) safeC = [CARBS[0], CARBS[2], CARBS[3]]; // kinoa / karabugday / tatli patates
+    if (!safeF.length) safeF = [FATS_SEEDS[0], FATS_SEEDS[6]]; // zeytinyagi / avokado
+
+    // Prioritize pantry matches if provided
+    let pantryLower = Array.isArray(pantryList) ? pantryList.map(s => String(s).toLocaleLowerCase('tr-TR')) : [];
+    const pickWeighted = (arr) => {
+      if (pantryLower.length) {
+        const matched = arr.filter(it => pantryLower.some(p => it.name.toLocaleLowerCase('tr-TR').includes(p) || p.includes(it.name.split(' ')[0].toLocaleLowerCase('tr-TR'))));
+        if (matched.length && Math.random() < 0.7) return matched[Math.floor(Math.random() * matched.length)];
+      }
+      return arr[Math.floor(Math.random() * arr.length)];
+    };
+
+    const p = pickWeighted(safeP);
+    const c = pickWeighted(safeC);
     const g = GREENS[Math.floor(Math.random() * GREENS.length)];
-    const f = FATS_SEEDS[Math.floor(Math.random() * FATS_SEEDS.length)];
+    const f = safeF[Math.floor(Math.random() * safeF.length)];
     const m = COOKING_METHODS[Math.floor(Math.random() * COOKING_METHODS.length)];
 
     const calProt = Math.round((p.cal100g * p.gram) / 100);
     const calCarb = Math.round((c.cal100g * c.gram) / 100);
     const totalCal = calProt + calCarb + g.cal + f.cal;
-    const totalProt = Math.round((p.p * p.gram) / 100 + (c.p * c.gram) / 100);
-    const totalCarb = Math.round((p.c * p.gram) / 100 + (c.c * c.gram) / 100);
-    const totalFat = Math.round((p.f * p.gram) / 100 + (f.cal / 9));
-
-    const permutationId = Math.floor(Math.random() * 12500000) + 1000000;
 
     return {
+      slot: slot,
       title: `${m} ${p.name} & ${c.name}`,
       calories: totalCal,
-      protein: totalProt,
-      carbs: totalCarb,
-      fat: totalFat,
-      permutationId: `#${permutationId.toLocaleString('tr-TR')}`,
       usedPantry: [p.name, c.name, g.name, f.name],
       recipe: `${p.name} (${p.gram}g) ${m.toLowerCase()} hazırlanır. Yanında sıcak servis edilen ${c.name} ve taze ${g.name} ile tabaklanır; üzerine ${f.name} gezdirilir.`,
-      synergy: `${p.syn} [Algoritmik Permütasyon Kodu: ${permutationId}]`,
-      typeClass: mealType || "lunch"
+      synergy: p.syn,
+      typeClass: slot
     };
   }
 
+  window.isRecipeSafeForAllergens = isRecipeSafeForAllergens;
   window.generateMillionPermutationMeal = generateMillionPermutationMeal;
 
   // ==========================================================================

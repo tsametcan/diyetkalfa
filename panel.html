@@ -3014,8 +3014,18 @@ a.dk-brand-pod, .dk-brand-pod {
             </span>
             <button onclick="resetClientForm()" class="btn btn-secondary" style="padding: 3px 8px; font-size: 10px;">Sıfırla</button>
           </div>
-          <div class="card-body">
-            
+          <div class="card-body" style="display: flex; flex-direction: column; gap: 18px; padding: 24px;">
+            <!-- ADIM A: KAYITLI DANIŞAN HIZLI SEÇİM ŞERİDİ -->
+            <div style="background: var(--dk-primary-soft); border: 1px solid var(--dk-primary-border); border-radius: 12px; padding: 12px 14px;">
+              <label for="saved-clients-select" class="form-label" style="color: var(--dk-primary-dark); margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                <span>Kayıtlı Danışan Yükle</span>
+              </label>
+              <select id="saved-clients-select" class="form-select" onchange="loadSavedClient(this.value)" style="width: 100%; background-color: #ffffff;">
+                <option value="">-- Kayıtlı Danışan Seçin --</option>
+              </select>
+            </div>
+
             <div class="form-row">
               <div class="form-group" style="grid-column: span 2;">
                 <label class="form-label">Danışan Adı Soyadı</label>
@@ -3049,10 +3059,11 @@ a.dk-brand-pod, .dk-brand-pod {
               </div>
             </div>
 
-                        <div class="form-row">
-              <div class="form-group" style="grid-column: span 2;">
-                <label class="form-label">PAL (Aktivite Düzeyi)</label>
-                <select id="inp-pal" class="form-select" onchange="recalcAndRefresh()">
+            <!-- PAL & Beslenme Programı (Tam Genişlikte Alt Alta - Kesilme Yok) -->
+            <div style="display: grid; grid-template-columns: 1fr; gap: 12px; border-top: 1px solid rgba(15, 23, 42, 0.06); padding-top: 16px;">
+              <div class="form-group" style="margin: 0;">
+                <label for="inp-pal" class="form-label">PAL (Aktivite Düzeyi)</label>
+                <select id="inp-pal" class="form-select" onchange="recalcAndRefresh()" style="width: 100%;">
                   <option value="1.2">Sedanter / Hareketsiz (PAL: 1.20)</option>
                   <option value="1.375" selected>Hafif Hareketli (PAL: 1.375)</option>
                   <option value="1.55">Orta Hareketli (PAL: 1.55)</option>
@@ -3060,9 +3071,9 @@ a.dk-brand-pod, .dk-brand-pod {
                   <option value="1.9">Sporcu (PAL: 1.90)</option>
                 </select>
               </div>
-              <div class="form-group">
-                <label class="form-label">Beslenme Programı</label>
-                <select id="inp-protocol" class="form-select" onchange="recalcAndRefresh()">
+              <div class="form-group" style="margin: 0;">
+                <label for="inp-protocol" class="form-label">Beslenme Programı</label>
+                <select id="inp-protocol" class="form-select" onchange="recalcAndRefresh()" style="width: 100%;">
                   <option value="deficit" selected>Kilo Verme &amp; Yağ Yakımı</option>
                   <option value="mediterranean">Akdeniz &amp; Dengeli Beslenme</option>
                   <option value="low_gi">İnsülin Direnci &amp; Düşük GI</option>
@@ -3074,76 +3085,87 @@ a.dk-brand-pod, .dk-brand-pod {
               </div>
             </div>
 
-            <!-- DiyetKalfa Klinik Alerjen & Tercih Edilmeyen Besin Filtresi -->
-            <div style="margin-top: 6px; padding: 10px 12px; background: #f4f7fb; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
-              <label class="form-label" style="display: flex; justify-content: space-between; align-items: center;">
-                <span>Alerjen & Tercih Edilmeyen Besin Filtresi</span>
-                <span style="font-size: 10px; color: var(--text-muted); font-weight: normal;">Çoklu seçilebilir</span>
-              </label>
-              <div class="allergen-chip-group" id="allergen-chips-container">
-                <span class="allergen-chip" onclick="toggleAllergenChip(this, 'Glütensiz')">Glütensiz</span>
-                <span class="allergen-chip" onclick="toggleAllergenChip(this, 'Laktozsuz')">Laktozsuz</span>
-                <span class="allergen-chip" onclick="toggleAllergenChip(this, 'Yumurtasız')">Yumurtasız</span>
-                <span class="allergen-chip" onclick="toggleAllergenChip(this, 'Kuruyemişsiz')">Kuruyemiş</span>
-                <span class="allergen-chip" onclick="toggleAllergenChip(this, 'Deniz Ürünsüz')">Deniz Ürünleri</span>
-                <span class="allergen-chip" onclick="toggleAllergenChip(this, 'Vejetaryen')">Vejetaryen</span>
+            <!-- ADIM B: Hariç Tutulacak Besin & Alerjenler -->
+            <div style="border-top: 1px solid rgba(15, 23, 42, 0.06); padding-top: 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
+                <label class="form-label" style="margin: 0;">Hariç Tutulacak Besin &amp; Alerjenler</label>
+                <span style="font-size: 11.5px; color: #64748b; font-weight: 500;">Seçilenler menüden tamamen çıkarılır</span>
+              </div>
+              <div class="allergen-chip-group dk-allergen-grid" id="allergen-chips-container" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+                <button type="button" class="allergen-chip dk-allergen-pill" onclick="toggleAllergenChip(this, 'Glütensiz')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Glütensiz</span>
+                </button>
+                <button type="button" class="allergen-chip dk-allergen-pill" onclick="toggleAllergenChip(this, 'Laktozsuz')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Laktozsuz</span>
+                </button>
+                <button type="button" class="allergen-chip dk-allergen-pill" onclick="toggleAllergenChip(this, 'Yumurtasız')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Yumurtasız</span>
+                </button>
+                <button type="button" class="allergen-chip dk-allergen-pill" onclick="toggleAllergenChip(this, 'Kuruyemişsiz')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Kuruyemişsiz</span>
+                </button>
+                <button type="button" class="allergen-chip dk-allergen-pill" onclick="toggleAllergenChip(this, 'Deniz Ürünleri Hariç')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Deniz Ürünleri Hariç</span>
+                </button>
+                <button type="button" class="allergen-chip dk-allergen-pill" onclick="toggleAllergenChip(this, 'Vejetaryen')">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Vejetaryen</span>
+                </button>
               </div>
             </div>
 
-            <!-- Hesaplama Rozeti -->
-            <div class="calc-stat-badge">
-              <div class="calc-stat-item">
-                <h6>BMR (Mifflin)</h6>
-                <div class="val" id="stat-bmr">1,732 kcal</div>
-                <div class="sub">Bazal</div>
+            <!-- ADIM C: Kalori & Makro Hedef Özeti -->
+            <div style="border-top: 1px solid rgba(15, 23, 42, 0.06); padding-top: 16px;">
+              <div class="calc-stat-badge dk-calc-grid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; background: transparent; border: none; padding: 0; box-shadow: none; margin-bottom: 14px;">
+                <div class="calc-stat-item" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 10px; text-align: center;">
+                  <h6 style="font-size: 11px; color: #64748b; margin: 0 0 4px;">BMR (Mifflin)</h6>
+                  <div class="val" id="stat-bmr" style="font-size: 14.5px; font-weight: 700; color: #0f172a; font-variant-numeric: tabular-nums;">1,732 kcal</div>
+                  <div class="sub" style="font-size: 11px; color: #64748b;">Bazal</div>
+                </div>
+                <div class="calc-stat-item" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 10px; text-align: center;">
+                  <h6 style="font-size: 11px; color: #64748b; margin: 0 0 4px;">TDEE</h6>
+                  <div class="val" id="stat-tdee" style="font-size: 14.5px; font-weight: 700; color: #0f172a; font-variant-numeric: tabular-nums;">2,381 kcal</div>
+                  <div class="sub" style="font-size: 11px; color: #64748b;">Toplam</div>
+                </div>
+                <div class="calc-stat-item" style="background: var(--dk-primary-soft); border: 1px solid var(--dk-primary-border); border-radius: 12px; padding: 12px 10px; text-align: center;">
+                  <h6 style="font-size: 11px; color: var(--dk-primary-dark); margin: 0 0 4px;">Hedef Kalori</h6>
+                  <div class="val" style="font-size: 15px; font-weight: 700; color: var(--dk-primary-dark); font-variant-numeric: tabular-nums;" id="stat-target-cal">1,600 kcal</div>
+                  <div class="sub" id="stat-bmi-text" style="font-size: 11px; color: var(--dk-primary-dark);">BMI: 24.6</div>
+                </div>
               </div>
-              <div class="calc-stat-item">
-                <h6>TDEE</h6>
-                <div class="val" id="stat-tdee">2,381 kcal</div>
-                <div class="sub">Toplam</div>
-              </div>
-              <div class="calc-stat-item">
-                <h6>Hedef Kalori</h6>
-                <div class="val" style="color: var(--dusty-pink-dark);" id="stat-target-cal">1,600 kcal</div>
-                <div class="sub" id="stat-bmi-text">BMI: 24.6</div>
+
+              <!-- Makro Besin Dağılım Çubukları -->
+              <div class="macro-bar-container" style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="macro-row" style="gap: 10px;">
+                  <span style="font-weight: 700; color: var(--dk-primary); font-size: 12.5px;">Protein</span>
+                  <div class="macro-track" style="height: 7px; border-radius: 999px;"><div class="macro-fill-protein" id="macro-bar-protein" style="width: 25%; height: 100%; border-radius: 999px;"></div></div>
+                  <span id="macro-val-protein" style="font-weight: 700; color: var(--dk-primary-dark); font-size: 13px; white-space: nowrap;">100g (%25)</span>
+                </div>
+                <div class="macro-row" style="gap: 10px;">
+                  <span style="font-weight: 700; color: #0f172a; font-size: 12.5px;">Karbonhidrat</span>
+                  <div class="macro-track" style="height: 7px; border-radius: 999px;"><div class="macro-fill-carb" id="macro-bar-carb" style="width: 45%; height: 100%; border-radius: 999px;"></div></div>
+                  <span id="macro-val-carb" style="font-weight: 700; color: #0f172a; font-size: 13px; white-space: nowrap;">180g (%45)</span>
+                </div>
+                <div class="macro-row" style="gap: 10px;">
+                  <span style="font-weight: 700; color: #d97706; font-size: 12.5px;">Sağlıklı Yağ</span>
+                  <div class="macro-track" style="height: 7px; border-radius: 999px;"><div class="macro-fill-fat" id="macro-bar-fat" style="width: 30%; height: 100%; border-radius: 999px;"></div></div>
+                  <span id="macro-val-fat" style="font-weight: 700; color: #b45309; font-size: 13px; white-space: nowrap;">53g (%30)</span>
+                </div>
               </div>
             </div>
 
-
-            <!-- Makro Besin Dağılım Çubukları -->
-            <div class="macro-bar-container">
-              <div class="macro-row">
-                <span style="font-weight: 700; color: #059669;">Protein:</span>
-                <div class="macro-track"><div class="macro-fill-protein" id="macro-bar-protein" style="width: 25%;"></div></div>
-                <span id="macro-val-protein" style="font-weight: 800; color: #059669;">100g (%25)</span>
-              </div>
-              <div class="macro-row">
-                <span style="font-weight: 700; color: #0f172a;">Karbonhidrat:</span>
-                <div class="macro-track"><div class="macro-fill-carb" id="macro-bar-carb" style="width: 45%;"></div></div>
-                <span id="macro-val-carb" style="font-weight: 800; color: #0f172a;">180g (%45)</span>
-              </div>
-              <div class="macro-row">
-                <span style="font-weight: 700; color: #d97706;">Sağlıklı Yağ:</span>
-                <div class="macro-track"><div class="macro-fill-fat" id="macro-bar-fat" style="width: 30%;"></div></div>
-                <span id="macro-val-fat" style="font-weight: 800; color: #d97706;">53g (%30)</span>
-              </div>
+            <!-- ADIM D: Güçlü Menü Üretim Aksiyonu -->
+            <div style="border-top: 1px solid rgba(15, 23, 42, 0.06); padding-top: 16px;">
+              <button type="button" id="btn-regenerate-7days-main" onclick="regenerateAll7Days()" class="btn btn-primary" style="width: 100%; height: 46px; border-radius: 12px; font-size: 14px; font-weight: 700; justify-content: center; box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.16);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                <span>7 Günlük Kişisel Menüyü Baştan Üret</span>
+              </button>
             </div>
-
-            <!-- Hızlı Menü Yenileme Butonu -->
-            <button onclick="regenerateAll7Days()" class="btn btn-pastel-green" style="width: 100%; margin-top: 10px; padding: 11px; font-weight: 800; justify-content: center; box-shadow: 0 3px 8px rgba(110,231,183,0.3);">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
-              <span>7 Günlük Kişisel Menüyü Baştan Üret</span>
-            </button>
-
-
-
-            <div class="form-group">
-              <label class="form-label">Kayıtlı Danışan Seç</label>
-              <select id="saved-clients-select" class="form-select" onchange="loadSavedClient(this.value)">
-                <option value="">-- Kayıtlı Danışanlar --</option>
-              </select>
-            </div>
-
           </div>
         </div>
 
@@ -8171,19 +8193,153 @@ a.dk-brand-pod, .dk-brand-pod {
       };
     })();
 
-    function pickDifferentMeal(pool, currentTitle, poolKey) {
-      if (typeof window.generateMillionPermutationMeal === 'function' && poolKey && (poolKey === 'lunch' || poolKey === 'dinner' || poolKey === 'breakfast')) {
-        return window.generateMillionPermutationMeal(poolKey);
-      }
-      if (window.InfiniteRecipeEngine && poolKey) {
-        return window.InfiniteRecipeEngine.getUniqueMeal(poolKey, currentTitle, pool);
-      }
-      if (!pool || pool.length === 0) return null;
-      var filtered = pool.filter(function(item) { return item.title !== currentTitle; });
-      var candidates = (filtered.length > 0) ? filtered : pool;
-      return candidates[Math.floor(Math.random() * candidates.length)];
+    function getActiveAllergens() {
+      if (Array.isArray(window.selectedAllergens)) return window.selectedAllergens;
+      if (typeof selectedAllergens !== 'undefined' && Array.isArray(selectedAllergens)) return selectedAllergens;
+      return [];
     }
-/* Günün tüm menüsünü yenile (Menüyü Değiştir - SONSUZ VE TEKRARSIZ) */
+
+    function getPantryListLower() {
+      const chips = document.querySelectorAll('#pantry-chips-box .chip');
+      const list = [];
+      chips.forEach(c => {
+        const txt = c.textContent.replace('×', '').trim().toLocaleLowerCase('tr-TR');
+        if (txt) list.push(txt);
+      });
+      return list;
+    }
+
+    function checkAllergenSafe(item, allergens) {
+      if (!item) return false;
+      if (!allergens || !allergens.length) return true;
+      const text = [item.title || '', (item.usedPantry || []).join(' '), item.recipe || ''].join(' ');
+      if (typeof window.isRecipeSafeForAllergens === 'function') {
+        return window.isRecipeSafeForAllergens(text, allergens);
+      }
+      return true;
+    }
+
+    function getAllergenSafeFallback(poolKey, allergens) {
+      const noNut = allergens.some(a => a.toLowerCase().includes('kuruyemiş'));
+      if (poolKey === 'breakfast') {
+        return {
+          slot: 'breakfast',
+          title: 'Zeytinyağlı Avokado, Humus & Yeşillik Tabağı',
+          calories: 360,
+          usedPantry: ['Avokado', 'Nohut Humus', 'Karabuğday Patlağı', 'Zeytin (5 adet)'],
+          recipe: 'Avokado dilimlerini ve nohut humusu taze roka, domates ve 5 zeytinle tabaklayın; karabuğday patlağıyla servis edin.',
+          synergy: 'Seçili alerjen filtrelerine tam uyumlu bitkisel kahvaltı dengesi.'
+        };
+      }
+      if (poolKey === 'snack1' || poolKey === 'snack2') {
+        return {
+          slot: 'snack',
+          title: noNut ? 'Yeşil Elma Dilimleri & Seylan Tarçınlı Bitki Çayı' : 'Yeşil Elma & 6 Çiğ Badem',
+          calories: 115,
+          usedPantry: noNut ? ['Yeşil Elma (1 adet)', 'Tarçın', 'Yeşil Çay'] : ['Yeşil Elma', 'Çiğ Badem (6 adet)'],
+          recipe: 'Taze yeşil elmayı dilimleyip tarçın serpin ve şekersiz bitki çayı eşliğinde tüketin.',
+          synergy: 'Pektin lifi ve kateşinler ile glisemik dengeyi korur.'
+        };
+      }
+      if (poolKey === 'night') {
+        return {
+          slot: 'snack',
+          title: 'Papatya & Melisa Çayı (Şekersiz)',
+          calories: 15,
+          usedPantry: ['Papatya Çayı', 'Melisa', 'Limon'],
+          recipe: '1 fincan sıcak suda 5 dakika demleyip yatmadan 45 dakika önce tüketin.',
+          synergy: 'Alerjen içermeyen sakinleştirici akşam ritüeli.'
+        };
+      }
+      if (poolKey === 'healthyDessert') {
+        return {
+          slot: 'dessert',
+          title: 'Tarçınlı Fırınlanmış Armut & Chia',
+          calories: 145,
+          time: 'Ara Öğünde',
+          usedPantry: ['Armut (1 adet)', 'Chia (1 tk)', 'Tarçın'],
+          recipe: 'İkiye bölünmüş armudu fırında yumuşatıp üzerine tarçın ve chia serpin.',
+          synergy: 'Rafine şeker ve süt ürünü içermeyen doğal tatlı alternatifi.',
+          benefit: 'Rafine şeker ve süt ürünü içermeyen doğal tatlı alternatifi.'
+        };
+      }
+      return {
+        slot: poolKey === 'dinner' ? 'dinner' : 'lunch',
+        title: 'Zeytinyağlı Enginar Kalbi & Kinoa Sebze Kasesi',
+        calories: 410,
+        usedPantry: ['Enginar Kalbi', 'Haşlanmış Kinoa', 'Zeytinyağı', 'Dereotu'],
+        recipe: 'Haşlanmış kinoa üzerine zeytinyağlı enginar ve taze dereotu ekleyip limon sosuyla servis edin.',
+        synergy: 'Alerjen filtrelerine tam uyumlu lif ve prebiyotik zengini ana öğün.'
+      };
+    }
+
+    function scaleDayMealsToTarget(meals) {
+      if (!Array.isArray(meals) || !meals.length) return meals;
+      const targetEl = document.getElementById('stat-target-cal');
+      const rawTxt = targetEl ? targetEl.textContent : '';
+      const parsedTarget = parseInt(String(rawTxt).replace(/[^\d]/g, ''), 10);
+      const targetCal = (!isNaN(parsedTarget) && parsedTarget >= 1100 && parsedTarget <= 4500) ? parsedTarget : 1600;
+
+      const rawSum = meals.reduce((acc, m) => acc + (Number(m.calories) || 0), 0);
+      if (rawSum <= 0) return meals;
+      const ratio = targetCal / rawSum;
+      let scaledSum = 0;
+      const scaled = meals.map((m, idx) => {
+        const c = Math.max(15, Math.round((Number(m.calories) || 0) * ratio));
+        scaledSum += c;
+        return { ...m, calories: c };
+      });
+      // Adjust dinner or lunch remainder to keep within exact target
+      const diff = targetCal - scaledSum;
+      if (scaled[4]) scaled[4].calories = Math.max(150, scaled[4].calories + diff);
+      return scaled;
+    }
+
+    function pickDifferentMeal(pool, currentTitle, poolKey, excludedTitles) {
+      const allergens = getActiveAllergens();
+      const pantryLower = getPantryListLower();
+      const excluded = Array.isArray(excludedTitles) ? excludedTitles.filter(Boolean) : [];
+      if (currentTitle) excluded.push(currentTitle);
+
+      if (typeof window.generateMillionPermutationMeal === 'function' && poolKey && (poolKey === 'lunch' || poolKey === 'dinner' || poolKey === 'breakfast')) {
+        for (let tries = 0; tries < 10; tries++) {
+          const perm = window.generateMillionPermutationMeal(poolKey, null, allergens, pantryLower);
+          if (perm && checkAllergenSafe(perm, allergens) && !excluded.includes(perm.title)) {
+            return perm;
+          }
+        }
+      }
+
+      const basePool = Array.isArray(pool) ? pool : [];
+      let safePool = basePool.filter(item => checkAllergenSafe(item, allergens));
+      if (!safePool.length && window.InfiniteRecipeEngine && poolKey) {
+        const cand = window.InfiniteRecipeEngine.getUniqueMeal(poolKey, currentTitle, basePool);
+        if (cand && checkAllergenSafe(cand, allergens)) safePool = [cand];
+      }
+      if (!safePool.length) {
+        return getAllergenSafeFallback(poolKey, allergens);
+      }
+
+      let nonRepeat = safePool.filter(item => !excluded.includes(item.title));
+      if (!nonRepeat.length) nonRepeat = safePool;
+
+      // Prioritize recipes matching pantry foods
+      if (pantryLower.length) {
+        const pantryMatched = nonRepeat.filter(item =>
+          (item.usedPantry || []).some(ing => {
+            const il = String(ing).toLocaleLowerCase('tr-TR');
+            return pantryLower.some(p => il.includes(p) || p.includes(il.split(' ')[0]));
+          })
+        );
+        if (pantryMatched.length && Math.random() < 0.75) {
+          return pantryMatched[Math.floor(Math.random() * pantryMatched.length)];
+        }
+      }
+
+      return nonRepeat[Math.floor(Math.random() * nonRepeat.length)];
+    }
+
+    /* Günün tüm menüsünü yenile (Menüyü Değiştir - SONSUZ VE TEKRARSIZ) */
     function changeCurrentDayDiet() {
       const day = activeDay;
       if (!sevenDayPlanData[day]) return;
@@ -8193,59 +8349,75 @@ a.dk-brand-pod, .dk-brand-pod {
       const newS1 = pickDifferentMeal(mealPools.snack1, cur[1]?.title, 'snack1');
       const newL = pickDifferentMeal(mealPools.lunch, cur[2]?.title, 'lunch');
       const newS2 = pickDifferentMeal(mealPools.snack2, cur[3]?.title, 'snack2');
-      const newD = pickDifferentMeal(mealPools.dinner, cur[4]?.title, 'dinner');
+      const newD = pickDifferentMeal(mealPools.dinner, cur[4]?.title, 'dinner', [newL?.title]);
       const newN = pickDifferentMeal(mealPools.night, cur[5]?.title, 'night');
 
-      sevenDayPlanData[day].meals = [
-        { ...newB, type: "KAHVALTI (08:30)", typeClass: "breakfast" },
-        { ...newS1, type: "1. ARA / KUŞLUK (10:30)", typeClass: "snack" },
-        { ...newL, type: "ÖĞLE YEMEĞİ (13:00)", typeClass: "lunch" },
-        { ...newS2, type: "2. ARA / İKİNDİ (16:30)", typeClass: "snack" },
-        { ...newD, type: "AKŞAM YEMEĞİ (19:30)", typeClass: "dinner" },
-        { ...newN, type: "3. ARA / GECE (21:30)", typeClass: "night" }
-      ];
+      sevenDayPlanData[day].meals = scaleDayMealsToTarget([
+        { ...newB, slot: 'breakfast', type: "KAHVALTI (08:30)", typeClass: "breakfast" },
+        { ...newS1, slot: 'snack', type: "1. ARA / KUŞLUK (10:30)", typeClass: "snack" },
+        { ...newL, slot: 'lunch', type: "ÖĞLE YEMEĞİ (13:00)", typeClass: "lunch" },
+        { ...newS2, slot: 'snack', type: "2. ARA / İKİNDİ (16:30)", typeClass: "snack" },
+        { ...newD, slot: 'dinner', type: "AKŞAM YEMEĞİ (19:30)", typeClass: "dinner" },
+        { ...newN, slot: 'snack', type: "3. ARA / GECE (21:30)", typeClass: "night" }
+      ]);
 
       sevenDayPlanData[day].detoxWater = pickDifferentMeal(mealPools.detoxWater, sevenDayPlanData[day].detoxWater?.title, 'detoxWater');
       sevenDayPlanData[day].healthyDessert = pickDifferentMeal(mealPools.healthyDessert, sevenDayPlanData[day].healthyDessert?.title, 'healthyDessert');
 
       renderDayMeals();
-      showToastNotification(`${day}. Gün Menüsü Yepyeni Alternatiflerle 1.000.000+ Algoritmik Tarif Havuzundan Yenilendi!`);
+      showToastNotification(`${day}. Gün Menüsü alerjen ve hedef kalori filtrelerine göre yenilendi!`);
     }
 
-    /* Tüm 7 günü baştan üret (7 Günü Yenile - HER GÜNE AYRI YEPYENİ TARİFLER) */
-    function regenerateAll7Days() {
+    /* Tüm 7 günü baştan üret (7 Günü Yenile - ÖĞÜN KATEGORİLİ, ALERJEN FİLTRELİ & TEKRARSIZ) */
+    function regenerateAll7Days(isSilent) {
       const dayNames = {
         1: "Pazartesi", 2: "Salı", 3: "Çarşamba", 4: "Perşembe",
         5: "Cuma", 6: "Cumartesi", 7: "Pazar"
       };
 
+      let prevLunchTitle = null;
+      let prevDinnerTitle = null;
+      let prevBreakfastTitle = null;
+
       for (let d = 1; d <= 7; d++) {
-        const b = pickDifferentMeal(mealPools.breakfast, null, 'breakfast');
+        const b = pickDifferentMeal(mealPools.breakfast, prevBreakfastTitle, 'breakfast');
         const s1 = pickDifferentMeal(mealPools.snack1, null, 'snack1');
-        const l = pickDifferentMeal(mealPools.lunch, null, 'lunch');
+        const l = pickDifferentMeal(mealPools.lunch, prevLunchTitle, 'lunch', [prevDinnerTitle]);
         const s2 = pickDifferentMeal(mealPools.snack2, null, 'snack2');
-        const dn = pickDifferentMeal(mealPools.dinner, null, 'dinner');
+        const dn = pickDifferentMeal(mealPools.dinner, prevDinnerTitle, 'dinner', [l?.title, prevLunchTitle]);
         const n = pickDifferentMeal(mealPools.night, null, 'night');
         const dw = pickDifferentMeal(mealPools.detoxWater, null, 'detoxWater');
         const hd = pickDifferentMeal(mealPools.healthyDessert, null, 'healthyDessert');
+
+        prevBreakfastTitle = b ? b.title : null;
+        prevLunchTitle = l ? l.title : null;
+        prevDinnerTitle = dn ? dn.title : null;
 
         sevenDayPlanData[d] = {
           dayName: dayNames[d],
           detoxWater: { ...dw },
           healthyDessert: { ...hd },
-          meals: [
-            { ...b, type: "KAHVALTI (08:30)", typeClass: "breakfast" },
-            { ...s1, type: "1. ARA / KUŞLUK (10:30)", typeClass: "snack" },
-            { ...l, type: "ÖĞLE YEMEĞİ (13:00)", typeClass: "lunch" },
-            { ...s2, type: "2. ARA / İKİNDİ (16:30)", typeClass: "snack" },
-            { ...dn, type: "AKŞAM YEMEĞİ (19:30)", typeClass: "dinner" },
-            { ...n, type: "3. ARA / GECE (21:30)", typeClass: "night" }
-          ]
+          meals: scaleDayMealsToTarget([
+            { ...b, slot: 'breakfast', type: "KAHVALTI (08:30)", typeClass: "breakfast" },
+            { ...s1, slot: 'snack', type: "1. ARA / KUŞLUK (10:30)", typeClass: "snack" },
+            { ...l, slot: 'lunch', type: "ÖĞLE YEMEĞİ (13:00)", typeClass: "lunch" },
+            { ...s2, slot: 'snack', type: "2. ARA / İKİNDİ (16:30)", typeClass: "snack" },
+            { ...dn, slot: 'dinner', type: "AKŞAM YEMEĞİ (19:30)", typeClass: "dinner" },
+            { ...n, slot: 'snack', type: "3. ARA / GECE (21:30)", typeClass: "night" }
+          ])
         };
       }
 
+      const mc = document.getElementById('meals-container');
+      if (mc) {
+        mc.classList.remove('dk-tab-anim-enter');
+        mc.offsetHeight;
+        mc.classList.add('dk-tab-anim-enter');
+      }
       renderDayMeals();
-      showToastNotification("7 Günlük Diyet Planı Baştan Aşağı Yepyeni Menülerle Yenilendi!");
+      if (!isSilent) {
+        showToastNotification("Seçilen programa ve alerjen filtrelerine göre 7 günlük yeni menü oluşturuldu");
+      }
     }
 
     /* Tek bir öğünü değiştir (Sonsuz & Tekrarsız) */
@@ -8478,12 +8650,12 @@ a.dk-brand-pod, .dk-brand-pod {
 
       html += `
         <div class="meal-card detox-card">
-          <div class="meal-header">
+          <div class="meal-header" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
             <div class="meal-tag-group">
               <span class="meal-type-pill detox">DETOKS SUYU</span>
               <span class="meal-title">${stripCodes(dayData.detoxWater.title)}</span>
             </div>
-            <div style="display:flex; align-items:center; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-shrink: 0;">
               <span class="meal-cals">${stripCodes(dayData.detoxWater.time)}</span>
               <button onclick="swapDetoxWater()" class="btn-swap-mini" title="Farklı bir detoks suyu seç">${swapIco}<span>Değiştir</span></button>
             </div>
@@ -8500,12 +8672,12 @@ a.dk-brand-pod, .dk-brand-pod {
 
         html += `
           <div class="${cardClass}">
-            <div class="meal-header">
+            <div class="meal-header" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
               <div class="meal-tag-group">
                 <span class="meal-type-pill ${m.typeClass}">${stripCodes(m.type)}</span>
                 <span class="meal-title">${stripCodes(m.title)}</span>
               </div>
-              <div style="display:flex; align-items:center; gap:8px;">
+              <div style="display:flex; align-items:center; gap:8px; flex-shrink: 0;">
                 <span class="meal-cals">${m.calories} kcal</span>
                 <button onclick="swapSingleMeal(${idx})" class="btn-swap-mini" title="Bu öğünü yeni bir alternatifle değiştir">${swapIco}<span>Değiştir</span></button>
               </div>
@@ -8519,12 +8691,12 @@ a.dk-brand-pod, .dk-brand-pod {
 
       html += `
         <div class="meal-card dessert-card">
-          <div class="meal-header">
+          <div class="meal-header" style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;">
             <div class="meal-tag-group">
               <span class="meal-type-pill dessert">SAĞLIKLI TATLI</span>
               <span class="meal-title">${stripCodes(dayData.healthyDessert.title)}</span>
             </div>
-            <div style="display:flex; align-items:center; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px; flex-shrink: 0;">
               <span class="meal-cals">${dayData.healthyDessert.calories} kcal</span>
               <button onclick="swapDessert()" class="btn-swap-mini" title="Farklı bir sağlıklı tatlı seç">${swapIco}<span>Değiştir</span></button>
             </div>
@@ -8700,7 +8872,7 @@ a.dk-brand-pod, .dk-brand-pod {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'water-glass-btn' + (isDrank ? ' drank' : '');
-        btn.innerHTML = `<span style="font-size:12px;">${isDrank ? '' : ''}</span><span style="font-size:8.5px; font-weight:800; margin-top:1px;">${i*250}ml</span>`;
+        btn.textContent = `${i * 250}ml`;
         btn.title = `${i}. bardak (250 ml)`;
         btn.onclick = () => toggleWaterGlass(i);
         container.appendChild(btn);
@@ -10413,15 +10585,16 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
 
-    let selectedAllergens = [];
+    window.selectedAllergens = [];
     function toggleAllergenChip(el, allergenName) {
       el.classList.toggle('selected');
       if (el.classList.contains('selected')) {
-        if (!selectedAllergens.includes(allergenName)) selectedAllergens.push(allergenName);
+        if (!window.selectedAllergens.includes(allergenName)) window.selectedAllergens.push(allergenName);
       } else {
-        selectedAllergens = selectedAllergens.filter(a => a !== allergenName);
+        window.selectedAllergens = window.selectedAllergens.filter(a => a !== allergenName);
       }
-      showToastNotification(`Filtre güncellendi: ${selectedAllergens.length > 0 ? selectedAllergens.join(', ') : 'Tüm besinler serbest'}`);
+      if (typeof regenerateAll7Days === 'function') regenerateAll7Days(true);
+      showToastNotification(`Filtre güncellendi: ${window.selectedAllergens.length > 0 ? window.selectedAllergens.join(', ') : 'Tüm besinler serbest'}`);
     }
 
 

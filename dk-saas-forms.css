@@ -774,4 +774,88 @@ header.app-header.dk-top-architecture #solutions-dropdown-panel.solutions-dropdo
   transform: scale(0.985) !important;
 }
 
+/* 11. Diet Generator Allergen Pills & Water Capsule Grid */
+.dk-allergen-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  color: #334155;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s var(--dk-ease-luxury, ease);
+  text-align: left;
+  width: 100%;
+}
+
+.dk-allergen-pill:hover {
+  border-color: var(--dk-primary-border, rgba(5, 150, 105, 0.28));
+  background: #f8fafc;
+}
+
+.dk-allergen-pill svg {
+  color: #94a3b8;
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+.dk-allergen-pill.selected {
+  background: var(--dk-primary-soft, #ecfdf5) !important;
+  border-color: var(--dk-primary, #059669) !important;
+  color: var(--dk-primary-dark, #047857) !important;
+  font-weight: 700 !important;
+}
+
+.dk-allergen-pill.selected svg {
+  color: var(--dk-primary, #059669) !important;
+}
+
+.water-glasses-row {
+  display: grid !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .water-glasses-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+.water-glass-btn {
+  height: 36px !important;
+  border-radius: 9px !important;
+  border: 1.5px solid #e2e8f0 !important;
+  background: #ffffff !important;
+  color: #475569 !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+  padding: 0 4px !important;
+  transition: all 0.2s var(--dk-ease-luxury, ease) !important;
+}
+
+.water-glass-btn:hover {
+  border-color: var(--dk-primary-border, rgba(5, 150, 105, 0.28)) !important;
+  color: var(--dk-primary-dark, #047857) !important;
+}
+
+.water-glass-btn.drank {
+  background: var(--dk-primary, #059669) !important;
+  border-color: var(--dk-primary, #059669) !important;
+  color: #ffffff !important;
+}
+
+
 
