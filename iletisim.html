@@ -662,21 +662,40 @@ body {
           </div>
         </a>
 
-        <!-- 3. Kurumsal Firma Bilgileri (Sanal POS & Resmi Uyum) -->
+        <!-- 3. Kurumsal Firma Bilgileri (Kolay Güncellenebilir Yapı) -->
         <div class="contact-item" style="border: 1.5px solid #cbd5e1; background: #f8fafc; margin-top: 12px; cursor: default;">
           <div class="contact-icon-bubble" style="width: 46px; height: 46px; border-radius: 12px; background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.22); color: #059669;">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h.01"/><path d="M9 13h.01"/><path d="M9 17h.01"/></svg>
           </div>
-          <div>
-            <div class="contact-lbl" style="color: #0f172a !important;">KURUMSAL FİRMA BİLGİLERİ</div>
-            <div class="contact-val" style="color: #0f172a; font-size: 13.5px;">DiyetKalfa Yazılım ve Teknoloji Hizmetleri</div>
-            <div class="contact-sub" style="color: #334155; font-size: 12px; line-height: 1.55; margin-top: 4px;">
-              <strong>Ticari &amp; Fatura Bilgileri:</strong> Kurumsal fatura ve resmi şirket bilgileri lisanslama/talep sürecinde e-posta ile paylaşılmaktadır.<br>
-              <strong>Hizmet Merkezi:</strong> İstanbul / Türkiye • Çevrimiçi SaaS Altyapısı<br>
-              <strong>Kurumsal Destek:</strong> destek@diyetkalfa.com (7/24 Çevrimiçi)
+          <div style="width: 100%;">
+            <div class="contact-lbl" style="color: #0f172a !important;">KURUMSAL ŞİRKET &amp; FATURA BİLGİLERİ</div>
+            <div id="dk-corp-title" class="contact-val" style="color: #0f172a; font-size: 13.5px;">DiyetKalfa Yazılım ve Teknoloji Hizmetleri</div>
+            <div class="contact-sub" style="color: #334155; font-size: 12px; line-height: 1.6; margin-top: 6px; display: grid; gap: 2px;">
+              <div><strong>Resmi Şirket Ünvanı:</strong> <span id="dk-corp-legal-name">DiyetKalfa Yazılım ve Teknoloji Hizmetleri</span></div>
+              <div><strong>Vergi Dairesi:</strong> <span id="dk-corp-tax-office">İstanbul Vergi Dairesi Başkanlığı (E-Fatura)</span></div>
+              <div><strong>MERSİS / Vergi No:</strong> <span id="dk-corp-tax-no">Kurumsal Faturalandırma Kaydı (destek@diyetkalfa.com)</span></div>
+              <div><strong>Hizmet Merkezi:</strong> <span id="dk-corp-address">İstanbul / Türkiye • Çevrimiçi SaaS Altyapısı</span></div>
+              <div><strong>Kurumsal Destek:</strong> destek@diyetkalfa.com (7/24 Çevrimiçi)</div>
             </div>
           </div>
         </div>
+        <script>
+          window.DK_CORPORATE_INFO = {
+            legalName: 'DiyetKalfa Yazılım ve Teknoloji Hizmetleri',
+            taxOffice: 'İstanbul Vergi Dairesi Başkanlığı (E-Fatura)',
+            taxOrMersisNo: 'Kurumsal Faturalandırma Kaydı (destek@diyetkalfa.com)',
+            address: 'İstanbul / Türkiye • Çevrimiçi SaaS Altyapısı'
+          };
+          (function() {
+            var c = window.DK_CORPORATE_INFO;
+            var el = function(id, v) { var n = document.getElementById(id); if (n && v) n.textContent = v; };
+            el('dk-corp-title', c.legalName);
+            el('dk-corp-legal-name', c.legalName);
+            el('dk-corp-tax-office', c.taxOffice);
+            el('dk-corp-tax-no', c.taxOrMersisNo);
+            el('dk-corp-address', c.address);
+          })();
+        </script>
       </div>
     </div>
 
