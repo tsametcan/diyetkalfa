@@ -241,3 +241,288 @@ select:not(.dk-native-select):focus {
     break-after: avoid;
   }
 }
+
+/* 6. Global 3-Tier SaaS Button Standard */
+html body .btn-primary,
+html body .dk-btn-primary {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 11px;
+  background: var(--dk-primary, #059669) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--dk-primary, #059669) !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+html body .btn-primary:hover,
+html body .dk-btn-primary:hover {
+  background: var(--dk-primary-dark, #047857) !important;
+  border-color: var(--dk-primary-dark, #047857) !important;
+}
+
+html body .btn-secondary,
+html body .dk-btn-secondary,
+html body .btn-pastel-green,
+html body .btn-pastel-sage {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 11px;
+  background: #ffffff !important;
+  color: #1e293b !important;
+  border: 1px solid #cbd5e1 !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+html body .btn-secondary:hover,
+html body .dk-btn-secondary:hover,
+html body .btn-pastel-green:hover,
+html body .btn-pastel-sage:hover {
+  border-color: var(--dk-primary, #059669) !important;
+  color: var(--dk-primary-dark, #047857) !important;
+  background: var(--dk-primary-soft, #ecfdf5) !important;
+}
+
+html body .dk-filter-btn,
+html body .dk-row-btn,
+html body .btn-swap-mini {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+
+/* 7. Showcase Sticky Glassmorphism Top Navbar */
+header.app-header.dk-top-architecture {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+  height: 74px !important;
+  min-height: 74px !important;
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(18px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+header.app-header.dk-top-architecture .dk-main-command-header {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  height: 100% !important;
+  width: 100% !important;
+  padding: 0 !important;
+}
+
+header.app-header.dk-top-architecture .dk-command-inner {
+  max-width: 1240px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+}
+
+header.app-header.dk-top-architecture .dk-segmented-nav {
+  background: rgba(248, 250, 252, 0.9) !important;
+  border: 1px solid rgba(15, 23, 42, 0.07) !important;
+  border-radius: 999px !important;
+  padding: 5px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  box-shadow: none !important;
+  flex-wrap: nowrap !important;
+}
+
+header.app-header.dk-top-architecture .dk-nav-pill {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: #475569 !important;
+  padding: 8px 16px !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  border: none !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  white-space: nowrap !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+
+header.app-header.dk-top-architecture .dk-nav-pill:hover {
+  color: #0f172a !important;
+  background: rgba(255, 255, 255, 0.7) !important;
+}
+
+header.app-header.dk-top-architecture .dk-nav-pill.active {
+  background: #ffffff !important;
+  color: #065f46 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(5, 150, 105, 0.14) !important;
+}
+
+header.app-header.dk-top-architecture .dk-nav-pill.active::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #059669;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+header.app-header.dk-top-architecture #solutions-chevron {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+header.app-header.dk-top-architecture .dropdown-solutions-container:hover #solutions-chevron,
+header.app-header.dk-top-architecture #btn-toggle-solutions[aria-expanded="true"] #solutions-chevron {
+  transform: rotate(180deg);
+}
+
+header.app-header.dk-top-architecture .dk-bento-mega-menu,
+header.app-header.dk-top-architecture .solutions-dropdown-box {
+  border-radius: 16px !important;
+  box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.12) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+}
+
+header.app-header.dk-top-architecture .dk-action-pod {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+header.app-header.dk-top-architecture .dk-btn-sim {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #475569 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 8px 10px !important;
+  border-radius: 8px !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: color 0.2s ease !important;
+}
+
+header.app-header.dk-top-architecture .dk-btn-sim:hover,
+header.app-header.dk-top-architecture .dk-btn-sim.active {
+  color: #059669 !important;
+  background: transparent !important;
+}
+
+header.app-header.dk-top-architecture .dk-btn-login {
+  height: 40px !important;
+  padding: 0 16px !important;
+  border-radius: 11px !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease !important;
+}
+
+header.app-header.dk-top-architecture .dk-btn-login:hover,
+header.app-header.dk-top-architecture .dk-btn-login.active {
+  border-color: #059669 !important;
+  color: #065f46 !important;
+  background: #f0fdf4 !important;
+}
+
+header.app-header.dk-top-architecture .dk-btn-start {
+  height: 40px !important;
+  padding: 0 20px !important;
+  border-radius: 11px !important;
+  background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  text-decoration: none !important;
+  box-shadow: 0 6px 18px -4px rgba(5, 150, 105, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+  transition: all 0.2s ease !important;
+}
+
+header.app-header.dk-top-architecture .dk-btn-start:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.dk-logo-edition-tag {
+  color: #065f46 !important;
+  background: #ecfdf5 !important;
+  border-color: rgba(5, 150, 105, 0.25) !important;
+}
+
+.dk-tag-pulse {
+  background: #059669 !important;
+  box-shadow: 0 0 6px rgba(5, 150, 105, 0.45) !important;
+}
+
+@media (max-width: 1080px) {
+  header.app-header.dk-top-architecture {
+    height: auto !important;
+    padding: 10px 0 !important;
+  }
+  header.app-header.dk-top-architecture .dk-command-inner {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    padding: 0 14px !important;
+  }
+  header.app-header.dk-top-architecture .dk-segmented-nav {
+    overflow-x: auto !important;
+    max-width: 100% !important;
+  }
+}
+
