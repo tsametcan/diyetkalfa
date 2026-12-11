@@ -680,7 +680,7 @@
   function syncArchitecturalHeaderScroll() {
     var hdr = document.querySelector('header.app-header.dk-top-architecture');
     if (!hdr) return;
-    if ((window.scrollY || window.pageYOffset || 0) > 20) {
+    if ((window.scrollY || window.pageYOffset || 0) > 24) {
       hdr.classList.add('is-scrolled');
     } else {
       hdr.classList.remove('is-scrolled');
