@@ -3349,23 +3349,29 @@ a.dk-brand-pod, .dk-brand-pod {
               <!-- JS ile doldurulur -->
             </div>
 
-            <!-- Diyetisyen Özel Klinik Talimat & Direktif Kutusu -->
+            <!-- Diyetisyen Özel Not & Danışan Yönlendirme Kutusu -->
             <div class="clinical-directive-card">
               <div class="clinical-directive-header">
-                <span style="font-size: 12px; font-weight: 800; color: var(--dark-slate); display: flex; align-items: center; gap: 5px;">
-                  <span>✍️</span>
-                  <span>Diyetisyen Özel Klinik Notu & Danışan Direktifleri</span>
+                <span style="font-size: 13px; font-weight: 700; color: #0f172a; display: flex; align-items: center; gap: 8px; font-family: 'Plus Jakarta Sans', sans-serif;">
+                  <span style="display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: var(--dk-primary-soft); border: 1px solid var(--dk-primary-border); color: var(--dk-primary); flex-shrink: 0;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  </span>
+                  <span>Diyetisyen Özel Notu &amp; Danışan Yönlendirmeleri</span>
                 </span>
-                <span style="font-size: 10px; color: var(--text-muted);">WhatsApp & PDF'e otomatik eklenir</span>
+                <span style="font-size: 12px; color: #64748b; font-weight: 500;">WhatsApp &amp; PDF'e otomatik eklenir</span>
               </div>
               <textarea id="inp-clinical-directive" class="clinical-directive-textarea" placeholder="Danışana özel tavsiyelerinizi girin (ör: 'Sabah güne 1 bardak ılık limonlu suyla başlayın, akşam yemeğinden sonra 20 dakika tempolu yürüyüş yapın, bol su için...')" oninput="saveClinicalDirective()"></textarea>
             </div>
 
-
-            <!-- Diyetisyen İmza Şeridi -->
-            <div style="background: #0f172a; border: 1px solid #1e293b; border-radius: var(--radius-sm); padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; color: #cbd5e1; flex-wrap: wrap; gap: 4px;">
-              <span><b class="dynamic-clinic-name" style="color:#34d399;">Beslenme ve Diyet Merkezi:</b> <b class="dynamic-dietitian-name" style="color:#ffffff;">Dyt. Adınız Soyadınız</b> referanslı kişiye özel beslenme planıdır.</span>
-              <span class="clinic-signature dynamic-dietitian-name" style="color:#6ee7b7;font-weight:800;">Dyt. Adınız Soyadınız</span>
+            <!-- Kurumsal İmza Kartı -->
+            <div id="dk-bottom-signature-card" style="background: linear-gradient(135deg, #ffffff 0%, var(--dk-primary-soft) 100%); border: 1px solid var(--dk-primary-border); border-radius: 14px; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+              <div style="display: flex; align-items: center; gap: 10px; color: #1e293b; font-size: 13.5px; font-weight: 500; line-height: 1.45;">
+                <span style="display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 9px; background: #ffffff; border: 1px solid var(--dk-primary-border); color: var(--dk-primary); flex-shrink: 0;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <span><strong class="dynamic-clinic-name" style="color: #0f172a; font-weight: 700;">DiyetKalfa Beslenme Merkezi</strong> &bull; <strong class="dynamic-dietitian-name" style="color: #0f172a; font-weight: 700;">Uzman Diyetisyen</strong> referanslı kişiye özel beslenme planıdır.</span>
+              </div>
+              <span class="clinic-signature dynamic-dietitian-name" style="background: #ffffff; color: var(--dk-primary-dark); border: 1px solid var(--dk-primary-border); padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; white-space: nowrap;">Uzman Diyetisyen</span>
             </div>
 
           </div>
@@ -6126,10 +6132,11 @@ a.dk-brand-pod, .dk-brand-pod {
       applyThemeVariables(p.theme || 'default', p.customColor || null);
 
       const clinicTitleEls = document.querySelectorAll('.dynamic-clinic-name');
-      clinicTitleEls.forEach(el => el.innerText = p.clinicName || DEFAULT_CLINIC_PROFILE.clinicName);
+      const resolvedClinic = (p.clinicName && p.clinicName !== 'DiyetKalfa Klinik') ? p.clinicName : 'DiyetKalfa Beslenme Merkezi';
+      clinicTitleEls.forEach(el => el.innerText = resolvedClinic);
 
       const dietitianNameEls = document.querySelectorAll('.dynamic-dietitian-name');
-      dietitianNameEls.forEach(el => el.innerText = p.dietitianName || DEFAULT_CLINIC_PROFILE.dietitianName);
+      dietitianNameEls.forEach(el => el.innerText = p.dietitianName || DEFAULT_CLINIC_PROFILE.dietitianName || 'Uzman Diyetisyen');
 
       const subEls = document.querySelectorAll('.dynamic-clinic-sub');
       subEls.forEach(el => el.innerText = `${p.dietitianName} • ${p.title}`);
@@ -15202,8 +15209,10 @@ body.theme-dark .food-gi-pill.dk-gi-high { background: rgba(239,68,68,0.16) !imp
       }
       if (customDone && customClinic) {
         document.querySelectorAll('.dynamic-clinic-name').forEach(function(el) { el.textContent = customClinic; });
-      } else if (lic && lic.clinicName) {
+      } else if (lic && lic.clinicName && lic.clinicName !== 'DiyetKalfa Klinik') {
         document.querySelectorAll('.dynamic-clinic-name').forEach(function(el) { el.textContent = lic.clinicName; });
+      } else {
+        document.querySelectorAll('.dynamic-clinic-name').forEach(function(el) { el.textContent = 'DiyetKalfa Beslenme Merkezi'; });
       }
     } catch (e) {}
   }
