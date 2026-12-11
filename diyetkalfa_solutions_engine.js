@@ -8,24 +8,57 @@ function toggleSolutionsMenu(e) {
     e.stopPropagation();
   }
   var panel = document.getElementById('solutions-dropdown-panel');
+  var btn = document.getElementById('btn-toggle-solutions');
   var chevron = document.getElementById('solutions-chevron');
   if (!panel) return;
 
-  var isVisible = panel.style.display === 'block';
-  panel.style.display = isVisible ? 'none' : 'block';
-  if (chevron) {
-    chevron.style.transform = isVisible ? 'rotate(0deg)' : 'rotate(180deg)';
+  var isOpen = panel.classList.contains('dk-mega-open');
+  if (isOpen) {
+    panel.classList.remove('dk-mega-open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    if (chevron) chevron.style.transform = 'rotate(0deg)';
+  } else {
+    panel.style.display = 'block';
+    panel.offsetHeight; // force reflow for silky open transition
+    panel.classList.add('dk-mega-open');
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    if (chevron) chevron.style.transform = 'rotate(180deg)';
   }
 }
 
 document.addEventListener('click', function(e) {
   var container = document.querySelector('.dropdown-solutions-container');
   var panel = document.getElementById('solutions-dropdown-panel');
+  var btn = document.getElementById('btn-toggle-solutions');
   var chevron = document.getElementById('solutions-chevron');
   if (panel && container && !container.contains(e.target)) {
-    panel.style.display = 'none';
+    panel.classList.remove('dk-mega-open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
     if (chevron) chevron.style.transform = 'rotate(0deg)';
   }
+});
+
+// Silky once-only Scroll Reveal for Showcase Feature & Pricing Cards
+document.addEventListener('DOMContentLoaded', function() {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var targets = document.querySelectorAll('.dk-showcase-section, .feature-card, .bento-card, .pricing-card, .dk-reveal-card');
+  if (!targets.length) return;
+  var io = new IntersectionObserver(function(entries, obs) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('dk-revealed');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  targets.forEach(function(el) {
+    var rect = el.getBoundingClientRect();
+    if (rect.top > window.innerHeight * 0.95) {
+      el.classList.add('dk-scroll-reveal');
+      io.observe(el);
+    }
+  });
 });
 
 // ============================================================================

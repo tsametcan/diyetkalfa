@@ -5005,8 +5005,8 @@ a.dk-brand-pod, .dk-brand-pod {
 
     <!-- MODAL 1: KLİNİK & MARKA KİŞİSELLEŞTİRME (WHITE-LABEL)       -->
   <!-- ============================================================ -->
-  <div id="modal-clinic-settings" class="modal-backdrop" style="display: none; align-items: center; justify-content: center; z-index: 10000; background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 16px;">
-    <div style="background: #ffffff; border-radius: 22px; max-width: 920px; width: 95vw; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.32); border: 1px solid rgba(255,255,255,0.6); position: relative;">
+  <div id="modal-clinic-settings" class="modal-backdrop" onclick="if(event.target===this) closeClinicModal()" style="display: none; align-items: stretch; justify-content: flex-end; z-index: 10000; background: rgba(15, 23, 42, 0.38); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 0;">
+    <div class="dk-bespoke-drawer" style="background: #ffffff; border-radius: 22px 0 0 22px; max-width: 780px; width: 94vw; height: 100vh; max-height: 100vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: -20px 0 60px -12px rgba(15, 23, 42, 0.24); border-left: 1px solid rgba(15, 23, 42, 0.08); position: relative;">
       <!-- Üst Sabit Başlık -->
       <div style="padding: 18px 24px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; background: #ffffff; flex-shrink: 0;">
         <div style="display: flex; align-items: center; gap: 12px;">
@@ -6282,7 +6282,12 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
     function openClinicModal() {
-      document.getElementById('modal-clinic-settings').style.display = 'flex';
+      var modal = document.getElementById('modal-clinic-settings');
+      if (modal) {
+        modal.style.display = 'flex';
+        modal.offsetHeight;
+        modal.classList.add('dk-drawer-open');
+      }
       let activeCode = 'DK-KRM-2026-AKTIF';
       try {
         activeCode = localStorage.getItem('dk_license_code') || (JSON.parse(localStorage.getItem('dk_user_session') || '{}').licenseKey) || 'DK-KRM-2026-AKTIF';
@@ -6304,7 +6309,14 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
     function closeClinicModal() {
-      document.getElementById('modal-clinic-settings').style.display = 'none';
+      var modal = document.getElementById('modal-clinic-settings');
+      if (!modal) return;
+      modal.classList.remove('dk-drawer-open');
+      setTimeout(function() {
+        if (!modal.classList.contains('dk-drawer-open')) {
+          modal.style.display = 'none';
+        }
+      }, 380);
     }
 
     function previewTheme(themeVal) {
@@ -6448,14 +6460,19 @@ a.dk-brand-pod, .dk-brand-pod {
       };
 
       // Hide all views
-      Object.values(views).forEach(v => { if (v) { v.style.display = 'none'; v.classList.remove('is-active'); } });
+      Object.values(views).forEach(v => { if (v) { v.style.display = 'none'; v.classList.remove('is-active', 'dk-tab-anim-enter'); } });
       // Deactivate all buttons
       Object.values(desktopButtons).forEach(b => { if (b) b.classList.remove('active'); });
       Object.values(mobileButtons).forEach(b => { if (b) b.classList.remove('active'); });
 
       // Activate selected view and button
       const safeMode = views[mode] ? mode : 'diet';
-      if (views[safeMode]) { views[safeMode].style.display = 'block'; views[safeMode].classList.add('is-active'); }
+      if (views[safeMode]) {
+        views[safeMode].style.display = 'block';
+        views[safeMode].classList.add('is-active');
+        views[safeMode].offsetHeight;
+        views[safeMode].classList.add('dk-tab-anim-enter');
+      }
       if (desktopButtons[safeMode]) desktopButtons[safeMode].classList.add('active');
       if (mobileButtons[safeMode]) mobileButtons[safeMode].classList.add('active');
 
