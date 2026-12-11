@@ -5245,77 +5245,107 @@ a.dk-brand-pod, .dk-brand-pod {
 </div>
 
 
-    <div id="modal-commercial-license" class="modal-backdrop" style="display: none; align-items: center; justify-content: center; z-index: 10000; background: rgba(10, 24, 18, 0.82); backdrop-filter: blur(8px); padding: 16px;">
-    <div class="commercial-modal-box" style="max-width: 600px; width: 100%; border-radius: 20px; border: 1.5px solid #3b82f6; background: #ffffff; padding: 26px; box-shadow: 0 25px 60px rgba(0,0,0,0.4); position: relative;">
-      <button onclick="closeLicenseModal()" class="modal-close-btn" style="position: absolute; top: 18px; right: 20px; background: #f1f5f3; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; color: #065f46; cursor: pointer;">✕</button>
-      
-      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-        <div style="width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%); display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff;">👑</div>
+  <div id="modal-commercial-license" class="modal-backdrop" onclick="if(event.target===this) closeLicenseModal()" style="display: none; align-items: center; justify-content: center; z-index: 10000; background: rgba(15, 23, 42, 0.42); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 16px;">
+    <div class="commercial-modal-box" style="max-width: 680px; width: 100%; background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 24px; padding: 32px; box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.18); position: relative; max-height: 90vh; overflow-y: auto;">
+      <button type="button" onclick="closeLicenseModal()" class="modal-close-btn" aria-label="Kapat" style="position: absolute; top: 20px; right: 20px; background: #f1f5f9; border: 1px solid #e2e8f0; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #475569; cursor: pointer;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 22px; padding-right: 36px;">
+        <div style="width: 44px; height: 44px; border-radius: 12px; background: var(--dk-primary-soft); color: var(--dk-primary); border: 1px solid var(--dk-primary-border); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
         <div>
-          <h3 style="font-size: 18px; font-weight: 900; color: #065f46; margin: 0;">DiyetKalfa Lisans & Süre Yönetim Paneli</h3>
-          <p style="font-size: 12px; color: #64748b; margin: 3px 0 0 0;">Klinik Beslenme & Diyet Danışmanlığı İşletim Sistemi</p>
+          <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; font-weight: 700; color: #0f172a; margin: 0; letter-spacing: -0.02em;">Lisans &amp; Üyelik Sertifikası</h3>
+          <p style="font-family: 'Inter', sans-serif; font-size: 13.5px; color: #64748b; margin: 3px 0 0 0;">Diyetisyen &amp; Beslenme Merkezi Yönetim Sistemi</p>
         </div>
       </div>
 
-      <!-- LİSANS DURUM KARTI -->
-      <div style="background: linear-gradient(135deg, #eff6ff 0%, #ecfdf5 100%); border: 1.5px solid #bae6fd; border-radius: 14px; padding: 16px; margin-bottom: 16px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+      <!-- LÜKS AKTİF PAKET & ÜRÜN ANAHTARI SERTİFİKA KARTI -->
+      <div style="background: linear-gradient(135deg, #ffffff 0%, var(--dk-primary-soft) 100%); border: 1px solid var(--dk-primary-border); border-radius: 16px; padding: 20px; margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
           <div>
-            <div style="font-size: 11px; font-weight: 800; color: #047857; text-transform: uppercase;">AKTİF PAKET</div>
-            <div id="lic-card-tier" style="font-size: 18px; font-weight: 900; color: #065f46;">Profesyonel Paket</div>
+            <div style="font-size: 11px; font-weight: 700; color: var(--dk-primary-dark); text-transform: uppercase; letter-spacing: 0.05em;">AKTİF PAKET</div>
+            <div id="lic-card-tier" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; color: #0f172a; letter-spacing: -0.02em;">Kurumsal Paket</div>
           </div>
-          <span id="lic-card-status-badge" style="background: #059669; color: #d4af37; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 999px;">AKTİF</span>
+          <span id="lic-card-status-badge" style="display: inline-flex; align-items: center; gap: 6px; background: var(--dk-primary-soft); color: var(--dk-primary-dark); border: 1px solid var(--dk-primary-border); font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px;">
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: var(--dk-primary);"></span>
+            AKTİF LİSANS
+          </span>
         </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; margin-top: 10px; border-top: 1px dashed #cbd5e1; padding-top: 10px;">
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid rgba(15, 23, 42, 0.08); border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
           <div>
-            <span style="color: #64748b;">Kalan Süre:</span>
-            <strong id="lic-card-days" style="color: #047857; display: block; font-size: 14px;">30 Gün Kaldı</strong>
+            <span style="font-size: 12px; color: #64748b; font-weight: 500; display: block; margin-bottom: 2px;">Kalan Süre</span>
+            <strong id="lic-card-days" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--dk-primary-dark);">365 Gün Kaldı</strong>
           </div>
           <div>
-            <span style="color: #64748b;">Bitiş Tarihi:</span>
-            <strong id="lic-card-expiry" style="color: #1e293b; display: block; font-size: 13px;">26 Aralık 2026</strong>
+            <span style="font-size: 12px; color: #64748b; font-weight: 500; display: block; margin-bottom: 2px;">Bitiş Tarihi</span>
+            <strong id="lic-card-expiry" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; color: #0f172a;">11 Aralık 2027</strong>
           </div>
         </div>
-        <div style="margin-top: 10px; font-size: 11.5px; color: #475569;">
-          Lisans Anahtarı: <code id="lic-card-key" style="background: #ffffff; padding: 2px 8px; border-radius: 4px; border: 1px solid #cbd5e1; font-weight: 800; color: #065f46;">DK-2026-PRO-9842</code>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 14px;">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span style="font-size: 12px; font-weight: 600; color: #475569;">Ürün Anahtarı:</span>
+            <code id="lic-card-key" style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13.5px; font-weight: 700; background: #ffffff; border: 1px solid #e2e8f0; padding: 6px 12px; border-radius: 8px; color: #0f172a;">DK-KRM-12M-8A4F92-C71E</code>
+          </div>
+          <button type="button" onclick="copyModalLicenseKey(this)" style="display: inline-flex; align-items: center; gap: 6px; background: #ffffff; color: #0f172a; border: 1px solid #e2e8f0; padding: 7px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Kopyala</span>
+          </button>
         </div>
       </div>
 
-      <!-- DAHİL OLAN YETENEKLER -->
-      <div style="font-size: 12px; color: #1e293b; font-weight: 800; margin-bottom: 8px;">Dahil Olan Klinik Yetenekler:</div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 11.5px; color: #475569; margin-bottom: 16px;">
-        <div>SIFIR Yumurta Akşam Menüsü</div>
-        <div>7 Günlük DSÖ Planlama Motoru</div>
-        <div>Randevu Takvimi & Seans SMS</div>
-        <div>Excel Toplu Danışan Aktarımı</div>
-        <div>HOMA-IR Tahlil & Risk Analizi</div>
-        <div>Tek Tıkla WhatsApp & PDF Plan</div>
-        <div>12 Trend Kategorili Viral Reels</div>
-        <div>Çevrimdışı Çalışma & Sıfır Veri Kaybı</div>
+      <!-- PAKETE DAHİL PLATFORM YETENEKLERİ -->
+      <div style="margin-bottom: 20px;">
+        <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Pakete Dahil Platform Yetenekleri</div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px;">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; color: #334155;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--dk-primary)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Kişiselleştirilmiş 7 Günlük Menü Motoru</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; color: #334155;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--dk-primary)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Biyokimya &amp; HOMA-IR Parametre Takibi</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; color: #334155;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--dk-primary)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>13.440+ Türkomp &amp; DSÖ Besin Kütüphanesi</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; color: #334155;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--dk-primary)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Marka Antetli Kurumsal A4 PDF Çıktısı</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; color: #334155;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--dk-primary)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Randevu, Tahsilat &amp; WhatsApp Yönetimi</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; color: #334155;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--dk-primary)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>KVKK Uyumlu Yerel Veri Güvenliği</span>
+          </div>
+        </div>
       </div>
 
-      <!-- SÜRE UZATMA VE YENİLEME AKSİYONLARI -->
-      <div style="display: flex; gap: 8px; margin-bottom: 14px;">
-        <button type="button" onclick="openLicenseRenewalWhatsApp()" style="flex: 1; background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); color: #ffffff; border: none; padding: 12px; border-radius: 12px; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);">
-          <span></span> Lisansımı Yenile / Süre Uzat
-        </button>
-        <a href="fiyatlar.html" style="flex: 0.9; background: #059669; color: #ffffff; text-decoration: none; padding: 12px; border-radius: 12px; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center;">
-          <span></span> Paketleri Gör
+      <!-- YENİ ÜRÜN ANAHTARI AKTİVASYONU -->
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; margin-bottom: 18px;">
+        <label for="lic-modal-new-key" style="display: block; font-size: 11.5px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;">Yeni Ürün Anahtarı Aktifleştir</label>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <input type="text" id="lic-modal-new-key" oninput="this.value = this.value.toUpperCase()" placeholder="DK-PRO-12M-XXXXXX-XXXX" style="flex: 1; min-width: 210px; height: 42px; padding: 0 14px; font-size: 13.5px; font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #0f172a; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 10px; outline: none;">
+          <button type="button" onclick="applyModalLicenseKey()" style="height: 42px; padding: 0 18px; border-radius: 10px; background: #0f172a; color: #ffffff; border: none; font-size: 13.5px; font-weight: 600; cursor: pointer; white-space: nowrap;">Anahtarı Uygula</button>
+        </div>
+      </div>
+
+      <!-- ANA AKSİYON BUTONLARI -->
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="fiyatlar.html" style="flex: 1; min-width: 190px; height: 42px; background: var(--dk-primary); color: #ffffff; text-decoration: none; border-radius: 10px; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+          <span>Paketleri &amp; Fiyatları İncele</span>
         </a>
+        <button type="button" onclick="openLicenseRenewalWhatsApp()" style="flex: 1; min-width: 190px; height: 42px; background: #ffffff; color: #1e293b; border: 1.5px solid #e2e8f0; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+          <span>Süre Uzatma Talebi</span>
+        </button>
       </div>
-
-      <!-- TEST KONSOLU (KULLANICININ DENEYEBİLMESİ İÇİN) -->
-      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px;">
-        <div style="font-size: 11px; font-weight: 800; color: #64748b; margin-bottom: 6px; text-transform: uppercase;">Canlı Süre & Lisans Test Konsolu:</div>
-        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-          <button type="button" onclick="testAddDays(30)" style="background: #ffffff; border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; color: #059669;">+30 Gün Ekle</button>
-          <button type="button" onclick="testSetDays(3)" style="background: #fffbeb; border: 1px solid #fde68a; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; color: #b45309;">⚠️ Son 3 Gün Kaldı Modu</button>
-          <button type="button" onclick="testSetDays(0)" style="background: #fef2f2; border: 1px solid #fecaca; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; color: #dc2626;">⛔ Süresi Doldu Modu</button>
-          <button type="button" onclick="testSwitchTier('Giriş Paketi', 1)" style="background: #ffffff; border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; color: #334155;">Giriş Paketi Yap</button>
-          <button type="button" onclick="testSwitchTier('Sınırsız Paket', 12)" style="background: #ffffff; border: 1px solid #cbd5e1; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; color: #065f46;">Sınırsız Yap</button>
-        </div>
-      </div>
-
     </div>
   </div>
 
@@ -6311,11 +6341,41 @@ a.dk-brand-pod, .dk-brand-pod {
 
     // 2. Ticari Lisans Modalı
     function openLicenseModal() {
+      if (typeof syncLicenseUI === 'function') syncLicenseUI();
       document.getElementById('modal-commercial-license').style.display = 'flex';
     }
 
     function closeLicenseModal() {
       document.getElementById('modal-commercial-license').style.display = 'none';
+    }
+
+    function copyModalLicenseKey(btn) {
+      var keyEl = document.getElementById('lic-card-key');
+      var code = keyEl ? keyEl.textContent.trim() : 'DK-KRM-12M-8A4F92-C71E';
+      if (typeof copySingleText === 'function') {
+        copySingleText(code, btn);
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(code);
+        if (typeof dkNotify === 'function') dkNotify('Ürün anahtarı panoya kopyalandı: ' + code);
+      }
+    }
+
+    function applyModalLicenseKey() {
+      var inp = document.getElementById('lic-modal-new-key');
+      var code = inp ? inp.value.trim().toUpperCase() : '';
+      if (!code || typeof window.DKLicense === 'undefined') {
+        if (typeof dkNotify === 'function') dkNotify('Lütfen geçerli formatta bir ürün anahtarı girin.');
+        return;
+      }
+      var res = window.DKLicense.activateLicenseSession(code);
+      if (!res) {
+        if (typeof dkNotify === 'function') dkNotify('Geçersiz veya hatalı ürün anahtarı. Lütfen kodunuzu kontrol edin.');
+        return;
+      }
+      if (inp) inp.value = '';
+      if (typeof syncLicenseUI === 'function') syncLicenseUI();
+      if (typeof window.syncHeaderSessionBadge === 'function') window.syncHeaderSessionBadge();
+      if (typeof dkNotify === 'function') dkNotify(res.planName + ' (' + res.days + ' Gün) başarıyla aktifleştirildi!');
     }
 
     function contactForSalesLicense() {
@@ -12767,9 +12827,14 @@ function initLicenseUI() {
   var cardKey = document.getElementById('lic-card-key');
   var cardBadge = document.getElementById('lic-card-status-badge');
 
+  var resolvedKey = '';
+  try { resolvedKey = localStorage.getItem('dk_license_code') || ''; } catch(e) {}
+  if (!resolvedKey && lic && lic.licenseKey && lic.licenseKey !== 'VIP365') resolvedKey = lic.licenseKey;
+  if (!resolvedKey) resolvedKey = 'DK-KRM-12M-8A4F92-C71E';
+
   if (cardTier) cardTier.textContent = lic.tier;
   if (cardDays) cardDays.textContent = daysLeft + ' Gün Kaldı';
-  if (cardKey) cardKey.textContent = lic.licenseKey;
+  if (cardKey) cardKey.textContent = resolvedKey;
   if (cardExp && lic.expiryDate) {
     var d = new Date(lic.expiryDate);
     cardExp.textContent = d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -12805,9 +12870,11 @@ function initLicenseUI() {
     } else {
       banner.style.display = 'none';
       if (cardBadge) {
-        cardBadge.textContent = 'AKTİF';
-        cardBadge.style.background = '#1e3a8a';
-        cardBadge.style.color = '#d4af37';
+        cardBadge.innerHTML = '<span style="width: 7px; height: 7px; border-radius: 50%; background: var(--dk-primary);"></span>AKTİF LİSANS';
+        cardBadge.style.background = 'var(--dk-primary-soft)';
+        cardBadge.style.color = 'var(--dk-primary-dark)';
+        cardBadge.style.border = '1px solid var(--dk-primary-border)';
+      }
       }
     }
   }
