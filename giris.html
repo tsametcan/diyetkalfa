@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <script src="diyetkalfa_notify.js"></script>
+  <script src="dk-license.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>Diyetisyen &amp; Merkez Girişi | DiyetKalfa</title>
   <meta name="description" content="DiyetKalfa lisanslı beslenme merkezinize ve danışan yönetim panelinize güvenle giriş yapın.">
@@ -582,7 +583,7 @@
         <!-- 2'li Giriş Yöntemi Seçici (Segmented Control) -->
         <div class="login-seg-tabs" role="tablist">
           <button type="button" id="seg-btn-email" class="login-seg-btn active" onclick="switchLoginMethod('email')">E-Posta &amp; Şifre</button>
-          <button type="button" id="seg-btn-license" class="login-seg-btn" onclick="switchLoginMethod('license')">Lisans Kodu ile Giriş</button>
+          <button type="button" id="seg-btn-license" class="login-seg-btn" onclick="switchLoginMethod('license')">Ürün Anahtarı ile Giriş</button>
         </div>
 
         <div id="dk-login-redirect-banner" style="display: none; background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #065f46; border-radius: 12px; padding: 11px 14px; margin-bottom: 16px; font-size: 12.5px; font-weight: 700; line-height: 1.45;">
@@ -618,7 +619,7 @@
               <label class="fld-label" for="login-page-license">
                 <span>KURUMSAL LİSANS KODUNUZ</span>
               </label>
-              <input type="text" id="login-page-license" class="fld-input" placeholder="Örn: DK-PRO-2026-8492" oninput="this.value = this.value.toUpperCase()" style="text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600;">
+              <input type="text" id="login-page-license" class="fld-input" placeholder="Örn: DK-PRO-12M-A3F91C-4B2E" oninput="this.value = this.value.toUpperCase()" style="text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600;">
               <div style="font-size: 12px; color: #64748b; line-height: 1.5; margin-top: 8px;">
                 Kayıt sonrası oluşturulan sertifika kodunuzla şifresiz doğrudan giriş yapabilirsiniz.
               </div>
@@ -833,12 +834,12 @@ function handleFullPageLogin(e) {
   var pass = '';
   if (dkLoginMode === 'license') {
     var licVal = document.getElementById('login-page-license') ? document.getElementById('login-page-license').value.trim().toUpperCase() : '';
-    var savedLic = '';
-    try { savedLic = (localStorage.getItem('dk_license_code') || '').trim().toUpperCase(); } catch (le) {}
-    var isKnown = (savedLic && licVal === savedLic) || licVal === 'VIP365';
-    var isValidFmt = /^DK-[A-Z0-9-]{7,}$/.test(licVal) && licVal.length >= 10;
-    if (!licVal || (!isKnown && !isValidFmt)) {
-      var msgLic = 'Lütfen geçerli bir DiyetKalfa lisans kodu girin (Örn: DK-PRO-2026-8492).';
+    var parsed = (window.DKLicense && typeof window.DKLicense.validateLicenseKey === 'function')
+      ? window.DKLicense.validateLicenseKey(licVal)
+      : { valid: false };
+
+    if (!parsed || !parsed.valid) {
+      var msgLic = 'Geçersiz veya hatalı ürün anahtarı. Lütfen kodunuzu kontrol edin.';
       if (errEl) {
         errEl.textContent = msgLic;
         errEl.style.display = 'block';
@@ -846,37 +847,17 @@ function handleFullPageLogin(e) {
       if (typeof dkNotify === 'function') dkNotify(msgLic, 'warning', { focus: 'login-page-license' });
       return;
     }
+
     var redirectTabLic = '';
     try { redirectTabLic = new URLSearchParams(window.location.search).get('redirect_tab') || ''; } catch(ex) {}
 
-    if (licVal !== 'VIP365') {
-      var expAt = '';
-      try { expAt = localStorage.getItem('dk_license_expiry') || ''; } catch (ee) {}
-      if (!expAt || Date.parse(expAt) <= Date.now()) {
-        expAt = new Date(Date.now() + (licVal.indexOf('TRIAL') >= 0 ? 7 : 365) * 86400000).toISOString();
-      }
-      var planNm = (licVal.indexOf('KRM') >= 0) ? 'Kurumsal Paket' : (licVal.indexOf('STD') >= 0 ? 'Standart Paket' : (licVal.indexOf('BAS') >= 0 ? 'Başlangıç Paketi' : 'Profesyonel Paket'));
-      try {
-        var existingSess = JSON.parse(localStorage.getItem('dk_user_session') || 'null');
-        var sessObj = (existingSess && typeof existingSess === 'object') ? existingSess : {};
-        sessObj.userId = sessObj.userId || ('lic_' + Date.now());
-        sessObj.licenseKey = licVal;
-        sessObj.plan = sessObj.plan || planNm;
-        sessObj.expiresAt = expAt;
-        localStorage.setItem('dk_user_session', JSON.stringify(sessObj));
-        localStorage.setItem('dk_license_status', 'active');
-        localStorage.setItem('dk_license_expires_at', expAt);
-        localStorage.setItem('dk_license_code', licVal);
-      } catch (se) {}
-      if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.launchPanelWithTransition === 'function') {
-        window.DiyetKalfaDB.launchPanelWithTransition('login', { name: 'Değerli Diyetisyenimiz', plan: planNm, licenseKey: licVal }, redirectTabLic);
-      } else {
-        window.location.href = 'panel.html?entry=login' + (redirectTabLic ? ('&tab=' + encodeURIComponent(redirectTabLic)) : '');
-      }
-      return;
+    window.DKLicense.activateLicenseSession(parsed);
+    if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.launchPanelWithTransition === 'function') {
+      window.DiyetKalfaDB.launchPanelWithTransition('login', { name: 'Değerli Diyetisyenimiz', plan: parsed.planName, licenseKey: parsed.code }, redirectTabLic);
+    } else {
+      window.location.href = 'panel.html?entry=login' + (redirectTabLic ? ('&tab=' + encodeURIComponent(redirectTabLic)) : '');
     }
-    email = licVal;
-    pass = licVal;
+    return;
   } else {
     email = document.getElementById('login-page-email') ? document.getElementById('login-page-email').value.trim() : '';
     pass = document.getElementById('login-page-password') ? document.getElementById('login-page-password').value : '';

@@ -59,6 +59,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <meta charset="UTF-8">
   <script src="diyetkalfa_notify.js"></script>
+  <script src="dk-license.js"></script>
   <script>
     (function dkPanelRouteGuard() {
       try {
@@ -15107,28 +15108,40 @@ body.theme-dark .food-gi-pill.dk-gi-high { background: rgba(239,68,68,0.16) !imp
       var lic = (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.getActiveSession === 'function')
         ? window.DiyetKalfaDB.getActiveSession()
         : JSON.parse(localStorage.getItem('diyetkalfa_license') || 'null');
+      var lsCode = '';
+      var lsPlan = '';
+      var lsDays = 0;
+      var lsExp = '';
+      try {
+        lsCode = localStorage.getItem('dk_license_code') || '';
+        lsPlan = localStorage.getItem('dk_license_plan') || '';
+        lsDays = parseInt(localStorage.getItem('dk_license_days') || '0', 10) || 0;
+        lsExp = localStorage.getItem('dk_license_expires_at') || localStorage.getItem('dk_license_expiry') || '';
+      } catch (eLs) {}
       var hasRealBuyer = false;
-      if (lic) {
-        var daysLeft = 7;
-        if (lic.expiryDate) {
-          daysLeft = Math.max(0, Math.ceil((new Date(lic.expiryDate).getTime() - Date.now()) / 86400000));
+      if (lic || lsCode) {
+        var daysLeft = lsDays || 7;
+        var expRef = (lic && lic.expiryDate) || lsExp;
+        if (expRef) {
+          daysLeft = Math.max(0, Math.ceil((new Date(expRef).getTime() - Date.now()) / 86400000));
         }
         var tierSpan = document.getElementById('header-license-tier');
         var daysSpan = document.getElementById('header-license-days');
-        var activeCodeTip = '';
-        try { activeCodeTip = localStorage.getItem('dk_license_code') || lic.licenseKey || 'DK-KRM-2026-AKTIF'; } catch(e3) {}
-        if (lic.isPaid) {
-          var tierLbl = (lic.tier && lic.tier.indexOf('Kurumsal') >= 0) ? 'Kurumsal Lisans' : (lic.tier || 'Kurumsal Lisans');
-          if (tierSpan) tierSpan.textContent = tierLbl;
-          if (daysSpan) daysSpan.textContent = daysLeft + ' Gün Kaldı';
-          btn.title = tierLbl + ' • ' + daysLeft + ' Gün Kaldı • Kod: ' + activeCodeTip + (lic.expiryDate ? (' (Bitiş: ' + new Date(lic.expiryDate).toLocaleDateString('tr-TR') + ')') : '');
-        } else if (lic.isTrial) {
-          if (tierSpan) tierSpan.textContent = '7 Günlük Deneme';
+        var activeCodeTip = lsCode || (lic && lic.licenseKey) || 'DK-KRM-2026-AKTIF';
+        var isTrialLic = (lic && lic.isTrial) || (lsDays > 0 && lsDays <= 7 && activeCodeTip.indexOf('07D') >= 0);
+        var resolvedPlan = lsPlan || (lic && lic.tier) || 'Kurumsal Lisans';
+        if (resolvedPlan.indexOf('Kurumsal') >= 0) resolvedPlan = 'Kurumsal Lisans';
+        if (isTrialLic) {
+          if (tierSpan) tierSpan.textContent = resolvedPlan + ' (Deneme)';
           if (daysSpan) daysSpan.textContent = (daysLeft > 0 ? (daysLeft + ' Gün Kaldı') : 'Süre doldu');
-          btn.title = '7 Günlük Deneme • ' + daysLeft + ' Gün Kaldı • Kod: ' + activeCodeTip;
+          btn.title = resolvedPlan + ' • ' + daysLeft + ' Gün Kaldı • Kod: ' + activeCodeTip;
+        } else {
+          if (tierSpan) tierSpan.textContent = resolvedPlan;
+          if (daysSpan) daysSpan.textContent = (daysLeft > 0 ? (daysLeft + ' Gün Kaldı') : 'Süre doldu');
+          btn.title = resolvedPlan + ' • ' + daysLeft + ' Gün Kaldı • Kod: ' + activeCodeTip + (expRef ? (' (Bitiş: ' + new Date(expRef).toLocaleDateString('tr-TR') + ')') : '');
         }
         hasRealBuyer = Boolean(
-          (lic.isPaid || lic.isTrial) &&
+          lic && (lic.isPaid || lic.isTrial) &&
           lic.hasCustomUserName &&
           lic.dietitianName &&
           lic.dietitianName !== 'Uzman Diyetisyen' &&

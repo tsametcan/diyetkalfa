@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>DiyetKalfa Lisans Yönetim Merkezi</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <script src="diyetkalfa_notify.js"></script>
+  <script src="dk-license.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 0% 0%, rgba(5, 150, 105, 0.09) 0%, transparent 45%),
+                  radial-gradient(circle at 100% 100%, rgba(15, 23, 42, 0.06) 0%, transparent 45%),
+                  #f8fafc;
+      color: #0f172a;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .num-font {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.025em;
+    }
+    .pin-gate-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .pin-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.10);
+      text-align: center;
+    }
+    .pin-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: #ecfdf5;
+      border: 1px solid rgba(5, 150, 105, 0.22);
+      color: #059669;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .admin-shell {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+    .admin-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 18px;
+      padding: 18px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.03);
+    }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 900px) {
+      .admin-grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 4px 18px -4px rgba(15, 23, 42, 0.04);
+    }
+    .fld-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+    .fld-input, .fld-select {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 11px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+    .fld-input:focus, .fld-select:focus {
+      background: #ffffff;
+      border-color: #059669;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+    .btn-primary {
+      height: 46px;
+      padding: 0 20px;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 11px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-secondary {
+      height: 40px;
+      padding: 0 15px;
+      background: #ffffff;
+      color: #1e293b;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-secondary:hover {
+      border-color: #059669;
+      color: #047857;
+      background: #ecfdf5;
+    }
+    .cert-box {
+      background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%);
+      border: 1.5px solid rgba(5, 150, 105, 0.30);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .cert-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 700;
+      color: #065f46;
+      letter-spacing: 0.06em;
+      word-break: break-all;
+      margin: 6px 0 8px;
+    }
+    .wa-preview {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.55;
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+    .history-table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    thead th {
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: 13px 16px;
+      font-size: 13.5px;
+      color: #1e293b;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    .pill-pkg {
+      display: inline-block;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid rgba(5, 150, 105, 0.22);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PIN KİLİT EKRANI -->
+  <div id="admin-pin-gate" class="pin-gate-wrap">
+    <div class="pin-card">
+      <div class="pin-ico">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h1 style="font-size: 22px; font-weight: 800; color: #0f172a; margin-bottom: 6px;">DiyetKalfa Lisans Yönetim Merkezi</h1>
+      <p style="font-size: 13.5px; color: #64748b; margin-bottom: 22px; line-height: 1.5;">
+        16.7M+ algoritmik imzalı ürün anahtarı üretmek için yönetici PIN kodunu girin.
+      </p>
+      <form onsubmit="verifyAdminPin(event)">
+        <div style="text-align: left; margin-bottom: 16px;">
+          <label class="fld-label" for="admin-pin-input">Yönetici PIN Kodu</label>
+          <input type="password" id="admin-pin-input" class="fld-input" placeholder="••••••" autocomplete="off" autofocus style="text-align: center; font-size: 18px; letter-spacing: 0.2em;">
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%;">
+          <span>Yönetici Panelini Aç</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ANA LİSANS ÜRETİM MERKEZİ -->
+  <div id="admin-workspace" class="admin-shell" style="display: none;">
+    <header class="admin-topbar">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 40px; height: 40px; border-radius: 12px; background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.22); color: #059669; display: inline-flex; align-items: center; justify-content: center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+        </div>
+        <div>
+          <h1 style="font-size: 20px; font-weight: 800; color: #0f172a;">DiyetKalfa Lisans Yönetim Merkezi</h1>
+          <div style="font-size: 12.5px; color: #64748b;">Algoritmik İmzalı Ürün Anahtarı Motoru • 16.777.216+ Kombinasyon Kapasitesi</div>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <button type="button" onclick="changeAdminPin()" class="btn-secondary">PIN Değiştir</button>
+        <button type="button" onclick="lockAdminPanel()" class="btn-secondary" style="color: #be123c; border-color: #fecdd3; background: #fff1f2;">Kilitle</button>
+      </div>
+    </header>
+
+    <div class="admin-grid">
+      <!-- SOL: ANAHTAR ÜRETİM FORMU -->
+      <section class="card">
+        <h2 style="font-size: 17px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">Yeni Ürün Anahtarı Üret</h2>
+        <p style="font-size: 13px; color: #64748b; margin-bottom: 20px;">Paket ve süre seçin; gizli tuz (salt) imzalı benzersiz lisans kodu anında hesaplansın.</p>
+
+        <form onsubmit="handleGenerateKey(event)">
+          <div style="margin-bottom: 16px;">
+            <label class="fld-label" for="gen-client-name">Danışan / Merkez Adı</label>
+            <input type="text" id="gen-client-name" class="fld-input" placeholder="Örn: Dyt. Ayşe Yılmaz / Dengeli Yaşam Merkezi" required>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px;">
+            <div>
+              <label class="fld-label" for="gen-pkg">Paket Seçimi</label>
+              <select id="gen-pkg" class="fld-select">
+                <option value="BAS">Başlangıç (BAS)</option>
+                <option value="STD">Standart (STD)</option>
+                <option value="PRO" selected>Profesyonel (PRO)</option>
+                <option value="KRM">Kurumsal (KRM)</option>
+              </select>
+            </div>
+            <div>
+              <label class="fld-label" for="gen-dur">Lisans Süresi</label>
+              <select id="gen-dur" class="fld-select">
+                <option value="07D">7 Gün Deneme (07D)</option>
+                <option value="01M">1 Ay / 30 Gün (01M)</option>
+                <option value="06M">6 Ay / 180 Gün (06M)</option>
+                <option value="12M" selected>12 Ay / 365 Gün (12M)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" id="btn-generate-key" class="btn-primary" style="width: 100%;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+            <span>Benzersiz Ürün Anahtarı Üret</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- SAĞ: SERTİFİKA KUTUSU & WHATSAPP TESLİM -->
+      <section class="card">
+        <h2 style="font-size: 17px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">Lisans Sertifikası &amp; Teslim Metni</h2>
+        <p style="font-size: 13px; color: #64748b; margin-bottom: 18px;">Üretilen kodu veya hazır WhatsApp teslim mesajını tek tıkla kopyalayın.</p>
+
+        <div id="cert-empty-state" style="background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 16px; padding: 36px 20px; text-align: center; color: #64748b; font-size: 13.5px;">
+          Sol taraftan bilgileri doldurup <strong>"Benzersiz Ürün Anahtarı Üret"</strong> butonuna bastığınızda sertifika burada oluşturulur.
+        </div>
+
+        <div id="cert-result-state" style="display: none;">
+          <div class="cert-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span style="font-size: 11px; font-weight: 700; color: #059669; text-transform: uppercase; letter-spacing: 0.06em;">İmzalı Ürün Anahtarı</span>
+              <span id="cert-meta-pill" class="pill-pkg">Profesyonel • 12 Ay</span>
+            </div>
+            <div id="cert-code-display" class="cert-code">DK-PRO-12M-000000-0000</div>
+            <div id="cert-client-display" style="font-size: 13px; color: #475569; font-weight: 500;"></div>
+          </div>
+
+          <div class="wa-preview" id="cert-wa-preview"></div>
+
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" onclick="copyCurrentKey()" class="btn-secondary" style="flex: 1;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Kodu Kopyala</span>
+            </button>
+            <button type="button" onclick="copyCurrentWaMsg()" class="btn-primary" style="flex: 1.4; height: 40px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>WhatsApp Teslim Mesajını Kopyala</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ÜRETİLEN ANAHTARLAR GEÇMİŞİ -->
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+        <div>
+          <h2 style="font-size: 17px; font-weight: 700; color: #0f172a;">Üretilen Anahtarlar Geçmişi</h2>
+          <p style="font-size: 13px; color: #64748b; margin-top: 2px;">Oluşturduğunuz tüm lisans anahtarları tarayıcınızda güvenle saklanır.</p>
+        </div>
+        <input type="text" id="history-search" class="fld-input" placeholder="Müşteri adı veya kod ara..." oninput="renderHistory()" style="max-width: 280px; height: 40px;">
+      </div>
+
+      <div class="history-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tarih</th>
+              <th>Danışan / Merkez</th>
+              <th>Paket</th>
+              <th>Süre</th>
+              <th>Ürün Anahtarı</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+<script>
+var STORAGE_KEYS = 'dk_admin_generated_keys';
+var STORAGE_PIN = 'dk_admin_pin';
+var STORAGE_UNLOCKED = 'dk_admin_unlocked';
+var currentGeneratedRecord = null;
+
+function getAdminPin() {
+  try { return localStorage.getItem(STORAGE_PIN) || '202634'; } catch (e) { return '202634'; }
+}
+
+function verifyAdminPin(e) {
+  if (e) e.preventDefault();
+  var inp = document.getElementById('admin-pin-input');
+  var val = inp ? inp.value.trim() : '';
+  if (val === getAdminPin()) {
+    try { sessionStorage.setItem(STORAGE_UNLOCKED, '1'); } catch (ex) {}
+    document.getElementById('admin-pin-gate').style.display = 'none';
+    document.getElementById('admin-workspace').style.display = 'block';
+    renderHistory();
+    if (typeof dkNotify === 'function') dkNotify('Yönetici oturumu açıldı.', 'success');
+  } else {
+    if (typeof dkNotify === 'function') dkNotify('Hatalı yönetici PIN kodu.', 'warning', { focus: 'admin-pin-input' });
+    if (inp) { inp.value = ''; inp.focus(); }
+  }
+}
+
+function lockAdminPanel() {
+  try { sessionStorage.removeItem(STORAGE_UNLOCKED); } catch (e) {}
+  document.getElementById('admin-workspace').style.display = 'none';
+  document.getElementById('admin-pin-gate').style.display = 'flex';
+  var inp = document.getElementById('admin-pin-input');
+  if (inp) { inp.value = ''; inp.focus(); }
+}
+
+function changeAdminPin() {
+  var newPin = prompt('Yeni Yönetici PIN kodunuzu girin (en az 4 hane):');
+  if (!newPin) return;
+  newPin = newPin.trim();
+  if (newPin.length < 4) {
+    if (typeof dkNotify === 'function') dkNotify('PIN kodu en az 4 karakter olmalıdır.', 'warning');
+    return;
+  }
+  try { localStorage.setItem(STORAGE_PIN, newPin); } catch (e) {}
+  if (typeof dkNotify === 'function') dkNotify('Yönetici PIN kodu güncellendi.', 'success');
+}
+
+function loadHistory() {
+  try {
+    var arr = JSON.parse(localStorage.getItem(STORAGE_KEYS) || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+
+function saveHistory(arr) {
+  try { localStorage.setItem(STORAGE_KEYS, JSON.stringify(arr || [])); } catch (e) {}
+}
+
+function buildWaMessage(rec) {
+  return 'Merhaba ' + rec.client + ',\n\nDiyetKalfa ' + rec.planName + ' (' + rec.durLabel + ') lisans anahtarınız aktif edilmiştir:\n' +
+    rec.code + '\n\nGiriş Adresi: https://tsametcan.github.io/diyetkalfa/giris.html\n"Ürün Anahtarı ile Giriş" sekmesinden kodunuzu yapıştırarak panelinize hemen erişebilirsiniz.';
+}
+
+function handleGenerateKey(e) {
+  if (e) e.preventDefault();
+  var clientEl = document.getElementById('gen-client-name');
+  var pkgEl = document.getElementById('gen-pkg');
+  var durEl = document.getElementById('gen-dur');
+
+  var client = clientEl ? clientEl.value.trim() : '';
+  if (!client) {
+    if (typeof dkNotify === 'function') dkNotify('Lütfen danışan veya merkez adını girin.', 'warning', { focus: 'gen-client-name' });
+    return;
+  }
+
+  var pkgCode = pkgEl ? pkgEl.value : 'PRO';
+  var durCode = durEl ? durEl.value : '12M';
+  var code = window.DKLicense.generateLicenseKey(pkgCode, durCode);
+  var pkgInfo = window.DKLicense.PACKAGES[pkgCode];
+  var durInfo = window.DKLicense.DURATIONS[durCode];
+
+  var rec = {
+    id: 'key_' + Date.now(),
+    date: new Date().toLocaleString('tr-TR'),
+    client: client,
+    pkgCode: pkgCode,
+    planName: pkgInfo ? pkgInfo.name : 'Profesyonel Paket',
+    durCode: durCode,
+    durLabel: durInfo ? durInfo.label : '12 Ay',
+    code: code
+  };
+
+  currentGeneratedRecord = rec;
+  var arr = loadHistory();
+  arr.unshift(rec);
+  saveHistory(arr);
+
+  document.getElementById('cert-empty-state').style.display = 'none';
+  document.getElementById('cert-result-state').style.display = 'block';
+  document.getElementById('cert-code-display').textContent = rec.code;
+  document.getElementById('cert-meta-pill').textContent = rec.planName + ' • ' + rec.durLabel;
+  document.getElementById('cert-client-display').textContent = 'Lisans Sahibi: ' + rec.client;
+  document.getElementById('cert-wa-preview').textContent = buildWaMessage(rec);
+
+  if (clientEl) clientEl.value = '';
+  renderHistory();
+  if (typeof dkNotify === 'function') dkNotify('Yeni algoritmik lisans anahtarı üretildi.', 'success');
+}
+
+function copyText(text, msg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      if (typeof dkNotify === 'function') dkNotify(msg, 'success');
+    });
+  }
+}
+
+function copyCurrentKey() {
+  if (!currentGeneratedRecord) return;
+  copyText(currentGeneratedRecord.code, 'Ürün anahtarı panoya kopyalandı.');
+}
+
+function copyCurrentWaMsg() {
+  if (!currentGeneratedRecord) return;
+  copyText(buildWaMessage(currentGeneratedRecord), 'WhatsApp teslim mesajı panoya kopyalandı.');
+}
+
+function escHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, function(c) {
+    return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
+  });
+}
+
+function copyHistoryCode(code) {
+  copyText(code, 'Ürün anahtarı kopyalandı: ' + code);
+}
+
+function copyHistoryWa(id) {
+  var rec = loadHistory().find(function(r) { return r.id === id; });
+  if (!rec) return;
+  copyText(buildWaMessage(rec), 'WhatsApp teslim mesajı kopyalandı.');
+}
+
+function deleteHistoryItem(id) {
+  var arr = loadHistory().filter(function(r) { return r.id !== id; });
+  saveHistory(arr);
+  renderHistory();
+}
+
+function renderHistory() {
+  var tbody = document.getElementById('history-tbody');
+  if (!tbody) return;
+  var q = (document.getElementById('history-search') ? document.getElementById('history-search').value.trim().toLowerCase() : '');
+  var arr = loadHistory().filter(function(r) {
+    if (!q) return true;
+    return (r.client || '').toLowerCase().indexOf(q) >= 0 || (r.code || '').toLowerCase().indexOf(q) >= 0;
+  });
+
+  if (arr.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding: 28px; color: #64748b;">Henüz üretilmiş ürün anahtarı bulunmuyor.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = arr.map(function(r) {
+    return '<tr>' +
+      '<td>' + escHtml(r.date) + '</td>' +
+      '<td><strong>' + escHtml(r.client) + '</strong></td>' +
+      '<td><span class="pill-pkg">' + escHtml(r.planName) + '</span></td>' +
+      '<td>' + escHtml(r.durLabel) + '</td>' +
+      '<td><code style="font-family:\'JetBrains Mono\',monospace; font-weight:700; color:#065f46; background:#ecfdf5; padding:4px 8px; border-radius:6px;">' + escHtml(r.code) + '</code></td>' +
+      '<td>' +
+        '<div style="display:inline-flex; gap:6px;">' +
+          '<button type="button" onclick="copyHistoryCode(\'' + escHtml(r.code) + '\')" class="btn-secondary" style="height:32px; padding:0 10px; font-size:12px;">Kodu Kopyala</button>' +
+          '<button type="button" onclick="copyHistoryWa(\'' + escHtml(r.id) + '\')" class="btn-secondary" style="height:32px; padding:0 10px; font-size:12px;">WhatsApp</button>' +
+          '<button type="button" onclick="deleteHistoryItem(\'' + escHtml(r.id) + '\')" class="btn-secondary" style="height:32px; padding:0 10px; font-size:12px; color:#be123c; border-color:#fecdd3;">Sil</button>' +
+        '</div>' +
+      '</td>' +
+    '</tr>';
+  }).join('');
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+  try {
+    if (sessionStorage.getItem(STORAGE_UNLOCKED) === '1') {
+      document.getElementById('admin-pin-gate').style.display = 'none';
+      document.getElementById('admin-workspace').style.display = 'block';
+      renderHistory();
+    }
+  } catch (e) {}
+});
+</script>
+</body>
+</html>
