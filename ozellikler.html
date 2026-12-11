@@ -52,7 +52,7 @@
       color: var(--text-main);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     /* HEADER */
@@ -475,29 +475,96 @@
       border-radius: 999px;
     }
 
-    /* BOTTOM CTA */
+    /* BOTTOM CTA (LUXURY EMERALD-OBSIDIAN) */
     .bottom-cta-banner {
-      background: linear-gradient(135deg, var(--luxury-green) 0%, var(--luxury-green-dark) 50%, #020617 100%);
+      max-width: 1220px;
+      width: calc(100% - 32px);
+      margin: 56px auto;
+      padding: 64px 32px;
+      border-radius: 28px;
+      background: radial-gradient(circle at 50% 0%, #0d5c46 0%, #05291f 58%, #02140f 100%);
+      box-shadow: 0 32px 70px -20px rgba(2, 20, 15, 0.35);
       color: #ffffff;
-      padding: 70px 24px;
       text-align: center;
-      border-top: 2px solid var(--gold-accent);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(52, 211, 153, 0.16);
+    }
+    .bottom-cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(52, 211, 153, 0.16), transparent 55%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
     }
     .cta-inner {
-      max-width: 800px;
+      max-width: 760px;
       margin: 0 auto;
+      position: relative;
+      z-index: 2;
     }
     .cta-inner h2 {
-      font-family: var(--font-display);
-      font-size: clamp(28px, 4vw, 44px);
-      margin-bottom: 18px;
-      color: #fcf9f5;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      font-size: clamp(30px, 3.6vw, 44px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 0;
+      color: #ffffff;
     }
     .cta-inner p {
-      font-size: 16.5px;
-      color: #c9dbd1;
-      margin-bottom: 30px;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 620px;
+      margin: 14px auto 32px;
       line-height: 1.6;
+    }
+    .dk-cta-btn-white {
+      height: 50px;
+      padding: 0 28px;
+      border-radius: 13px;
+      background: #ffffff;
+      color: #064e3b;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dk-cta-btn-white:hover {
+      background: #ecfdf5;
+      transform: translateY(-2px);
+    }
+    .dk-cta-btn-glass {
+      height: 50px;
+      padding: 0 24px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dk-cta-btn-glass:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-2px);
     }
 
     /* FOOTER */
@@ -757,7 +824,7 @@
   stroke: #ffffff !important;
 }
 </style>
-  <link rel="stylesheet" href="dk-saas-forms.css">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261211b">
 </head>
 <body>
 
@@ -985,9 +1052,8 @@
   <div class="dk-main-command-header">
     <div class="dk-command-inner">
             <!-- Orijinal Yüksek Çözünürlüklü Şeffaf DiyetKalfa Logosu -->
-      <a href="index.html" class="dk-brand-pod" title="DiyetKalfa Klinik Karar Destek Sistemi">
+      <a href="index.html" class="dk-brand-pod" title="DiyetKalfa Beslenme Merkezi &amp; Diyetisyen Platformu">
                 <img src="logo.png" alt="DiyetKalfa" class="dk-embossed-logo">
-        
       </a>
 
       <!-- Center Segmented Pill Navigation Dock (3D Embossed Vector Icons) -->
@@ -1061,7 +1127,7 @@
 
       <!-- Right Executive Action Pod (3D Embossed Vector Icons) -->
             <div class="header-actions dk-action-pod">
-        <a href="demo.html" class="dk-btn-sim">Demo İncele</a>
+        <a href="demo.html" class="dk-btn-sim">Canlı Demo</a>
         <a href="giris.html" class="dk-btn-login">Giriş Yap</a>
         <a href="kayit.html" class="dk-btn-start"><span>Ücretsiz Başla</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
@@ -1533,16 +1599,23 @@
 
 <section class="bottom-cta-banner">
     <div class="cta-inner">
-      <h2>Kliniğinizi Geleceğin Teknolojisiyle Donatın</h2>
+      <div style="display: inline-flex; align-items: center; gap: 7px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(52, 211, 153, 0.25); color: #a7f3d0; padding: 6px 14px; border-radius: 999px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.03em; margin-bottom: 20px;">
+        <span style="width: 6px; height: 6px; border-radius: 50%; background: #34d399; display: inline-block; flex-shrink: 0;"></span>
+        <span>7 GÜN ÜCRETSİZ &amp; KURULUMSUZ DENEYİM</span>
+      </div>
+      <h2>Beslenme Merkezinizi Geleceğin Teknolojisiyle Donatın</h2>
       <p>
-        Hiçbir kredi kartı vermeden anında 7 günlük tam yetkili denemenizi başlatın. Kliniğinizin logosunu tanımlayın ve danışanlarınıza dünya standartlarında hizmet verin.
+        Kredi kartı bilgisi girmeden 7 günlük tam yetkili denemenizi hemen başlatın; kendi logonuzu tanımlayın ve danışanlarınıza bilimsel standartlarda hizmet verin.
       </p>
-      <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
-        <a href="kayit.html" class="btn-gold" style="font-size: 16px; padding: 15px 34px;">
-          <span>✨ 7 Günlük Ücretsiz Denemeyi Başlat</span>
-          <span>→</span>
+      <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+        <a href="kayit.html" class="dk-cta-btn-white">
+          <span>7 Günlük Ücretsiz Denemeyi Başlat</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
-        <a href="demo.html" class="btn-outline-white" style="font-size: 15px;"><span>🖥️ Canlı Demo & İnceleme</span></a>
+        <a href="demo.html" class="dk-cta-btn-glass">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><polygon points="10 7 15 10 10 13 10 7"/></svg>
+          <span>Canlı Demoyu İncele</span>
+        </a>
       </div>
     </div>
   </section>
