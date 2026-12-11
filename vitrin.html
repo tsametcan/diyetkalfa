@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Dijital Beslenme Merkezi Vitrini | DiyetKalfa</title>
+  <meta name="description" content="Kişiye özel beslenme danışmanlığı, randevu ve WhatsApp hızlı iletişim vitrini.">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dk-primary: #059669;
+      --dk-primary-dark: color-mix(in srgb, var(--dk-primary) 82%, #000000);
+      --dk-primary-soft: color-mix(in srgb, var(--dk-primary) 10%, #ffffff);
+      --dk-primary-border: color-mix(in srgb, var(--dk-primary) 28%, transparent);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 10% 0%, var(--dk-primary-soft) 0%, transparent 48%),
+                  radial-gradient(circle at 90% 100%, rgba(15, 23, 42, 0.05) 0%, transparent 45%),
+                  #f8fafc;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .vitrin-card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 26px;
+      padding: 36px 28px 28px;
+      box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.12);
+      text-align: center;
+    }
+    .vitrin-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      background: var(--dk-primary-soft);
+      border: 1.5px solid var(--dk-primary-border);
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.12);
+    }
+    .vitrin-avatar img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+    }
+    .vitrin-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.025em;
+      margin-bottom: 5px;
+    }
+    .vitrin-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dk-primary-dark);
+      margin-bottom: 14px;
+    }
+    .vitrin-about {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .vitrin-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .vitrin-tag {
+      background: var(--dk-primary-soft);
+      color: var(--dk-primary-dark);
+      border: 1px solid var(--dk-primary-border);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .vitrin-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .btn-vitrin-wa {
+      width: 100%;
+      height: 50px;
+      background: var(--dk-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.18);
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+    .btn-vitrin-wa:hover {
+      background: var(--dk-primary-dark);
+      transform: translateY(-1px);
+    }
+    .btn-vitrin-sec {
+      width: 100%;
+      height: 46px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+    .btn-vitrin-sec:hover {
+      border-color: var(--dk-primary);
+      color: var(--dk-primary-dark);
+      background: var(--dk-primary-soft);
+    }
+    .vitrin-foot {
+      padding-top: 16px;
+      border-top: 1px solid rgba(15, 23, 42, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+    .vitrin-insta {
+      font-weight: 700;
+      color: #0f172a;
+      text-decoration: none;
+    }
+    .vitrin-insta:hover { color: var(--dk-primary); }
+  </style>
+</head>
+<body>
+  <main class="vitrin-card">
+    <div class="vitrin-avatar">
+      <img src="logo.png" alt="Diyetisyen Vitrini">
+    </div>
+    <h1 id="vitrin-name" class="vitrin-name">Uzman Diyetisyen</h1>
+    <div id="vitrin-title" class="vitrin-title">Sağlıklı Yaşam &amp; Beslenme Merkezi</div>
+    <p id="vitrin-about" class="vitrin-about">Bilimsel, sürdürülebilir ve size özel beslenme programları için online veya yüz yüze randevu oluşturabilirsiniz.</p>
+
+    <div id="vitrin-tags" class="vitrin-tags">
+      <span class="vitrin-tag">Kilo Yönetimi</span>
+      <span class="vitrin-tag">İnsülin Direnci</span>
+      <span class="vitrin-tag">Online Diyet</span>
+    </div>
+
+    <div class="vitrin-actions">
+      <a id="vitrin-wa-btn" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn-vitrin-wa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>WhatsApp'tan Hızlı Bilgi Al</span>
+      </a>
+      <a id="vitrin-insta-btn" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="btn-vitrin-sec">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <span id="vitrin-insta-label">@uzmandiyetisyen</span>
+      </a>
+    </div>
+
+    <footer class="vitrin-foot">
+      <div>KVKK Uyumlu Dijital Beslenme Vitrini</div>
+      <div style="font-size: 11.5px; color: #94a3b8;">DiyetKalfa Altyapısı</div>
+    </footer>
+  </main>
+
+<script>
+(function initLiveVitrin() {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var encoded = params.get('d') || '';
+    var data = {};
+    if (encoded) {
+      var jsonStr = decodeURIComponent(escape(atob(encoded)));
+      data = JSON.parse(jsonStr) || {};
+    } else {
+      if (params.get('name')) data.n = params.get('name');
+      if (params.get('title')) data.t = params.get('title');
+      if (params.get('about')) data.a = params.get('about');
+      if (params.get('phone')) data.p = params.get('phone');
+      if (params.get('insta')) data.i = params.get('insta');
+      if (params.get('tags')) data.g = params.get('tags');
+      if (params.get('color')) data.c = params.get('color');
+    }
+
+    var name = data.n || data.name || 'Uzman Diyetisyen';
+    var title = data.t || data.title || 'Sağlıklı Yaşam & Beslenme Merkezi';
+    var about = data.a || data.about || 'Bilimsel, sürdürülebilir ve size özel beslenme programları için online veya yüz yüze randevu oluşturabilirsiniz.';
+    var phone = String(data.p || data.phone || '').replace(/\D/g, '');
+    var insta = data.i || data.insta || '@uzmandiyetisyen';
+    var tagsRaw = data.g || data.tags || 'Kilo Yönetimi, İnsülin Direnci, Online Diyet';
+    var color = data.c || data.color || '#059669';
+
+    if (/^#[0-9a-fA-F]{6}$/.test(color)) {
+      document.documentElement.style.setProperty('--dk-primary', color);
+    }
+
+    document.title = name + ' | ' + title;
+    var elName = document.getElementById('vitrin-name');
+    var elTitle = document.getElementById('vitrin-title');
+    var elAbout = document.getElementById('vitrin-about');
+    var elTags = document.getElementById('vitrin-tags');
+    var elWa = document.getElementById('vitrin-wa-btn');
+    var elInstaBtn = document.getElementById('vitrin-insta-btn');
+    var elInstaLbl = document.getElementById('vitrin-insta-label');
+
+    if (elName) elName.textContent = name;
+    if (elTitle) elTitle.textContent = title;
+    if (elAbout) elAbout.textContent = about;
+
+    if (elTags) {
+      var list = String(tagsRaw).split(',').map(function(s) { return s.trim(); }).filter(Boolean).slice(0, 10);
+      elTags.innerHTML = '';
+      list.forEach(function(tag) {
+        var sp = document.createElement('span');
+        sp.className = 'vitrin-tag';
+        sp.textContent = tag;
+        elTags.appendChild(sp);
+      });
+    }
+
+    var msg = encodeURIComponent('Merhaba ' + name + ', beslenme danışmanlığı ve randevu hakkında bilgi almak istiyorum.');
+    if (elWa) {
+      if (phone.length >= 10) {
+        var waNum = phone.indexOf('90') === 0 ? phone : ('90' + phone.replace(/^0+/, ''));
+        elWa.href = 'https://wa.me/' + waNum + '?text=' + msg;
+      } else {
+        elWa.href = 'https://wa.me/?text=' + msg;
+      }
+    }
+
+    var cleanInsta = insta.indexOf('@') === 0 ? insta : ('@' + insta);
+    if (elInstaLbl) elInstaLbl.textContent = cleanInsta;
+    if (elInstaBtn) {
+      elInstaBtn.href = 'https://instagram.com/' + encodeURIComponent(cleanInsta.replace(/^@/, ''));
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

@@ -4445,18 +4445,21 @@ a.dk-brand-pod, .dk-brand-pod {
               <input type="text" id="bio-inp-tags" class="form-input" placeholder="Kilo Yönetimi, İnsülin Direnci, PCOS, Sporcu Beslenmesi, Online Diyet" oninput="updateBiolinkPreview()">
             </div>
             <div>
-              <label for="bio-inp-slug" class="form-label">Özel Bio Link Adresiniz</label>
-              <div style="display: flex; align-items: center; gap: 6px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 0 12px; height: 42px;">
-                <span style="font-size: 13px; color: #64748b; font-weight: 600; white-space: nowrap;">diyetkalfa.com/</span>
-                <input type="text" id="bio-inp-slug" style="border: none; background: transparent; outline: none; font-size: 13.5px; font-weight: 700; color: var(--dk-primary-dark); width: 100%;" placeholder="merkez-adiniz" oninput="updateBiolinkPreview()">
+              <label for="bio-live-url-input" class="form-label">Canlı Bio Link Vitrin Adresiniz</label>
+              <div style="display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 0 12px; height: 42px;">
+                <input type="text" id="bio-live-url-input" readonly onclick="this.select()" style="border: none; background: transparent; outline: none; font-size: 12.5px; font-weight: 600; color: var(--dk-primary-dark); width: 100%; font-family: 'Inter', monospace;" value="https://tsametcan.github.io/diyetkalfa/vitrin.html">
+                <input type="hidden" id="bio-inp-slug" value="uzmandiyetisyen">
               </div>
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 1px solid #e2e8f0;">
-              <button type="button" id="btn-bio-copy" onclick="copyBiolinkUrl(this)" class="btn btn-primary" style="flex: 1; min-width: 170px; justify-content: center; padding: 10px 14px; font-weight: 800;">
+              <button type="button" id="btn-bio-copy" onclick="copyBiolinkUrl(this)" class="btn btn-primary" style="flex: 1; min-width: 155px; justify-content: center; padding: 10px 14px; font-weight: 700;">
                 Bio Link Adresini Kopyala
               </button>
-              <button type="button" id="btn-bio-download" onclick="downloadBiolinkHtml()" class="btn btn-pastel-green" style="flex: 1; min-width: 170px; justify-content: center; padding: 10px 14px; font-weight: 800;">
+              <button type="button" id="btn-bio-open-live" onclick="openLiveVitrinFromBio()" class="btn" style="flex: 1; min-width: 155px; justify-content: center; padding: 10px 14px; font-weight: 700; background: var(--dk-primary-soft); color: var(--dk-primary-dark); border: 1.5px solid var(--dk-primary-border);">
+                Canlı Vitrini Aç ↗
+              </button>
+              <button type="button" id="btn-bio-download" onclick="downloadBiolinkHtml()" class="btn" style="flex: 1; min-width: 155px; justify-content: center; padding: 10px 14px; font-weight: 700; background: #ffffff; color: #0f172a; border: 1.5px solid #e2e8f0;">
                 Web Sayfası İndir (.html)
               </button>
             </div>
@@ -4465,41 +4468,41 @@ a.dk-brand-pod, .dk-brand-pod {
 
         <!-- SAĞ: GERÇEK ZAMANLI TELEFON ÖNİZLEMESİ -->
         <div style="display: flex; flex-direction: column; align-items: center;">
-          <div style="font-size: 11.5px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;">CANLI MOBİL ÖNİZLEME (DANIŞAN GÖRÜNÜMÜ)</div>
-          <div style="width: 100%; max-width: 350px; background: #0f172a; border-radius: 38px; padding: 12px; box-shadow: 0 24px 55px rgba(15,23,42,0.18);">
-            <div style="background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 36%); border-radius: 28px; padding: 22px 18px 20px; min-height: 510px; display: flex; flex-direction: column;">
+          <div style="font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;">CANLI MOBİL ÖNİZLEME (DANIŞAN GÖRÜNÜMÜ)</div>
+          <div style="width: 100%; max-width: 350px; background: #f8fafc; border: 8px solid #1e293b; border-radius: 38px; padding: 6px; box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.16);">
+            <div style="background: linear-gradient(180deg, var(--dk-primary-soft) 0%, #ffffff 38%); border-radius: 26px; padding: 20px 18px 18px; min-height: 510px; display: flex; flex-direction: column;">
               <div style="width: 72px; height: 5px; background: #cbd5e1; border-radius: 999px; margin: 0 auto 18px;"></div>
 
               <div style="text-align: center; margin-bottom: 14px;">
-                <div style="width: 66px; height: 66px; border-radius: 20px; background: #ffffff; border: 1.5px solid #bbf7d0; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(6,95,70,0.12);">
-                  <img src="logo.png" alt="Klinik" style="height: 44px; width: auto; object-fit: contain;">
+                <div style="width: 66px; height: 66px; border-radius: 20px; background: #ffffff; border: 1.5px solid var(--dk-primary-border); margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(15,23,42,0.08);">
+                  <img src="logo.png" alt="Merkez Logosu" style="height: 44px; width: auto; object-fit: contain;">
                 </div>
-                <h3 id="bio-prev-name" style="font-size: 18px; font-weight: 900; color: #0f172a; margin: 0 0 3px 0;">Uzman Diyetisyen</h3>
-                <div id="bio-prev-title" style="font-size: 12px; font-weight: 700; color: #047857; margin-bottom: 8px;">Klinik &amp; Fonksiyonel Beslenme Uzmanı</div>
-                <p id="bio-prev-about" style="font-size: 11.5px; color: #475569; line-height: 1.5; margin: 0;">Bilimsel, sürdürülebilir ve size özel beslenme protokolleri için online veya yüz yüze randevu oluşturabilirsiniz.</p>
+                <h3 id="bio-prev-name" style="font-size: 18px; font-weight: 700; color: #0f172a; margin: 0 0 3px 0;">Uzman Diyetisyen</h3>
+                <div id="bio-prev-title" style="font-size: 12px; font-weight: 700; color: var(--dk-primary-dark); margin-bottom: 8px;">Sağlıklı Yaşam &amp; Beslenme Merkezi</div>
+                <p id="bio-prev-about" style="font-size: 12px; color: #475569; line-height: 1.5; margin: 0;">Bilimsel, sürdürülebilir ve size özel beslenme programları için online veya yüz yüze randevu oluşturabilirsiniz.</p>
               </div>
 
               <div id="bio-prev-tags" style="display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin-bottom: 16px;">
-                <span style="background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;">Kilo Yönetimi</span>
-                <span style="background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;">İnsülin Direnci</span>
-                <span style="background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;">Online Diyet</span>
+                <span style="background: var(--dk-primary-soft); color: var(--dk-primary-dark); border: 1px solid var(--dk-primary-border); font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;">Kilo Yönetimi</span>
+                <span style="background: var(--dk-primary-soft); color: var(--dk-primary-dark); border: 1px solid var(--dk-primary-border); font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;">İnsülin Direnci</span>
+                <span style="background: var(--dk-primary-soft); color: var(--dk-primary-dark); border: 1px solid var(--dk-primary-border); font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;">Online Diyet</span>
               </div>
 
               <div style="display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px;">
-                <button type="button" onclick="openBookingModalFromBio()" style="width: 100%; background: linear-gradient(135deg, #065f46, #047857); color: #ffffff; border: none; padding: 12px 14px; border-radius: 13px; font-size: 13px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 16px rgba(6,95,70,0.22);">
+                <button type="button" onclick="openBookingModalFromBio()" style="width: 100%; background: linear-gradient(135deg, var(--dk-primary), var(--dk-primary-dark)); color: #ffffff; border: none; padding: 12px 14px; border-radius: 13px; font-size: 13px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(15,23,42,0.12);">
                   Online veya Yüz Yüze Randevu Al
                 </button>
-                <button type="button" onclick="contactViaBiolinkWhatsApp()" style="width: 100%; background: #ecfdf5; color: #065f46; border: 1.5px solid #6ee7b7; padding: 11px 14px; border-radius: 13px; font-size: 13px; font-weight: 800; cursor: pointer;">
+                <button type="button" onclick="contactViaBiolinkWhatsApp()" style="width: 100%; background: var(--dk-primary-soft); color: var(--dk-primary-dark); border: 1.5px solid var(--dk-primary-border); padding: 11px 14px; border-radius: 13px; font-size: 13px; font-weight: 700; cursor: pointer;">
                   WhatsApp'tan Hızlı Bilgi Al
                 </button>
-                <button type="button" onclick="switchAppTab('diet')" style="width: 100%; background: #f8fafc; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 10px 14px; border-radius: 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;">
-                  Örnek Beslenme Protokollerini Gör
+                <button type="button" onclick="switchAppTab('diet')" style="width: 100%; background: #ffffff; color: #0f172a; border: 1.5px solid #e2e8f0; padding: 10px 14px; border-radius: 13px; font-size: 12.5px; font-weight: 600; cursor: pointer;">
+                  Beslenme Programlarını İncele
                 </button>
               </div>
 
               <div style="margin-top: auto; border-top: 1px solid #e2e8f0; padding-top: 12px; text-align: center;">
-                <div id="bio-prev-insta" style="font-size: 11.5px; font-weight: 800; color: #0f172a; margin-bottom: 3px;">@diyetkalfaklinik</div>
-                <div id="bio-prev-url" style="font-size: 10.5px; color: #64748b;">diyetkalfa.com/klinik</div>
+                <div id="bio-prev-insta" style="font-size: 11.5px; font-weight: 700; color: #0f172a; margin-bottom: 3px;">@uzmandiyetisyen</div>
+                <div id="bio-prev-url" style="font-size: 10.5px; color: #64748b; word-break: break-all;">tsametcan.github.io/diyetkalfa/vitrin.html</div>
               </div>
             </div>
           </div>
@@ -10182,23 +10185,51 @@ a.dk-brand-pod, .dk-brand-pod {
       try { saved = JSON.parse(localStorage.getItem('diyetkalfa_biolink_config') || '{}') || {}; } catch(e) {}
       const p = (typeof clinicProfile !== 'undefined' && clinicProfile) ? clinicProfile : {};
       const defaultName = p.dietitianName || localStorage.getItem('diyetkalfa_dietitian_name') || 'Uzman Diyetisyen';
-      const defaultClinic = p.clinicName || 'Klinik & Fonksiyonel Beslenme Danışmanlığı';
-      const defaultInsta = p.instagram || '@diyetkalfaklinik';
+      const defaultClinic = (p.clinicName && p.clinicName !== 'DiyetKalfa Klinik') ? p.clinicName : 'Sağlıklı Yaşam & Beslenme Merkezi';
+      const defaultInsta = (p.instagram && p.instagram !== '@diyetkalfaklinik') ? p.instagram : '@uzmandiyetisyen';
       const slugifyTr = (s) => String(s || '').replace(/İ/g, 'i').replace(/I/g, 'i').toLowerCase()
         .replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c')
-        .replace(/[^a-z0-9-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'klinik';
+        .replace(/[^a-z0-9-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'uzmandiyetisyen';
       const defaultSlug = slugifyTr(defaultName);
       const safeProfPhone = (p.phone && String(p.phone).indexOf('@') === -1) ? p.phone : '';
       const safeSavedPhone = (saved.phone && String(saved.phone).indexOf('@') === -1) ? saved.phone : '';
       return {
         name: saved.name || defaultName,
-        title: saved.title || defaultClinic,
-        about: saved.about || 'Bilimsel, sürdürülebilir ve size özel beslenme protokolleri için online veya yüz yüze randevu oluşturabilirsiniz.',
+        title: (saved.title && saved.title !== 'DiyetKalfa Klinik') ? saved.title : defaultClinic,
+        about: saved.about || 'Bilimsel, sürdürülebilir ve size özel beslenme programları için online veya yüz yüze randevu oluşturabilirsiniz.',
         phone: saved.phone !== undefined ? safeSavedPhone : safeProfPhone,
-        insta: saved.insta || defaultInsta,
+        insta: (saved.insta && saved.insta !== '@diyetkalfaklinik') ? saved.insta : defaultInsta,
         tags: saved.tags || 'Kilo Yönetimi, İnsülin Direnci, PCOS, Sporcu Beslenmesi, Online Diyet',
         slug: slugifyTr(saved.slug || defaultSlug)
       };
+    }
+
+    function buildLiveVitrinUrl(cfg) {
+      const primaryColor = (getComputedStyle(document.documentElement).getPropertyValue('--dk-primary') || '').trim() || '#059669';
+      const payload = {
+        n: cfg.name || 'Uzman Diyetisyen',
+        t: cfg.title || 'Sağlıklı Yaşam & Beslenme Merkezi',
+        a: cfg.about || '',
+        p: cfg.phone || '',
+        i: cfg.insta || '@uzmandiyetisyen',
+        g: cfg.tags || '',
+        c: primaryColor
+      };
+      const jsonStr = JSON.stringify(payload);
+      let b64 = '';
+      try {
+        b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      } catch(e) {
+        b64 = btoa(jsonStr);
+      }
+      return 'https://tsametcan.github.io/diyetkalfa/vitrin.html?d=' + encodeURIComponent(b64);
+    }
+
+    function openLiveVitrinFromBio() {
+      updateBiolinkPreview();
+      const cfg = getBiolinkConfig();
+      const url = buildLiveVitrinUrl(cfg);
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
 
     function initBiolinkStudio() {
@@ -10218,12 +10249,12 @@ a.dk-brand-pod, .dk-brand-pod {
       const val = (id, fallback) => { const el = document.getElementById(id); return (el && el.value.trim()) ? el.value.trim() : fallback; };
       const cfg = {
         name: val('bio-inp-name', 'Uzman Diyetisyen'),
-        title: val('bio-inp-title', 'Klinik & Fonksiyonel Beslenme Danışmanlığı'),
-        about: val('bio-inp-about', 'Bilimsel, sürdürülebilir ve size özel beslenme protokolleri için online veya yüz yüze randevu oluşturabilirsiniz.'),
+        title: val('bio-inp-title', 'Sağlıklı Yaşam & Beslenme Merkezi'),
+        about: val('bio-inp-about', 'Bilimsel, sürdürülebilir ve size özel beslenme programları için online veya yüz yüze randevu oluşturabilirsiniz.'),
         phone: val('bio-inp-phone', ''),
-        insta: val('bio-inp-insta', '@diyetkalfaklinik'),
+        insta: val('bio-inp-insta', '@uzmandiyetisyen'),
         tags: val('bio-inp-tags', 'Kilo Yönetimi, İnsülin Direnci, Online Diyet'),
-        slug: val('bio-inp-slug', 'klinik').replace(/İ/g,'i').replace(/I/g,'i').toLowerCase().replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9-_]/g, '') || 'klinik'
+        slug: val('bio-inp-slug', 'uzmandiyetisyen').replace(/İ/g,'i').replace(/I/g,'i').toLowerCase().replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9-_]/g, '') || 'uzmandiyetisyen'
       };
       try { localStorage.setItem('diyetkalfa_biolink_config', JSON.stringify(cfg)); } catch(e) {}
 
@@ -10233,16 +10264,19 @@ a.dk-brand-pod, .dk-brand-pod {
       const elTags = document.getElementById('bio-prev-tags');
       const elInsta = document.getElementById('bio-prev-insta');
       const elUrl = document.getElementById('bio-prev-url');
+      const elLiveInp = document.getElementById('bio-live-url-input');
 
+      const liveUrl = buildLiveVitrinUrl(cfg);
       if (elName) elName.textContent = cfg.name;
       if (elTitle) elTitle.textContent = cfg.title;
       if (elAbout) elAbout.textContent = cfg.about;
       if (elInsta) elInsta.textContent = cfg.insta.startsWith('@') ? cfg.insta : '@' + cfg.insta;
-      if (elUrl) elUrl.textContent = 'diyetkalfa.com/' + cfg.slug;
+      if (elLiveInp) elLiveInp.value = liveUrl;
+      if (elUrl) elUrl.textContent = 'tsametcan.github.io/diyetkalfa/vitrin.html?d=...';
 
       if (elTags) {
         const list = cfg.tags.split(',').map(s => s.trim()).filter(Boolean).slice(0, 8);
-        elTags.innerHTML = list.map(t => `<span style="background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;">${dkEscapeHtml(t)}</span>`).join('');
+        elTags.innerHTML = list.map(t => `<span style="background:var(--dk-primary-soft);color:var(--dk-primary-dark);border:1px solid var(--dk-primary-border);font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;">${dkEscapeHtml(t)}</span>`).join('');
       }
     }
 
@@ -10261,7 +10295,7 @@ a.dk-brand-pod, .dk-brand-pod {
     function copyBiolinkUrl(btn) {
       updateBiolinkPreview();
       const cfg = getBiolinkConfig();
-      const url = 'https://diyetkalfa.com/' + cfg.slug;
+      const url = buildLiveVitrinUrl(cfg);
       copySingleText(url, btn);
     }
 
