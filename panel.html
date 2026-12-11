@@ -60,6 +60,7 @@
   <meta charset="UTF-8">
   <script src="diyetkalfa_notify.js"></script>
   <script src="dk-license.js"></script>
+  <link rel="stylesheet" href="dk-saas-forms.css">
   <script>
     (function dkPanelRouteGuard() {
       try {
@@ -4722,7 +4723,7 @@ a.dk-brand-pod, .dk-brand-pod {
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             <button type="button" id="tab-anamnez-diet" onclick="ClinicalAnamnezSuite.switchFormType('diet')" class="btn btn-primary active" style="font-size: 11.5px; padding: 6px 12px;">1. Diyet Anamnez (14 Bölüm)</button>
-            <button type="button" id="tab-anamnez-pilates" onclick="ClinicalAnamnezSuite.switchFormType('pilates')" class="btn btn-secondary" style="font-size: 11.5px; padding: 6px 12px;">2. Klinik Pilates & Postür</button>
+            <button type="button" id="tab-anamnez-pilates" onclick="ClinicalAnamnezSuite.switchFormType('pilates')" class="btn btn-secondary" style="font-size: 11.5px; padding: 6px 12px;">2. Reformer Pilates &amp; Postür</button>
             <button type="button" id="tab-anamnez-device" onclick="ClinicalAnamnezSuite.switchFormType('device')" class="btn btn-secondary" style="font-size: 11.5px; padding: 6px 12px;">3. Zayıflama Cihaz & Onam</button>
           </div>
         </div>
@@ -4746,198 +4747,198 @@ a.dk-brand-pod, .dk-brand-pod {
 
           <!-- FORM 1: DİYETİSYEN ANAMNEZ FORMU (14 BÖLÜM - RESMİ STANDART) -->
           <div id="anamnez-diet-form" style="display: block;">
-            <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; background: #ffffff;">
-              <h4 style="font-size: 15px; font-weight: 900; color: #065f46; border-bottom: 2px solid #3b82f6; padding-bottom: 8px; margin-top: 0;">
-                DİYETKALFA KLİNİK • ÖRNEK DİYETİSYEN ANAMNEZ FORMU
+            <div style="border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 16px; padding: 24px; background: #ffffff;">
+              <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; color: #0f172a; border-bottom: 1px solid rgba(15, 23, 42, 0.08); padding-bottom: 12px; margin: 0 0 14px 0; letter-spacing: -0.01em;">
+                <span class="dynamic-clinic-name" style="text-transform: uppercase;">DİYETKALFA BESLENME MERKEZİ</span> &bull; DANIŞAN ANAMNEZ &amp; DEĞERLENDİRME FORMU
               </h4>
-              
+
               <!-- 1. Danışan Bilgileri -->
-              <div style="background: #ecfdf5; padding: 6px 10px; border-left: 4px solid #1e3a8a; font-weight: 800; font-size: 12px; color: #065f46; margin: 12px 0 8px;">1. DANIŞAN BİLGİLERİ</div>
+              <div class="dk-anamnez-section">1. DANIŞAN BİLGİLERİ</div>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Doğum Tarihi / Yaş:</span><input type="text" class="form-input" placeholder="Örn: 1994 / 32"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Meslek:</span><input type="text" class="form-input" placeholder="Örn: Bilgisayar Mühendisi"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Medeni Durum:</span><input type="text" class="form-input" placeholder="Bekar / Evli"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Doğum Tarihi / Yaş</span><input type="text" class="form-input" placeholder="Örn: 1994 / 32"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Meslek</span><input type="text" class="form-input" placeholder="Örn: Bilgisayar Mühendisi"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Medeni Durum</span><input type="text" class="form-input" placeholder="Bekar / Evli"></div>
               </div>
 
               <!-- 2. Başvuru Nedeni & Hedefler -->
-              <div style="background: #ecfdf5; padding: 6px 10px; border-left: 4px solid #1e3a8a; font-weight: 800; font-size: 12px; color: #065f46; margin: 14px 0 8px;">2. BAŞVURU NEDENİ & HEDEFLER</div>
+              <div class="dk-anamnez-section">2. BAŞVURU NEDENİ &amp; HEDEFLER</div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Başvuru Nedeni:</span><input type="text" class="form-input" placeholder="Kilo kontrolü, insülin direnci..."></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Hedeflenen Kilo (kg):</span><input type="text" class="form-input" placeholder="Hedef kilo"></div>
-                <div style="grid-column: span 2;"><span style="font-size: 11px; font-weight: 700; color: #64748b;">Daha önce diyetisyen desteği aldınız mı?</span><input type="text" class="form-input" placeholder="Ne zaman / ne amaçla?"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Başvuru Nedeni</span><input type="text" class="form-input" placeholder="Kilo kontrolü, insülin direnci..."></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Hedeflenen Kilo (kg)</span><input type="text" class="form-input" placeholder="Hedef kilo"></div>
+                <div style="grid-column: span 2;"><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Daha önce diyetisyen desteği aldınız mı?</span><input type="text" class="form-input" placeholder="Ne zaman / ne amaçla?"></div>
               </div>
 
               <!-- 3. Antropometrik Ölçümler -->
-              <div style="background: #ecfdf5; padding: 6px 10px; border-left: 4px solid #1e3a8a; font-weight: 800; font-size: 12px; color: #065f46; margin: 14px 0 8px;">3. ANTROPOMETRİK ÖLÇÜMLER (İLK & TAKİP)</div>
+              <div class="dk-anamnez-section">3. ANTROPOMETRİK ÖLÇÜMLER (İLK &amp; TAKİP)</div>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px;">
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Boy (cm):</span><input type="text" class="form-input" placeholder="175"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Vücut Ağırlığı:</span><input type="text" class="form-input" placeholder="78 kg"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">BKI:</span><input type="text" class="form-input" placeholder="25.4"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Bel Çevresi:</span><input type="text" class="form-input" placeholder="88 cm"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Kalça Çevresi:</span><input type="text" class="form-input" placeholder="102 cm"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Yağ Oranı (%):</span><input type="text" class="form-input" placeholder="22.5%"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Kas Kütlesi:</span><input type="text" class="form-input" placeholder="34 kg"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Boy (cm)</span><input type="text" class="form-input" placeholder="175"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Vücut Ağırlığı</span><input type="text" class="form-input" placeholder="78 kg"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">BKI</span><input type="text" class="form-input" placeholder="25.4"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Bel Çevresi</span><input type="text" class="form-input" placeholder="88 cm"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Kalça Çevresi</span><input type="text" class="form-input" placeholder="102 cm"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Yağ Oranı (%)</span><input type="text" class="form-input" placeholder="22.5%"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Kas Kütlesi</span><input type="text" class="form-input" placeholder="34 kg"></div>
               </div>
 
               <!-- 4. Tıbbi Öykü & Kronik Hastalıklar -->
-              <div style="background: #ecfdf5; padding: 6px 10px; border-left: 4px solid #1e3a8a; font-weight: 800; font-size: 12px; color: #065f46; margin: 14px 0 8px;">4. TIBBİ ÖYKÜ & KRONİK HASTALIKLAR</div>
-              <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 8px;">
-                <label><input type="checkbox"> Hipertansiyon</label>
-                <label><input type="checkbox"> Diyabet / İnsülin Direnci</label>
-                <label><input type="checkbox"> Tiroid (Haşimato/Hipo)</label>
-                <label><input type="checkbox"> Kalp-Damar</label>
-                <label><input type="checkbox"> Karaciğer Yağlanması</label>
-                <label><input type="checkbox"> Gastrointestinal (Reflü/IBS)</label>
+              <div class="dk-anamnez-section">4. TIBBİ ÖYKÜ &amp; KRONİK HASTALIKLAR</div>
+              <div class="dk-pill-group">
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Hipertansiyon</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Diyabet / İnsülin Direnci</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Tiroid (Haşimato / Hipo)</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Kalp-Damar</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Karaciğer Yağlanması</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Gastrointestinal (Reflü / IBS)</span></label>
               </div>
               <div><input type="text" class="form-input" placeholder="Mevcut tanılar / Geçirilmiş ameliyatlar..."></div>
 
               <!-- 5. Aile Öyküsü -->
-              <div style="background: #ecfdf5; padding: 6px 10px; border-left: 4px solid #1e3a8a; font-weight: 800; font-size: 12px; color: #065f46; margin: 14px 0 8px;">5. AİLE ÖYKÜSÜ</div>
+              <div class="dk-anamnez-section">5. AİLE ÖYKÜSÜ</div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Ailede Diyabet:</span><input type="text" class="form-input" placeholder="Anne / Baba / Yok"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Ailede Kalp / Hipertansiyon:</span><input type="text" class="form-input" placeholder="Aile öyküsü"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Ailede Diyabet</span><input type="text" class="form-input" placeholder="Anne / Baba / Yok"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Ailede Kalp / Hipertansiyon</span><input type="text" class="form-input" placeholder="Aile öyküsü"></div>
               </div>
 
               <!-- 6. İlaç - Takviye - Alerji -->
-              <div style="background: #ecfdf5; padding: 6px 10px; border-left: 4px solid #1e3a8a; font-weight: 800; font-size: 12px; color: #065f46; margin: 14px 0 8px;">6. İLAÇ, BESİN DESTEĞİ & GIDA ALERJİSİ</div>
+              <div class="dk-anamnez-section">6. İLAÇ, BESİN DESTEĞİ &amp; GIDA ALERJİSİ</div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Düzenli İlaçlar:</span><input type="text" class="form-input" placeholder="Kullanılan ilaçlar"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Gıda Alerjisi / İntolerans:</span><input type="text" class="form-input" placeholder="Gluten, laktoz, kuruyemiş..."></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Düzenli İlaçlar</span><input type="text" class="form-input" placeholder="Kullanılan ilaçlar"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Gıda Alerjisi / İntolerans</span><input type="text" class="form-input" placeholder="Gluten, laktoz, kuruyemiş..."></div>
               </div>
 
               <!-- 7. Beslenme Alışkanlıkları -->
-              <div style="background: #ecfdf5; padding: 6px 10px; border-left: 4px solid #1e3a8a; font-weight: 800; font-size: 12px; color: #065f46; margin: 14px 0 8px;">7. BESLENME ALIŞKANLIKLARI & YEME DAVRANIŞLARI</div>
-              <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 8px;">
-                <label><input type="checkbox"> Öğün Atlama</label>
-                <label><input type="checkbox"> Gece Yeme</label>
-                <label><input type="checkbox"> Sık Atıştırma</label>
-                <label><input type="checkbox"> Tatlı Krizleri</label>
-                <label><input type="checkbox"> Duygusal Yeme</label>
-                <label><input type="checkbox"> Hızlı Yeme</label>
+              <div class="dk-anamnez-section">7. BESLENME ALIŞKANLIKLARI &amp; YEME DAVRANIŞLARI</div>
+              <div class="dk-pill-group">
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Öğün Atlama</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Gece Yeme</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Sık Atıştırma</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Tatlı Krizleri</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Duygusal Yeme</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Hızlı Yeme</span></label>
               </div>
 
               <!-- 8. 24 Saatlik Besin Tüketim Kaydı -->
-              <div style="background: #ecfdf5; padding: 6px 10px; border-left: 4px solid #1e3a8a; font-weight: 800; font-size: 12px; color: #065f46; margin: 14px 0 8px;">8. 24 SAATLİK BESİN TÜKETİM KAYDI</div>
+              <div class="dk-anamnez-section">8. 24 SAATLİK BESİN TÜKETİM KAYDI</div>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px;">
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Sabah Kahvaltısı:</span><input type="text" class="form-input" placeholder="Tüketilenler"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Öğle Yemeği:</span><input type="text" class="form-input" placeholder="Tüketilenler"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Akşam Yemeği:</span><input type="text" class="form-input" placeholder="Tüketilenler"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Ara Öğünler:</span><input type="text" class="form-input" placeholder="Kahve, meyve, atıştırmalık"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Sabah Kahvaltısı</span><input type="text" class="form-input" placeholder="Tüketilenler"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Öğle Yemeği</span><input type="text" class="form-input" placeholder="Tüketilenler"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Akşam Yemeği</span><input type="text" class="form-input" placeholder="Tüketilenler"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Ara Öğünler</span><input type="text" class="form-input" placeholder="Kahve, meyve, atıştırmalık"></div>
               </div>
 
               <!-- 9. Sıvı Tüketimi & Hidrasyon -->
-              <div style="background: #ecfdf5; padding: 6px 10px; border-left: 4px solid #1e3a8a; font-weight: 800; font-size: 12px; color: #065f46; margin: 14px 0 8px;">9. SIVI TÜKETİMİ & HİDRASYON</div>
+              <div class="dk-anamnez-section">9. SIVI TÜKETİMİ &amp; HİDRASYON</div>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px;">
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Günlük Su (Litre):</span><input type="text" class="form-input" placeholder="Örn: 2.2 L"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Çay / Kahve (Fincan):</span><input type="text" class="form-input" placeholder="Örn: 3 Çay, 2 Kahve"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Alkol / Şekerli İçecek:</span><input type="text" class="form-input" placeholder="Sıklık"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Günlük Su (Litre)</span><input type="text" class="form-input" placeholder="Örn: 2.2 L"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Çay / Kahve (Fincan)</span><input type="text" class="form-input" placeholder="Örn: 3 Çay, 2 Kahve"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Alkol / Şekerli İçecek</span><input type="text" class="form-input" placeholder="Sıklık"></div>
               </div>
 
               <!-- 10. Fiziksel Aktivite -->
-              <div style="background: #ecfdf5; padding: 6px 10px; border-left: 4px solid #1e3a8a; font-weight: 800; font-size: 12px; color: #065f46; margin: 14px 0 8px;">10. FİZİKSEL AKTİVİTE & EGZERSİZ</div>
+              <div class="dk-anamnez-section">10. FİZİKSEL AKTİVİTE &amp; EGZERSİZ</div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Egzersiz Türü & Haftalık Sıklık:</span><input type="text" class="form-input" placeholder="Yürüyüş, fitness, pilates..."></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Günlük Ortalama Adım Sayısı:</span><input type="text" class="form-input" placeholder="Örn: 7.500 Adım"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Egzersiz Türü &amp; Haftalık Sıklık</span><input type="text" class="form-input" placeholder="Yürüyüş, fitness, pilates..."></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Günlük Ortalama Adım Sayısı</span><input type="text" class="form-input" placeholder="Örn: 7.500 Adım"></div>
               </div>
 
               <!-- 11. Uyku Döngüsü -->
-              <div style="background: #ecfdf5; padding: 6px 10px; border-left: 4px solid #1e3a8a; font-weight: 800; font-size: 12px; color: #065f46; margin: 14px 0 8px;">11. UYKU DÖNGÜSÜ & SİRKADİYEN RİTİM</div>
+              <div class="dk-anamnez-section">11. UYKU DÖNGÜSÜ &amp; SİRKADİYEN RİTİM</div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Ortalama Uyku Süresi:</span><input type="text" class="form-input" placeholder="7 saat (23:30 - 07:00)"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Uyku Kalitesi & Gece Uyanma:</span><input type="text" class="form-input" placeholder="Kesintisiz / Bölünen"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Ortalama Uyku Süresi</span><input type="text" class="form-input" placeholder="7 saat (23:30 - 07:00)"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Uyku Kalitesi &amp; Gece Uyanma</span><input type="text" class="form-input" placeholder="Kesintisiz / Bölünen"></div>
               </div>
 
               <!-- 12. Kadın Sağlığı -->
-              <div style="background: #ecfdf5; padding: 6px 10px; border-left: 4px solid #1e3a8a; font-weight: 800; font-size: 12px; color: #065f46; margin: 14px 0 8px;">12. KADIN SAĞLIĞI & HORMONAL DURUM (Gerekiyorsa)</div>
+              <div class="dk-anamnez-section">12. KADIN SAĞLIĞI &amp; HORMONAL DURUM (Gerekiyorsa)</div>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px;">
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Adet Düzeni / PMS:</span><input type="text" class="form-input" placeholder="Düzenli / Düzensiz / Menopoz"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Gebelik / Emzirme Durumu:</span><input type="text" class="form-input" placeholder="Yok / 4. Ay / Emzirme"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Adet Düzeni / PMS</span><input type="text" class="form-input" placeholder="Düzenli / Düzensiz / Menopoz"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Gebelik / Emzirme Durumu</span><input type="text" class="form-input" placeholder="Yok / 4. Ay / Emzirme"></div>
               </div>
 
-              <!-- 13. Diyetisyen Klinik Değerlendirmesi -->
-              <div style="background: #ecfdf5; padding: 6px 10px; border-left: 4px solid #1e3a8a; font-weight: 800; font-size: 12px; color: #065f46; margin: 14px 0 8px;">13. DİYETİSYEN KLİNİK DEĞERLENDİRMESİ & PROTOKOL</div>
-              <textarea class="form-input" rows="2" placeholder="Öncelikli klinik sorunlar, enerji hedefi, beslenme tedavisi ve öneriler..."></textarea>
+              <!-- 13. Diyetisyen Değerlendirmesi -->
+              <div class="dk-anamnez-section">13. DİYETİSYEN DEĞERLENDİRMESİ &amp; BESLENME PLANI</div>
+              <textarea class="form-input" rows="2" placeholder="Öncelikli beslenme hedefleri, enerji planı, değerlendirme ve öneriler..."></textarea>
 
               <!-- 14. Takip Planı -->
-              <div style="background: #ecfdf5; padding: 6px 10px; border-left: 4px solid #1e3a8a; font-weight: 800; font-size: 12px; color: #065f46; margin: 14px 0 8px;">14. TAKİP & KONTROL PLANI</div>
+              <div class="dk-anamnez-section">14. TAKİP &amp; KONTROL PLANI</div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Bir Sonraki Kontrol Tarihi:</span><input type="date" class="form-input"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Kontrolde Değerlendirilecek Konu:</span><input type="text" class="form-input" placeholder="Ölçüm & Biyokimya değerlendirmesi"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Bir Sonraki Kontrol Tarihi</span><input type="date" class="form-input"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Kontrolde Değerlendirilecek Konu</span><input type="text" class="form-input" placeholder="Ölçüm &amp; Biyokimya değerlendirmesi"></div>
               </div>
             </div>
           </div>
 
-          <!-- FORM 2: KLİNİK PİLATES VE POSTÜR DEĞERLENDİRME FORMU -->
+          <!-- FORM 2: REFORMER PİLATES VE POSTÜR DEĞERLENDİRME FORMU -->
           <div id="anamnez-pilates-form" style="display: none;">
-            <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; background: #ffffff;">
-              <h4 style="font-size: 15px; font-weight: 900; color: #059669; border-bottom: 2px solid #059669; padding-bottom: 8px; margin-top: 0;">
-                KLİNİK REFORMER PİLATES & POSTÜR ANALİZ FORMU
+            <div style="border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 16px; padding: 24px; background: #ffffff;">
+              <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; color: #0f172a; border-bottom: 1px solid rgba(15, 23, 42, 0.08); padding-bottom: 12px; margin: 0 0 10px 0;">
+                <span class="dynamic-clinic-name" style="text-transform: uppercase;">DİYETKALFA BESLENME MERKEZİ</span> &bull; REFORMER PİLATES &amp; POSTÜR ANALİZ FORMU
               </h4>
-              <p style="font-size: 12px; color: #64748b;">Diyet anamnezi almayan, yalnızca fiziksel postür ve aletli pilatese gelen danışanlar için omurga, fıtık ve kas-iskelet değerlendirme formudur.</p>
+              <p style="font-size: 13px; color: #64748b; margin-bottom: 14px;">Diyet anamnezi almayan, yalnızca fiziksel postür ve aletli pilatese gelen danışanlar için omurga ve kas-iskelet değerlendirme formudur.</p>
 
-              <div style="background: #f0fdf4; padding: 6px 10px; border-left: 4px solid #22c55e; font-weight: 800; font-size: 12px; color: #166534; margin: 12px 0 8px;">1. KAS-İSKELET VE OMURGA DEĞERLENDİRMESİ</div>
-              <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 10px;">
-                <label><input type="checkbox"> Kifoz (Kamburluk)</label>
-                <label><input type="checkbox"> Lordoz (Bel Çukurluğu)</label>
-                <label><input type="checkbox"> Skolyoz (Omurga Eğriliği)</label>
-                <label><input type="checkbox"> Boyun Düzleşmesi</label>
-                <label><input type="checkbox"> Bel Fıtığı (L4-L5 / L5-S1)</label>
-                <label><input type="checkbox"> Boyun Fıtığı (C5-C6)</label>
-                <label><input type="checkbox"> Diz Menisküs / Ön Çapraz Bağ</label>
+              <div class="dk-anamnez-section">1. KAS-İSKELET VE OMURGA DEĞERLENDİRMESİ</div>
+              <div class="dk-pill-group">
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Kifoz (Kamburluk)</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Lordoz (Bel Çukurluğu)</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Skolyoz (Omurga Eğriliği)</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Boyun Düzleşmesi</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Bel Fıtığı (L4-L5 / L5-S1)</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Boyun Fıtığı (C5-C6)</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Diz Menisküs / Ön Çapraz Bağ</span></label>
               </div>
 
-              <div style="background: #f0fdf4; padding: 6px 10px; border-left: 4px solid #22c55e; font-weight: 800; font-size: 12px; color: #166534; margin: 12px 0 8px;">2. HAREKET AÇIKLIĞI VE CORE KAS KUVVETİ</div>
+              <div class="dk-anamnez-section">2. HAREKET AÇIKLIĞI VE CORE KAS KUVVETİ</div>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Hamstring Esnekliği:</span><input type="text" class="form-input" placeholder="Yetersiz / Normal / İyi"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Pelvik Stabilite:</span><input type="text" class="form-input" placeholder="Tilt var / Dengeli"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Omuz Asimetrisi:</span><input type="text" class="form-input" placeholder="Sağ omuz düşük / Eşit"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Hamstring Esnekliği</span><input type="text" class="form-input" placeholder="Yetersiz / Normal / İyi"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Pelvik Stabilite</span><input type="text" class="form-input" placeholder="Tilt var / Dengeli"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Omuz Asimetrisi</span><input type="text" class="form-input" placeholder="Sağ omuz düşük / Eşit"></div>
               </div>
 
-              <div style="background: #f0fdf4; padding: 6px 10px; border-left: 4px solid #22c55e; font-weight: 800; font-size: 12px; color: #166534; margin: 12px 0 8px;">3. PİLATES SEANS HEDEFİ & ANTRENMAN KISITLAMALARI</div>
-              <textarea class="form-input" rows="2" placeholder="Reformer direnç yay kısıtlamaları, fleksiyon/ekstansiyon kaçınmaları ve haftalık seans protokolü..."></textarea>
+              <div class="dk-anamnez-section">3. PİLATES SEANS HEDEFİ &amp; ANTRENMAN KISITLAMALARI</div>
+              <textarea class="form-input" rows="2" placeholder="Reformer direnç yay kısıtlamaları, fleksiyon/ekstansiyon kaçınmaları ve haftalık seans planı..."></textarea>
             </div>
           </div>
 
           <!-- FORM 3: BÖLGESEL ZAYIFLAMA CİHAZ VE ESTETİK ONAM FORMU -->
           <div id="anamnez-device-form" style="display: none;">
-            <div style="border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; background: #ffffff;">
-              <h4 style="font-size: 15px; font-weight: 900; color: #b45309; border-bottom: 2px solid #b45309; padding-bottom: 8px; margin-top: 0;">
-                BÖLGESEL ZAYIFLAMA CİHAZ (EMSLIM, G5, KAVİTASYON) ONAM & TAKİP FORMU
+            <div style="border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 16px; padding: 24px; background: #ffffff;">
+              <h4 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; color: #0f172a; border-bottom: 1px solid rgba(15, 23, 42, 0.08); padding-bottom: 12px; margin: 0 0 14px 0;">
+                <span class="dynamic-clinic-name" style="text-transform: uppercase;">DİYETKALFA BESLENME MERKEZİ</span> &bull; BÖLGESEL ZAYIFLAMA CİHAZ ONAM &amp; TAKİP FORMU
               </h4>
 
-              <div style="background: #fffbeb; padding: 6px 10px; border-left: 4px solid #f59e0b; font-weight: 800; font-size: 12px; color: #b45309; margin: 12px 0 8px;">1. TIBBİ KONTRENDİKASYON VE GÜVENLİK SORGUSU</div>
-              <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 10px;">
-                <label><input type="checkbox"> Kalp Pili (Pacemaker) Yok</label>
-                <label><input type="checkbox"> Metal İmplant / Platin Yok</label>
-                <label><input type="checkbox"> Hamilelik Şüphesi Yok</label>
-                <label><input type="checkbox"> İleri Derece Varis / Tromboz Yok</label>
-                <label><input type="checkbox"> Epilepsi / Nörolojik Rahatsızlık Yok</label>
+              <div class="dk-anamnez-section">1. TIBBİ KONTRENDİKASYON VE GÜVENLİK SORGUSU</div>
+              <div class="dk-pill-group">
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Kalp Pili (Pacemaker) Yok</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Metal İmplant / Platin Yok</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Hamilelik Şüphesi Yok</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">İleri Derece Varis / Tromboz Yok</span></label>
+                <label class="dk-pill-chip"><input type="checkbox" class="dk-pill-input"><span class="dk-pill-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><span class="dk-pill-label">Epilepsi / Nörolojik Rahatsızlık Yok</span></label>
               </div>
 
-              <div style="background: #fffbeb; padding: 6px 10px; border-left: 4px solid #f59e0b; font-weight: 800; font-size: 12px; color: #b45309; margin: 12px 0 8px;">2. UYGULAMA BÖLGELERİ & BAŞLANGIÇ ÇEVRE ÖLÇÜMLERİ</div>
+              <div class="dk-anamnez-section">2. UYGULAMA BÖLGELERİ &amp; BAŞLANGIÇ ÇEVRE ÖLÇÜMLERİ</div>
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px;">
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Göbek Çevresi:</span><input type="text" class="form-input" placeholder="Örn: 94 cm"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Bel Çevresi:</span><input type="text" class="form-input" placeholder="Örn: 82 cm"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Basen Çevresi:</span><input type="text" class="form-input" placeholder="Örn: 104 cm"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Sağ Bacak:</span><input type="text" class="form-input" placeholder="Örn: 58 cm"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Sol Bacak:</span><input type="text" class="form-input" placeholder="Örn: 58 cm"></div>
-                <div><span style="font-size: 11px; font-weight: 700; color: #64748b;">Sağ Kol:</span><input type="text" class="form-input" placeholder="Örn: 32 cm"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Göbek Çevresi</span><input type="text" class="form-input" placeholder="Örn: 94 cm"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Bel Çevresi</span><input type="text" class="form-input" placeholder="Örn: 82 cm"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Basen Çevresi</span><input type="text" class="form-input" placeholder="Örn: 104 cm"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Sağ Bacak</span><input type="text" class="form-input" placeholder="Örn: 58 cm"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Sol Bacak</span><input type="text" class="form-input" placeholder="Örn: 58 cm"></div>
+                <div><span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Sağ Kol</span><input type="text" class="form-input" placeholder="Örn: 32 cm"></div>
               </div>
 
-              <div style="background: #fffbeb; padding: 6px 10px; border-left: 4px solid #f59e0b; font-weight: 800; font-size: 12px; color: #b45309; margin: 12px 0 8px;">3. CİHAZ SEÇİMİ VE UYGULAMA PROTOKOLÜ</div>
+              <div class="dk-anamnez-section">3. CİHAZ SEÇİMİ VE UYGULAMA PLANI</div>
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                 <div>
-                  <span style="font-size: 11px; font-weight: 700; color: #64748b;">Seçilen Cihaz:</span>
+                  <span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Seçilen Cihaz</span>
                   <select class="form-select">
                     <option>EMSlim Yüksek Yoğunluklu Elektromanyetik Kas Simülasyonu</option>
                     <option>G5 Ritmik Titreşimli Bölgesel Selülit Masajı</option>
-                    <option>Ultrasonik Kavitasyon & Radyofrekans Cilt Sıkılaştırma</option>
-                    <option>Lenf Drenaj & Presoterapi (Ödem Dolaşım Tedavisi)</option>
+                    <option>Ultrasonik Kavitasyon &amp; Radyofrekans Cilt Sıkılaştırma</option>
+                    <option>Lenf Drenaj &amp; Presoterapi (Ödem Dolaşım Desteği)</option>
                     <option>Andulasyon Bütünsel Frekans Terapi Yatağı</option>
                   </select>
                 </div>
                 <div>
-                  <span style="font-size: 11px; font-weight: 700; color: #64748b;">Planlanan Seans:</span>
+                  <span style="font-size: 11.5px; font-weight: 700; color: #475569; display: block; margin-bottom: 4px;">Planlanan Seans</span>
                   <input type="text" class="form-input" placeholder="Haftada 2 gün x 4 hafta (8 Seans)">
                 </div>
               </div>
@@ -5228,7 +5229,7 @@ a.dk-brand-pod, .dk-brand-pod {
 
     <!-- Hızlı Aksiyon Butonları -->
     <div style="display: flex; flex-direction: column; gap: 10px;">
-      <button type="button" onclick="closeOnboardingModal(true); if(typeof openCheckoutModal==='function') openCheckoutModal('Profesyonel Paket');" style="background: linear-gradient(135deg, #1e3a8a 0%, #3d6354 100%); color: #ffffff; border: none; padding: 14px; border-radius: 14px; font-weight: 800; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(5,150,105,0.35);">
+      <button type="button" onclick="closeOnboardingModal(true); if(typeof openCheckoutModal==='function') openCheckoutModal('Profesyonel Paket');" style="background: var(--dk-primary); color: #ffffff; border: none; padding: 14px; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(5,150,105,0.28);">
         <span>Fiyatlandırma Paketlerini & İndirimleri Gör</span>
         <span>→</span>
       </button>
@@ -12965,7 +12966,7 @@ setTimeout(initLicenseUI, 300);
 
       <!-- ÖDEME YÖNTEMİ SEÇİCİ SEKMELERİ -->
       <div style="display: flex; gap: 6px; margin-bottom: 14px;">
-        <button type="button" id="tab-btn-whatsapp" onclick="switchCheckoutTab('whatsapp')" class="active" style="flex: 1; padding: 10px 8px; border-radius: 10px; border: 1.5px solid #1e3a8a; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; background: #059669; color: #ffffff;">
+        <button type="button" id="tab-btn-whatsapp" onclick="switchCheckoutTab('whatsapp')" class="active" style="flex: 1; padding: 10px 8px; border-radius: 10px; border: 1.5px solid var(--dk-primary); font-weight: 700; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; background: var(--dk-primary); color: #ffffff;">
           <span></span> WhatsApp VIP Sipariş
         </button>
         <button type="button" id="tab-btn-bank" onclick="switchCheckoutTab('bank')" style="flex: 1; padding: 10px 8px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-weight: 800; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.2s; background: #ffffff; color: #475569;">
@@ -13402,8 +13403,8 @@ window.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <div style="display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
-      <button type="button" onclick="closePaidWelcomeModal()" style="width: 100%; background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%); color: #ffffff; border: none; padding: 15px 24px; border-radius: 14px; font-weight: 900; font-size: 15px; cursor: pointer; box-shadow: 0 8px 20px rgba(30, 58, 138, 0.35);">
-        Klinik Panelimi Kullanmaya Başla →
+      <button type="button" onclick="closePaidWelcomeModal()" style="width: 100%; background: var(--dk-primary); color: #ffffff; border: none; padding: 15px 24px; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25);">
+        Yönetim Panelimi Kullanmaya Başla →
       </button>
     </div>
   </div>
@@ -13449,19 +13450,19 @@ window.addEventListener('DOMContentLoaded', function() {
           </div>
         </label>
 
-        <label style="border: 2px solid #1e3a8a; border-radius: 12px; padding: 12px; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; background: #ecfdf5;">
-          <input type="radio" name="gate_plan_choice" value="Profesyonel Paket" checked style="margin-top: 3px; accent-color: #065f46;">
+        <label style="border: 1.5px solid var(--dk-primary); border-radius: 12px; padding: 12px; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; background: var(--dk-primary-soft);">
+          <input type="radio" name="gate_plan_choice" value="Profesyonel Paket" checked style="margin-top: 3px;">
           <div>
-            <div style="font-weight: 900; font-size: 13.5px; color: #065f46;">Profesyonel Paket — ₺2.930/ay</div>
-            <div style="font-size: 11.5px; color: #065f46; margin-top: 2px;">Sınırsız + Danışan Kasası &amp; Tahsilat + Reels AI + Bio Link</div>
+            <div style="font-weight: 700; font-size: 13.5px; color: var(--dk-primary-dark);">Profesyonel Paket — ₺2.930/ay</div>
+            <div style="font-size: 11.5px; color: var(--dk-primary-dark); margin-top: 2px;">Sınırsız + Danışan Kasası &amp; Tahsilat + Reels AI + Bio Link</div>
           </div>
         </label>
 
-        <label style="border: 2px solid #cbd5e1; border-radius: 12px; padding: 12px; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; background: #f8fafc;">
-          <input type="radio" name="gate_plan_choice" value="Sınırsız Paket" style="margin-top: 3px; accent-color: #065f46;">
+        <label style="border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 12px; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; background: #ffffff;">
+          <input type="radio" name="gate_plan_choice" value="Sınırsız Paket" style="margin-top: 3px;">
           <div>
-            <div style="font-weight: 900; font-size: 13.5px; color: #0f172a;">👑 Kurumsal Paket — ₺4.850/ay</div>
-            <div style="font-size: 11.5px; color: #64748b; margin-top: 2px;">Çoklu Diyetisyen Poliklinik + 1.000 Başlıklı SMS + VIP Danışman</div>
+            <div style="font-weight: 700; font-size: 13.5px; color: #0f172a;">Kurumsal Paket — ₺4.850/ay</div>
+            <div style="font-size: 11.5px; color: #64748b; margin-top: 2px;">Çoklu Diyetisyen Merkezi + 1.000 Başlıklı SMS + VIP Danışman</div>
           </div>
         </label>
       </div>
@@ -13469,16 +13470,16 @@ window.addEventListener('DOMContentLoaded', function() {
 
     <!-- Ödeme Dönemi -->
     <div style="margin-bottom: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-      <span style="font-size: 12.5px; font-weight: 800; color: #334155;">Faturalandırma & Çekim Periyodu:</span>
-      <select id="gate-cycle-select" style="padding: 8px 12px; border-radius: 8px; border: 1.5px solid #94a3b8; font-weight: 800; font-size: 12.5px; color: #0f172a;">
+      <span style="font-size: 12.5px; font-weight: 700; color: #334155;">Faturalandırma &amp; Çekim Periyodu:</span>
+      <select id="gate-cycle-select" style="padding: 8px 36px 8px 12px; border-radius: 10px; border: 1.5px solid #e2e8f0; font-weight: 600; font-size: 13px; color: #0f172a;">
         <option value="1">Aylık Lisans (30 Gün)</option>
         <option value="12" selected>12 Ay Yıllık Kampanyalı (%30 İndirimli - 365 Gün)</option>
       </select>
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 10px;">
-      <button type="button" onclick="confirmTrialEndPayment()" style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: #ffffff; border: none; padding: 15px 20px; border-radius: 14px; font-weight: 900; font-size: 15px; cursor: pointer; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35); display: flex; align-items: center; justify-content: center; gap: 8px;">
-        <span>Para Çekimini / Ödemeyi Onayla & Paketi Hemen Aç</span>
+      <button type="button" onclick="confirmTrialEndPayment()" style="background: var(--dk-primary); color: #ffffff; border: none; padding: 15px 20px; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25); display: flex; align-items: center; justify-content: center; gap: 8px;">
+        <span>Para Çekimini / Ödemeyi Onayla &amp; Paketi Hemen Aç</span>
         <span>→</span>
       </button>
 
@@ -13518,7 +13519,7 @@ window.addEventListener('DOMContentLoaded', function() {
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 10px;">
-      <button type="button" id="btn-upgrade-locked-plan" onclick="upgradeToRequiredPlanNow()" style="background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%); color: #ffffff; border: none; padding: 14px 20px; border-radius: 12px; font-weight: 900; font-size: 14px; cursor: pointer; box-shadow: 0 6px 18px rgba(30, 58, 138, 0.3);">
+      <button type="button" id="btn-upgrade-locked-plan" onclick="upgradeToRequiredPlanNow()" style="background: var(--dk-primary); color: #ffffff; border: none; padding: 14px 20px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 6px 18px rgba(5, 150, 105, 0.25);">
         Hemen Üst Pakete Yükselt & Bu Özelliği Aç →
       </button>
       <button type="button" onclick="document.getElementById('modal-feature-locked').style.display='none'" style="background: #f1f5f9; color: #475569; border: none; padding: 11px; border-radius: 10px; font-weight: 800; font-size: 12.5px; cursor: pointer;">
