@@ -750,31 +750,41 @@ header.app-header.dk-top-architecture #solutions-dropdown-panel.solutions-dropdo
   }
 }
 
-/* 9. Bespoke Frosted Drawer (Merkez & Marka Ayarlari) */
+/* 9. Centered Brand & A4 Studio Modal (Merkez & Marka Ayarlari) */
 #modal-clinic-settings.modal-backdrop {
-  justify-content: flex-end !important;
-  align-items: stretch !important;
-  padding: 0 !important;
-  background: rgba(15, 23, 42, 0.38) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  transition: opacity 0.4s var(--dk-ease-luxury) !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 20px !important;
+  z-index: 10050 !important;
+  background: rgba(15, 23, 42, 0.42) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  transition: opacity 0.28s var(--dk-ease-luxury) !important;
 }
 
 #modal-clinic-settings .dk-bespoke-drawer {
-  max-width: 780px !important;
-  width: 94vw !important;
-  height: 100vh !important;
-  max-height: 100vh !important;
-  border-radius: 22px 0 0 22px !important;
-  transform: translateX(100%);
+  width: 960px !important;
+  max-width: 94vw !important;
+  height: auto !important;
+  max-height: 88vh !important;
+  border-radius: 24px !important;
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 32px 80px -16px rgba(15, 23, 42, 0.25) !important;
+  transform: scale(0.97) translateY(8px);
   opacity: 0;
-  transition: transform 0.48s var(--dk-ease-luxury), opacity 0.4s var(--dk-ease-luxury) !important;
+  transition: transform 0.34s var(--dk-ease-luxury), opacity 0.28s var(--dk-ease-luxury) !important;
 }
 
 #modal-clinic-settings.dk-drawer-open .dk-bespoke-drawer {
-  transform: translateX(0);
+  transform: scale(1) translateY(0);
   opacity: 1;
+}
+
+@media (max-width: 860px) {
+  #modal-clinic-settings .dk-studio-body-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 /* 10. Silky Modal, Tab, Scroll Reveal & Tactile Micro-Interactions */

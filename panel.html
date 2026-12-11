@@ -5031,162 +5031,182 @@ a.dk-brand-pod, .dk-brand-pod {
 
     <!-- MODAL 1: KLİNİK & MARKA KİŞİSELLEŞTİRME (WHITE-LABEL)       -->
   <!-- ============================================================ -->
-  <div id="modal-clinic-settings" class="modal-backdrop" onclick="if(event.target===this) closeClinicModal()" style="display: none; align-items: stretch; justify-content: flex-end; z-index: 10000; background: rgba(15, 23, 42, 0.38); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 0;">
-    <div class="dk-bespoke-drawer" style="background: #ffffff; border-radius: 22px 0 0 22px; max-width: 780px; width: 94vw; height: 100vh; max-height: 100vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: -20px 0 60px -12px rgba(15, 23, 42, 0.24); border-left: 1px solid rgba(15, 23, 42, 0.08); position: relative;">
-      <!-- Üst Sabit Başlık -->
-      <div style="padding: 18px 24px; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; background: #ffffff; flex-shrink: 0;">
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <div style="width: 40px; height: 40px; border-radius: 11px; background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.18); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="#059669"/><circle cx="17.5" cy="10.5" r=".5" fill="#059669"/><circle cx="8.5" cy="7.5" r=".5" fill="#059669"/><circle cx="6.5" cy="12.5" r=".5" fill="#059669"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+  <div id="modal-clinic-settings" class="modal-backdrop" onclick="if(event.target===this) closeClinicModal()" style="display: none; align-items: center; justify-content: center; z-index: 10050; background: rgba(15, 23, 42, 0.42); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 20px;">
+    <div class="dk-bespoke-drawer" style="width: 960px; max-width: 94vw; max-height: 88vh; background: #ffffff; border-radius: 24px; border: 1px solid rgba(15, 23, 42, 0.08); box-shadow: 0 32px 80px -16px rgba(15, 23, 42, 0.25); display: flex; flex-direction: column; overflow: hidden; position: relative;">
+      <!-- Sabit Üst Başlık -->
+      <div style="padding: 22px 28px; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #ffffff; flex-shrink: 0; flex-wrap: wrap;">
+        <div style="display: flex; align-items: center; gap: 14px; min-width: 0;">
+          <div style="width: 42px; height: 42px; border-radius: 12px; background: var(--dk-primary-soft, #ecfdf5); border: 1px solid var(--dk-primary-border, rgba(5, 150, 105, 0.22)); color: var(--dk-primary, #059669); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
           </div>
-          <div>
-            <h3 style="font-size: 16.5px; font-weight: 900; color: #0f172a; margin: 0;">Merkez &amp; Marka Ayarları</h3>
-            <p style="font-size: 12px; color: #64748b; margin: 2px 0 0 0;">A4 PDF beslenme planlarınızı, ölçüm özetlerinizi ve dijital vitrininizi kendi merkezinizin kurumsal kimliğiyle özelleştirin.</p>
+          <div style="min-width: 0;">
+            <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; color: #0f172a; margin: 0; letter-spacing: -0.02em;">Merkez &amp; Kurumsal Marka Ayarları</h3>
+            <p style="font-family: 'Inter', sans-serif; font-size: 13px; color: #64748b; margin: 3px 0 0 0; line-height: 1.4;">A4 PDF beslenme planlarınızı, ölçüm özetlerinizi ve dijital vitrininizi kendi markanızla özelleştirin.</p>
           </div>
         </div>
-        <button type="button" onclick="closeClinicModal()" style="background: #f1f5f9; border: 1px solid #e2e8f0; width: 34px; height: 34px; border-radius: 50%; color: #475569; font-size: 15px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center;">✕</button>
-      </div>
-
-      <!-- Ortadaki 2 Sütunlu Kaydırılabilir Alan -->
-      <div style="padding: 12px 24px 0; background: #f8fafc; flex-shrink: 0;">
-        <div style="background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.25); border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-          <div style="display: flex; align-items: center; gap: 8px;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-            <span style="font-size: 12px; font-weight: 700; color: #065f46;">Aktif Lisans Kodunuz:</span>
-            <code id="studio-active-license-code" style="font-family: monospace; font-size: 13px; font-weight: 900; color: #0f172a; background: #ffffff; border: 1px solid #cbd5e1; padding: 2px 8px; border-radius: 6px;">DK-KRM-2026-AKTIF</code>
-          </div>
-          <button type="button" onclick="copyPanelActiveLicenseCode()" style="background: #ffffff; color: #059669; border: 1px solid #059669; padding: 5px 11px; border-radius: 8px; font-size: 11.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span>Kopyala</span>
+        <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
+          <button type="button" onclick="copyPanelActiveLicenseCode()" title="Aktif lisans kodunu kopyala" style="background: var(--dk-primary-soft, #ecfdf5); color: var(--dk-primary-dark, #047857); border: 1px solid var(--dk-primary-border, rgba(5, 150, 105, 0.25)); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font-family: 'Plus Jakarta Sans', sans-serif;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <code id="studio-active-license-code" style="font-family: monospace; font-size: 12px; font-weight: 700; color: #0f172a; background: transparent;">DK-PRO-12M-AKTIF</code>
           </button>
+          <button type="button" onclick="closeClinicModal()" aria-label="Kapat" style="background: #f8fafc; border: 1px solid #e2e8f0; width: 36px; height: 36px; border-radius: 50%; color: #475569; font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;">×</button>
         </div>
       </div>
-      <div style="flex: 1; overflow-y: auto; padding: 18px 24px 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 22px; background: #f8fafc;">
-        <!-- SOL SÜTUN: KURUMSAL BİLGİLER & MARKA KİMLİĞİ -->
-        <div style="display: flex; flex-direction: column; gap: 12px;">
-          <!-- Logo & Monogram Kutusu -->
-          <div style="background: #ffffff; border: 1.5px dashed #cbd5e1; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px;">
-            <div id="studio-logo-preview-box" style="width: 48px; height: 48px; border-radius: 12px; background: #059669; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; overflow: hidden; flex-shrink: 0;">BM</div>
-            <div style="flex: 1; min-width: 0;">
-              <div style="font-size: 12px; font-weight: 800; color: #0f172a;">Merkez Logosu &amp; Otomatik Monogram</div>
-              <div style="font-size: 11px; color: #64748b;">PNG, JPG veya SVG yükleyin; yüklenmezse baş harfler kullanılır.</div>
+
+      <!-- 2 Sütunlu Dengeli İçerik Düzeni -->
+      <div class="dk-studio-body-grid" style="flex: 1; overflow-y: auto; padding: 26px 28px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; background: #ffffff;">
+        <!-- SOL SÜTUN: KATEGORİZE EDİLMİŞ TEMİZ FORM ALANLARI -->
+        <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0;">
+          <!-- 1. Logo & Marka Kimliği -->
+          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+            <div id="studio-logo-preview-box" style="width: 56px; height: 56px; border-radius: 14px; background: var(--dk-primary, #059669); color: #ffffff; display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 18px; overflow: hidden; flex-shrink: 0;">SY</div>
+            <div style="flex: 1; min-width: 160px;">
+              <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; color: #0f172a;">1. Logo &amp; Marka Kimliği</div>
+              <div style="font-family: 'Inter', sans-serif; font-size: 11.5px; color: #64748b; margin-top: 2px;">PNG veya SVG yükleyin; boş bırakılırsa monogram kullanılır.</div>
             </div>
-            <div style="display: flex; gap: 6px; flex-shrink: 0;">
-              <label for="setting-logo-file" style="background: #ecfdf5; color: #059669; border: 1px solid rgba(5,150,105,0.25); padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer; margin: 0;">Logo Seç</label>
+            <div style="display: flex; align-items: center; gap: 8px; flex-shrink: 0;">
+              <label for="setting-logo-file" style="height: 36px; padding: 0 13px; border-radius: 10px; background: #ffffff; color: var(--dk-primary-dark, #047857); border: 1px solid var(--dk-primary-border, rgba(5, 150, 105, 0.3)); font-size: 12px; font-weight: 700; cursor: pointer; margin: 0; display: inline-flex; align-items: center;">Logo Yükle (PNG/SVG)</label>
               <input type="file" id="setting-logo-file" accept="image/png,image/jpeg,image/svg+xml" onchange="handleClinicLogoUpload(event)" style="display: none;">
-              <button type="button" id="btn-remove-clinic-logo" class="dk-btn-neutral-reset" onclick="removeClinicLogo()" style="display: none; background: #ffffff; color: #64748b; border: 1px solid #e2e8f0; padding: 6px 10px; border-radius: 8px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: all 0.2s ease;">Sil</button>
+              <button type="button" id="btn-remove-clinic-logo" class="dk-btn-neutral-reset" onclick="removeClinicLogo()" style="display: none; height: 36px; padding: 0 12px; border-radius: 10px; background: #ffffff; color: #64748b; border: 1px solid #e2e8f0; font-size: 12px; font-weight: 600; cursor: pointer;">Logoyu Kaldır</button>
             </div>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 14px;">
-            <div class="form-group">
-              <label class="form-label" style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;">DİYETİSYEN ADI SOYADI</label>
-              <input type="text" id="setting-dietitian-name" class="form-input" placeholder="Dyt. Adınız Soyadınız" oninput="updateStudioLivePreview()">
+          <!-- 2. Uzman & Merkez Bilgileri -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div class="form-group" style="margin: 0;">
+              <label class="form-label" style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; margin-bottom: 6px; display: block;">Diyetisyen Adı Soyadı</label>
+              <input type="text" id="setting-dietitian-name" class="form-input" placeholder="Dyt. Adınız Soyadınız" oninput="updateStudioLivePreview()" style="height: 42px; line-height: normal;">
             </div>
-            <div class="form-group">
-              <label class="form-label" style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;">MESLEKİ UNVAN</label>
-              <input type="text" id="setting-title" class="form-input" placeholder="Diyetisyen" oninput="updateStudioLivePreview()">
+            <div class="form-group" style="margin: 0;">
+              <label class="form-label" style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; margin-bottom: 6px; display: block;">Mesleki Unvan</label>
+              <input type="text" id="setting-title" class="form-input" placeholder="Uzman Diyetisyen" oninput="updateStudioLivePreview()" style="height: 42px; line-height: normal;">
             </div>
-            <div class="form-group" style="grid-column: span 2;">
-              <label class="form-label" style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;">MERKEZ / OFİS ADI</label>
-              <input type="text" id="setting-clinic-name" class="form-input" placeholder="Beslenme ve Diyet Merkezi" oninput="updateStudioLivePreview()">
+            <div class="form-group" style="margin: 0;">
+              <label class="form-label" style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; margin-bottom: 6px; display: block;">Merkez / Ofis Adı</label>
+              <input type="text" id="setting-clinic-name" class="form-input" placeholder="Sağlıklı Yaşam &amp; Beslenme Merkezi" oninput="updateStudioLivePreview()" style="height: 42px; line-height: normal;">
             </div>
-            <div class="form-group">
-              <label class="form-label" style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;">İLETİŞİM TELEFONU</label>
-              <input type="text" id="setting-phone" class="form-input" placeholder="05XX XXX XX XX" oninput="updateStudioLivePreview()">
+            <div class="form-group" style="margin: 0;">
+              <label class="form-label" style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; margin-bottom: 6px; display: block;">İletişim Telefonu</label>
+              <input type="text" id="setting-phone" class="form-input" placeholder="05XX XXX XX XX" oninput="updateStudioLivePreview()" style="height: 42px; line-height: normal;">
             </div>
-            <div class="form-group">
-              <label class="form-label" style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;">ADRES / ŞEHİR (PDF ANTET İÇİN)</label>
-              <input type="text" id="setting-address" class="form-input" placeholder="İstanbul, Türkiye" oninput="updateStudioLivePreview()">
+            <div class="form-group" style="margin: 0;">
+              <label class="form-label" style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; margin-bottom: 6px; display: block;">Adres / Şehir (PDF Antet)</label>
+              <input type="text" id="setting-address" class="form-input" placeholder="İstanbul, Türkiye" oninput="updateStudioLivePreview()" style="height: 42px; line-height: normal;">
             </div>
-            <div class="form-group">
-              <label class="form-label" style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;">INSTAGRAM KULLANICI ADI</label>
-              <input type="text" id="setting-instagram" class="form-input" placeholder="@beslenmemerkezi" oninput="updateStudioLivePreview()">
+            <div class="form-group" style="margin: 0;">
+              <label class="form-label" style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; margin-bottom: 6px; display: block;">Instagram Kullanıcı Adı</label>
+              <input type="text" id="setting-instagram" class="form-input" placeholder="@uzmandiyetisyen" oninput="updateStudioLivePreview()" style="height: 42px; line-height: normal;">
             </div>
-            <div class="form-group">
-              <label class="form-label" style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;">PLAN İMZASI / DİPNOT</label>
-              <input type="text" id="setting-slogan" class="form-input" placeholder="Kişiye Özel Dengeli Beslenme ve Sağlıklı Yaşam Planı" oninput="updateStudioLivePreview()">
-            </div>
+          </div>
 
-            <div class="form-group" style="grid-column: span 2; margin-top: 2px;">
-              <label class="form-label" style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em;">Tema Renk Paleti (Canlı Önizleme)</label>
-              <select id="setting-theme" class="form-select" onchange="previewTheme(this.value); updateStudioLivePreview();" style="margin-bottom: 8px;">
-                <option value="default">Zümrüt &amp; Altın (Kurumsal Merkez)</option>
-                <option value="sapphire">Safir &amp; Lacivert (Modern Ofis)</option>
-                <option value="rose">Toz Pembe &amp; Mercan (Estetik &amp; Butik)</option>
-                <option value="emerald">Organik Adaçayı &amp; Orman (Doğal)</option>
-                <option value="dark">Koyu Arduvaz (Gece Modu)</option>
-              </select>
-              <div id="theme-swatch-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 8px;">
-                <button type="button" onclick="selectClinicThemePreset('default')" data-theme="default" class="dk-theme-swatch" style="background: #ecfdf5; border: 2px solid #059669; border-radius: 9px; padding: 7px 4px; cursor: pointer; font-size: 10.5px; font-weight: 800; color: #065f46;">Zümrüt</button>
-                <button type="button" onclick="selectClinicThemePreset('sapphire')" data-theme="sapphire" class="dk-theme-swatch" style="background: #eff6ff; border: 2px solid #1d4ed8; border-radius: 9px; padding: 7px 4px; cursor: pointer; font-size: 10.5px; font-weight: 800; color: #1e40af;">Safir</button>
-                <button type="button" onclick="selectClinicThemePreset('rose')" data-theme="rose" class="dk-theme-swatch" style="background: #fff1f2; border: 2px solid #be123c; border-radius: 9px; padding: 7px 4px; cursor: pointer; font-size: 10.5px; font-weight: 800; color: #be123c;">Gül</button>
-                <button type="button" onclick="selectClinicThemePreset('emerald')" data-theme="emerald" class="dk-theme-swatch" style="background: #f0fdfa; border: 2px solid #0f766e; border-radius: 9px; padding: 7px 4px; cursor: pointer; font-size: 10.5px; font-weight: 800; color: #0f766e;">Adaçayı</button>
-                <button type="button" onclick="selectClinicThemePreset('dark')" data-theme="dark" class="dk-theme-swatch" style="background: #0f172a; border: 2px solid #10b981; border-radius: 9px; padding: 7px 4px; cursor: pointer; font-size: 10.5px; font-weight: 800; color: #f8fafc;">Koyu Arduvaz</button>
+          <!-- 3. A4 PDF Alt İmza & Dipnot Metni -->
+          <div class="form-group" style="margin: 0;">
+            <label class="form-label" style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; margin-bottom: 6px; display: block;">A4 PDF Alt İmza &amp; Dipnot Metni</label>
+            <input type="text" id="setting-slogan" class="form-input" placeholder="Kişiye özel bilimsel beslenme programıdır." oninput="updateStudioLivePreview()" style="height: 42px; line-height: normal;">
+          </div>
+
+          <!-- 4. Kurumsal Tema Renk Paleti (Taşmayan 5'li Izgara) -->
+          <div>
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 10px;">
+              <label class="form-label" style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #475569; margin: 0;">Kurumsal Tema Renk Paleti</label>
+              <div style="display: inline-flex; align-items: center; gap: 7px;">
+                <label for="setting-custom-color" style="font-size: 11px; font-weight: 600; color: #64748b; margin: 0;">Özel Renk:</label>
+                <input type="color" id="setting-custom-color" value="#059669" oninput="applyCustomAccentColor(this.value); updateStudioLivePreview();" style="width: 26px; height: 22px; border: 1px solid #cbd5e1; border-radius: 6px; padding: 0; background: transparent; cursor: pointer;">
+                <span id="setting-custom-color-hex" style="font-size: 11px; font-weight: 700; color: #0f172a; font-family: monospace;">#059669</span>
               </div>
-              <div style="display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 7px 10px;">
-                <label for="setting-custom-color" style="font-size: 11px; font-weight: 700; color: #334155; margin: 0;">Özel Marka Rengi:</label>
-                <input type="color" id="setting-custom-color" value="#059669" oninput="applyCustomAccentColor(this.value); updateStudioLivePreview();" style="width: 32px; height: 24px; border: none; background: transparent; cursor: pointer;">
-                <span id="setting-custom-color-hex" style="font-size: 11px; font-weight: 800; color: #0f172a; font-family: monospace;">#059669</span>
-              </div>
+            </div>
+            <select id="setting-theme" class="form-select" onchange="previewTheme(this.value); updateStudioLivePreview();" style="display: none;">
+              <option value="default">Zümrüt</option>
+              <option value="sapphire">Safir</option>
+              <option value="rose">Mürdüm</option>
+              <option value="emerald">Adaçayı</option>
+              <option value="dark">Antrasit</option>
+            </select>
+            <div id="theme-swatch-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;">
+              <button type="button" onclick="selectClinicThemePreset('default')" data-theme="default" class="dk-theme-swatch" style="position: relative; background: #ffffff; border: 2px solid var(--dk-primary, #059669); border-radius: 12px; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: all 0.2s;">
+                <span style="width: 22px; height: 22px; border-radius: 50%; background: #059669; display: inline-flex; align-items: center; justify-content: center; color: #ffffff; font-size: 11px; font-weight: 700;"></span>
+                <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 700; color: #0f172a;">Zümrüt</span>
+              </button>
+              <button type="button" onclick="selectClinicThemePreset('sapphire')" data-theme="sapphire" class="dk-theme-swatch" style="position: relative; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: all 0.2s;">
+                <span style="width: 22px; height: 22px; border-radius: 50%; background: #1e40af; display: inline-flex; align-items: center; justify-content: center; color: #ffffff; font-size: 11px; font-weight: 700;"></span>
+                <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 700; color: #0f172a;">Safir</span>
+              </button>
+              <button type="button" onclick="selectClinicThemePreset('rose')" data-theme="rose" class="dk-theme-swatch" style="position: relative; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: all 0.2s;">
+                <span style="width: 22px; height: 22px; border-radius: 50%; background: #9d4b63; display: inline-flex; align-items: center; justify-content: center; color: #ffffff; font-size: 11px; font-weight: 700;"></span>
+                <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 700; color: #0f172a;">Mürdüm</span>
+              </button>
+              <button type="button" onclick="selectClinicThemePreset('emerald')" data-theme="emerald" class="dk-theme-swatch" style="position: relative; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: all 0.2s;">
+                <span style="width: 22px; height: 22px; border-radius: 50%; background: #0f766e; display: inline-flex; align-items: center; justify-content: center; color: #ffffff; font-size: 11px; font-weight: 700;"></span>
+                <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 700; color: #0f172a;">Adaçayı</span>
+              </button>
+              <button type="button" onclick="selectClinicThemePreset('dark')" data-theme="dark" class="dk-theme-swatch" style="position: relative; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: all 0.2s;">
+                <span style="width: 22px; height: 22px; border-radius: 50%; background: #1e293b; display: inline-flex; align-items: center; justify-content: center; color: #ffffff; font-size: 11px; font-weight: 700;"></span>
+                <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 700; color: #0f172a;">Antrasit</span>
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- SAĞ SÜTUN: CANLI A4 PDF ANTET & İMZA ÖNİZLEMESİ -->
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-          <div style="font-size: 11px; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.05em;">CANLI A4 PDF ANTET &amp; İMZA ÖNİZLEMESİ</div>
-          <div id="studio-a4-preview" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07); display: flex; flex-direction: column; justify-content: space-between; min-height: 390px;">
+        <!-- SAĞ SÜTUN: GERÇEKÇİ A4 PDF ANTET & İMZA ÖNİZLEME SAHNESİ -->
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; align-items: center; justify-content: space-between;">
+            <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.05em;">Canlı A4 Antet &amp; İmza Önizleme</span>
+            <span style="font-size: 11px; font-weight: 700; color: var(--dk-primary-dark, #047857); background: var(--dk-primary-soft, #ecfdf5); padding: 2px 8px; border-radius: 999px;">A4 PDF</span>
+          </div>
+          <div id="studio-a4-preview" style="background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08); border: 1px solid rgba(15, 23, 42, 0.06); display: flex; flex-direction: column; justify-content: space-between; flex: 1; min-height: 360px;">
             <div>
               <!-- PDF Üst Antet -->
               <div id="prev-a4-header" style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 2.5px solid #059669; gap: 10px;">
-                <div style="display: flex; align-items: center; gap: 10px;">
-                  <div id="prev-a4-logo" style="width: 38px; height: 38px; border-radius: 9px; background: #059669; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; overflow: hidden; flex-shrink: 0;">BM</div>
-                  <div>
-                    <div id="prev-a4-clinic" style="font-size: 13.5px; font-weight: 900; color: #0f172a;">Beslenme ve Diyet Merkezi</div>
-                    <div id="prev-a4-dietitian" style="font-size: 11px; font-weight: 700; color: #059669;">Dyt. Adınız Soyadınız • Diyetisyen</div>
+                <div style="display: flex; align-items: center; gap: 10px; min-width: 0;">
+                  <div id="prev-a4-logo" style="width: 38px; height: 38px; border-radius: 9px; background: #059669; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; overflow: hidden; flex-shrink: 0;">SY</div>
+                  <div style="min-width: 0;">
+                    <div id="prev-a4-clinic" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; color: #0f172a;">Sağlıklı Yaşam &amp; Beslenme Merkezi</div>
+                    <div id="prev-a4-dietitian" style="font-size: 11px; font-weight: 600; color: #059669;">Dyt. Adınız Soyadınız • Uzman Diyetisyen</div>
                   </div>
                 </div>
-                <div style="text-align: right; font-size: 10px; color: #64748b; line-height: 1.4;">
+                <div style="text-align: right; font-size: 10px; color: #64748b; line-height: 1.4; flex-shrink: 0;">
                   <div id="prev-a4-phone">05XX XXX XX XX</div>
                   <div id="prev-a4-address">İstanbul, Türkiye</div>
-                  <div id="prev-a4-insta">@beslenmemerkezi</div>
+                  <div id="prev-a4-insta">@uzmandiyetisyen</div>
                 </div>
               </div>
 
               <!-- Örnek Mini A4 İçerik İskeleti -->
               <div style="margin-top: 16px;">
-                <div style="font-size: 11.5px; font-weight: 800; color: #0f172a; margin-bottom: 8px;">7 Günlük Kişiselleştirilmiş Beslenme Planı</div>
+                <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">7 Günlük Kişiselleştirilmiş Beslenme Planı</div>
                 <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid #059669; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;" id="prev-a4-card">
-                  <div style="font-size: 10.5px; font-weight: 800; color: #059669;" id="prev-a4-meal-title">Kahvaltı • 08:30</div>
-                  <div style="font-size: 10.5px; color: #334155; margin-top: 3px;">1 adet haşlanmış yumurta, 30g az tuzlu peynir, 1 dilim tam tahıllı ekmek, bol mevsim yeşilliği</div>
+                  <div style="font-size: 10.5px; font-weight: 700; color: #059669;" id="prev-a4-meal-title">Kahvaltı • 08:30</div>
+                  <div style="font-size: 10.5px; color: #334155; margin-top: 3px; line-height: 1.4;">1 adet haşlanmış yumurta, 30g az tuzlu peynir, 1 dilim tam tahıllı ekmek, bol mevsim yeşilliği</div>
                 </div>
                 <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px;">
-                  <div style="font-size: 10.5px; font-weight: 800; color: #0f172a;">Günlük Makro &amp; Su Hedefi</div>
-                  <div style="font-size: 10px; color: #64748b; margin-top: 3px;">1.680 kcal • Karb %40 • Protein %28 • Yağ %32 • 2.700 ml Su</div>
+                  <div style="font-size: 10.5px; font-weight: 700; color: #0f172a;">Günlük Makro &amp; Su Hedefi</div>
+                  <div style="font-size: 10px; color: #64748b; margin-top: 3px;">1.680 kcal • Karb %40 • Protein %28 • Yağ %32 • 2.500 ml Su</div>
                 </div>
               </div>
             </div>
 
             <!-- PDF Alt İmza / Dipnot -->
             <div id="prev-a4-footer" style="margin-top: 18px; padding-top: 10px; border-top: 1.5px solid #e2e8f0; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;">
-              <div id="prev-a4-slogan" style="font-size: 10px; color: #64748b; font-style: italic; max-width: 65%;">Kişiye Özel Dengeli Beslenme ve Sağlıklı Yaşam Planı</div>
+              <div id="prev-a4-slogan" style="font-size: 10px; color: #64748b; font-style: italic; max-width: 65%;">Kişiye özel bilimsel beslenme programıdır.</div>
               <div style="text-align: right;">
-                <div id="prev-a4-sign-name" style="font-size: 11px; font-weight: 800; color: #0f172a;">Dyt. Adınız Soyadınız</div>
-                <div id="prev-a4-sign-title" style="font-size: 9.5px; color: #64748b;">Diyetisyen</div>
+                <div id="prev-a4-sign-name" style="font-size: 11px; font-weight: 700; color: #0f172a;">Dyt. Adınız Soyadınız</div>
+                <div id="prev-a4-sign-title" style="font-size: 9.5px; color: #64748b;">Uzman Diyetisyen</div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Alt Sabit Aksiyon Çubuğu -->
-      <div style="padding: 14px 24px; border-top: 1px solid #e2e8f0; background: #ffffff; display: flex; gap: 10px; justify-content: flex-end; flex-shrink: 0;">
-        <button type="button" onclick="resetClinicProfileToDefault()" class="btn btn-secondary" style="font-size: 12px; padding: 9px 16px; border-radius: 10px;">Varsayılana Sıfırla</button>
-        <button type="button" onclick="saveClinicProfile()" style="background: #059669; color: #ffffff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          <span>Ayarları Kaydet &amp; Uygula</span>
-        </button>
+      <!-- Sabit Alt Aksiyon Çubuğu -->
+      <div style="padding: 16px 28px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; flex-wrap: wrap;">
+        <button type="button" onclick="resetClinicProfileToDefault()" style="height: 40px; padding: 0 16px; border-radius: 10px; background: #ffffff; color: #475569; border: 1px solid #cbd5e1; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer;">Varsayılana Sıfırla</button>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <button type="button" onclick="closeClinicModal()" style="height: 40px; padding: 0 18px; border-radius: 10px; background: #ffffff; color: #334155; border: 1px solid #cbd5e1; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer;">Vazgeç</button>
+          <button type="button" onclick="saveClinicProfile()" style="height: 40px; padding: 0 22px; background: var(--dk-primary, #059669); color: #ffffff; border: none; border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Değişiklikleri Kaydet &amp; Uygula</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -6047,12 +6067,12 @@ a.dk-brand-pod, .dk-brand-pod {
     // 1. Merkez & Marka Profili (White-Label State)
     const DEFAULT_CLINIC_PROFILE = {
       dietitianName: "Dyt. Adınız Soyadınız",
-      clinicName: "Beslenme ve Diyet Merkezi",
-      title: "Diyetisyen",
+      clinicName: "Sağlıklı Yaşam & Beslenme Merkezi",
+      title: "Uzman Diyetisyen",
       phone: "05XX XXX XX XX",
       address: "İstanbul, Türkiye",
-      instagram: "@beslenmemerkezi",
-      slogan: "Kişiye Özel Dengeli Beslenme ve Sağlıklı Yaşam Planı",
+      instagram: "@uzmandiyetisyen",
+      slogan: "Kişiye özel bilimsel beslenme programıdır.",
       theme: "default",
       logoDataUrl: ""
     };
@@ -6166,10 +6186,14 @@ a.dk-brand-pod, .dk-brand-pod {
       document.body.style.setProperty('background-color', pal.bg, 'important');
       document.body.style.setProperty('color', pal.text, 'important');
 
-      // Highlight selected swatch
+      // Highlight selected swatch with theme border and checkmark
       document.querySelectorAll('.dk-theme-swatch').forEach(btn => {
-        btn.style.boxShadow = (btn.getAttribute('data-theme') === key) ? '0 0 0 3px rgba(15,23,42,0.22)' : 'none';
-        btn.style.transform = (btn.getAttribute('data-theme') === key) ? 'scale(1.04)' : 'scale(1)';
+        const isSel = btn.getAttribute('data-theme') === key;
+        btn.style.border = isSel ? ('2px solid ' + pal.primary) : '1.5px solid #e2e8f0';
+        btn.style.background = isSel ? dkMixHex(pal.primary, '#ffffff', 0.06) : '#ffffff';
+        btn.style.boxShadow = isSel ? '0 4px 12px rgba(15, 23, 42, 0.08)' : 'none';
+        const dot = btn.querySelector('span:first-child');
+        if (dot) dot.textContent = isSel ? '✓' : '';
       });
       const colorInp = document.getElementById('setting-custom-color');
       const hexLbl = document.getElementById('setting-custom-color-hex');
@@ -6181,6 +6205,7 @@ a.dk-brand-pod, .dk-brand-pod {
       const sel = document.getElementById('setting-theme');
       if (sel) sel.value = themeKey;
       applyThemeVariables(themeKey, null);
+      if (typeof updateStudioLivePreview === 'function') updateStudioLivePreview();
     }
 
     function applyCustomAccentColor(hex) {
