@@ -692,4 +692,122 @@
   } else {
     syncArchitecturalHeaderScroll();
   }
+
+  /* Bespoke Mobile Header Actions & Frosted Drawer */
+  function initMobileNavDrawer() {
+    var hdr = document.querySelector('header.app-header.dk-top-architecture');
+    if (!hdr) return;
+    var actionPod = hdr.querySelector('.dk-action-pod');
+    if (actionPod && !hdr.querySelector('.dk-mobile-actions')) {
+      var mobActions = document.createElement('div');
+      mobActions.className = 'dk-mobile-actions';
+      mobActions.innerHTML =
+        '<a href="kayit.html" class="dk-mobile-cta">Başla</a>' +
+        '<button type="button" id="dk-mobile-menu-toggle" class="dk-mobile-menu-btn" aria-label="Menüyü Aç" aria-expanded="false">' +
+          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>' +
+        '</button>';
+      actionPod.appendChild(mobActions);
+    }
+
+    if (document.getElementById('dk-mobile-drawer')) return;
+    var path = (window.location.pathname || '').split('/').pop() || 'index.html';
+    var activeHref = path.split('?')[0] || 'index.html';
+    var activePill = hdr.querySelector('.dk-nav-pill.active');
+    if (activePill && activePill.getAttribute('href')) {
+      activeHref = activePill.getAttribute('href');
+    }
+
+    var arrowSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+    var chevSvg = '<svg id="dk-mob-sol-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.25s ease;" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+
+    var drawer = document.createElement('div');
+    drawer.id = 'dk-mobile-drawer';
+    drawer.className = 'dk-mobile-drawer';
+    drawer.setAttribute('aria-hidden', 'true');
+    drawer.innerHTML =
+      '<div>' +
+        '<div class="dk-mobile-drawer-top">' +
+          '<a href="index.html" style="display:inline-flex;align-items:center;"><img src="logo.png" alt="DiyetKalfa" style="height:34px;width:auto;"></a>' +
+          '<button type="button" id="dk-mobile-drawer-close" class="dk-mobile-drawer-close" aria-label="Menüyü Kapat">×</button>' +
+        '</div>' +
+        '<nav class="dk-mobile-drawer-list" aria-label="Mobil Menü">' +
+          '<a href="index.html" class="dk-mobile-nav-item' + (activeHref === 'index.html' ? ' active' : '') + '"><span>Ana Sayfa</span>' + arrowSvg + '</a>' +
+          '<a href="ozellikler.html" class="dk-mobile-nav-item' + (activeHref === 'ozellikler.html' ? ' active' : '') + '"><span>Özellikler</span>' + arrowSvg + '</a>' +
+          '<button type="button" id="dk-mob-sol-toggle" class="dk-mobile-nav-item" aria-expanded="false"><span>Çözümler</span>' + chevSvg + '</button>' +
+          '<div id="dk-mob-sol-sub" class="dk-mobile-solutions-sub">' +
+            '<a href="ozellikler.html#planlayici" class="dk-mobile-sol-link">7 Günlük Beslenme Planlayıcı</a>' +
+            '<a href="ozellikler.html#biyokimya" class="dk-mobile-sol-link">Biyokimya &amp; HOMA-IR Takibi</a>' +
+            '<a href="ozellikler.html#besin-cetveli" class="dk-mobile-sol-link">Türkomp 13.440+ Besin Cetveli</a>' +
+            '<a href="ozellikler.html#pdf" class="dk-mobile-sol-link">Kurumsal Antetli A4 PDF</a>' +
+            '<a href="ozellikler.html#kasa" class="dk-mobile-sol-link">Danışan Kasası &amp; Anamnez</a>' +
+            '<a href="ozellikler.html#tahsilat" class="dk-mobile-sol-link">Randevu &amp; Tahsilat Yönetimi</a>' +
+            '<a href="ozellikler.html#biolink" class="dk-mobile-sol-link">Bio Link &amp; Dijital Vitrin</a>' +
+            '<a href="ozellikler.html#reels" class="dk-mobile-sol-link">Reels &amp; İçerik Stüdyosu</a>' +
+          '</div>' +
+          '<a href="fiyatlar.html" class="dk-mobile-nav-item' + (activeHref === 'fiyatlar.html' ? ' active' : '') + '"><span>Fiyatlar</span>' + arrowSvg + '</a>' +
+          '<a href="sss.html" class="dk-mobile-nav-item' + (activeHref === 'sss.html' ? ' active' : '') + '"><span>SSS</span>' + arrowSvg + '</a>' +
+          '<a href="iletisim.html" class="dk-mobile-nav-item' + (activeHref === 'iletisim.html' ? ' active' : '') + '"><span>İletişim</span>' + arrowSvg + '</a>' +
+        '</nav>' +
+      '</div>' +
+      '<div class="dk-mobile-drawer-footer">' +
+        '<a href="kayit.html" class="dk-mobile-footer-primary">7 Gün Ücretsiz Başla →</a>' +
+        '<div class="dk-mobile-footer-row">' +
+          '<a href="giris.html" class="dk-mobile-footer-sec">Giriş Yap</a>' +
+          '<a href="demo.html" class="dk-mobile-footer-sec">Canlı Demo</a>' +
+        '</div>' +
+      '</div>';
+
+    document.body.appendChild(drawer);
+
+    var items = drawer.querySelectorAll('.dk-mobile-nav-item');
+    items.forEach(function (item, idx) {
+      item.style.transitionDelay = (idx * 35) + 'ms';
+    });
+
+    window.openDkMobileDrawer = function () {
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      var btn = document.getElementById('dk-mobile-menu-toggle');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeDkMobileDrawer = function () {
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      var btn = document.getElementById('dk-mobile-menu-toggle');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    };
+
+    var openBtn = document.getElementById('dk-mobile-menu-toggle');
+    var closeBtn = document.getElementById('dk-mobile-drawer-close');
+    var solToggle = document.getElementById('dk-mob-sol-toggle');
+    var solSub = document.getElementById('dk-mob-sol-sub');
+    var solChev = document.getElementById('dk-mob-sol-chev');
+
+    if (openBtn) openBtn.addEventListener('click', window.openDkMobileDrawer);
+    if (closeBtn) closeBtn.addEventListener('click', window.closeDkMobileDrawer);
+    if (solToggle && solSub) {
+      solToggle.addEventListener('click', function () {
+        var expanded = solSub.classList.toggle('is-open');
+        solToggle.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        if (solChev) solChev.style.transform = expanded ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+    }
+    drawer.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', window.closeDkMobileDrawer);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+        window.closeDkMobileDrawer();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMobileNavDrawer);
+  } else {
+    initMobileNavDrawer();
+  }
 })();

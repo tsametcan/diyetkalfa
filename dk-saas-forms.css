@@ -556,23 +556,75 @@ header.app-header.dk-top-architecture .dk-btn-start:hover {
   box-shadow: 0 0 6px rgba(5, 150, 105, 0.45) !important;
 }
 
-@media (max-width: 1080px) {
+.dk-mobile-actions {
+  display: none !important;
+}
+
+@media (max-width: 1024px) {
   header.app-header.dk-top-architecture,
   header.app-header.dk-top-architecture.is-scrolled {
-    height: auto !important;
-    min-height: 0 !important;
-    padding: 10px 14px !important;
-    top: 8px !important;
-    margin: 8px auto 0 !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    padding: 0 14px !important;
+    border-radius: 16px !important;
+    top: 10px !important;
+    margin: 10px auto 16px !important;
+    width: calc(100% - 24px) !important;
+    display: flex !important;
+    align-items: center !important;
   }
   header.app-header.dk-top-architecture .dk-command-inner {
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    gap: 10px !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 0 !important;
   }
-  header.app-header.dk-top-architecture .dk-segmented-nav {
-    overflow-x: auto !important;
-    max-width: 100% !important;
+  header.app-header.dk-top-architecture .dk-embossed-logo {
+    height: 32px !important;
+    max-height: 32px !important;
+    width: auto !important;
+  }
+  header.app-header.dk-top-architecture .dk-segmented-nav,
+  header.app-header.dk-top-architecture .dk-action-pod .dk-btn-sim,
+  header.app-header.dk-top-architecture .dk-action-pod .dk-btn-login,
+  header.app-header.dk-top-architecture .dk-action-pod .dk-btn-start {
+    display: none !important;
+  }
+  header.app-header.dk-top-architecture .dk-mobile-actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-shrink: 0 !important;
+  }
+  header.app-header.dk-top-architecture .dk-mobile-cta {
+    height: 36px !important;
+    padding: 0 12px !important;
+    border-radius: 10px !important;
+    background: #059669 !important;
+    color: #ffffff !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25) !important;
+  }
+  header.app-header.dk-top-architecture .dk-mobile-menu-btn {
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #0f172a !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
   }
 }
 
@@ -904,6 +956,202 @@ header.app-header.dk-top-architecture #solutions-dropdown-panel.solutions-dropdo
   background: var(--dk-primary, #059669) !important;
   border-color: var(--dk-primary, #059669) !important;
   color: #ffffff !important;
+}
+
+/* 11. Global Overflow Protection, Bespoke Mobile Drawer & Mobile Support Button */
+html, body {
+  overflow-x: clip !important;
+  max-width: 100% !important;
+}
+
+#dk-mobile-drawer.dk-mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 20px 24px calc(28px + env(safe-area-inset-bottom));
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+#dk-mobile-drawer.dk-mobile-drawer.is-open {
+  display: flex;
+}
+
+.dk-mobile-drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.dk-mobile-drawer-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  font-size: 20px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.dk-mobile-drawer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 14px 0 auto;
+}
+
+.dk-mobile-nav-item {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0f172a;
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+#dk-mobile-drawer.dk-mobile-drawer.is-open .dk-mobile-nav-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dk-mobile-nav-item:hover {
+  background: #f8fafc;
+}
+
+.dk-mobile-nav-item.active {
+  background: #ecfdf5;
+  color: #065f46;
+  font-weight: 700;
+}
+
+.dk-mobile-solutions-sub {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0 8px 14px;
+  border-left: 2px solid #d1fae5;
+  margin-left: 14px;
+}
+
+.dk-mobile-solutions-sub.is-open {
+  display: flex;
+}
+
+.dk-mobile-sol-link {
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #334155;
+  text-decoration: none;
+}
+
+.dk-mobile-sol-link:hover {
+  background: #f0fdf4;
+  color: #065f46;
+}
+
+.dk-mobile-drawer-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.dk-mobile-footer-primary {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.45);
+}
+
+.dk-mobile-footer-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.dk-mobile-footer-sec {
+  height: 44px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  /* Compact Floating Support Assistant Button (iPhone Safe-Area) */
+  [style*="position: fixed"]:has(#diyetkalfa-ai-widget) {
+    bottom: calc(16px + env(safe-area-inset-bottom)) !important;
+    right: 16px !important;
+  }
+  #btn-support-assistant,
+  [style*="position: fixed"]:has(#diyetkalfa-ai-widget) button[onclick="toggleAiChat()"]:has(span) {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+    justify-content: center !important;
+  }
+  #btn-support-assistant span,
+  [style*="position: fixed"]:has(#diyetkalfa-ai-widget) button[onclick="toggleAiChat()"]:has(span) span {
+    display: none !important;
+  }
+  /* Collapse multi-column grids to 1 column on mobile */
+  #modal-clinic-settings .dk-studio-body-grid,
+  .dk-hero-grid,
+  .dk-panoramic-body-grid,
+  .dk-wf-stage,
+  .login-container,
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 

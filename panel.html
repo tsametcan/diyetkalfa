@@ -60,7 +60,7 @@
   <meta charset="UTF-8">
   <script src="diyetkalfa_notify.js"></script>
   <script src="dk-license.js"></script>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261211">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261212m">
   <script>
     (function dkPanelRouteGuard() {
       try {
@@ -14092,7 +14092,7 @@ window.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <script src="diyetkalfa_luxury_ui.js"></script>
-  <script src="diyetkalfa_legal_modal.js"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261212m"></script>
   <script src="diyetkalfa_foods_12k.js"></script>
   <script src="diyetkalfa_clinical_suite.js"></script>
 <style id="dk-panel-production-overhaul">
@@ -14389,12 +14389,7 @@ body.theme-dark #dk-logout-overlay .dk-logout-card {
 @keyframes dkLogoutFadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 /* TABLET (768px - 1150px) & MOBILE (<= 767px) STABILITY */
-@media (max-width: 1150px) {
-  body .saas-nav-dock .saas-nav-inner {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-}
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   .app-header .header-inner {
     flex-direction: column !important;
     align-items: stretch !important;
@@ -14415,17 +14410,6 @@ body.theme-dark #dk-logout-overlay .dk-logout-card {
   }
   .header-clinical-actions button {
     padding: 6px 10px !important;
-    font-size: 11.5px !important;
-  }
-  body .saas-nav-dock {
-    padding: 10px !important;
-  }
-  body .saas-nav-dock .saas-nav-inner {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 7px !important;
-  }
-  body .saas-nav-dock .saas-tab-btn {
-    padding: 8px 9px !important;
     font-size: 11.5px !important;
   }
   .main-container {
@@ -15971,6 +15955,26 @@ body.theme-dark .food-gi-pill.dk-gi-high { background: rgba(239,68,68,0.16) !imp
   @media (max-width: 768px) {
     html body .saas-nav-dock {
       padding: 12px 14px 0 !important;
+    }
+    html body .saas-nav-dock .saas-nav-inner {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+      scrollbar-width: none !important;
+      white-space: nowrap !important;
+    }
+    #view-diet [style*="grid-template-columns"],
+    #view-lab [style*="grid-template-columns"],
+    #view-pazar [style*="grid-template-columns"],
+    #modal-clinic-settings .dk-studio-body-grid,
+    .workspace-grid,
+    .studio-grid {
+      grid-template-columns: 1fr !important;
+    }
+    #pazar-masonry-grid,
+    [style*="column-count"] {
+      column-count: 1 !important;
     }
   }
 
