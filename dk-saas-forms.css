@@ -1131,7 +1131,7 @@ html, body {
     right: 16px !important;
     z-index: 1005 !important;
   }
-  body:has(.mobile-bottom-dock) [style*="position: fixed"]:has(#diyetkalfa-ai-widget) {
+  body:has(.mobile-bottom-dock, .landing-mobile-bar) [style*="position: fixed"]:has(#diyetkalfa-ai-widget) {
     bottom: calc(78px + env(safe-area-inset-bottom)) !important;
   }
   #btn-support-assistant,

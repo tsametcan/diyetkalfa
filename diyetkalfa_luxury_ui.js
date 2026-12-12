@@ -135,17 +135,19 @@
   }
 
   function enforceLogoSize() {
+    var h = (window.innerWidth <= 1024) ? '32px' : '48px';
     var logos = document.querySelectorAll('.dk-original-logo-img, .dk-brand-pod img');
     logos.forEach(function(img) {
       if (img.classList.contains('dk-hero-embossed-logo') || img.classList.contains('login-hero-logo')) return;
-      img.style.setProperty('height', '48px', 'important');
-      img.style.setProperty('max-height', '48px', 'important');
+      img.style.setProperty('height', h, 'important');
+      img.style.setProperty('max-height', h, 'important');
       img.style.setProperty('width', 'auto', 'important');
       img.style.setProperty('max-width', '195px', 'important');
       img.style.setProperty('object-fit', 'contain', 'important');
       img.style.setProperty('display', 'inline-block', 'important');
     });
   }
+  window.addEventListener('resize', enforceLogoSize);
 
   window.DiyetKalfaLuxuryUI = {
     SVG_ICONS: SVG_ICONS,
