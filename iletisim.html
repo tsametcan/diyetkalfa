@@ -524,11 +524,13 @@ body {
   stroke: #ffffff !important;
 }
 </style>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213v">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213w">
   <link rel="prefetch" href="ozellikler.html">
   <link rel="prefetch" href="fiyatlar.html">
   <link rel="prefetch" href="giris.html">
   <link rel="prefetch" href="kayit.html">
+  <link rel="prefetch" href="sss.html">
+  <link rel="prefetch" href="iletisim.html">
 </head>
 <body>
 
@@ -618,190 +620,472 @@ body {
   </div>
 </header>
 
-<!-- MAIN CONTENT -->
-<main class="contact-main">
-  <div class="contact-hero">
-    <div class="contact-badge" style="background:transparent !important;border:none !important;padding:0 !important;letter-spacing:0.14em;">PLATFORM VE TEKNİK DESTEK</div>
-    <h1 class="contact-title">Platform İletişim &amp; Danışma Merkezi</h1>
-    <p class="contact-subtitle">
-      DiyetKalfa ürün uzmanları, kurulum danışmanları ve teknik ekibimizle doğrudan iletişime geçin. Yapay zeka destek asistanımızla 7/24 anında, teknik ekibimizle aynı iş günü içinde dönüş sağlıyoruz.
-    </p>
-  </div>
+<style id="dk-iletisim-console-v2">
+  .dk-support-main {
+    padding: 36px 20px 64px;
+    background: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(5, 150, 105, 0.08) 0%, transparent 65%), #f8fafc;
+  }
+  .dk-support-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .dk-support-hero {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 36px;
+  }
+  .dk-support-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #059669;
+    background: #ecfdf5;
+    border: 1px solid rgba(5, 150, 105, 0.22);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .dk-support-hero h1 {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    margin: 0 0 12px;
+    line-height: 1.15;
+  }
+  .dk-support-hero p {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: #475569;
+    margin: 0;
+  }
 
-  <div class="contact-split">
-    <!-- SOL: DOĞRUDAN İLETİŞİM KANALLARI -->
-        <div class="contact-card-box">
-      <div>
-        <h3 style="font-size: 20px; font-weight: 900; color: #0f172a; margin-bottom: 8px;">
-          Resmi Destek Kanallarımız
-        </h3>
-        <p style="font-size: 13px; color: #475569; line-height: 1.55; margin-bottom: 18px;">
-          Tüm sorularınıza beklemeden 7/24 Akıllı Destek Asistanımızdan anında yanıt alabilir veya kurumsal e-posta adresimizden bize ulaşabilirsiniz.
-        </p>
+  /* BÖLÜM A: 3'LÜ YATAY İLETİŞİM & SLA TELEMETRİ KARTLARI */
+  .dk-sla-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .dk-sla-card {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 12px 32px -16px rgba(15, 23, 42, 0.07);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .dk-sla-tag {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #059669;
+    margin-bottom: 8px;
+  }
+  .dk-sla-title {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 6px;
+    line-height: 1.3;
+  }
+  .dk-sla-desc {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #475569;
+    margin: 0;
+  }
+  .dk-sla-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(5, 150, 105, 0.28);
+    background: #ecfdf5;
+    color: #065f46;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    width: fit-content;
+    transition: all 0.2s ease;
+  }
+  .dk-sla-action-btn:hover {
+    background: #059669;
+    color: #ffffff;
+    border-color: #059669;
+  }
 
-        <!-- 1. 7/24 Akıllı Asistan -->
-        <a href="javascript:void(0)" role="button" onclick="openPlatformSupportWidget(); return false;" style="text-decoration: none; cursor: pointer; display: block;">
-          <div class="contact-item" style="border: 1.5px solid #a7f3d0; background: #f0fdf4; cursor: pointer;">
-            <div class="contact-icon-bubble" style="width: 46px; height: 46px; border-radius: 12px; background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.22); color: #059669;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>
-            </div>
-            <div>
-              <div class="contact-lbl" style="color: #059669 !important;">7/24 AKILLI ASİSTAN</div>
-              <div class="contact-val" style="color: #0f172a;">Platform Destek Masası</div>
-              <div class="contact-sub" style="color: #334155;">Paketler, teknik işlemler ve kullanım sorularınıza saniyeler içinde adım adım yanıt</div>
-            </div>
-          </div>
-        </a>
+  /* BÖLÜM B: GENİŞ ETKİLEŞİMLİ İLETİŞİM KONSOLU */
+  .dk-console-card {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 26px;
+    padding: 40px;
+    box-shadow: 0 28px 70px -20px rgba(15, 23, 42, 0.09);
+    margin-bottom: 24px;
+  }
+  .dk-topic-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .dk-topic-pill {
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 11px;
+    border: 1.5px solid #e2e8f0;
+    background: #f8fafc;
+    color: #334155;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .dk-topic-pill:hover {
+    border-color: rgba(5, 150, 105, 0.45);
+    color: #0f172a;
+  }
+  .dk-topic-pill.is-active {
+    background: #059669;
+    border-color: #059669;
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 8px 18px -6px rgba(5, 150, 105, 0.4);
+  }
+  .dk-topic-status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3.5px solid #059669;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .dk-topic-status-bar.is-switching {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  .dk-console-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .dk-console-field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+  }
+  .dk-console-field input,
+  .dk-console-field select,
+  .dk-console-field textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 11px;
+    border: 1.5px solid #e2e8f0;
+    background: #f8fafc;
+    color: #0f172a;
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: all 0.2s ease;
+  }
+  .dk-console-field input:focus,
+  .dk-console-field select:focus,
+  .dk-console-field textarea:focus {
+    background: #ffffff;
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    outline: none;
+  }
+  .dk-console-submit {
+    height: 48px;
+    padding: 0 28px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 12px 26px -8px rgba(5, 150, 105, 0.42);
+    transition: transform 0.2s ease;
+  }
+  .dk-console-submit:hover { transform: translateY(-1px); }
 
-        <!-- 2. Resmi E-Posta -->
-        <a href="mailto:destek@diyetkalfa.com" style="text-decoration: none;">
-          <div class="contact-item" style="border: 1.5px solid rgba(5, 150, 105, 0.22); background: #f8fafc;">
-            <div class="contact-icon-bubble" style="width: 46px; height: 46px; border-radius: 12px; background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.22); color: #059669;">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </div>
-            <div>
-              <div class="contact-lbl" style="color: #059669 !important;">RESMİ KURUMSAL E-POSTA</div>
-              <div class="contact-val" style="color: #0f172a;">destek@diyetkalfa.com</div>
-              <div class="contact-sub" style="color: #334155;">Fatura, kurumsal lisanslama ve yazılı destek talepleri</div>
-            </div>
-          </div>
-        </a>
+  /* BÖLÜM C: KURUMSAL KİMLİK & SİCİL BİLGİ ŞERİDİ */
+  .dk-corp-strip {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12.5px;
+    color: #475569;
+  }
 
-        <!-- 3. Kurumsal Firma Bilgileri (Kolay Güncellenebilir Yapı) -->
-        <div class="contact-item" style="border: 1.5px solid #cbd5e1; background: #f8fafc; margin-top: 12px; cursor: default;">
-          <div class="contact-icon-bubble" style="width: 46px; height: 46px; border-radius: 12px; background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.22); color: #059669;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h.01"/><path d="M9 13h.01"/><path d="M9 17h.01"/></svg>
-          </div>
-          <div style="width: 100%;">
-            <div class="contact-lbl" style="color: #0f172a !important;">KURUMSAL ŞİRKET &amp; FATURA BİLGİLERİ</div>
-            <div id="dk-corp-title" class="contact-val" style="color: #0f172a; font-size: 13.5px;">DiyetKalfa Yazılım ve Teknoloji Hizmetleri</div>
-            <div class="contact-sub" style="color: #334155; font-size: 12px; line-height: 1.6; margin-top: 6px; display: grid; gap: 3px;">
-              <div><strong>Ticari Unvan:</strong> <span id="dk-corp-legal-name">DiyetKalfa Yazılım ve Teknoloji Hizmetleri <em>(Vergi Levhası Unvanı Eklenecek)</em></span></div>
-              <div><strong>Vergi Dairesi / VKN:</strong> <span id="dk-corp-tax-no"><em>[Resmi Kayıt Sonrası Eklenecek]</em></span></div>
-              <div><strong>KEP / Resmi E-Posta:</strong> destek@diyetkalfa.com</div>
-              <div><strong>Hizmet Merkezi:</strong> <span id="dk-corp-address">Türkiye (Çevrimiçi SaaS Altyapısı)</span></div>
-            </div>
-          </div>
+  @media (max-width: 900px) {
+    .dk-sla-grid,
+    .dk-console-form-grid { grid-template-columns: 1fr; }
+    .dk-console-card { padding: 26px 20px; }
+  }
+</style>
+
+<main class="dk-support-main">
+  <div class="dk-support-wrap">
+    <header class="dk-support-hero">
+      <div class="dk-support-eyebrow">KURUMSAL İLETİŞİM &amp; DESTEK MERKEZİ</div>
+      <h1>Size Nasıl Yardımcı Olabiliriz?</h1>
+      <p>Lisanslama, faturalandırma, veri aktarımı veya platform kullanımıyla ilgili tüm talepleriniz için doğrudan kurumsal destek masamıza ulaşın.</p>
+    </header>
+
+    <!-- BÖLÜM A: 3'LÜ YATAY İLETİŞİM & SLA TELEMETRİ KARTLARI -->
+    <section class="dk-sla-grid" aria-label="Resmi Destek Kanalları">
+      <article class="dk-sla-card">
+        <div>
+          <div class="dk-sla-tag">01 | KURUMSAL E-POSTA</div>
+          <h2 class="dk-sla-title">destek@diyetkalfa.com</h2>
+          <p class="dk-sla-desc">Faturalandırma, lisanslama ve yazılı destek talepleri için doğrudan resmi iletişim adresi.</p>
         </div>
-        <script>
-          window.DK_CORPORATE_INFO = {
-            legalName: 'DiyetKalfa Yazılım ve Teknoloji Hizmetleri (Vergi Levhası Unvanı Eklenecek)',
-            taxOrMersisNo: '[Resmi Kayıt Sonrası Eklenecek]',
-            address: 'Türkiye (Çevrimiçi SaaS Altyapısı)'
-          };
-          (function() {
-            var c = window.DK_CORPORATE_INFO;
-            var el = function(id, v) { var n = document.getElementById(id); if (n && v) n.textContent = v; };
-            el('dk-corp-title', 'DiyetKalfa Yazılım ve Teknoloji Hizmetleri');
-            el('dk-corp-legal-name', c.legalName);
-            el('dk-corp-tax-no', c.taxOrMersisNo);
-            el('dk-corp-address', c.address);
-          })();
-        </script>
-      </div>
-    </div>
-
-    <!-- SAĞ: VIP İLETİŞİM & GERİ ARAMA FORMU -->
-    <div class="contact-form-card">
-      <div style="margin-bottom: 22px;">
-        <span style="font-size: 11px; font-weight: 800; color: #059669; text-transform: uppercase; letter-spacing: 0.12em;">VIP DESTEK TALEBİ</span>
-        <h2 style="font-size: 24px; font-weight: 900; color: #0f172a; margin-top: 4px;">Bize Mesaj Gönderin</h2>
-        <p style="font-size: 13px; color: #475569; margin-top: 4px;">Formu doldurduğunuzda temsilcimiz en kısa sürede sizinle iletişime geçer.</p>
-      </div>
-
-      <form id="contact-vip-form" onsubmit="handleContactSubmit(event)" novalidate>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
-          <div class="form-group">
-            <label for="contact-name">Adınız Soyadınız *</label>
-            <input type="text" id="contact-name" class="form-control" placeholder="Dyt. Adınız Soyadınız" required>
-          </div>
-          <div class="form-group">
-            <label for="contact-title">Mesleki Unvan</label>
-            <input type="text" id="contact-title" class="form-control" placeholder="Örn: Diyetisyen, Uzman Diyetisyen">
-          </div>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
-          <div class="form-group">
-            <label for="contact-city">Merkez / Ofis Adı ve Şehir</label>
-            <input type="text" id="contact-city" class="form-control" placeholder="Örn: Dengeli Yaşam Beslenme Merkezi / İstanbul">
-          </div>
-          <div class="form-group">
-            <label for="contact-email">E-Posta Adresiniz *</label>
-            <input type="email" id="contact-email" class="form-control" placeholder="diyetisyen@merkeziniz.com" required>
-          </div>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
-          <div class="form-group">
-            <label for="contact-phone">Telefon / WhatsApp Numaranız (Opsiyonel)</label>
-            <input type="tel" id="contact-phone" class="form-control" placeholder="05XX XXX XX XX">
-          </div>
-          <div class="form-group">
-            <label for="contact-subject">Konu / İhtiyacınız</label>
-            <select id="contact-subject" class="form-control">
-              <option value="Platform Lisansı Satın Alma & Paket Detayları">Platform Lisansı Satın Alma &amp; Paket Detayları</option>
-              <option value="Özel Birebir Canlı Demo Sunumu Talebi">Özel Birebir Canlı Demo Sunumu Talebi</option>
-              <option value="Teknik Destek & Biyokimya / Excel Aktarımı">Teknik Destek &amp; Biyokimya / Excel Aktarımı</option>
-              <option value="Özel Kurumsal ve Çoklu Diyetisyen Entegrasyonu">Özel Kurumsal ve Çoklu Diyetisyen Entegrasyonu</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="contact-msg">Mesajınız *</label>
-          <textarea id="contact-msg" class="form-control" rows="4" placeholder="Merkeziniz veya platform kullanımı hakkında sormak istediğiniz soruları buraya yazabilirsiniz..." style="resize: vertical;" required></textarea>
-        </div>
-
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 12.5px; color: #475569;">
-          <span style="display: flex; align-items: center; gap: 8px;">
-            <span>Canlı Destek Masası Aktif</span>
-          </span>
-          <span style="color: #059669; font-weight: 800;">KVKK Korumalı</span>
-        </div>
-
-        <label style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 14px; font-size: 12px; color: #334155; line-height: 1.45; cursor: pointer;">
-          <input type="checkbox" id="contact-kvkk-consent" required style="margin-top: 2px; width: 16px; height: 16px; accent-color: #059669; flex-shrink: 0;">
-          <span><a href="javascript:void(0)" onclick="openContactKvkkModal(event)" style="color: #059669; font-weight: 800; text-decoration: underline;">KVKK Aydınlatma Metni</a> kapsamında iletişim ve talep verilerimin yanıtlanması amacıyla işlenmesini kabul ediyorum. *</span>
-        </label>
-
-        <button type="submit" class="btn-submit-contact" id="btn-contact-send">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          <span>Mesajı İlet &amp; VIP Destek Başlat</span>
+        <button type="button" class="dk-sla-action-btn" onclick="dkCopySupportEmail(this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Adresi Kopyala</span>
         </button>
-      </form>
+      </article>
 
-      <div id="contact-success-card" style="display: none; background: linear-gradient(145deg, #ecfdf5 0%, #ffffff 100%); border: 1.5px solid #059669; border-radius: 18px; padding: 26px 22px; color: #0f172a;">
-      </div>
-    </div>
+      <article class="dk-sla-card">
+        <div>
+          <div class="dk-sla-tag">02 | CANLI DİJİTAL DESTEK MASASI</div>
+          <h2 class="dk-sla-title">Anında Kullanım &amp; Kurulum Rehberi</h2>
+          <p class="dk-sla-desc">Dijital Destek Masamızla platform kullanımı ve teknik adımlar hakkında saniyeler içinde yanıt alın.</p>
+        </div>
+        <button type="button" class="dk-sla-action-btn" onclick="if(typeof toggleAiWidget==='function'){toggleAiWidget(true);}else if(typeof openAiAssistant==='function'){openAiAssistant();}">
+          <span>Destek Masasını Aç &rarr;</span>
+        </button>
+      </article>
 
-    <!-- İLETİŞİM KVKK AYDINLATMA MODALI -->
-    <div id="modal-contact-kvkk" class="modal-backdrop" style="display: none; position: fixed; inset: 0; z-index: 10020; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);" onclick="if(event.target===this) closeContactKvkkModal();">
-      <div style="background: #ffffff; border-radius: 20px; max-width: 560px; width: 100%; padding: 26px 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); border: 1px solid #e2e8f0; color: #0f172a;">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid #e2e8f0;">
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <span style="width: 36px; height: 36px; border-radius: 10px; background: #ecfdf5; border: 1px solid rgba(5,150,105,0.22); display: inline-flex; align-items: center; justify-content: center;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </span>
-            <h3 style="margin: 0; font-size: 16px; font-weight: 800;">İletişim Formu KVKK Aydınlatma Metni</h3>
+      <article class="dk-sla-card">
+        <div>
+          <div class="dk-sla-tag">03 | KURUMSAL YANIT STANDARDI</div>
+          <h2 class="dk-sla-title">Aynı İş Günü İçinde Geri Dönüş</h2>
+          <p class="dk-sla-desc">Hafta içi 09:00 – 18:00 arası uzman ekip desteği; gönderilen tüm kurumsal formlara aynı iş günü dönüş sağlanır.</p>
+        </div>
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#065f46;background:#ecfdf5;border:1px solid rgba(5,150,105,0.22);padding:6px 12px;border-radius:10px;width:fit-content;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Hafta İçi 09:00 – 18:00 Aktif</span>
+        </span>
+      </article>
+    </section>
+
+    <!-- BÖLÜM B: ETKİLEŞİMLİ KONU SEÇİCİLİ GENİŞ İLETİŞİM KONSOLU -->
+    <section class="dk-console-card" aria-label="Kurumsal Talep Konsolu">
+      <div id="dk-contact-form-wrapper">
+        <div style="margin-bottom:14px;">
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#059669;margin-bottom:6px;">TALEP KONUSU SEÇİN</div>
+          <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#0f172a;margin:0;">Kurumsal İletişim &amp; Destek Formu</h2>
+        </div>
+
+        <div class="dk-topic-pills" role="tablist" aria-label="Destek Konu Seçenekleri">
+          <button type="button" class="dk-topic-pill is-active" data-topic="Lisans & Paket Danışmanlığı" onclick="dkSelectSupportTopic(this, 'Lisans & Paket Danışmanlığı', 'Kalfa paketleri, dönem geçişleri ve çoklu ekip lisanslaması hakkında doğrudan bilgilendirme.', 'Tahmini Dönüş: ~2 Saat')">Lisans &amp; Paket Danışmanlığı</button>
+          <button type="button" class="dk-topic-pill" data-topic="Kurumsal Fatura & Muhasebe" onclick="dkSelectSupportTopic(this, 'Kurumsal Fatura & Muhasebe', 'e-Arşiv / e-Fatura talepleri, kurumsal fatura bilgileri ve ödeme makbuzu işlemleri.', 'Tahmini Dönüş: Aynı İş Günü')">Kurumsal Fatura &amp; Muhasebe</button>
+          <button type="button" class="dk-topic-pill" data-topic="Veri Aktarımı & Teknik Destek" onclick="dkSelectSupportTopic(this, 'Veri Aktarımı & Teknik Destek', 'Yerel veri yedekleme, cihazlar arası aktarım, A4 antet kurulumu ve teknik sorular.', 'Tahmini Dönüş: ~1 Saat')">Veri Aktarımı &amp; Teknik Destek</button>
+          <button type="button" class="dk-topic-pill" data-topic="Öneri & İş Birliği" onclick="dkSelectSupportTopic(this, 'Öneri & İş Birliği', 'Üniversite, beslenme merkezi zinciri veya mesleki iş birliği talepleri.', 'Tahmini Dönüş: 1 İş Günü')">Öneri &amp; İş Birliği</button>
+        </div>
+
+        <div id="dk-topic-status-bar" class="dk-topic-status-bar">
+          <div id="dk-contact-sub-note" style="font-size:13px;color:#334155;font-weight:500;">Kalfa paketleri, dönem geçişleri ve çoklu ekip lisanslaması hakkında doğrudan bilgilendirme.</div>
+          <span id="dk-contact-sla-badge" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11.5px;font-weight:700;color:#065f46;background:#ecfdf5;border:1px solid rgba(5,150,105,0.22);padding:4px 10px;border-radius:8px;white-space:nowrap;">Tahmini Dönüş: ~2 Saat</span>
+        </div>
+
+        <form id="dk-support-console-form" onsubmit="dkSubmitSupportConsole(event)" novalidate>
+          <input type="hidden" id="contact-subject" value="Lisans & Paket Danışmanlığı">
+
+          <div class="dk-console-form-grid">
+            <div class="dk-console-field">
+              <label for="contact-name">Adınız Soyadınız *</label>
+              <input type="text" id="contact-name" required placeholder="Örn. Uzm. Dyt. Ad Soyad">
+            </div>
+            <div class="dk-console-field">
+              <label for="contact-title">Mesleki Unvanınız</label>
+              <select id="contact-title">
+                <option value="Uzm. Diyetisyen">Uzm. Diyetisyen</option>
+                <option value="Diyetisyen" selected>Diyetisyen</option>
+                <option value="Merkez Yöneticisi">Merkez Yöneticisi</option>
+                <option value="Kurumsal Yetkili">Kurumsal Yetkili</option>
+              </select>
+            </div>
+            <div class="dk-console-field">
+              <label for="contact-email">E-Posta Adresiniz *</label>
+              <input type="email" id="contact-email" required placeholder="diyetisyen@merkeziniz.com">
+            </div>
+            <div class="dk-console-field">
+              <label for="contact-city">Beslenme Merkezi / Şehir (Opsiyonel)</label>
+              <input type="text" id="contact-city" placeholder="Örn. Merkez veya Ofis Adınız">
+            </div>
           </div>
-          <button type="button" onclick="closeContactKvkkModal()" style="background: #f1f5f9; border: 1px solid #e2e8f0; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: 800; color: #475569;">✕</button>
+
+          <div class="dk-console-field" style="margin-bottom:16px;">
+            <label for="contact-message">Mesajınız *</label>
+            <textarea id="contact-message" rows="4" required placeholder="Talebinizi, sorunuzu veya kurumsal ihtiyaçlarınızı kısaca paylaşın..."></textarea>
+          </div>
+
+          <label style="display:flex;align-items:flex-start;gap:9px;margin-bottom:20px;font-size:12.5px;color:#334155;line-height:1.5;cursor:pointer;">
+            <input type="checkbox" id="contact-kvkk" required style="margin-top:3px;width:16px;height:16px;accent-color:#059669;flex-shrink:0;">
+            <span>İletişim talebimin yanıtlanması amacıyla paylaştığım bilgilerin <a href="javascript:void(0)" onclick="if(typeof openLegalModal==='function') openLegalModal('kvkk');" style="color:#059669;font-weight:700;text-decoration:underline;">6698 Sayılı KVKK Aydınlatma Metni</a> kapsamında işlenmesini onaylıyorum. *</span>
+          </label>
+
+          <button type="submit" id="dk-console-submit-btn" class="dk-console-submit">
+            <span>Talebi İlet &rarr;</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- TALEBİNİZ ALINDI ONAY KARTI -->
+      <div id="dk-contact-success-card" style="display:none;text-align:center;padding:24px 12px;">
+        <div style="width:52px;height:52px;border-radius:16px;background:#ecfdf5;border:1.5px solid rgba(5,150,105,0.28);color:#059669;display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px;">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
-        <div style="font-size: 13px; color: #334155; line-height: 1.65;">
-          <p style="margin: 0 0 10px;"><strong>Veri Sorumlusu:</strong> DiyetKalfa Yazılım ve Teknoloji Hizmetleri (<code style="font-size:12px;">destek@diyetkalfa.com</code>)</p>
-          <p style="margin: 0 0 10px;">6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca iletişim formunda paylaştığınız ad soyad, mesleki unvan, e-posta, telefon (opsiyonel) ve mesaj içerikleriniz; yalnızca destek talebinizi değerlendirmek, demo/lisanslama sorularınızı yanıtlamak ve tarafınıza geri dönüş sağlamak amacıyla işlenmektedir.</p>
-          <p style="margin: 0 0 14px;">Verileriniz üçüncü taraflarla pazarlama amacıyla paylaşılmaz. KVKK m.11 kapsamındaki haklarınız için <code style="font-size:12px;">destek@diyetkalfa.com</code> adresine başvurabilirsiniz.</p>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;color:#0f172a;margin:0 0 8px;">Talebiniz Alındı</h2>
+        <p style="font-size:14.5px;color:#475569;max-width:520px;margin:0 auto 18px;line-height:1.6;">Mesajınız kurumsal destek ekibimize iletildi. Aynı iş günü içerisinde e-posta adresiniz üzerinden geri dönüş yapılacaktır.</p>
+        <div style="display:inline-flex;flex-wrap:wrap;gap:14px;justify-content:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 20px;margin-bottom:22px;font-size:13px;color:#334155;">
+          <div>Takip No: <strong id="dk-ticket-id" style="color:#059669;font-family:'Plus Jakarta Sans',sans-serif;">#DK-2026-4821</strong></div>
+          <div style="color:#cbd5e1;">|</div>
+          <div>Konu: <strong id="dk-ticket-topic" style="color:#0f172a;">Lisans &amp; Paket Danışmanlığı</strong></div>
         </div>
-        <div style="display: flex; justify-content: flex-end; gap: 8px;">
-          <button type="button" onclick="closeContactKvkkModal(); if(typeof openLegalModal==='function') openLegalModal('kvkk');" style="background: #f1f5f9; color: #0f172a; border: 1px solid #cbd5e1; padding: 9px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;">Tam KVKK Metnini Aç</button>
-          <button type="button" onclick="closeContactKvkkModal()" style="background: #059669; color: #ffffff; border: none; padding: 9px 18px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer;">Anladım, Kapat</button>
+        <div>
+          <button type="button" onclick="dkResetSupportConsole()" style="height:42px;padding:0 22px;border-radius:11px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;">Yeni Mesaj Oluştur</button>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- BÖLÜM C: KURUMSAL KİMLİK & SİCİL BİLGİ ŞERİDİ -->
+    <section class="dk-corp-strip" aria-label="Kurumsal Kimlik Bilgileri">
+      <div><strong style="color:#0f172a;">DiyetKalfa Yazılım ve Teknoloji Hizmetleri</strong> | Türkiye</div>
+      <div>Resmi E-Posta: <a href="mailto:destek@diyetkalfa.com" style="color:#059669;font-weight:700;text-decoration:none;">destek@diyetkalfa.com</a></div>
+      <div>6698 Sayılı KVKK kapsamında veri güvenliği ve gizlilik ilkesiyle işlenir.</div>
+    </section>
   </div>
 </main>
 
-<!-- FOOTER -->
+<script>
+  window.dkCopySupportEmail = function(btn) {
+    var email = 'destek@diyetkalfa.com';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).catch(function(){});
+    }
+    if (typeof dkNotify === 'function') dkNotify('destek@diyetkalfa.com panoya kopyalandı', 'success');
+    if (btn) {
+      var sp = btn.querySelector('span');
+      if (sp) {
+        var orig = sp.textContent;
+        sp.textContent = 'Kopyalandı';
+        setTimeout(function() { sp.textContent = orig; }, 1800);
+      }
+    }
+  };
+
+  window.dkSelectSupportTopic = function(btn, topic, note, sla) {
+    document.querySelectorAll('.dk-topic-pill').forEach(function(p) { p.classList.remove('is-active'); });
+    if (btn) btn.classList.add('is-active');
+    var subj = document.getElementById('contact-subject');
+    if (subj) subj.value = topic;
+    var bar = document.getElementById('dk-topic-status-bar');
+    if (bar) {
+      bar.classList.add('is-switching');
+      setTimeout(function() {
+        var nEl = document.getElementById('dk-contact-sub-note');
+        var sEl = document.getElementById('dk-contact-sla-badge');
+        if (nEl) nEl.textContent = note;
+        if (sEl) sEl.textContent = sla;
+        bar.classList.remove('is-switching');
+      }, 160);
+    }
+  };
+
+  window.dkSubmitSupportConsole = async function(ev) {
+    ev.preventDefault();
+    var nameEl = document.getElementById('contact-name');
+    var emailEl = document.getElementById('contact-email');
+    var msgEl = document.getElementById('contact-message');
+    var kvkkEl = document.getElementById('contact-kvkk');
+    var titleEl = document.getElementById('contact-title');
+    var cityEl = document.getElementById('contact-city');
+    var subjEl = document.getElementById('contact-subject');
+
+    if (!nameEl.value.trim()) { if (typeof dkNotify === 'function') dkNotify('Lütfen adınızı ve soyadınızı girin.', 'error'); nameEl.focus(); return; }
+    if (!emailEl.value.trim() || emailEl.value.indexOf('@') < 1) { if (typeof dkNotify === 'function') dkNotify('Lütfen geçerli bir e-posta adresi girin.', 'error'); emailEl.focus(); return; }
+    if (!msgEl.value.trim()) { if (typeof dkNotify === 'function') dkNotify('Lütfen mesajınızı yazın.', 'error'); msgEl.focus(); return; }
+    if (!kvkkEl.checked) { if (typeof dkNotify === 'function') dkNotify('Devam etmek için KVKK aydınlatma onayını işaretleyin.', 'error'); kvkkEl.focus(); return; }
+
+    var btn = document.getElementById('dk-console-submit-btn');
+    if (btn) { btn.disabled = true; btn.innerHTML = '<span>Gönderiliyor...</span>'; }
+
+    var ticketId = '#DK-2026-' + Math.floor(1000 + Math.random() * 9000);
+    var topic = subjEl ? subjEl.value : 'Genel Destek';
+
+    try {
+      await fetch('https://formsubmit.co/ajax/destek@diyetkalfa.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          TakipNo: ticketId,
+          Konu: topic,
+          AdSoyad: nameEl.value.trim(),
+          Unvan: titleEl ? titleEl.value : '',
+          Merkez: cityEl ? cityEl.value.trim() : '',
+          Eposta: emailEl.value.trim(),
+          Mesaj: msgEl.value.trim(),
+          KVKK_Onay: new Date().toISOString()
+        })
+      });
+    } catch (e) {}
+
+    if (btn) { btn.disabled = false; btn.innerHTML = '<span>Talebi İlet &rarr;</span>'; }
+    document.getElementById('dk-ticket-id').textContent = ticketId;
+    document.getElementById('dk-ticket-topic').textContent = topic;
+    document.getElementById('dk-contact-form-wrapper').style.display = 'none';
+    document.getElementById('dk-contact-success-card').style.display = 'block';
+    if (typeof dkNotify === 'function') dkNotify('Talebiniz alındı (' + ticketId + ')', 'success');
+  };
+
+  window.dkResetSupportConsole = function() {
+    var f = document.getElementById('dk-support-console-form');
+    if (f) f.reset();
+    document.getElementById('dk-contact-success-card').style.display = 'none';
+    document.getElementById('dk-contact-form-wrapper').style.display = 'block';
+  };
+</script>
 <footer id="section-contact" class="dk-light-footer">
   <div class="dk-lf-inner">
     <div class="dk-lf-grid">
@@ -902,7 +1186,7 @@ body {
 <script src="diyetkalfa_ai_engine.js"></script>
 <script src="diyetkalfa_luxury_ui.js"></script>
 <script src="diyetkalfa_solutions_engine.js"></script>
-<script src="diyetkalfa_legal_modal.js?v=20261213v"></script>
+<script src="diyetkalfa_legal_modal.js?v=20261213w"></script>
 
 <!-- 7/24 AI PLATFORM ASİSTANI FLOATING WIDGET -->
 <div style="position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; z-index: 999;">

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+  <style id="dk-sss-critical">html, body { background-color: #f8fafc; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; }</style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Sıkça Sorulan Sorular &amp; Bilgi Merkezi | DiyetKalfa</title>
@@ -10,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213v">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213w">
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -141,8 +142,8 @@
       margin: 0 auto 72px;
       padding: 0 20px;
       display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 36px;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 28px;
       align-items: start;
     }
     .dk-sss-aside {
@@ -345,6 +346,8 @@
   <link rel="prefetch" href="fiyatlar.html">
   <link rel="prefetch" href="giris.html">
   <link rel="prefetch" href="kayit.html">
+  <link rel="prefetch" href="sss.html">
+  <link rel="prefetch" href="iletisim.html">
 </head>
 <body>
 
@@ -444,7 +447,121 @@
     </aside>
 
     <!-- Sağ Sütun: Numaralı Akordeon Kartları -->
-    <div id="sss-faq-list"></div>
+    <div id="sss-faq-list">
+      <div class="dk-faq-item is-open" data-faq-cat="engine" data-faq-id="S-01">
+        <button type="button" class="dk-faq-trigger" aria-expanded="true" onclick="toggleSssAccordion(this)">
+          <span class="dk-faq-num">S-01</span>
+          <span class="dk-faq-q">DiyetKalfa beslenme planlama motoru hangi bilimsel kaynakları referans alır?</span>
+          <span class="dk-faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="dk-faq-body"><div class="dk-faq-body-inner">Enerji gereksinimi, makro dağılımı, günlük tuz/sodyum, diyet lifi ve su hesaplamalarında Dünya Sağlık Örgütü (DSÖ 2024) beslenme kılavuzları, TÜBER (Türkiye Beslenme Rehberi) ve Türkomp (Türkiye Ulusal Gıda Kompozisyon Veri Tabanı) 13.440+ besin verisi bilimsel referans olarak kullanılır.</div></div>
+      </div>
+      <div class="dk-faq-item" data-faq-cat="engine" data-faq-id="S-02">
+        <button type="button" class="dk-faq-trigger" aria-expanded="false" onclick="toggleSssAccordion(this)">
+          <span class="dk-faq-num">S-02</span>
+          <span class="dk-faq-q">Laktozsuz, glütensiz veya özel alerjen filtreleri 7 günlük menüyü nasıl günceller?</span>
+          <span class="dk-faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="dk-faq-body"><div class="dk-faq-body-inner">7 Günlük Beslenme Planlayıcı içindeki alerjen filtreleri ve "7 Günlük Menüyü Yenile" butonu, hedef kalori ve makro oranlarını koruyarak kısıtlı gıdaları otomatik çıkarır ve yerine eşdeğer yerli Türk mutfağı besin alternatifleri yerleştirir.</div></div>
+      </div>
+      <div class="dk-faq-item" data-faq-cat="engine" data-faq-id="S-03">
+        <button type="button" class="dk-faq-trigger" aria-expanded="false" onclick="toggleSssAccordion(this)">
+          <span class="dk-faq-num">S-03</span>
+          <span class="dk-faq-q">Biyokimya &amp; HOMA-IR modülü nasıl çalışır?</span>
+          <span class="dk-faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="dk-faq-body"><div class="dk-faq-body-inner">Danışanın laboratuvar raporundaki açlık glukozu ve açlık insülini değerleri girildiğinde HOMA-IR indeksi otomatik hesaplanır. Referans aralığı karşılaştırmaları yalnızca beslenme planlama karar desteği amacıyla sunulur.</div></div>
+      </div>
+      <div class="dk-faq-item" data-faq-cat="license" data-faq-id="S-04">
+        <button type="button" class="dk-faq-trigger" aria-expanded="false" onclick="toggleSssAccordion(this)">
+          <span class="dk-faq-num">S-04</span>
+          <span class="dk-faq-q">Hangi Kalfa lisans paketleri ve abonelik dönemleri sunulmaktadır?</span>
+          <span class="dk-faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="dk-faq-body"><div class="dk-faq-body-inner">DiyetKalfa dört kademeli lisans paketi sunar: Kalfa Başlangıç (₺1.490/ay), Kalfa Standart (₺2.190/ay), Kalfa Profesyonel (₺2.890/ay) ve Kalfa Kurumsal (₺4.490/ay). Ayrıca 3 danışana kadar sürekli kullanılabilen Kalfa Ücretsiz Başlangıç planı bulunur. Tüm ücretli paketlerde Aylık, 6 Aylık (%10 avantajlı) ve 1 Yıllık (%20 avantajlı) dönem seçenekleri mevcuttur.</div></div>
+      </div>
+      <div class="dk-faq-item" data-faq-cat="license" data-faq-id="S-05">
+        <button type="button" class="dk-faq-trigger" aria-expanded="false" onclick="toggleSssAccordion(this)">
+          <span class="dk-faq-num">S-05</span>
+          <span class="dk-faq-q">7 gün ücretsiz deneme için kredi kartı bilgisi gerekiyor mu?</span>
+          <span class="dk-faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="dk-faq-body"><div class="dk-faq-body-inner">Hayır. 7 günlük ücretsiz deneme sürecinde kredi kartı bilgisi talep edilmez ve otomatik ücret çekimi yapılmaz. Kayıt sonrası oluşturulan lisans kodunuzla yönetim panelini 7 gün boyunca özgürce test edebilirsiniz.</div></div>
+      </div>
+      <div class="dk-faq-item" data-faq-cat="license" data-faq-id="S-06">
+        <button type="button" class="dk-faq-trigger" aria-expanded="false" onclick="toggleSssAccordion(this)">
+          <span class="dk-faq-num">S-06</span>
+          <span class="dk-faq-q">Satın alma sonrası iptal ve 14 gün koşulsuz iade hakkım var mı?</span>
+          <span class="dk-faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="dk-faq-body"><div class="dk-faq-body-inner">Evet. 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği kapsamında, satın alma tarihinden itibaren ilk 14 gün içinde hiçbir gerekçe göstermeden %100 ücret iadesi talep edebilirsiniz.</div></div>
+      </div>
+      <div class="dk-faq-item" data-faq-cat="license" data-faq-id="S-07">
+        <button type="button" class="dk-faq-trigger" aria-expanded="false" onclick="toggleSssAccordion(this)">
+          <span class="dk-faq-num">S-07</span>
+          <span class="dk-faq-q">Paket yükseltme veya dönem değişikliği yapabilir miyim?</span>
+          <span class="dk-faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="dk-faq-body"><div class="dk-faq-body-inner">İstediğiniz zaman Kalfa Başlangıç veya Kalfa Standart paketinden Kalfa Profesyonel ya da Kalfa Kurumsal paketine geçebilir, Aylık dönemden 6 Aylık veya 1 Yıllık avantajlı dönemlere geçiş yapabilirsiniz.</div></div>
+      </div>
+      <div class="dk-faq-item" data-faq-cat="legal" data-faq-id="S-08">
+        <button type="button" class="dk-faq-trigger" aria-expanded="false" onclick="toggleSssAccordion(this)">
+          <span class="dk-faq-num">S-08</span>
+          <span class="dk-faq-q">Danışan sağlık verileri nerede saklanır? KVKK açısından nasıl korunur?</span>
+          <span class="dk-faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="dk-faq-body"><div class="dk-faq-body-inner">DiyetKalfa yerel çalışma alanı mimarisiyle çalışır. Danışan dosyaları, anamnez kayıtları, ölçümler ve beslenme planları harici sunuculara aktarılmadan yalnızca kendi cihazınızın tarayıcı yerel belleğinde (localStorage) tutulur. 6698 sayılı KVKK kapsamında danışan verilerinde veri sorumlusu doğrudan yetkili beslenme uzmanıdır.</div></div>
+      </div>
+      <div class="dk-faq-item" data-faq-cat="legal" data-faq-id="S-09">
+        <button type="button" class="dk-faq-trigger" aria-expanded="false" onclick="toggleSssAccordion(this)">
+          <span class="dk-faq-num">S-09</span>
+          <span class="dk-faq-q">DiyetKalfa tıbbi tanı koyar mı? Resmi MBYS veya e-Nabız yerine geçer mi?</span>
+          <span class="dk-faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="dk-faq-body"><div class="dk-faq-body-inner">Hayır. DiyetKalfa, 1219 sayılı Kanun ve ilgili sağlık mevzuatı çerçevesinde yalnızca yetkili beslenme uzmanlarının planlama süreçlerini kolaylaştıran bir karar destek yazılımıdır; tıbbi tanı veya tedavi amacı taşımaz. Ayrıca Sağlık Bakanlığı resmi MBYS veya e-Nabız bildirim sistemlerinin yerine geçmez.</div></div>
+      </div>
+      <div class="dk-faq-item" data-faq-cat="legal" data-faq-id="S-10">
+        <button type="button" class="dk-faq-trigger" aria-expanded="false" onclick="toggleSssAccordion(this)">
+          <span class="dk-faq-num">S-10</span>
+          <span class="dk-faq-q">Çıkış yaptığımda cihazımdaki danışan kayıtları silinir mi?</span>
+          <span class="dk-faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="dk-faq-body"><div class="dk-faq-body-inner">Hayır. "Güvenli Çıkış" sonrasında onayladığınızda yalnızca aktif yönetim paneli oturumu kilitlenir; tarayıcınızın yerel belleğindeki danışan dosyaları ve beslenme planları korunur.</div></div>
+      </div>
+      <div class="dk-faq-item" data-faq-cat="legal" data-faq-id="S-11">
+        <button type="button" class="dk-faq-trigger" aria-expanded="false" onclick="toggleSssAccordion(this)">
+          <span class="dk-faq-num">S-11</span>
+          <span class="dk-faq-q">Abonelik ödemelerim için resmi e-Fatura veya e-Arşiv düzenleniyor mu?</span>
+          <span class="dk-faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="dk-faq-body"><div class="dk-faq-body-inner">Evet. Tüm Kalfa lisans ödemeleriniz KDV dahil olarak şahıs merkeziniz veya şirketiniz adına resmi e-Arşiv / e-Fatura karşılığında belgelendirilir.</div></div>
+      </div>
+      <div class="dk-faq-item" data-faq-cat="usage" data-faq-id="S-12">
+        <button type="button" class="dk-faq-trigger" aria-expanded="false" onclick="toggleSssAccordion(this)">
+          <span class="dk-faq-num">S-12</span>
+          <span class="dk-faq-q">Kendi merkez logom ve marka rengimle A4 PDF çıktısı alabilir miyim?</span>
+          <span class="dk-faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="dk-faq-body"><div class="dk-faq-body-inner">Evet. Yönetim panelindeki Merkez &amp; Marka Ayarları üzerinden kendi logonuzu, unvanınızı ve marka renginizi bir kez tanımlamanız yeterlidir. 7 günün tamamını içeren A4 PDF beslenme planları tek tıkla kendi kurumsal antetinizle indirilebilir veya yazdırılabilir.</div></div>
+      </div>
+      <div class="dk-faq-item" data-faq-cat="usage" data-faq-id="S-13">
+        <button type="button" class="dk-faq-trigger" aria-expanded="false" onclick="toggleSssAccordion(this)">
+          <span class="dk-faq-num">S-13</span>
+          <span class="dk-faq-q">Bilgisayar, tablet veya telefon üzerinden kurulumsuz erişebilir miyim?</span>
+          <span class="dk-faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="dk-faq-body"><div class="dk-faq-body-inner">Evet. DiyetKalfa tamamen tarayıcı tabanlı çalışır; herhangi bir program kurulumuna gerek kalmadan bilgisayar, tablet ve mobil cihazlardan yönetim panelinize erişebilirsiniz.</div></div>
+      </div>
+      <div class="dk-faq-item" data-faq-cat="usage" data-faq-id="S-14">
+        <button type="button" class="dk-faq-trigger" aria-expanded="false" onclick="toggleSssAccordion(this)">
+          <span class="dk-faq-num">S-14</span>
+          <span class="dk-faq-q">Danışanlarıma hazırladığım pazar listesini ve randevu hatırlatmasını nasıl paylaşırım?</span>
+          <span class="dk-faq-plus" aria-hidden="true">+</span>
+        </button>
+        <div class="dk-faq-body"><div class="dk-faq-body-inner">7 günlük menüden otomatik oluşan ve süpermarket reyonlarına ayrılan Akıllı Pazar Listesi ile Randevu Takvimi hatırlatma taslaklarını tek tıkla kopyalayabilir veya WhatsApp üzerinden danışanınıza gönderebilirsiniz.</div></div>
+      </div>
+      <div id="sss-empty-state" style="display:none;background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;padding:36px;text-align:center;color:#475569;font-size:14.5px;">Aradığınız ifadeyle eşleşen bir yanıt bulunamadı. Farklı bir anahtar kelime deneyin veya soldaki <strong>İletişim Formu</strong> üzerinden bize yazın.</div>
+    </div>
   </section>
 </main>
 
@@ -534,39 +651,26 @@
     var listEl = document.getElementById('sss-faq-list');
     var countEl = document.getElementById('sss-result-count');
     var clearBtn = document.getElementById('sss-clear-btn');
+    var emptyEl = document.getElementById('sss-empty-state');
     var q = (document.getElementById('sss-search-input') ? document.getElementById('sss-search-input').value : '').trim().toLowerCase();
 
     if (clearBtn) clearBtn.style.display = q ? 'inline-block' : 'none';
+    if (!listEl) return;
 
-    var filtered = DK_SSS_ITEMS.filter(function(item) {
-      var catOk = (sssActiveCat === 'all' || item.cat === sssActiveCat);
-      var qOk = (!q || item.q.toLowerCase().indexOf(q) !== -1 || item.a.toLowerCase().indexOf(q) !== -1);
-      return catOk && qOk;
+    var cards = listEl.querySelectorAll('.dk-faq-item');
+    var visibleCount = 0;
+    cards.forEach(function(card) {
+      var cat = card.getAttribute('data-faq-cat') || '';
+      var txt = (card.textContent || '').toLowerCase();
+      var ok = (sssActiveCat === 'all' || cat === sssActiveCat) && (!q || txt.indexOf(q) !== -1);
+      card.style.display = ok ? '' : 'none';
+      if (ok) visibleCount++;
     });
 
+    if (emptyEl) emptyEl.style.display = visibleCount === 0 ? 'block' : 'none';
     if (countEl) {
-      countEl.textContent = q ? (filtered.length + ' Sonuç Bulundu') : (filtered.length + ' Yanıt');
+      countEl.textContent = q ? (visibleCount + ' Sonuç Bulundu') : (visibleCount + ' Yanıt');
     }
-
-    if (!listEl) return;
-    if (!filtered.length) {
-      listEl.innerHTML = '<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;padding:36px;text-align:center;color:#475569;font-size:14.5px;">Aradığınız ifadeyle eşleşen bir yanıt bulunamadı. Farklı bir anahtar kelime deneyin veya soldaki <strong>İletişim Formu</strong> üzerinden bize yazın.</div>';
-      return;
-    }
-
-    listEl.innerHTML = filtered.map(function(item, idx) {
-      var openClass = (idx === 0) ? ' is-open' : '';
-      return '<div class="dk-faq-item' + openClass + '">' +
-        '<button type="button" class="dk-faq-trigger" aria-expanded="' + (idx === 0 ? 'true' : 'false') + '" onclick="toggleSssAccordion(this)">' +
-          '<span class="dk-faq-qwrap">' +
-            '<span class="dk-faq-code">' + item.id + '</span>' +
-            '<span class="dk-faq-qtext">' + item.q + '</span>' +
-          '</span>' +
-          '<span class="dk-faq-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>' +
-        '</button>' +
-        '<div class="dk-faq-body">' + item.a + '</div>' +
-      '</div>';
-    }).join('');
   }
 
   function toggleSssAccordion(btn) {
@@ -607,7 +711,7 @@
 
   document.addEventListener('DOMContentLoaded', renderSssList);
 </script>
-<script src="diyetkalfa_luxury_ui.js?v=20261213v"></script>
-<script src="diyetkalfa_legal_modal.js?v=20261213v"></script>
+<script src="diyetkalfa_luxury_ui.js?v=20261213w"></script>
+<script src="diyetkalfa_legal_modal.js?v=20261213w"></script>
 </body>
 </html>
