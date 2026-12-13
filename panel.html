@@ -60,7 +60,7 @@
   <meta charset="UTF-8">
   <script src="diyetkalfa_notify.js"></script>
   <script src="dk-license.js"></script>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213g">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213i">
   <script>
     (function dkPanelRouteGuard() {
       try {
@@ -2709,80 +2709,130 @@ a.dk-brand-pod, .dk-brand-pod {
     }
   }
 </style>
-<header class="app-header" style="background: rgba(255, 255, 255, 0.98); border-bottom: 1.5px solid #e2e8f0; box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05); position: sticky; top: 0; z-index: 1000;">
-  <div class="header-inner" style="max-width: 1320px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-    
-        <!-- Sol Logo Alanı: 3D Kabartmalı (Embossed) Lüks Marka Logosu -->
-      <!-- Orijinal Yüksek Çözünürlüklü Şeffaf DiyetKalfa Logosu -->
-      <a href="panel.html" class="dk-brand-pod" title="DiyetKalfa Klinik Paneli">
-                <img src="logo.png" alt="DiyetKalfa" class="dk-embossed-logo">
-        
-      </a>
-
-    <!-- Orta Navigasyon Linkleri (DiyetKalfa Akıllı Navigasyon) -->
-    
-
-    <!-- Sağ Header Eylemleri (DiyetKalfa Klinik Butonları) -->
-    <div class="header-actions" style="display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto;">
-      
-      <!-- KİLİTLİ DURUMDA GÖRÜNEN BUTONLAR (DiyetKalfa Kurumsal Lisans Butonları) -->
-      <div class="header-landing-actions" style="display: none; align-items: center; gap: 8px;">
-        <!-- Kalori Butonu -->
-        <button type="button" onclick="openWhoModal()" style="background: #ffffff; color: #0f172a; border: 1.5px solid #94a3b8; padding: 8px 14px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;">
-          <span style="font-size: 14px;">👌</span>
-          <span>Kalori</span>
-        </button>
-
-        <!-- Demo Talep Et Butonu -->
-        <button type="button" onclick="openDirectCheckout('Pro Klinik', '12')" style="background: transparent; color: #0f172a; border: 1.5px solid #0f172a; padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;">
-          <span>Demo Talep Et</span>
-          <span style="font-size: 14px;">→</span>
-        </button>
-
-        <!-- Ücretsiz Başla Butonu (DiyetKalfa Lüks Safir Butonu) -->
-        <button type="button" onclick="openDirectCheckout('Pro Klinik', '12')" style="background: #059669; color: #ffffff; border: none; padding: 9px 18px; border-radius: 999px; font-weight: 800; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); transition: all 0.2s;">
-          <span>Ücretsiz Başla</span>
+<div id="dk-sidebar-backdrop" class="dk-sidebar-backdrop" onclick="dkTogglePanelSidebar(false)"></div>
+<div class="dk-panel-layout">
+  <!-- SOL DİKEY NAVİGASYON MENÜSÜ (LEFT SIDEBAR) -->
+  <aside id="dk-panel-sidebar" class="dk-panel-sidebar" aria-label="Panel Modül Navigasyonu">
+    <div>
+      <div class="dk-sb-brand">
+        <a href="panel.html" style="display:inline-flex;align-items:center;" title="DiyetKalfa Beslenme Merkezi Yönetim Paneli">
+          <img src="logo.png" alt="DiyetKalfa" style="height:32px;width:auto;">
+        </a>
+        <div id="dk-sidebar-center-name" class="dk-sb-center-name">Beslenme Merkezi Yönetimi</div>
+        <button type="button" class="dk-sb-license-pill" onclick="openLicenseModal()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
+          <span id="dk-sidebar-license-tier">Kurumsal Lisans</span>
         </button>
       </div>
-
-      <!-- AÇILMIŞ / LİSANSLI DURUMDA GÖRÜNEN BUTONLAR (Tek Form 38px / 11px Squircle Standardı) -->
-      <div class="header-clinical-actions" style="display: inline-flex; gap: 8px; flex-wrap: nowrap; align-items: center;">
-        
-        <button id="btn-header-clinic" onclick="openClinicModal()" style="background: #f8fafc !important; color: #1e293b !important; border: 1px solid #e2e8f0 !important; padding: 0 14px; height: 38px; border-radius: 11px !important; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; transition: all 0.2s ease;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--dk-primary)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><circle cx="13.5" cy="6.5" r=".5" fill="var(--dk-primary)"/><circle cx="17.5" cy="10.5" r=".5" fill="var(--dk-primary)"/><circle cx="8.5" cy="7.5" r=".5" fill="var(--dk-primary)"/><circle cx="6.5" cy="12.5" r=".5" fill="var(--dk-primary)"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-          <span>Merkez &amp; Marka Ayarları</span>
-        </button>
-
-        <button id="header-license-btn" onclick="openLicenseModal()" title="Kurumsal Lisans ve Paket Bitiş Tarihi Detayları" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff !important; color: #0f172a !important; border: 1px solid #e2e8f0 !important; padding: 0 6px 0 12px !important; height: 38px; border-radius: 11px !important; cursor: pointer; white-space: nowrap; transition: all 0.2s ease;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--dk-primary)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
-          <span id="header-license-tier" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: -0.01em; color: #0f172a !important;">Kurumsal Lisans</span>
-          <span style="display:inline-flex;align-items:center;background: var(--dk-primary-soft) !important; color: var(--dk-primary-dark) !important; border-radius: 7px; padding: 5px 9px;">
-            <span id="header-license-days" style="font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--dk-primary-dark) !important;">365 Gün Kaldı</span>
-          </span>
-        </button>
-
-        <span aria-hidden="true" style="width: 1px; height: 20px; background: #e2e8f0; margin: 0 2px; flex-shrink: 0;"></span>
-
-        <button id="btn-header-pdf" onclick="printClinicalDossier()" style="background: #ffffff !important; color: #1e293b !important; border: 1px solid #cbd5e1 !important; padding: 0 14px; height: 38px; border-radius: 11px !important; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: all 0.2s ease;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
-          <span>PDF / Yazdır</span>
-        </button>
-
-        <button id="btn-header-save" onclick="saveCurrentClient()" style="background: var(--dk-primary) !important; color: #ffffff !important; border: 1px solid var(--dk-primary) !important; padding: 0 16px; height: 38px; border-radius: 11px !important; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: all 0.2s ease;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-          <span>Kaydet</span>
-        </button>
-
-        <button id="btn-header-logout" type="button" onclick="lockApplication()" style="background: #ffffff !important; color: #64748b !important; border: 1px solid #e2e8f0 !important; border-radius: 11px !important; padding: 0 13px; height: 38px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; cursor: pointer; transition: all 0.2s ease;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: currentColor; flex-shrink: 0;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          <span>Çıkış</span>
-        </button>
-      </div>
-
     </div>
 
-  </div>
-</header>
+    <nav class="dk-sb-nav" aria-label="Modül Kategorileri">
+      <div>
+        <div class="dk-sb-cat-title">Beslenme &amp; Analiz</div>
+        <div class="dk-sb-group">
+          <button type="button" class="dk-sb-btn is-active" data-sb-id="diet-plan" onclick="dkSwitchSidebar('diet','diet-plan','7 Günlük Beslenme Planlayıcı')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            <span>7 Günlük Beslenme Planlayıcı</span>
+          </button>
+          <button type="button" class="dk-sb-btn" data-sb-id="besin-degisim" onclick="dkSwitchSidebar('foods','besin-degisim','Besin Değişim Hesabı')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            <span>Besin Değişim Hesabı</span>
+          </button>
+          <button type="button" class="dk-sb-btn" data-sb-id="lab-homa" onclick="dkSwitchSidebar('lab','lab-homa','Biyokimya & HOMA-IR')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+            <span>Biyokimya &amp; HOMA-IR</span>
+          </button>
+          <button type="button" class="dk-sb-btn" data-sb-id="foods-turkomp" onclick="dkSwitchSidebar('foods','foods-turkomp','Türkomp 13.440+ Besin')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Türkomp 13.440+ Besin</span>
+          </button>
+          <button type="button" class="dk-sb-btn" data-sb-id="inbody-bia" onclick="dkSwitchSidebar('inbody','inbody-bia','Vücut Analizi & BIA')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>Vücut Analizi &amp; BIA</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="dk-sb-cat-title">Danışan &amp; Takip</div>
+        <div class="dk-sb-group">
+          <button type="button" class="dk-sb-btn" data-sb-id="danisan-kasasi" onclick="dkSwitchSidebar('excel','danisan-kasasi','Danışan Kasası')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 3v18"/></svg>
+            <span>Danışan Kasası</span>
+          </button>
+          <button type="button" class="dk-sb-btn" data-sb-id="anamnez-form" onclick="dkSwitchSidebar('lab','anamnez-form','Dijital Anamnez Formu','anamnez-diet-form')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Dijital Anamnez Formu</span>
+          </button>
+          <button type="button" class="dk-sb-btn" data-sb-id="pazar-listesi" onclick="dkSwitchSidebar('grocery','pazar-listesi','Akıllı Pazar Listesi')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <span>Akıllı Pazar Listesi</span>
+          </button>
+          <button type="button" class="dk-sb-btn" data-sb-id="randevu-takvimi" onclick="dkSwitchSidebar('appointments','randevu-takvimi','Randevu Takvimi')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Randevu Takvimi</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="dk-sb-cat-title">Kurumsal &amp; Yönetim</div>
+        <div class="dk-sb-group">
+          <button type="button" class="dk-sb-btn" data-sb-id="seans-tahsilat" onclick="dkSwitchSidebar('crm','seans-tahsilat','Seans & Tahsilat')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Seans &amp; Tahsilat</span>
+          </button>
+          <button type="button" class="dk-sb-btn" data-sb-id="bio-link" onclick="dkSwitchSidebar('biolink','bio-link','Bio Link & Vitrin')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span>Bio Link &amp; Vitrin</span>
+          </button>
+          <button type="button" class="dk-sb-btn" data-sb-id="reels-studyo" onclick="dkSwitchSidebar('reels','reels-studyo','Reels & İçerik Stüdyosu')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Reels &amp; İçerik Stüdyosu</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="dk-sb-footer">
+      <button type="button" class="dk-sb-btn" onclick="openClinicModal(); dkTogglePanelSidebar(false);">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Merkez &amp; Marka Ayarları</span>
+      </button>
+      <button type="button" class="dk-sb-btn" onclick="lockApplication()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Güvenli Çıkış</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- SAĞ ANA ÇALIŞMA ALANI -->
+  <div class="dk-panel-workspace">
+    <header class="dk-workspace-topbar">
+      <div class="dk-wt-left">
+        <button type="button" id="dk-mobile-sidebar-btn" class="dk-wt-mobile-btn" onclick="dkTogglePanelSidebar(true)" aria-label="Modüller Menüsünü Aç">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <span>Modüller / Menü</span>
+        </button>
+        <h1 id="dk-active-module-title" class="dk-wt-title">7 Günlük Beslenme Planlayıcı</h1>
+        <span id="dk-active-client-badge" class="dk-wt-client-pill">Aktif Danışan: Hazır</span>
+      </div>
+
+      <div class="dk-wt-actions">
+        <button type="button" class="dk-wt-btn" onclick="printClinicalDossier()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+          <span class="dk-wt-hide-sm">A4 PDF Önizle / Yazdır</span>
+        </button>
+        <button type="button" class="dk-wt-btn dk-wt-btn-primary" onclick="saveCurrentClient()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          <span class="dk-wt-hide-sm">Danışanı </span><span>Kaydet</span>
+        </button>
+        <button type="button" class="dk-wt-btn" onclick="dkShareWorkspaceWhatsApp()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span class="dk-wt-hide-sm">WhatsApp Paylaş</span>
+        </button>
+      </div>
+    </header>
 
 <!-- ============================================================ -->
 <!-- LİSANS SÜRESİ VE SÜRE UZATMA UYARI BANDI (Günü Dolmaya Yakınken Görünür) -->
@@ -2802,56 +2852,7 @@ a.dk-brand-pod, .dk-brand-pod {
   </div>
 </div>
 
-
   <!-- ============================================================ -->
-  <!-- 4'LÜ PROFESYONEL İŞLETİM MODU SEÇİCİ                         -->
-  <!-- ============================================================ -->
-      <div class="saas-nav-dock">
-    <div class="saas-nav-inner">
-      
-      <button class="saas-tab-btn active" id="btn-tab-diet" onclick="switchAppTab('diet')">
-        <span class="dk-tab-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
-        <span>Diyet Planlayıcı</span>
-      </button>
-      <button class="saas-tab-btn" id="btn-tab-lab" onclick="switchAppTab('lab')">
-        <span class="dk-tab-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg></span>
-        <span>Biyokimya</span>
-      </button>
-      <button class="saas-tab-btn" id="btn-tab-foods" onclick="switchAppTab('foods')">
-        <span class="dk-tab-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-        <span>Besin Cetveli</span>
-      </button>
-      <button class="saas-tab-btn" id="btn-tab-inbody" onclick="switchAppTab('inbody')">
-        <span class="dk-tab-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
-        <span>Vücut Analizi</span>
-      </button>
-      <button class="saas-tab-btn" id="btn-tab-excel" onclick="switchAppTab('excel')">
-        <span class="dk-tab-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></svg></span>
-        <span>Excel Aktarım</span>
-      </button>
-      <button class="saas-tab-btn" id="btn-tab-appointments" onclick="switchAppTab('appointments')">
-        <span class="dk-tab-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
-        <span>Randevular</span>
-      </button>
-      <button class="saas-tab-btn" id="btn-tab-crm" onclick="switchAppTab('crm')">
-        <span class="dk-tab-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-        <span>Tahsilat &amp; Kasa</span>
-      </button>
-      <button class="saas-tab-btn" id="btn-tab-reels" onclick="switchAppTab('reels')">
-        <span class="dk-tab-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
-        <span>Reels Stüdyosu</span>
-      </button>
-      <button class="saas-tab-btn" id="btn-tab-grocery" onclick="switchAppTab('grocery')">
-        <span class="dk-tab-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
-        <span>Pazar Listesi</span>
-      </button>
-      <button class="saas-tab-btn" id="btn-tab-biolink" onclick="switchAppTab('biolink')">
-        <span class="dk-tab-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-        <span>Bio Link</span>
-      </button>
-    </div>
-  </div>
-
   <!-- 2. ANA İÇERİK                                                -->
   <!-- ============================================================ -->
   <main class="main-container">
@@ -5027,6 +5028,67 @@ a.dk-brand-pod, .dk-brand-pod {
       </div>
     </div>
   </main>
+  </div>
+</div>
+
+<script>
+  function dkTogglePanelSidebar(open) {
+    var sb = document.getElementById('dk-panel-sidebar');
+    var bd = document.getElementById('dk-sidebar-backdrop');
+    if (!sb) return;
+    if (open) {
+      sb.classList.add('is-drawer-open');
+      if (bd) bd.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    } else {
+      sb.classList.remove('is-drawer-open');
+      if (bd) bd.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+  }
+  function dkSwitchSidebar(tabMode, sbId, titleText, scrollTargetId) {
+    document.querySelectorAll('#dk-panel-sidebar .dk-sb-btn[data-sb-id]').forEach(function(b) {
+      b.classList.toggle('is-active', b.getAttribute('data-sb-id') === sbId);
+    });
+    var t = document.getElementById('dk-active-module-title');
+    if (t && titleText) t.textContent = titleText;
+    if (typeof switchAppTab === 'function') {
+      switchAppTab(tabMode);
+    }
+    dkTogglePanelSidebar(false);
+    if (scrollTargetId) {
+      setTimeout(function() {
+        var el = document.getElementById(scrollTargetId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 160);
+    }
+  }
+  function dkShareWorkspaceWhatsApp() {
+    var btn = document.querySelector('[onclick*="sharePlanWhatsApp"], [onclick*="WhatsApp"]');
+    if (typeof sharePlanWhatsApp === 'function') { sharePlanWhatsApp(); return; }
+    var txt = encodeURIComponent('DiyetKalfa Beslenme Merkezi Yönetim Sistemi üzerinden güncel beslenme programınız hazırlandı.');
+    window.open('https://wa.me/?text=' + txt, '_blank');
+  }
+  document.addEventListener('DOMContentLoaded', function() {
+    try {
+      var brand = localStorage.getItem('dk_clinic_name') || localStorage.getItem('clinicName');
+      var cn = document.getElementById('dk-sidebar-center-name');
+      if (cn && brand) cn.textContent = brand;
+      var plan = localStorage.getItem('dk_license_plan');
+      var lt = document.getElementById('dk-sidebar-license-tier');
+      if (lt && plan) lt.textContent = plan;
+      var cNameEl = document.getElementById('client-name-input') || document.getElementById('clientName');
+      var pill = document.getElementById('dk-active-client-badge');
+      if (pill && cNameEl) {
+        var syncClient = function() {
+          pill.textContent = 'Aktif Danışan: ' + (cNameEl.value.trim() || 'Hazır');
+        };
+        syncClient();
+        cNameEl.addEventListener('input', syncClient);
+      }
+    } catch (e) {}
+  });
+</script>
 
     <!-- MODAL 1: KLİNİK & MARKA KİŞİSELLEŞTİRME (WHITE-LABEL)       -->
   <!-- ============================================================ -->
@@ -5261,7 +5323,7 @@ a.dk-brand-pod, .dk-brand-pod {
         <div style="display: flex; gap: 12px; align-items: flex-start;">
           <div style="width: 28px; height: 28px; border-radius: 8px; background: #3b82f6; color: #fff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(59,130,246,0.3);">3</div>
           <div>
-            <div style="font-size: 13.5px; font-weight: 700; color: #0f172a;">Kliniğinizi ve Logonuzu Tanımlayın (White-label)</div>
+            <div style="font-size: 13.5px; font-weight: 700; color: #0f172a;">Merkezinizi ve Logonuzu Tanımlayın (White-label)</div>
             <div style="font-size: 12px; color: #64748b;">Kendi adınız, unvanınız ve logonuz tüm WhatsApp ve PDF beslenme planlarınızın başında antet olarak yer alsın.</div>
           </div>
         </div>
@@ -5270,7 +5332,7 @@ a.dk-brand-pod, .dk-brand-pod {
           <div style="width: 28px; height: 28px; border-radius: 8px; background: #8b5cf6; color: #fff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(139,92,246,0.3);">4</div>
           <div>
             <div style="font-size: 13.5px; font-weight: 700; color: #0f172a;">Danışanlarınıza Dünya Standartlarında Hizmet Verin</div>
-            <div style="font-size: 12px; color: #64748b;">HOMA-IR kan tahlili yorumlama, Türkomp besin veritabanı ve Instagram içerik üreticiyle kliniğinizi büyütün.</div>
+            <div style="font-size: 12px; color: #64748b;">HOMA-IR kan tahlili yorumlama, Türkomp besin veritabanı ve Instagram içerik üreticiyle Merkezinizi büyütün.</div>
           </div>
         </div>
       </div>
@@ -13078,7 +13140,7 @@ function initLicenseUI() {
       banner.style.display = 'flex';
       banner.style.background = 'linear-gradient(90deg, #991b1b 0%, #dc2626 100%)';
       if (bannerText) {
-        bannerText.innerHTML = '<strong>⛔ SÜRE DOLDU:</strong> DiyetKalfa ' + lic.tier + ' lisans süreniz dolmuştur! Klinik panelinizi kesintisiz kullanmaya devam etmek için lütfen lisansınızı yenileyin.';
+        bannerText.innerHTML = '<strong>⛔ SÜRE DOLDU:</strong> DiyetKalfa ' + lic.tier + ' lisans süreniz dolmuştur! Beslenme Merkezi Panelinizi kesintisiz kullanmaya devam etmek için lütfen lisansınızı yenileyin.';
       }
       if (cardBadge) {
         cardBadge.textContent = '⛔ SÜRESİ DOLDU';
@@ -13203,7 +13265,7 @@ setTimeout(initLicenseUI, 300);
       <div id="checkout-section-whatsapp" style="display: block;">
         <div style="background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.22); border-radius: 12px; padding: 14px; margin-bottom: 14px; font-size: 12.5px; color: #065f46; line-height: 1.5;">
           <strong>Doğrudan & Masrafsız Aktivasyon:</strong><br>
-          Aşağıdaki butona bastığınızda sipariş detaylarınız doğrudan <strong>7/24 Canlı Destek Masası WhatsApp Lisans Hattımıza</strong> iletilir. Lisans kodunuz anında üretilir ve klinik paneliniz hemen tam lisanslı moda geçer.
+          Aşağıdaki butona bastığınızda sipariş detaylarınız doğrudan <strong>7/24 Canlı Destek Masası WhatsApp Lisans Hattımıza</strong> iletilir. Lisans kodunuz anında üretilir ve Beslenme Merkezi Paneliniz hemen tam lisanslı moda geçer.
         </div>
         <button type="button" onclick="handleCheckoutWhatsAppOrder(event)" style="width: 100%; background: linear-gradient(135deg, #25d366 0%, #128c7e 100%); color: #ffffff; border: none; padding: 15px; border-radius: 14px; font-weight: 900; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 18px rgba(37, 211, 102, 0.35); transition: all 0.2s;">
           <span style="font-size: 18px;"></span> WhatsApp ile Siparişi Tamamla & Lisansı Aktive Et →
@@ -13274,7 +13336,7 @@ setTimeout(initLicenseUI, 300);
       </div>
 
       <a href="panel.html" style="background: #059669; color: #ffffff; padding: 16px 32px; border-radius: 14px; font-weight: 900; font-size: 16px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 4px 18px rgba(30, 58, 138, 0.4);">
-        <span></span> Klinik Paneline Giriş Yap →
+        <span></span> Beslenme Merkezi Paneline Giriş Yap →
       </a>
     </div>
 
@@ -13646,7 +13708,7 @@ window.addEventListener('DOMContentLoaded', function() {
         Otomatik Para Çekim & Lisans Ödeme Talebi
       </h2>
       <p style="font-size: 13.5px; color: #475569; margin: 0; line-height: 1.55;">
-        7 günlük ücretsiz kullanım süreniz tamamlanmıştır. Klinik panelinizi kullanmaya devam edebilmek için lütfen aşağıdaki paketlerden birini seçerek <strong>ödeme çekim talebini onaylayın</strong>. Ödeme onaylanmadığı takdirde sistem erişiminiz kapatılarak oturumdan çıkarılacaksınız.
+        7 günlük ücretsiz kullanım süreniz tamamlanmıştır. Beslenme Merkezi Panelinizi kullanmaya devam edebilmek için lütfen aşağıdaki paketlerden birini seçerek <strong>ödeme çekim talebini onaylayın</strong>. Ödeme onaylanmadığı takdirde sistem erişiminiz kapatılarak oturumdan çıkarılacaksınız.
       </p>
     </div>
 
@@ -15395,7 +15457,7 @@ body.theme-dark .food-gi-pill.dk-gi-high { background: rgba(239,68,68,0.16) !imp
         </div>
         <div>
           <div style="font-weight: 800; font-size: 13.5px;">DiyetKalfa Akıllı Asistan</div>
-          <div style="font-size: 11px; color: #d1fae5;">7/24 Kendi Kendine Yardım &amp; Klinik Destek</div>
+          <div style="font-size: 11px; color: #d1fae5;">7/24 Kendi Kendine Yardım &amp; Uzman Desteği</div>
         </div>
       </div>
       <button type="button" onclick="toggleAiChat()" style="background: rgba(255,255,255,0.16); border: none; width: 28px; height: 28px; border-radius: 50%; color: #ffffff; font-size: 14px; cursor: pointer;">✕</button>
