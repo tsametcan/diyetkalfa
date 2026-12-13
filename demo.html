@@ -421,7 +421,7 @@
   stroke: #ffffff !important;
 }
 </style>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213r">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213s">
   <link rel="prefetch" href="ozellikler.html">
   <link rel="prefetch" href="fiyatlar.html">
   <link rel="prefetch" href="giris.html">
@@ -511,105 +511,501 @@
   </div>
 </header>
 
-<main class="demo-main">
-  <div class="demo-hero">
-    <div class="demo-badge">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-      <span>CANLI PLATFORM DENEYİMİ</span>
-    </div>
-    <h1 class="demo-title">DiyetKalfa'yı <span>Canlı Deneyimleyin</span></h1>
-    <p class="demo-subtitle">
-      Aşağıdaki interaktif modülleri sayfa içinde test edin; merkezinizde kullanmak için 7 günlük ücretsiz denemenizi başlatın veya paketinizi seçin.
-    </p>
-    <div class="demo-trust-pills">
-      <span class="demo-trust-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Kredi Kartı Gerekmez</span>
-      <span class="demo-trust-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Kurulumsuz Tarayıcı Erişimi</span>
-      <span class="demo-trust-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Anında Antetli PDF Çıktısı</span>
-    </div>
-  </div>
+<style id="dk-demo-simulator-v2">
+  .dk-demo-main {
+    padding: 32px 20px 24px;
+    background: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(5, 150, 105, 0.08) 0%, transparent 65%), #f8fafc;
+  }
+  .dk-demo-shell {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .dk-demo-hero-bar {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 26px;
+    padding: 40px 44px;
+    margin-bottom: 28px;
+    box-shadow: 0 20px 50px -18px rgba(15, 23, 42, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .dk-demo-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #059669;
+    margin-bottom: 10px;
+  }
+  .dk-demo-eyebrow-line { width: 24px; height: 2px; background: #059669; border-radius: 999px; display: inline-block; }
+  .dk-demo-hero-bar h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    margin: 0 0 10px;
+    line-height: 1.18;
+  }
+  .dk-demo-hero-bar p {
+    font-size: 15px;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+    max-width: 640px;
+  }
+  .dk-demo-hero-btns {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .dk-demo-btn-primary {
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 12px 26px -8px rgba(5, 150, 105, 0.42);
+    transition: transform 0.25s ease;
+  }
+  .dk-demo-btn-primary:hover { transform: translateY(-2px); }
+  .dk-demo-btn-sec {
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: #0f172a;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dk-demo-btn-sec:hover { border-color: #059669; background: #f8fafc; }
 
-  <div class="demo-action-cards">
-    <!-- Sol Kart: Öne Çıkan Ücretsiz Deneme Kartı -->
-    <div class="demo-card demo-card-trial">
+  /* CANLI ÇALIŞMA SİMÜLATÖRÜ */
+  .dk-demo-stage {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px -20px rgba(15, 23, 42, 0.1);
+    margin-bottom: 32px;
+  }
+  .dk-demo-scenario-bar {
+    background: radial-gradient(circle at 82% 18%, #0d5c46 0%, #05291f 55%, #02140f 100%);
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .dk-demo-scenario-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .dk-demo-sc-btn {
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.88);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .dk-demo-sc-btn:hover { background: rgba(255, 255, 255, 0.16); }
+  .dk-demo-sc-btn.is-active {
+    background: #ffffff;
+    color: #064e3b;
+    border-color: #ffffff;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  }
+  .dk-demo-pdf-btn {
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 11px;
+    border: none;
+    background: #6ee7b7;
+    color: #022c22;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .dk-demo-pdf-btn:hover { background: #34d399; }
+
+  .dk-demo-body-grid {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 0;
+  }
+  .dk-demo-sidebar {
+    background: #f8fafc;
+    border-right: 1px solid #e2e8f0;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .dk-demo-metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .dk-demo-metric-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+  }
+  .dk-demo-metric-lbl {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 3px;
+  }
+  .dk-demo-metric-val {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .dk-demo-workspace {
+    padding: 26px 28px;
+  }
+  .dk-demo-day-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .dk-demo-day-btn {
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #475569;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .dk-demo-day-btn.is-active {
+    background: #059669;
+    border-color: #059669;
+    color: #ffffff;
+    font-weight: 700;
+  }
+  .dk-demo-meal-list {
+    display: grid;
+    gap: 12px;
+  }
+  .dk-demo-meal-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #059669;
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .dk-demo-meal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .dk-demo-meal-slot {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #065f46;
+    background: #ecfdf5;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .dk-demo-meal-kcal {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #059669;
+  }
+  .dk-demo-meal-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+  .dk-demo-meal-desc {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.55;
+  }
+  @media (max-width: 980px) {
+    .dk-demo-body-grid { grid-template-columns: 1fr; }
+    .dk-demo-sidebar { border-right: none; border-bottom: 1px solid #e2e8f0; }
+    .dk-demo-hero-bar { padding: 28px 22px; }
+  }
+</style>
+
+<main class="dk-demo-main">
+  <div class="dk-demo-shell">
+    <section class="dk-demo-hero-bar">
       <div>
-        <div class="demo-card-top">
-          <div class="demo-card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
-          <span class="demo-card-pill" style="background: #d1fae5; color: #065f46;">EN HIZLI BAŞLANGIÇ | 0 TL</span>
+        <div class="dk-demo-eyebrow"><span class="dk-demo-eyebrow-line" aria-hidden="true"></span><span>CANLI ÇALIŞMA SİMÜLATÖRÜ</span></div>
+        <h1>Kayıt Olmadan 3 Hazır Senaryoyu Anında Deneyimleyin</h1>
+        <p>Aşağıdan bir danışan profili seçin; 7 günlük yerel Türk mutfağı beslenme planını, DSÖ 2024 mikro telemetrisini ve kurumsal antetli 7 günlük A4 PDF çıktısını canlı inceleyin.</p>
+      </div>
+      <div class="dk-demo-hero-btns">
+        <a href="panel.html?entry=demo" class="dk-demo-btn-primary">Tam Ekran Paneli Aç &rarr;</a>
+        <a href="fiyatlar.html" class="dk-demo-btn-sec">Paketleri İncele</a>
+      </div>
+    </section>
+
+    <section class="dk-demo-stage" aria-label="Canlı Senaryo Simülatörü">
+      <div class="dk-demo-scenario-bar">
+        <div class="dk-demo-scenario-tabs" role="tablist" aria-label="Danışan Senaryoları">
+          <button type="button" class="dk-demo-sc-btn is-active" data-sc="insulin" onclick="dkDemoSelectScenario('insulin')">İnsülin Direnci &amp; Düşük GI</button>
+          <button type="button" class="dk-demo-sc-btn" data-sc="weightloss" onclick="dkDemoSelectScenario('weightloss')">Sağlıklı Kilo Verme</button>
+          <button type="button" class="dk-demo-sc-btn" data-sc="athlete" onclick="dkDemoSelectScenario('athlete')">Sporcu &amp; Yüksek Protein</button>
         </div>
-        <h2 class="demo-card-title">7 Gün Ücretsiz Denemeyi Başlat</h2>
-        <p class="demo-card-desc">
-          Kredi kartı bilgisi girmeden 30 saniyede hesabınızı oluşturun; 7 günlük ücretsiz denemenizi anında başlatıp Yönetim Panelinize geçin.
-        </p>
-        <ul class="demo-card-list">
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>7 gün boyunca tüm modüllere sınırsız erişim</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>Kendi merkez logonuzla kurumsal A4 PDF üretimi</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>Deneme sonunda otomatik ücret çekimi yapılmaz</span></li>
-        </ul>
+        <button type="button" class="dk-demo-pdf-btn" onclick="dkDemoOpenA4Preview()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>7 Günlük A4 PDF Önizle</span>
+        </button>
       </div>
-      <a href="kayit.html" class="demo-card-btn btn-panel-direct">
-        <span>7 Gün Ücretsiz Başlat (0 TL)</span>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-    </div>
 
-    <!-- Sağ Kart: Lisans & Paket Karşılaştırma Kartı -->
-    <div class="demo-card">
-      <div>
-        <div class="demo-card-top">
-          <div class="demo-card-icon" style="background: #f1f5f9; border: 1px solid #cbd5e1;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
-          <span class="demo-card-pill" style="background: #f1f5f9; color: #334155;">YILLIK ALIMDA 2 AY ÜCRETSİZ</span>
+      <div class="dk-demo-body-grid">
+        <aside class="dk-demo-sidebar">
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#059669;text-transform:uppercase;margin-bottom:6px;">SEÇİLİ DANIŞAN PROFİLİ</div>
+            <div id="demo-sc-title" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:#0f172a;margin-bottom:4px;"></div>
+            <div id="demo-sc-sub" style="font-size:13px;color:#475569;line-height:1.5;"></div>
+          </div>
+
+          <div class="dk-demo-metric-grid">
+            <div class="dk-demo-metric-box"><div class="dk-demo-metric-lbl">Günlük Enerji</div><div id="demo-m-kcal" class="dk-demo-metric-val" style="color:#059669;"></div></div>
+            <div class="dk-demo-metric-box"><div class="dk-demo-metric-lbl">Su Hedefi</div><div id="demo-m-water" class="dk-demo-metric-val"></div></div>
+            <div class="dk-demo-metric-box"><div class="dk-demo-metric-lbl">Günlük Tuz</div><div id="demo-m-salt" class="dk-demo-metric-val"></div></div>
+            <div class="dk-demo-metric-box"><div class="dk-demo-metric-lbl">Günlük Lif</div><div id="demo-m-fiber" class="dk-demo-metric-val"></div></div>
+          </div>
+
+          <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.06em;color:#0f172a;text-transform:uppercase;margin-bottom:8px;">DSÖ 2024 Makro &amp; Kalite Özeti</div>
+            <div id="demo-m-macros" style="font-size:13px;font-weight:600;color:#334155;margin-bottom:8px;"></div>
+            <div style="font-size:12px;color:#065f46;background:#ecfdf5;border:1px solid rgba(5,150,105,0.2);padding:8px 10px;border-radius:8px;line-height:1.5;">
+              Rafine Şeker: <strong>%0</strong> | Yerel Türk Mutfağı Havuzu | DSÖ 2024 Referanslı
+            </div>
+          </div>
+        </aside>
+
+        <div class="dk-demo-workspace">
+          <div id="demo-day-pills" class="dk-demo-day-pills" role="tablist" aria-label="7 Günlük Program Günleri"></div>
+          <div id="demo-meal-list" class="dk-demo-meal-list"></div>
         </div>
-        <h2 class="demo-card-title">Lisans Paketlerini İncele &amp; Satın Al</h2>
-        <p class="demo-card-desc">
-          Aylık veya yıllık esnek dönemlerle merkezinize uygun olanı seçin; ödemeniz onaylandığı anda tam yetkili yönetim paneliniz açılsın.
-        </p>
-        <ul class="demo-card-list">
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>Bireysel uzmanlardan çok şubeli merkezlere 4 esnek paket</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>Anlaşmalı kredi kartlarına taksit ve kurumsal fatura</span></li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>14 gün koşulsuz lisans iade güvencesi</span></li>
-        </ul>
       </div>
-      <a href="fiyatlar.html" class="demo-card-btn btn-trial-gold">
-        <span>Paketleri &amp; Fiyatları İncele</span>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
-    </div>
-  </div>
-
-  <div class="demo-bench-box" style="border-top: 1px solid #e2e8f0; padding-top: 40px;">
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-      <div>
-        <span style="font-size: 11px; font-weight: 800; color: #059669; text-transform: uppercase; letter-spacing: 0.06em;">İNTERAKTİF MODÜL VİTRİNİ</span>
-        <h3 style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; color: #0f172a; margin-top: 4px;">Modülleri Şimdi Sayfa İçinde Test Edin</h3>
-      </div>
-      <span style="font-size: 12.5px; color: #64748b; font-weight: 600;">Tıklayarak anlık deneyimleyin</span>
-    </div>
-
-    <div class="bench-grid">
-      <div class="bench-card" onclick="openSolutionModal('diet_program')">
-        <div class="bench-card-icon" style="background: #ecfdf5; border-color: rgba(5, 150, 105, 0.18);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
-        <div class="bench-card-title">Sonsuz Diyet Menüsü Motoru</div>
-        <div class="bench-card-desc">Kalori ve hedefe göre benzersiz, tekrarsız DSÖ 2024 referanslı beslenme planları oluşturun.</div>
-        <div class="bench-card-cta">Simülatörü Aç →</div>
-      </div>
-
-      <div class="bench-card" onclick="openSolutionModal('enabiz')">
-        <div class="bench-card-icon" style="background: #ecfdf5; border-color: rgba(5, 150, 105, 0.18);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M7.5 14h9"/></svg></div>
-        <div class="bench-card-title">Biyokimya &amp; HOMA-IR Değerlendirme Modülü</div>
-        <div class="bench-card-desc">Açlık glukozu ve insülin değerlerinden insülin direncini saniyeler içinde değerlendirin. (Yalnızca planlama karar desteğidir; tıbbi tanı amacı taşımaz.)</div>
-        <div class="bench-card-cta">Değerlendirme Modülünü Aç →</div>
-      </div>
-
-      <div class="bench-card" onclick="openSolutionModal('ai_assistant')">
-        <div class="bench-card-icon" style="background: #ecfdf5; border-color: rgba(5, 150, 105, 0.18);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
-        <div class="bench-card-title">Yapay Zeka Beslenme Asistanı</div>
-        <div class="bench-card-desc">Özel beslenme gereksinimleri, sporcu beslenmesi ve danışan senaryolarında anlık bilimsel karar desteği alın.</div>
-        <div class="bench-card-cta">Asistanı Dene →</div>
-      </div>
-    </div>
+    </section>
   </div>
 </main>
 
+<!-- DEMO 7 GÜNLÜK A4 PDF ÖNİZLEME MODALI -->
+<div id="dk-demo-pdf-modal" style="display:none;position:fixed;inset:0;z-index:10070;background:rgba(15,23,42,0.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px;" onclick="if(event.target===this) this.style.display='none';">
+  <div style="width:100%;max-width:860px;max-height:88vh;background:#ffffff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 28px 64px -16px rgba(15,23,42,0.38);">
+    <div style="padding:14px 20px;background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:#0f172a;">7 Günlük Kurumsal Antetli A4 PDF Önizleme (Demo)</div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <a href="panel.html?entry=demo" style="height:36px;padding:0 16px;border-radius:10px;background:#059669;color:#ffffff;font-size:12.5px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;">Tam Ekran Panelde İndir &rarr;</a>
+        <button type="button" onclick="document.getElementById('dk-demo-pdf-modal').style.display='none'" style="width:34px;height:34px;border-radius:9px;border:1px solid #cbd5e1;background:#ffffff;color:#475569;font-size:17px;cursor:pointer;">&times;</button>
+      </div>
+    </div>
+    <div id="dk-demo-pdf-body" style="flex:1;overflow-y:auto;background:#e2e8f0;padding:20px;"></div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    var DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+    var SCENARIOS = {
+      insulin: {
+        title: 'İnsülin Direnci & Düşük GI',
+        sub: '36 Yaş, Kadın | HOMA-IR: 3.1 | Glisemik yükü kontrollü, yüksek lifli Türk mutfağı programı.',
+        kcal: '1.550 kcal', water: '2.6 L', salt: '3,4 g', fiber: '32 g',
+        macros: 'Karbonhidrat %40 (155g) | Protein %28 (108g) | Yağ %32 (55g)',
+        meals: [
+          [
+            { slot: 'KAHVALTI | 08:30', kcal: 360, title: 'Ispanaklı & Lor Peynirli Tava Omleti & Zeytin', desc: '2 yumurta, taze ıspanak, 45g lor peyniri, 5 zeytin, bol domates ve salatalık.' },
+            { slot: 'ARA ÖĞÜN | 11:00', kcal: 135, title: '1 Su Bardağı Sade Kefir & 2 Tam Ceviz İçi', desc: 'Probiyotik destek ve omega-3 yağ asitleriyle glisemik denge.' },
+            { slot: 'ÖĞLE | 13:30', kcal: 420, title: 'Zeytinyağlı Yeşil Mercimek Yemeği, Cacık & Mevsim Salata', desc: '6 YK yeşil mercimek yemeği, 1 kase naneli cacık ve bol limonlu yeşil salata.' },
+            { slot: 'İKİNDİ | 16:30', kcal: 140, title: '1 Küçük Yeşil Elma & 10 Çiğ Badem & Tarçın', desc: 'Akşam yemeği öncesi kan şekeri düşüşünü önleyen düşük GI ara öğün.' },
+            { slot: 'AKŞAM | 19:30', kcal: 395, title: 'Fırında Izgara Levrek & Bol Roka Salatası', desc: '150g fırın levrek, limonlu roka, marul ve 1 tatlı kaşığı zeytinyağı.' }
+          ],
+          [
+            { slot: 'KAHVALTI | 08:30', kcal: 365, title: 'Klasik Türk Kahvaltı Tabağı & Çavdar Ekmeği', desc: '1 haşlanmış yumurta, 40g az tuzlu beyaz peynir, 5 zeytin, söğüş ve 1 dilim çavdar ekmeği.' },
+            { slot: 'ARA ÖĞÜN | 11:00', kcal: 130, title: '1 Kase Ev Yoğurdu & Tarçın & 8 Çiğ Fındık', desc: 'Yüksek kalsiyum ve düşük glisemik indeksli kuşluk alternatifi.' },
+            { slot: 'ÖĞLE | 13:30', kcal: 430, title: 'Izgara Tavuk Göğsü, 3 YK Bulgur & Çoban Salata', desc: '120g kekikli ızgara tavuk, 3 YK domatesli bulgur pilavı ve bol salata.' },
+            { slot: 'İKİNDİ | 16:30', kcal: 135, title: '1 Su Bardağı Naneli Ayran & 2 Tam Buğday Galeta', desc: 'Pratik, sindirimi rahat ve tokluk sağlayan ikindi.' },
+            { slot: 'AKŞAM | 19:30', kcal: 390, title: 'Zeytinyağlı Kabak Yemeği & 1 Kase Ev Yoğurdu', desc: 'Dereotlu kabak yemeği, 1 kase ev yoğurdu ve mevsim yeşillikleri.' }
+          ]
+        ]
+      },
+      weightloss: {
+        title: 'Sağlıklı Kilo Verme',
+        sub: '31 Yaş, Kadın | Dengeli kalori açığı, yüksek tokluk ve sürdürülebilir ev yemekleri.',
+        kcal: '1.450 kcal', water: '2.5 L', salt: '3,2 g', fiber: '29 g',
+        macros: 'Karbonhidrat %43 (156g) | Protein %27 (98g) | Yağ %30 (48g)',
+        meals: [
+          [
+            { slot: 'KAHVALTI | 08:30', kcal: 345, title: 'Domatesli & Biberli Ev Usulü Menemen & Lor', desc: '2 yumurta, köy biberi, domates, 30g lor peyniri ve 1 dilim tam buğday ekmeği.' },
+            { slot: 'ARA ÖĞÜN | 11:00', kcal: 125, title: '1 Orta Boy Armut & 8 Çiğ Badem', desc: 'Doğal pektin lifi ve sağlıklı yağ dengesi.' },
+            { slot: 'ÖĞLE | 13:30', kcal: 410, title: '1 Kase Mercimek Çorbası & Izgara Tavuklu Salata', desc: 'Ev yapımı kırmızı mercimek çorbası ardından 100g ızgara tavuklu mevsim salata.' },
+            { slot: 'İKİNDİ | 16:30', kcal: 135, title: '1 Küçük Avuç Sarı Leblebi & 1 Su Bardağı Ayran', desc: 'Mideyi rahatlatan ve uzun süre tok tutan geleneksel ara öğün.' },
+            { slot: 'AKŞAM | 19:30', kcal: 375, title: 'Zeytinyağlı Semizotu Yemeği, Cacık & 3 YK Bulgur', desc: 'Az yağlı semizotu yemeği, naneli cacık ve 3 YK bulgur pilavı.' }
+          ],
+          [
+            { slot: 'KAHVALTI | 08:30', kcal: 340, title: 'Tarçınlı & Cevizli Yulaf Lapası', desc: '4 YK yulaf ezmesi, 1 su bardağı süt/yoğurt, yarım elma, 2 tam ceviz ve tarçın.' },
+            { slot: 'ARA ÖĞÜN | 11:00', kcal: 120, title: '2 Mandalina & 10 Çiğ Fındık', desc: 'C ve E vitamini destekli mevsimsel ara öğün.' },
+            { slot: 'ÖĞLE | 13:30', kcal: 420, title: 'Ev Yapımı Izgara Köfte (3 Adet), Salata & Ayran', desc: 'Yağsız dana köfte, bol sumaklı yeşil salata ve 1 su bardağı ayran.' },
+            { slot: 'İKİNDİ | 16:30', kcal: 130, title: '1 Kase Ev Yoğurdu & 1 Küçük Elma', desc: 'Akşam açlığını kontrol altında tutan probiyotik ara öğün.' },
+            { slot: 'AKŞAM | 19:30', kcal: 380, title: '1 Kase Yayla Çorbası & Zeytinyağlı Taze Fasulye', desc: 'Naneli yayla çorbası, zeytinyağlı taze fasulye ve mevsim salata.' }
+          ]
+        ]
+      },
+      athlete: {
+        title: 'Sporcu & Yüksek Protein',
+        sub: '28 Yaş, Erkek | Haftada 4 gün direnç antrenmanı | Kas koruması ve toparlanma odaklı.',
+        kcal: '2.350 kcal', water: '3.4 L', salt: '4,2 g', fiber: '36 g',
+        macros: 'Karbonhidrat %46 (270g) | Protein %29 (170g) | Yağ %25 (65g)',
+        meals: [
+          [
+            { slot: 'KAHVALTI | 08:00', kcal: 540, title: '3 Yumurtalı Sebzeli Köy Omleti, Lor & 2 Dilim Ekşi Mayalı', desc: '3 yumurta, 60g lor peyniri, biber-domates, 6 zeytin ve 2 dilim ekşi mayalı ekmek.' },
+            { slot: 'ARA ÖĞÜN | 11:00', kcal: 240, title: '1 Su Bardağı Kefir, 1 Muz & 12 Çiğ Badem', desc: 'Antrenman öncesi temiz karbonhidrat ve potasyum desteği.' },
+            { slot: 'ÖĞLE | 13:30', kcal: 650, title: 'Izgara Tavuk Göğsü (180g), 5 YK Bulgur & Yoğurt', desc: '180g ızgara tavuk, 5 YK bulgur pilavı, 1 kase ev yoğurdu ve bol mevsim salata.' },
+            { slot: 'ANTRENMAN SONRASI | 17:00', kcal: 260, title: 'Lor Peynirli Tam Buğday Sandviç & Ayran', desc: 'Toparlanmayı destekleyen hızlı protein ve kompleks karbonhidrat.' },
+            { slot: 'AKŞAM | 20:00', kcal: 610, title: 'Fırında Somon (180g), Haşlanmış Patates & Roka', desc: 'Omega-3 zengini fırın somon, 2 küçük haşlanmış patates ve limonlu roka salatası.' }
+          ],
+          [
+            { slot: 'KAHVALTI | 08:00', kcal: 530, title: 'Yulaflı & Süzme Yoğurtlu Protein Kasesi & 2 Haşlanmış Yumurta', desc: '5 YK yulaf, 150g yoğurt, 3 tam ceviz, tarçın ve yanında 2 haşlanmış yumurta.' },
+            { slot: 'ARA ÖĞÜN | 11:00', kcal: 230, title: '1 Elma & 15 Çiğ Fındık & 1 Su Bardağı Ayran', desc: 'Gün içi enerji ve mineral dengesi.' },
+            { slot: 'ÖĞLE | 13:30', kcal: 660, title: 'Ev Yapımı Izgara Köfte (5 Adet), Karabuğday & Cacık', desc: '160g yağsız ızgara köfte, 5 YK karabuğday pilavı, cacık ve çoban salata.' },
+            { slot: 'ANTRENMAN SONRASI | 17:00', kcal: 250, title: '1 Su Bardağı Sade Kefir & 2 Kuru Kayısı & 3 Ceviz', desc: 'Glikojen yenilenmesi ve probiyotik destek.' },
+            { slot: 'AKŞAM | 20:00', kcal: 620, title: 'Mantarlı Tavuk Sote (180g), Mercimek Çorbası & Salata', desc: '1 kase mercimek çorbası, 180g mantarlı tavuk sote ve bol yeşil salata.' }
+          ]
+        ]
+      }
+    };
+
+    var activeSc = 'insulin';
+    var activeDay = 0;
+
+    function getDayMeals(scKey, dayIdx) {
+      var sc = SCENARIOS[scKey];
+      return sc.meals[dayIdx % sc.meals.length];
+    }
+
+    function renderDemo() {
+      var sc = SCENARIOS[activeSc];
+      document.getElementById('demo-sc-title').textContent = sc.title;
+      document.getElementById('demo-sc-sub').textContent = sc.sub;
+      document.getElementById('demo-m-kcal').textContent = sc.kcal;
+      document.getElementById('demo-m-water').textContent = sc.water;
+      document.getElementById('demo-m-salt').textContent = sc.salt;
+      document.getElementById('demo-m-fiber').textContent = sc.fiber;
+      document.getElementById('demo-m-macros').textContent = sc.macros;
+
+      document.querySelectorAll('.dk-demo-sc-btn').forEach(function(b) {
+        b.classList.toggle('is-active', b.getAttribute('data-sc') === activeSc);
+      });
+
+      var pills = document.getElementById('demo-day-pills');
+      pills.innerHTML = DAYS.map(function(d, idx) {
+        return '<button type="button" class="dk-demo-day-btn' + (idx === activeDay ? ' is-active' : '') + '" onclick="dkDemoSelectDay(' + idx + ')">' + (idx + 1) + '. Gün (' + d + ')</button>';
+      }).join('');
+
+      var list = document.getElementById('demo-meal-list');
+      list.innerHTML = getDayMeals(activeSc, activeDay).map(function(m) {
+        return '<div class="dk-demo-meal-card">' +
+          '<div class="dk-demo-meal-head"><span class="dk-demo-meal-slot">' + m.slot + '</span><span class="dk-demo-meal-kcal">' + m.kcal + ' kcal</span></div>' +
+          '<div class="dk-demo-meal-title">' + m.title + '</div>' +
+          '<div class="dk-demo-meal-desc">' + m.desc + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    window.dkDemoSelectScenario = function(key) {
+      if (!SCENARIOS[key]) return;
+      activeSc = key;
+      activeDay = 0;
+      renderDemo();
+    };
+
+    window.dkDemoSelectDay = function(idx) {
+      activeDay = idx;
+      renderDemo();
+    };
+
+    window.dkDemoOpenA4Preview = function() {
+      var sc = SCENARIOS[activeSc];
+      var daysHtml = DAYS.map(function(dName, idx) {
+        var rows = getDayMeals(activeSc, idx).map(function(m) {
+          return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f1f5f9;font-size:12px;"><span><strong>' + m.slot.split('|')[0].trim() + ':</strong> ' + m.title + '</span><strong style="color:#059669;white-space:nowrap;margin-left:10px;">' + m.kcal + ' kcal</strong></div>';
+        }).join('');
+        return '<div style="border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-bottom:12px;background:#ffffff;break-inside:avoid;">' +
+          '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:13.5px;font-weight:800;color:#0f172a;padding-bottom:6px;margin-bottom:6px;border-bottom:2px solid #059669;">' + (idx + 1) + '. Gün (' + dName + ')</div>' +
+          rows +
+        '</div>';
+      }).join('');
+
+      document.getElementById('dk-demo-pdf-body').innerHTML =
+        '<div style="max-width:760px;margin:0 auto;background:#ffffff;padding:28px 30px;border-radius:10px;box-shadow:0 10px 28px rgba(15,23,42,0.12);">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;margin-bottom:14px;border-bottom:2.5px solid #059669;">' +
+            '<div><div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:17px;font-weight:800;color:#0f172a;">DiyetKalfa Beslenme Merkezi</div><div style="font-size:12px;font-weight:600;color:#059669;">Senaryo: ' + sc.title + '</div></div>' +
+            '<div style="font-size:11.5px;font-weight:700;background:#ecfdf5;color:#065f46;padding:4px 10px;border-radius:6px;">7 Günlük A4 Plan</div>' +
+          '</div>' +
+          '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:#334155;"><strong>Hedef:</strong> ' + sc.kcal + ' | <strong>Su:</strong> ' + sc.water + ' | ' + sc.macros + '</div>' +
+          daysHtml +
+          '<div style="font-size:10.5px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:10px;">Yasal Bilgilendirme: Bu 7 günlük beslenme planı DSÖ 2024 ve TÜBER referanslı karar destek çıktısıdır; tıbbi tanı yerine geçmez.</div>' +
+        '</div>';
+
+      document.getElementById('dk-demo-pdf-modal').style.display = 'flex';
+    };
+
+    renderDemo();
+  })();
+</script>
 <!-- KATMAN A: YÜKSELTİLMİŞ LÜKS OBSİDYEN-ZÜMRÜT CTA SAHNESİ -->
 <div class="dk-footer-cta-wrap">
   <div class="dk-footer-cta-stage">
@@ -619,8 +1015,8 @@
       <p class="dk-footer-cta-desc">7 günlük ücretsiz denemeyi kart bilgisi girmeden başlatın; 13.440+ Türkomp besin cetveli, antetli A4 PDF ve danışan kasasını hemen test edin.</p>
     </div>
     <div class="dk-footer-cta-actions">
-      <a href="kayit.html" class="dk-footer-cta-primary">7 Gün Ücretsiz Başla &rarr;</a>
-      <a href="demo.html" class="dk-footer-cta-secondary">Canlı Demoyu İncele</a>
+      <a href="fiyatlar.html" class="dk-footer-cta-primary">Kalfa Paketlerini İncele &rarr;</a>
+      <a href="iletisim.html" class="dk-footer-cta-secondary">İletişim &amp; Destek</a>
     </div>
   </div>
 </div>
@@ -728,11 +1124,11 @@
       </button>
 </div>
 
-<script src="diyetkalfa_license_db.js?v=20261213r"></script>
+<script src="diyetkalfa_license_db.js?v=20261213s"></script>
 <script src="diyetkalfa_ai_engine.js"></script>
 <script src="diyetkalfa_luxury_ui.js"></script>
 <script src="diyetkalfa_solutions_engine.js"></script>
-<script src="diyetkalfa_legal_modal.js?v=20261213r"></script>
+<script src="diyetkalfa_legal_modal.js?v=20261213s"></script>
 <script>
 function openLoginModal() {
   window.location.href = 'giris.html';
