@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213w">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213x">
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -911,8 +911,8 @@
       ],
       renderStage: function() {
         var clients = [
-          { name: 'Zeynep Kaya', status: 'aktif', program: 'Düşük Glisemik İndeks', delta: '-4.8 kg', seans: '5/8', phone: '0532 *** 14 22' },
-          { name: 'Murat Korkmaz', status: 'yenileme', program: 'Akdeniz & Defisit', delta: '-6.2 kg', seans: '1/6', phone: '0555 *** 89 10' },
+          { name: 'Danışan Profili #01', status: 'aktif', program: 'Düşük Glisemik İndeks', delta: '-4.8 kg', seans: '5/8', phone: '05XX *** ** 22' },
+          { name: 'Danışan Profili #02', status: 'yenileme', program: 'Akdeniz & Defisit', delta: '-6.2 kg', seans: '1/6', phone: '05XX *** ** 10' },
           { name: 'Elif Demirtaş', status: 'aktif', program: 'Sporcu Beslenmesi', delta: '+1.8 kg Kas', seans: '6/8', phone: '0544 *** 33 05' }
         ];
         var list = clients.filter(function(c) { return dkSimState.vaultFilter === 'all' || c.status === dkSimState.vaultFilter; });
@@ -965,8 +965,8 @@
       ],
       renderStage: function() {
         var slots = [
-          { time: '10:00', name: 'Zeynep Kaya', type: 'Yüz Yüze Kontrol' },
-          { time: '11:30', name: 'Murat Korkmaz', type: 'Online Görüşme' },
+          { time: '10:00', name: 'Danışan Profili #01', type: 'Yüz Yüze Kontrol' },
+          { time: '11:30', name: 'Danışan Profili #02', type: 'Online Görüşme' },
           { time: '14:00', name: 'Elif Demirtaş', type: 'İlk Ölçüm & BIA' }
         ];
         var cur = slots[dkSimState.apptSlot] || slots[0];
@@ -1318,7 +1318,7 @@
     selectSolutionModule(m, true);
   })();
 </script>
-<script src="diyetkalfa_luxury_ui.js?v=20261213w"></script>
-<script src="diyetkalfa_legal_modal.js?v=20261213w"></script>
+<script src="diyetkalfa_luxury_ui.js?v=20261213x"></script>
+<script src="diyetkalfa_legal_modal.js?v=20261213x"></script>
 </body>
 </html>

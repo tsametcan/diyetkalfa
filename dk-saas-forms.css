@@ -9,11 +9,134 @@ html, body {
 
 :root {
   --dk-primary: #059669;
+  --brand-primary: #059669;
   --dk-primary-dark: #047857;
   --dk-primary-soft: #ecfdf5;
   --dk-primary-border: rgba(5, 150, 105, 0.28);
   --dk-ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
   --dk-ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Animated SVG Glass Water Carafe Studio */
+.dk-water-studio {
+  background: #ffffff;
+  border: 1px solid var(--dk-primary-border, rgba(5, 150, 105, 0.22));
+  border-radius: 18px;
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 22px;
+  align-items: center;
+  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+}
+.dk-carafe-wrap {
+  position: relative;
+  width: 96px;
+  height: 150px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@keyframes dkWaveSlideA {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-80px); }
+}
+@keyframes dkWaveSlideB {
+  0% { transform: translateX(-80px); }
+  100% { transform: translateX(0); }
+}
+@keyframes dkBubbleRise {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 0.7; }
+  100% { transform: translateY(-48px); opacity: 0; }
+}
+.dk-wave-a { animation: dkWaveSlideA 3.6s linear infinite; }
+.dk-wave-b { animation: dkWaveSlideB 5.2s linear infinite; }
+.dk-bubble-1 { animation: dkBubbleRise 2.8s ease-in infinite; }
+.dk-bubble-2 { animation: dkBubbleRise 3.5s ease-in 0.9s infinite; }
+.dk-bubble-3 { animation: dkBubbleRise 3.1s ease-in 1.6s infinite; }
+.dk-water-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.dk-water-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dk-water-add-btn {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--dk-primary-border, rgba(5, 150, 105, 0.28));
+  background: var(--dk-primary-soft, #ecfdf5);
+  color: var(--dk-primary-dark, #065f46);
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.dk-water-add-btn:hover {
+  background: var(--brand-primary, var(--dk-primary, #059669));
+  border-color: var(--brand-primary, var(--dk-primary, #059669));
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.dk-water-sub-btn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.dk-water-sub-btn:hover {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+/* Danışan Kasası Brand Theme Sync & Ödeme Column Fix */
+.dk-btn-new-client-row {
+  background: var(--brand-primary, var(--dk-primary, #059669)) !important;
+  border-color: var(--brand-primary, var(--dk-primary, #059669)) !important;
+  color: #ffffff !important;
+}
+.excel-table-container {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+.excel-table th:nth-child(12),
+.excel-table td:nth-child(12) {
+  min-width: 118px !important;
+  white-space: nowrap;
+}
+.excel-table td:nth-child(2),
+.excel-table td:nth-child(6) {
+  color: var(--brand-primary, var(--dk-primary, #059669)) !important;
+}
+#stat-excel-total,
+#stat-excel-active-packages {
+  color: var(--brand-primary, var(--dk-primary, #059669)) !important;
+}
+@media (max-width: 640px) {
+  .dk-water-studio {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .dk-water-btn-row {
+    justify-content: center;
+  }
 }
 
 /* Reels 2-Column Editorial Studio & Emerald Appointment Slots */
