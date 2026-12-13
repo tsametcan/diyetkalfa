@@ -1163,7 +1163,7 @@
       const counterEl = document.getElementById('food-counter-badge');
       const allBtnSpan = document.querySelector('.food-cat-btn[data-cat="all"] span');
       if (allBtnSpan) {
-        allBtnSpan.textContent = `Tümü (${ALL_FOODS.length.toLocaleString('tr-TR')})`;
+        allBtnSpan.textContent = 'Tümü (13.440+)';
       }
       if (!container) return;
 
