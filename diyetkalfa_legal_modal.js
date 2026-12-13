@@ -714,8 +714,41 @@
     syncArchitecturalHeaderScroll();
   }
 
+  var DK_MEGA_MODULES_12 = [
+    { num: '01', slug: 'beslenme-planlayici', title: '7 Günlük Beslenme Planlayıcı', desc: 'DSÖ 2024 & TÜBER referanslı otomatik makro ve öğün motoru' },
+    { num: '02', slug: 'besin-degisimi', title: 'Akıllı Besin Değişim Cetveli', desc: 'Kalori ve karbonhidrat eşdeğerli anlık porsiyon dönüşümü' },
+    { num: '03', slug: 'biyokimya', title: 'Biyokimya & HOMA-IR Takibi', desc: 'Kan parametreleri ve insülin direnci referans aralığı analizi' },
+    { num: '04', slug: 'turkomp', title: 'Türkomp 13.440+ Besin Kütüphanesi', desc: 'Glisemik indeks ve mikro/makro besin ögesi veritabanı' },
+    { num: '05', slug: 'vucut-analizi', title: 'Vücut Kompozisyonu & BIA Analizi', desc: 'Yağ, kas, su oranı ve haftalık gelişim grafikleri' },
+    { num: '06', slug: 'anamnez', title: 'Dijital Anamnez & Danışan Formu', desc: 'Hastalık öyküsü, alerjen ve beslenme alışkanlığı kaydı' },
+    { num: '07', slug: 'danisan-kasasi', title: 'Danışan Kasası & Yerel Arşiv', desc: 'KVKK uyumlu, cihaz içi şifreli danışan dosya yönetimi' },
+    { num: '08', slug: 'kurumsal-pdf', title: 'Kurumsal Antetli A4 PDF Çıktı', desc: 'Kendi logonuz ve markanızla tek tıkla yazdırılabilir plan' },
+    { num: '09', slug: 'pazar-listesi', title: 'Akıllı Pazar & Alışveriş Listesi', desc: '7 günlük menüden otomatik derlenen kategorize malzeme listesi' },
+    { num: '10', slug: 'randevu-takvimi', title: 'Randevu & WhatsApp Hatırlatıcı', desc: 'Seans takvimi ve danışanlara tek tıkla bilgilendirme' },
+    { num: '11', slug: 'tahsilat-paket', title: 'Seans Paketi & Tahsilat Yönetimi', desc: 'Kalan seans, paket yenileme ve gelir-gider takibi' },
+    { num: '12', slug: 'bio-link-studyo', title: 'Bio Link & Sosyal Medya Stüdyosu', desc: 'Kişisel randevu vitrini ve diyetisyen içerik kurguları' }
+  ];
+
+  function upgradeSolutionsMegaMenu() {
+    var panel = document.getElementById('solutions-dropdown-panel');
+    if (!panel) return;
+    var itemsHtml = DK_MEGA_MODULES_12.map(function (m, i) {
+      return '<a href="cozumler.html?modul=' + m.slug + '" class="dk-mega-item" style="transition-delay:' + (i * 18) + 'ms;">' +
+        '<span class="dk-mega-num">' + m.num + '</span>' +
+        '<div><div class="dk-mega-title">' + m.title + '</div><div class="dk-mega-desc">' + m.desc + '</div></div>' +
+      '</a>';
+    }).join('');
+    panel.innerHTML =
+      '<div class="dk-mega-grid-12">' + itemsHtml + '</div>' +
+      '<div class="dk-mega-footer">' +
+        '<span style="font-family:\'Inter\',sans-serif;font-size:12.5px;font-weight:600;color:#475569;">Tüm Modüller Tek Lisans Paketinde Dahildir</span>' +
+        '<a href="demo.html" style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:13px;font-weight:700;color:#059669;text-decoration:none;">Canlı Demoyu İncele →</a>' +
+      '</div>';
+  }
+
   /* Bespoke Mobile Header Actions & Frosted Drawer */
   function initMobileNavDrawer() {
+    upgradeSolutionsMegaMenu();
     var hdr = document.querySelector('header.app-header.dk-top-architecture');
     if (!hdr) return;
     var actionPod = hdr.querySelector('.dk-action-pod');
@@ -756,14 +789,9 @@
           '<a href="ozellikler.html" class="dk-mobile-nav-item' + (activeHref === 'ozellikler.html' ? ' active' : '') + '"><span>Özellikler</span>' + arrowSvg + '</a>' +
           '<button type="button" id="dk-mob-sol-toggle" class="dk-mobile-nav-item" aria-expanded="false"><span>Çözümler</span>' + chevSvg + '</button>' +
           '<div id="dk-mob-sol-sub" class="dk-mobile-solutions-sub">' +
-            '<a href="cozumler.html?modul=diyet-planlayici" class="dk-mobile-sol-link">7 Günlük Beslenme Planlayıcı</a>' +
-            '<a href="cozumler.html?modul=biyokimya" class="dk-mobile-sol-link">Biyokimya &amp; HOMA-IR Takibi</a>' +
-            '<a href="cozumler.html?modul=turkomp" class="dk-mobile-sol-link">Türkomp 13.440+ Besin Cetveli</a>' +
-            '<a href="cozumler.html?modul=a4-pdf" class="dk-mobile-sol-link">Kurumsal Antetli A4 PDF</a>' +
-            '<a href="cozumler.html?modul=danisan-kasasi" class="dk-mobile-sol-link">Danışan Kasası &amp; Anamnez</a>' +
-            '<a href="cozumler.html?modul=randevu-tahsilat" class="dk-mobile-sol-link">Randevu &amp; Tahsilat Yönetimi</a>' +
-            '<a href="cozumler.html?modul=bio-link" class="dk-mobile-sol-link">Bio Link &amp; Dijital Vitrin</a>' +
-            '<a href="cozumler.html?modul=reels-studyosu" class="dk-mobile-sol-link">Reels &amp; İçerik Stüdyosu</a>' +
+            DK_MEGA_MODULES_12.map(function (m) {
+              return '<a href="cozumler.html?modul=' + m.slug + '" class="dk-mobile-sol-link"><span style="color:#059669;font-weight:700;margin-right:6px;">' + m.num + '</span>' + m.title + '</a>';
+            }).join('') +
           '</div>' +
           '<a href="fiyatlar.html" class="dk-mobile-nav-item' + (activeHref === 'fiyatlar.html' ? ' active' : '') + '"><span>Fiyatlar</span>' + arrowSvg + '</a>' +
           '<a href="sss.html" class="dk-mobile-nav-item' + (activeHref === 'sss.html' ? ' active' : '') + '"><span>SSS</span>' + arrowSvg + '</a>' +
@@ -829,21 +857,46 @@
     initMobileNavDrawer();
   }
 
-  /* Luxury Scroll-Reveal (IntersectionObserver, Single-Run Cascade) */
+  /* Luxury Above-the-Fold Stagger & Scroll-Reveal (IntersectionObserver, Single-Run Cascade) */
   function initDkScrollReveal() {
     if (/panel\.html/i.test(window.location.pathname || '')) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    // 1. Above-the-Fold Staggered Choreography (0ms, 80ms, 160ms, 240ms, 300ms)
+    var heroRoot = document.querySelector('.dk-hero-grid, .dk-sol-hero, .demo-hero, .login-container, .register-card-wrap');
+    if (heroRoot) {
+      var hEyebrow = heroRoot.querySelector('.dk-eyebrow, .demo-badge, .login-kicker');
+      var hTitle = heroRoot.querySelector('h1, .login-side-title');
+      var hDesc = heroRoot.querySelector('p, .demo-subtitle, .login-side-desc');
+      var hCtas = heroRoot.querySelector('.dk-sol-ctas, .demo-trust-pills, .dk-hero-cta-primary');
+      var hStage = heroRoot.querySelector('.dk-obsidian-stage, .dk-sol-stage-card, .login-preview-card');
+      [
+        [hEyebrow, 0],
+        [hTitle, 80],
+        [hDesc, 160],
+        [hCtas && hCtas.classList.contains('dk-hero-cta-primary') ? hCtas.parentElement : hCtas, 240],
+        [hStage, 300]
+      ].forEach(function (pair) {
+        var el = pair[0];
+        if (!el) return;
+        el.classList.add('dk-hero-stagger');
+        el.style.animationDelay = pair[1] + 'ms';
+      });
+    }
+
+    // 2. Scroll Reveal (IntersectionObserver, 70ms Stagger, Run Once)
     var textSel = 'main h1, main h2, section h1, section h2, section > p, .dk-wf-head > *, .section-header > *';
-    var cardSel = '.feature-card, .dk-pcard, .faq-item, .bench-card, .dk-iso-card, .dk-why-card, .contact-item, .dk-step-card';
+    var cardSel = '.feature-card, .dk-pcard, .faq-item, .bench-card, .dk-iso-card, .dk-why-card, .contact-item, .dk-step-card, .dk-sol-detail-card, tbody tr';
     var stageSel = '.dk-obsidian-stage, .dk-wf-stage, .dk-sol-stage-card, .bottom-cta-banner, .dk-pcard-popular, .login-preview-card';
 
     var targets = [];
     document.querySelectorAll(textSel).forEach(function (el) {
+      if (el.classList.contains('dk-hero-stagger')) return;
       if (!el.classList.contains('dk-reveal-text')) el.classList.add('dk-reveal-text');
       targets.push(el);
     });
     document.querySelectorAll(stageSel).forEach(function (el) {
+      if (el.classList.contains('dk-hero-stagger')) return;
       if (!el.classList.contains('dk-reveal-stage')) el.classList.add('dk-reveal-stage');
       targets.push(el);
     });
@@ -855,7 +908,7 @@
           return c.matches && c.matches(cardSel);
         });
         var idx = siblings.indexOf(el);
-        if (idx > 0) el.style.transitionDelay = ((idx % 4) * 75) + 'ms';
+        if (idx > 0) el.style.transitionDelay = ((idx % 4) * 70) + 'ms';
       }
       targets.push(el);
     });
