@@ -2207,9 +2207,9 @@ footer.dk-light-footer.no-cta-stage {
 .dk-btn-new-client-row:focus,
 .dk-btn-new-client-row:active,
 .dk-btn-new-client-row.active {
-  background: #059669 !important;
+  background: var(--brand-primary, var(--dk-primary, #059669)) !important;
   color: #ffffff !important;
-  border: 1px solid #047857 !important;
+  border: 1px solid var(--dk-primary-dark, #047857) !important;
   opacity: 1 !important;
   visibility: visible !important;
   display: inline-flex !important;
