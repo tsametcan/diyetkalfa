@@ -702,7 +702,7 @@
       var mobActions = document.createElement('div');
       mobActions.className = 'dk-mobile-actions';
       mobActions.innerHTML =
-        '<a href="kayit.html" class="dk-mobile-cta">Başla</a>' +
+        '<a href="giris.html" class="dk-mobile-cta">Giriş Yap</a>' +
         '<button type="button" id="dk-mobile-menu-toggle" class="dk-mobile-menu-btn" aria-label="Menüyü Aç" aria-expanded="false">' +
           '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>' +
         '</button>';
@@ -751,10 +751,7 @@
       '</div>' +
       '<div class="dk-mobile-drawer-footer">' +
         '<a href="kayit.html" class="dk-mobile-footer-primary">7 Gün Ücretsiz Başla →</a>' +
-        '<div class="dk-mobile-footer-row">' +
-          '<a href="giris.html" class="dk-mobile-footer-sec">Giriş Yap</a>' +
-          '<a href="demo.html" class="dk-mobile-footer-sec">Canlı Demo</a>' +
-        '</div>' +
+        '<a href="demo.html" class="dk-mobile-footer-sec" style="width:100%;">Canlı Demo</a>' +
       '</div>';
 
     document.body.appendChild(drawer);

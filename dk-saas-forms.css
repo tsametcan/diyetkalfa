@@ -326,23 +326,26 @@ html body .btn-swap-mini {
   cursor: pointer;
 }
 
-/* 7. Showcase Floating Glass Dock Navbar (Opaque & Crisp) */
+/* 7. Showcase Floating Glass Dock Navbar (Architectural) */
 header.app-header.dk-top-architecture {
   position: sticky !important;
   top: 14px !important;
   z-index: 1000 !important;
-  max-width: 1220px !important;
+  max-width: 1240px !important;
   width: calc(100% - 32px) !important;
   margin: 14px auto 24px !important;
-  height: 68px !important;
-  min-height: 68px !important;
-  padding: 0 16px 0 22px !important;
+  height: 70px !important;
+  min-height: 70px !important;
+  padding: 0 14px 0 24px !important;
   border-radius: 18px !important;
-  background: rgba(255, 255, 255, 0.96) !important;
+  background: rgba(255, 255, 255, 0.94) !important;
   backdrop-filter: blur(20px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
   border: 1px solid rgba(15, 23, 42, 0.08) !important;
-  box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.09), inset 0 1px 0 #ffffff !important;
+  box-shadow: 0 16px 38px -12px rgba(15, 23, 42, 0.09), inset 0 1px 0 #ffffff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
   transition: background 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
@@ -351,8 +354,8 @@ header.app-header.dk-top-architecture::before {
 }
 
 header.app-header.dk-top-architecture.is-scrolled {
-  height: 68px !important;
-  min-height: 68px !important;
+  height: 70px !important;
+  min-height: 70px !important;
   background: rgba(255, 255, 255, 0.98) !important;
   backdrop-filter: blur(22px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
@@ -395,7 +398,7 @@ header.app-header.dk-top-architecture .dk-segmented-nav {
   padding: 0 !important;
   display: flex !important;
   align-items: center !important;
-  gap: 6px !important;
+  gap: 4px !important;
   flex-wrap: nowrap !important;
 }
 
@@ -421,30 +424,30 @@ header.app-header.dk-top-architecture .dk-nav-pill {
 
 header.app-header.dk-top-architecture .dk-nav-pill:hover {
   color: #0f172a !important;
-  background: rgba(15, 23, 42, 0.04) !important;
+  background: #f1f5f9 !important;
 }
 
 header.app-header.dk-top-architecture .dk-nav-pill.active {
-  background: #ecfdf5 !important;
-  color: #065f46 !important;
-  font-weight: 700 !important;
+  background: #0f172a !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  padding: 8px 15px !important;
+  border-radius: 11px !important;
   box-shadow: none !important;
 }
 
-header.app-header.dk-top-architecture .dk-nav-pill.active::before {
+header.app-header.dk-top-architecture .dk-nav-pill.active::before,
+header.app-header.dk-top-architecture .dk-nav-pill.active::after {
   display: none !important;
 }
 
-header.app-header.dk-top-architecture .dk-nav-pill.active::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: 3px;
-  transform: translateX(-50%);
-  width: 14px;
-  height: 2px;
-  background: #059669;
-  border-radius: 999px;
+header.app-header.dk-top-architecture .dk-action-divider {
+  width: 1px !important;
+  height: 20px !important;
+  background: #e2e8f0 !important;
+  display: inline-block !important;
+  flex-shrink: 0 !important;
+  margin: 0 2px !important;
 }
 
 header.app-header.dk-top-architecture #solutions-chevron {
@@ -523,7 +526,7 @@ header.app-header.dk-top-architecture .dk-btn-login.active {
 
 header.app-header.dk-top-architecture .dk-btn-start {
   height: 40px !important;
-  padding: 0 18px !important;
+  padding: 0 20px !important;
   border-radius: 11px !important;
   background: linear-gradient(135deg, #064e3b 0%, #059669 100%) !important;
   color: #ffffff !important;
@@ -536,7 +539,7 @@ header.app-header.dk-top-architecture .dk-btn-start {
   justify-content: center !important;
   gap: 7px !important;
   text-decoration: none !important;
-  box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.42) !important;
   transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
@@ -586,6 +589,7 @@ header.app-header.dk-top-architecture .dk-btn-start:hover {
     width: auto !important;
   }
   header.app-header.dk-top-architecture .dk-segmented-nav,
+  header.app-header.dk-top-architecture .dk-action-pod .dk-action-divider,
   header.app-header.dk-top-architecture .dk-action-pod .dk-btn-sim,
   header.app-header.dk-top-architecture .dk-action-pod .dk-btn-login,
   header.app-header.dk-top-architecture .dk-action-pod .dk-btn-start {
@@ -599,19 +603,20 @@ header.app-header.dk-top-architecture .dk-btn-start:hover {
   }
   header.app-header.dk-top-architecture .dk-mobile-cta {
     height: 36px !important;
-    padding: 0 12px !important;
+    padding: 0 13px !important;
     border-radius: 10px !important;
-    background: #059669 !important;
-    color: #ffffff !important;
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
     font-family: 'Plus Jakarta Sans', -apple-system, sans-serif !important;
     font-size: 12.5px !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     text-decoration: none !important;
     white-space: nowrap !important;
-    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25) !important;
+    box-shadow: none !important;
   }
   header.app-header.dk-top-architecture .dk-mobile-menu-btn {
     width: 38px !important;
@@ -1124,6 +1129,46 @@ html, body {
   text-decoration: none;
 }
 
+/* 12. Editorial Eyebrow Typography & Tablet/Mobile Grid Breakpoints */
+.dk-eyebrow {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #059669;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dk-eyebrow-line {
+  width: 18px;
+  height: 1.5px;
+  background: #059669;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1024px) {
+  .dk-hero-grid {
+    grid-template-columns: 1fr !important;
+    max-width: 760px !important;
+    gap: 36px !important;
+    padding: 36px 20px 56px !important;
+  }
+  .dk-obsidian-stage {
+    max-width: 680px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .pricing-grid,
+  .features-grid,
+  .dk-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
 @media (max-width: 768px) {
   /* Compact Floating Support Assistant Button (iPhone Safe-Area) */
   [style*="position: fixed"]:has(#diyetkalfa-ai-widget) {
@@ -1153,8 +1198,17 @@ html, body {
   .dk-panoramic-body-grid,
   .dk-wf-stage,
   .login-container,
-  .contact-grid {
+  .contact-grid,
+  .pricing-grid,
+  .features-grid,
+  .dk-cards-grid {
     grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  .dk-hero-grid h1,
+  .demo-title,
+  .dk-page-hero h1 {
+    font-size: clamp(28px, 7vw, 36px) !important;
   }
 }
 

@@ -135,7 +135,7 @@
   }
 
   function enforceLogoSize() {
-    var h = (window.innerWidth <= 1024) ? '32px' : '48px';
+    var h = (window.innerWidth <= 1024) ? '32px' : '36px';
     var logos = document.querySelectorAll('.dk-original-logo-img, .dk-brand-pod img');
     logos.forEach(function(img) {
       if (img.classList.contains('dk-hero-embossed-logo') || img.classList.contains('login-hero-logo')) return;

@@ -60,7 +60,7 @@
   <meta charset="UTF-8">
   <script src="diyetkalfa_notify.js"></script>
   <script src="dk-license.js"></script>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261212m">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213">
   <script>
     (function dkPanelRouteGuard() {
       try {
@@ -2756,8 +2756,7 @@ a.dk-brand-pod, .dk-brand-pod {
         <button id="header-license-btn" onclick="openLicenseModal()" title="Kurumsal Lisans ve Paket Bitiş Tarihi Detayları" style="display: inline-flex; align-items: center; gap: 8px; background: #ffffff !important; color: #0f172a !important; border: 1px solid #e2e8f0 !important; padding: 0 6px 0 12px !important; height: 38px; border-radius: 11px !important; cursor: pointer; white-space: nowrap; transition: all 0.2s ease;">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--dk-primary)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
           <span id="header-license-tier" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: -0.01em; color: #0f172a !important;">Kurumsal Lisans</span>
-          <span style="display:inline-flex;align-items:center;gap:5px;background: var(--dk-primary-soft) !important; color: var(--dk-primary-dark) !important; border-radius: 7px; padding: 5px 9px;">
-            <span style="width:6px;height:6px;border-radius:50%;background:var(--dk-primary);display:inline-block;"></span>
+          <span style="display:inline-flex;align-items:center;background: var(--dk-primary-soft) !important; color: var(--dk-primary-dark) !important; border-radius: 7px; padding: 5px 9px;">
             <span id="header-license-days" style="font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; color: var(--dk-primary-dark) !important;">365 Gün Kaldı</span>
           </span>
         </button>
@@ -5321,7 +5320,7 @@ a.dk-brand-pod, .dk-brand-pod {
             <div id="lic-card-tier" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; color: #0f172a; letter-spacing: -0.02em;">Kurumsal Paket</div>
           </div>
           <span id="lic-card-status-badge" style="display: inline-flex; align-items: center; gap: 6px; background: var(--dk-primary-soft); color: var(--dk-primary-dark); border: 1px solid var(--dk-primary-border); font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px;">
-            <span style="width: 7px; height: 7px; border-radius: 50%; background: var(--dk-primary);"></span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
             AKTİF LİSANS
           </span>
         </div>
@@ -11476,7 +11475,7 @@ Sen hangi semptomla en çok zorlanıyorsun? Yorumda paylaş #diyetkalfa #diyetis
       { type: 'Mit Yıkıcı Kanca', fn: (topic) => `Size yıllardır "${topic}" hakkında yanlış anlatılan tek detayı diyetisyen gözüyle açıklıyorum.` },
       { type: '3 Saniye Kuralı', fn: (topic) => `Dur! Eğer "${topic}" ile ilgili şu hatayı yapıyorsan metabolizman kendini kilitlemiş olabilir.` },
       { type: 'X vs Y Kıyaslama', fn: (topic) => `Aynı kaloriyi yiyip "${topic}" konusunda bir taraf yağ yakarken diğer taraf neden ödem tutar? Bakın fark nerede.` },
-      { type: 'Klinik Vaka Sırrı', fn: (topic, aud) => `Kliniğimde ${aud.toLowerCase()} ile en hızlı sonucu aldığım "${topic}" formülünü açık paylaşıyorum.` },
+      { type: 'Danışan Profili Özeti', fn: (topic, aud) => `Kliniğimde ${aud.toLowerCase()} ile en hızlı sonucu aldığım "${topic}" formülünü açık paylaşıyorum.` },
       { type: 'Saat Bazlı Biyoritim', fn: (topic) => `Sirkadiyen saatinize göre "${topic}" uygulamasının 2 kat daha etkili çalıştığı tam saat aralığını biliyor musunuz?` },
       { type: 'Yasaksız Diyet Yaklaşımı', fn: (topic) => `Sevdiğiniz yiyecekleri tamamen yasaklamadan "${topic}" hedefini kalıcı hale getiren 3'lü tabak dengesi.` },
       { type: 'Biohack & Lif Kancası', fn: (topic) => `Tabağınızdaki yemek sırasını değiştirmek "${topic}" üzerindeki glisemik yükü tek öğünde nasıl düşürür?` }
@@ -12225,7 +12224,7 @@ function handlePortalLogin(e) {
     if (email) localStorage.setItem('diyetkalfa_user_email', email);
   } catch(err) {}
 
-  dkNotify('Giriş Başarılı!\n\nHoş geldiniz ' + greeting + '.\nDiyetKalfa Klinik Paneli açılıyor...');
+  dkNotify('Giriş Başarılı!\n\nHoş geldiniz ' + greeting + '.\nDiyetKalfa Yönetim Paneli açılıyor...');
   
   // Diyet planlayıcıya ve klinik arayüzüne geçir
   switchAppTab('diet');
@@ -12284,7 +12283,7 @@ function unlockApplication(planName, isTrial) {
   var planStr = planName ? planName : 'Pro Klinik AI';
   var msg = isTrial ? 
     "7 Günlük Ücretsiz Deneme Lisansınız Aktif Edildi!\n\nDiyetKalfa " + planStr + " sürümünün tüm özellikleri (Diyet Planlayıcı, Tahlil Lab, Besinler, CRM) tam yetkiyle açıldı." :
-    "Giriş Başarılı!\n\nHoş geldiniz. DiyetKalfa Klinik Paneli açıldı.";
+    "Giriş Başarılı!\n\nHoş geldiniz. DiyetKalfa Yönetim Paneli açıldı.";
   
   setTimeout(function() {
     dkNotify(msg);
@@ -12692,7 +12691,7 @@ function unlockWithSimulatedCase() {
     var heightInp = document.getElementById('client-height');
     var genderInp = document.getElementById('client-gender');
 
-    if (nameInp) nameInp.value = c.title + " (Klinik Vaka)";
+    if (nameInp) nameInp.value = c.title + " (Danışan Profili)";
     if (ageInp) ageInp.value = c.age;
     if (weightInp) weightInp.value = c.weight;
     if (heightInp) heightInp.value = c.height;
@@ -12755,7 +12754,7 @@ var DiyetKalfaLicenseEngine = {
     // Fallback: Eğer diyetkalfa_licensed veya diyetkalfa_unlocked varsa otomatik 30 günlük aktif lisans başlat
     var isOldLicensed = (localStorage.getItem('diyetkalfa_licensed') === 'true' || localStorage.getItem('diyetkalfa_unlocked') === 'true');
     if (isOldLicensed) {
-      return this.activateLicense('Profesyonel Paket', 1, '', 'DiyetKalfa Klinik', '');
+      return this.activateLicense('Profesyonel Paket', 1, '', 'Beslenme Merkezi', '');
     }
     return null;
   },
@@ -13022,7 +13021,7 @@ function testSwitchTier(tierName, months) {
   initLicenseUI();
   if (typeof applyPackagePermissionsToPanel === 'function') applyPackagePermissionsToPanel();
   if (typeof window.syncHeaderSessionBadge === 'function') window.syncHeaderSessionBadge();
-  dkNotify('👑 Paketiniz "' + tierName + '" olarak güncellendi!');
+  dkNotify('Paketiniz "' + tierName + '" olarak güncellendi!');
 }
 
 function initLicenseUI() {
@@ -13090,17 +13089,17 @@ function initLicenseUI() {
       banner.style.display = 'flex';
       banner.style.background = 'linear-gradient(90deg, #b45309 0%, #d97706 100%)';
       if (bannerText) {
-        bannerText.innerHTML = '<strong>⚠️ DİKKAT:</strong> DiyetKalfa ' + lic.tier + ' lisans sürenizin dolmasına son <strong>' + daysLeft + ' gün</strong> kaldı! Danışan verilerinizin ve randevularınızın kesintiye uğramaması için sürenizi hemen uzatın.';
+        bannerText.innerHTML = '<strong>DİKKAT:</strong> DiyetKalfa ' + lic.tier + ' lisans sürenizin dolmasına son <strong>' + daysLeft + ' gün</strong> kaldı! Danışan verilerinizin ve randevularınızın kesintiye uğramaması için sürenizi hemen uzatın.';
       }
       if (cardBadge) {
-        cardBadge.textContent = '⚠️ ' + daysLeft + ' GÜN KALDI';
+        cardBadge.textContent = daysLeft + ' GÜN KALDI';
         cardBadge.style.background = '#d97706';
         cardBadge.style.color = '#ffffff';
       }
     } else {
       banner.style.display = 'none';
       if (cardBadge) {
-        cardBadge.innerHTML = '<span style="width: 7px; height: 7px; border-radius: 50%; background: var(--dk-primary);"></span>AKTİF LİSANS';
+        cardBadge.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>AKTİF LİSANS';
         cardBadge.style.background = 'var(--dk-primary-soft)';
         cardBadge.style.color = 'var(--dk-primary-dark)';
         cardBadge.style.border = '1px solid var(--dk-primary-border)';
@@ -13837,7 +13836,7 @@ function applyPackagePermissionsToPanel() {
   var titleEl = document.getElementById('dk-strip-title');
   var subEl = document.getElementById('dk-strip-sub');
 
-  var iconMap = { 'starter': '', 'core': '', 'pro': '', 'enterprise': '👑' };
+  var iconMap = { 'starter': '', 'core': '', 'pro': '', 'enterprise': '' };
   var icon = iconMap[cfg.code] || '';
 
   if (badgeEl) {
@@ -14092,7 +14091,7 @@ window.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <script src="diyetkalfa_luxury_ui.js"></script>
-  <script src="diyetkalfa_legal_modal.js?v=20261212m"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261213"></script>
   <script src="diyetkalfa_foods_12k.js"></script>
   <script src="diyetkalfa_clinical_suite.js"></script>
 <style id="dk-panel-production-overhaul">
