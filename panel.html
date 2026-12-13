@@ -10,10 +10,7 @@
     }
     [id^="view-"] { display: none !important; }
     [id^="view-"].is-active { display: block !important; }
-    html.dk-booting .saas-nav-dock,
-    html.dk-booting .app-main,
-    html.dk-booting [id^="view-"] { opacity: 0; }
-    .saas-nav-dock, .app-main, [id^="view-"] { transition: opacity 0.16s ease-out; }
+    html, body { background-color: #f8fafc; }
     .saas-nav-dock { min-height: 76px; }
     .saas-tab-btn { min-height: 44px; }
     .header-clinical-actions button {
@@ -29,16 +26,26 @@
   <script>
     (function dkBootBrandColor() {
       try {
+        var cp = JSON.parse(localStorage.getItem('diyetkalfa_clinic_profile') || 'null');
+        var darkColors = ['#1e293b', '#0f172a', '#111827', '#020617'];
         var c = localStorage.getItem('dk_brand_color');
+        if ((cp && cp.theme === 'dark') || (c && darkColors.indexOf(c.toLowerCase()) >= 0)) {
+          c = '#065f46';
+          localStorage.setItem('dk_brand_color', c);
+          if (cp) {
+            cp.theme = 'default';
+            if (cp.customColor && darkColors.indexOf(cp.customColor.toLowerCase()) >= 0) cp.customColor = null;
+            localStorage.setItem('diyetkalfa_clinic_profile', JSON.stringify(cp));
+          }
+        }
         if (!c || !/^#[0-9a-fA-F]{6}$/.test(c)) {
-          var cp = JSON.parse(localStorage.getItem('diyetkalfa_clinic_profile') || 'null');
           if (cp && cp.customColor && /^#[0-9a-fA-F]{6}$/.test(cp.customColor)) {
             c = cp.customColor;
           } else if (cp && cp.theme) {
-            var map = { default: '#059669', sapphire: '#1e40af', rose: '#9d4b63', emerald: '#0f766e', dark: '#059669' };
-            c = map[cp.theme] || '#059669';
+            var map = { default: '#065f46', sapphire: '#1e40af', rose: '#9d4b63', emerald: '#0f766e' };
+            c = map[cp.theme] || '#065f46';
           } else {
-            c = '#059669';
+            c = '#065f46';
           }
         }
         var rootStyle = document.documentElement.style;
@@ -60,7 +67,7 @@
   <meta charset="UTF-8">
   <script src="diyetkalfa_notify.js"></script>
   <script src="dk-license.js"></script>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213o">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213r">
   <script>
     (function dkPanelRouteGuard() {
       try {
@@ -3553,7 +3560,7 @@ a.dk-brand-pod, .dk-brand-pod {
         </div>
 
         <!-- SAĞ SÜTUN: ÜRETİLEN İÇERİK VİTRİNİ -->
-        <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="dk-reels-right-col" style="display: flex; flex-direction: column; gap: 14px;">
 
           <!-- Kart: Sonuç Alanı -->
           <div class="card" style="border: 2px solid #e6d3c9;">
@@ -3603,7 +3610,7 @@ a.dk-brand-pod, .dk-brand-pod {
             <!-- Klinik Footer İmzası -->
             <div style="background: #eef2ff; border-top: 1px solid #e6d3c9; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #743f29; flex-wrap: wrap; gap: 4px;">
               <span><b class="dynamic-clinic-name">DiyetKalfa:</b> Viral İçerik & Reels Üretim Motoru</span>
-              <span class="clinic-signature dynamic-instagram">@diyetkalfaklinik</span>
+              <span class="clinic-signature dynamic-instagram">@diyetkalfamerkez</span>
             </div>
           </div>
 
@@ -5165,9 +5172,8 @@ a.dk-brand-pod, .dk-brand-pod {
               <option value="sapphire">Safir</option>
               <option value="rose">Mürdüm</option>
               <option value="emerald">Adaçayı</option>
-              <option value="dark">Antrasit</option>
             </select>
-            <div id="theme-swatch-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;">
+            <div id="theme-swatch-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
               <button type="button" onclick="selectClinicThemePreset('default')" data-theme="default" class="dk-theme-swatch" style="position: relative; background: #ffffff; border: 2px solid var(--dk-primary, #059669); border-radius: 12px; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: all 0.2s;">
                 <span style="width: 22px; height: 22px; border-radius: 50%; background: #059669; display: inline-flex; align-items: center; justify-content: center; color: #ffffff; font-size: 11px; font-weight: 700;"></span>
                 <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 700; color: #0f172a;">Zümrüt</span>
@@ -5183,10 +5189,6 @@ a.dk-brand-pod, .dk-brand-pod {
               <button type="button" onclick="selectClinicThemePreset('emerald')" data-theme="emerald" class="dk-theme-swatch" style="position: relative; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: all 0.2s;">
                 <span style="width: 22px; height: 22px; border-radius: 50%; background: #0f766e; display: inline-flex; align-items: center; justify-content: center; color: #ffffff; font-size: 11px; font-weight: 700;"></span>
                 <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 700; color: #0f172a;">Adaçayı</span>
-              </button>
-              <button type="button" onclick="selectClinicThemePreset('dark')" data-theme="dark" class="dk-theme-swatch" style="position: relative; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: all 0.2s;">
-                <span style="width: 22px; height: 22px; border-radius: 50%; background: #1e293b; display: inline-flex; align-items: center; justify-content: center; color: #ffffff; font-size: 11px; font-weight: 700;"></span>
-                <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 700; color: #0f172a;">Antrasit</span>
               </button>
             </div>
           </div>
@@ -5206,7 +5208,7 @@ a.dk-brand-pod, .dk-brand-pod {
                   <div id="prev-a4-logo" style="width: 38px; height: 38px; border-radius: 9px; background: #059669; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; overflow: hidden; flex-shrink: 0;">SY</div>
                   <div style="min-width: 0;">
                     <div id="prev-a4-clinic" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; color: #0f172a;">Sağlıklı Yaşam &amp; Beslenme Merkezi</div>
-                    <div id="prev-a4-dietitian" style="font-size: 11px; font-weight: 600; color: #059669;">Dyt. Adınız Soyadınız • Uzman Diyetisyen</div>
+                    <div id="prev-a4-dietitian" style="font-size: 11px; font-weight: 600; color: #059669;">Dyt. Adınız Soyadınız | Uzman Diyetisyen</div>
                   </div>
                 </div>
                 <div style="text-align: right; font-size: 10px; color: #64748b; line-height: 1.4; flex-shrink: 0;">
@@ -5220,12 +5222,12 @@ a.dk-brand-pod, .dk-brand-pod {
               <div style="margin-top: 16px;">
                 <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">7 Günlük Kişiselleştirilmiş Beslenme Planı</div>
                 <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 3px solid #059669; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px;" id="prev-a4-card">
-                  <div style="font-size: 10.5px; font-weight: 700; color: #059669;" id="prev-a4-meal-title">Kahvaltı • 08:30</div>
+                  <div style="font-size: 10.5px; font-weight: 700; color: #059669;" id="prev-a4-meal-title">Kahvaltı | 08:30</div>
                   <div style="font-size: 10.5px; color: #334155; margin-top: 3px; line-height: 1.4;">1 adet haşlanmış yumurta, 30g az tuzlu peynir, 1 dilim tam tahıllı ekmek, bol mevsim yeşilliği</div>
                 </div>
                 <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px;">
                   <div style="font-size: 10.5px; font-weight: 700; color: #0f172a;">Günlük Makro &amp; Su Hedefi</div>
-                  <div style="font-size: 10px; color: #64748b; margin-top: 3px;">1.680 kcal • Karb %40 • Protein %28 • Yağ %32 • 2.500 ml Su</div>
+                  <div style="font-size: 10px; color: #64748b; margin-top: 3px;">1.680 kcal | Karb %40 | Protein %28 | Yağ %32 | 2.500 ml Su</div>
                 </div>
               </div>
             </div>
@@ -6247,6 +6249,7 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
     function selectClinicThemePreset(themeKey) {
+      if (themeKey === 'dark') themeKey = 'default';
       const sel = document.getElementById('setting-theme');
       if (sel) sel.value = themeKey;
       applyThemeVariables(themeKey, null);
@@ -6416,6 +6419,7 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
     function previewTheme(themeVal) {
+      if (themeVal === 'dark') themeVal = 'default';
       applyThemeVariables(themeVal, null);
       updateStudioLivePreview();
     }
@@ -9845,13 +9849,13 @@ a.dk-brand-pod, .dk-brand-pod {
     // ============================================================
     let smsLogsList = (function() {
       try {
-        const raw = localStorage.getItem('diyetkalfa_sms_logs');
+        const raw = localStorage.getItem(dkUserStorageKey('diyetkalfa_sms_logs'));
         if (!raw) return [];
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed)) return [];
         const cleaned = parsed.filter(item => item && item.id !== 'sms_1' && item.recipient !== 'Klinik Danışan Dosyası #101');
         if (cleaned.length !== parsed.length) {
-          localStorage.setItem('diyetkalfa_sms_logs', JSON.stringify(cleaned));
+          localStorage.setItem(dkUserStorageKey('diyetkalfa_sms_logs'), JSON.stringify(cleaned));
         }
         return cleaned;
       } catch(e) { return []; }
@@ -9866,7 +9870,7 @@ a.dk-brand-pod, .dk-brand-pod {
     };
 
     function saveSmsLogs() {
-      localStorage.setItem('diyetkalfa_sms_logs', JSON.stringify(smsLogsList));
+      localStorage.setItem(dkUserStorageKey('diyetkalfa_sms_logs'), JSON.stringify(smsLogsList));
       const el = document.getElementById('stat-total-sms-sent');
       if (el) el.innerText = smsLogsList.length + ' Taslak';
       if (typeof renderSmsLogs === 'function') renderSmsLogs();
@@ -9946,16 +9950,23 @@ a.dk-brand-pod, .dk-brand-pod {
       highlightSelectedSlot();
     }
 
+    function dkUserStorageKey(baseKey) {
+      try {
+        var s = JSON.parse(localStorage.getItem('dk_user_session') || 'null');
+        var id = (s && (s.email || s.userId || s.licenseKey)) ? String(s.email || s.userId || s.licenseKey).toLowerCase().replace(/[^a-z0-9]/g, '_') : 'guest';
+        return baseKey + '__' + id;
+      } catch (e) { return baseKey + '__guest'; }
+    }
     // 1. RANDEVU & SEANS YÖNETİMİ
     let appointmentsList = (function() {
       try {
-        const raw = localStorage.getItem('diyetkalfa_appointments');
+        const raw = localStorage.getItem(dkUserStorageKey('diyetkalfa_appointments'));
         if (!raw) return [];
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed)) return [];
         const cleaned = parsed.filter(item => item && item.id !== 'apt_1' && item.id !== 'apt_2' && item.name !== 'Murat Korkmaz' && item.name !== 'Klinik Danışan Dosyası #101');
         if (cleaned.length !== parsed.length) {
-          localStorage.setItem('diyetkalfa_appointments', JSON.stringify(cleaned));
+          localStorage.setItem(dkUserStorageKey('diyetkalfa_appointments'), JSON.stringify(cleaned));
         }
         return cleaned;
       } catch(e) { return []; }
@@ -9990,7 +10001,7 @@ a.dk-brand-pod, .dk-brand-pod {
       if (appointmentsList.length === 0) {
         container.innerHTML = `
           <div style="grid-column: 1 / -1; text-align: center; padding: 24px; color: var(--text-muted); background: #f4f7fb; border-radius: var(--radius-sm);">
-            Henüz planlanmış bir randevu yok. Yukarıdaki formdan veya <b>"Rehberden Danışan Aktar"</b> butonuyla ekleyebilirsiniz.
+            Henüz planlanmış bir seans bulunmuyor.<b>"Rehberden Danışan Aktar"</b> butonuyla ekleyebilirsiniz.
           </div>
         `;
         return;
@@ -10069,7 +10080,7 @@ a.dk-brand-pod, .dk-brand-pod {
       };
 
       appointmentsList.unshift(newApt);
-      localStorage.setItem('diyetkalfa_appointments', JSON.stringify(appointmentsList));
+      localStorage.setItem(dkUserStorageKey('diyetkalfa_appointments'), JSON.stringify(appointmentsList));
       renderAppointments();
       renderTimeSlots();
 
@@ -10560,7 +10571,7 @@ a.dk-brand-pod, .dk-brand-pod {
         }
       });
       if (count > 0) {
-        localStorage.setItem('diyetkalfa_appointments', JSON.stringify(appointmentsList));
+        localStorage.setItem(dkUserStorageKey('diyetkalfa_appointments'), JSON.stringify(appointmentsList));
         renderAppointments();
         renderTimeSlots();
         showToastNotification(`Excel tablosundaki ${count} randevu takvime aktarıldı!`);
@@ -10650,7 +10661,7 @@ a.dk-brand-pod, .dk-brand-pod {
 
     function deleteAppointment(id) {
       appointmentsList = appointmentsList.filter(a => a.id !== id);
-      localStorage.setItem('diyetkalfa_appointments', JSON.stringify(appointmentsList));
+      localStorage.setItem(dkUserStorageKey('diyetkalfa_appointments'), JSON.stringify(appointmentsList));
       renderAppointments();
       renderTimeSlots();
       showToastNotification("Randevu silindi.");
@@ -10660,7 +10671,7 @@ a.dk-brand-pod, .dk-brand-pod {
       dkConfirm("Tüm randevu takvimini temizlemek istediğinize emin misiniz?", { danger: true, okText: 'Temizle' }).then(function(ok) {
         if (!ok) return;
         appointmentsList = [];
-        localStorage.setItem('diyetkalfa_appointments', JSON.stringify(appointmentsList));
+        localStorage.setItem(dkUserStorageKey('diyetkalfa_appointments'), JSON.stringify(appointmentsList));
         renderAppointments();
         renderTimeSlots();
         showToastNotification("Randevular temizlendi.");
@@ -10880,7 +10891,7 @@ a.dk-brand-pod, .dk-brand-pod {
       const p = (typeof clinicProfile !== 'undefined' && clinicProfile) ? clinicProfile : {};
       const defaultName = p.dietitianName || localStorage.getItem('diyetkalfa_dietitian_name') || 'Uzman Diyetisyen';
       const defaultClinic = (p.clinicName && p.clinicName !== 'DiyetKalfa Klinik') ? p.clinicName : 'Sağlıklı Yaşam & Beslenme Merkezi';
-      const defaultInsta = (p.instagram && p.instagram !== '@diyetkalfaklinik') ? p.instagram : '@uzmandiyetisyen';
+      const defaultInsta = (p.instagram && p.instagram !== '@diyetkalfamerkez') ? p.instagram : '@uzmandiyetisyen';
       const slugifyTr = (s) => String(s || '').replace(/İ/g, 'i').replace(/I/g, 'i').toLowerCase()
         .replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c')
         .replace(/[^a-z0-9-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '') || 'uzmandiyetisyen';
@@ -10892,7 +10903,7 @@ a.dk-brand-pod, .dk-brand-pod {
         title: (saved.title && saved.title !== 'DiyetKalfa Klinik') ? saved.title : defaultClinic,
         about: saved.about || 'Bilimsel, sürdürülebilir ve size özel beslenme programları için online veya yüz yüze randevu oluşturabilirsiniz.',
         phone: saved.phone !== undefined ? safeSavedPhone : safeProfPhone,
-        insta: (saved.insta && saved.insta !== '@diyetkalfaklinik') ? saved.insta : defaultInsta,
+        insta: (saved.insta && saved.insta !== '@diyetkalfamerkez') ? saved.insta : defaultInsta,
         tags: saved.tags || 'Kilo Yönetimi, İnsülin Direnci, PCOS, Sporcu Beslenmesi, Online Diyet',
         slug: slugifyTr(saved.slug || defaultSlug)
       };
@@ -12167,59 +12178,55 @@ Sen hangi semptomla en çok zorlanıyorsun? Yorumda paylaş #diyetkalfa #diyetis
 
       const container = document.getElementById('reels-display-container');
       if (!container) return;
+      const cleanTxt = (s) => String(s || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').replace(/\s{2,}/g, ' ').trim();
       let html = `
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-          <span class="logo-badge">Strateji: ${dkEscapeHtml(data.hookType || 'Viral Kanca')}</span>
-          <span class="logo-badge">Hedef Kitle: ${dkEscapeHtml(data.personaLabel || 'Genel Danışan')}</span>
-          <span class="logo-badge">Önerilen Ses: ${dkEscapeHtml(data.audioRecommendation || 'Trending Audio')}</span>
-          <span class="logo-badge">Viral Potansiyel: ${data.viralScore || 94}/100</span>
+        <div class="dk-reels-telemetry-row">
+          <div class="dk-reels-tel-pill"><span>Strateji</span><strong>${dkEscapeHtml(cleanTxt(data.hookType || 'Yüksek Tutma Kancası'))}</strong></div>
+          <div class="dk-reels-tel-pill"><span>Hedef Kitle</span><strong>${dkEscapeHtml(cleanTxt(data.personaLabel || 'Genel Danışan'))}</strong></div>
+          <div class="dk-reels-tel-pill"><span>Önerilen Ses</span><strong>${dkEscapeHtml(cleanTxt(data.audioRecommendation || 'Soft Morning Espresso Jazz'))}</strong></div>
         </div>
       `;
 
       if (currentReelsMode === 'full' || currentReelsMode === 'script') {
         html += `
-          <div class="reels-card-box" style="border-left: 4px solid var(--dk-theme-primary);">
-            <div class="reels-box-header">
-              <span class="badge-reels-tag badge-hook" style="background: #fef3c7 !important; color: #92400e !important; border-color: #fde68a !important;">İLK 3 SANİYE KANCASI (HOOK)</span>
-              <button type="button" onclick="copyReelsBlock('hook', this)" class="btn btn-outline-pink" style="padding: 3px 8px; font-size: 10.5px;">Kancayı Kopyala</button>
+          <div class="dk-reels-card-block">
+            <div class="dk-reels-card-head">
+              <span class="dk-reels-card-label">01 | İLK 3 SANİYE KANCASI (HOOK)</span>
+              <button type="button" onclick="copyReelsBlock('hook', this)" class="dk-reels-copy-mini">Kopyala</button>
             </div>
-            <div style="font-size: 14px; font-weight: 800; color: #b91c1c; margin-bottom: 6px;">"${dkEscapeHtml(data.hook)}"</div>
-            <div style="font-size: 11.5px; color: var(--text-muted); background: var(--bg-page); padding: 7px 10px; border-radius: 6px; border: 1px dashed var(--border-color);">
-              <b>Ekrana Büyük Harfle Yazılacak Yazı:</b> ${dkEscapeHtml(data.hookOverlayText)}
+            <div style="font-size:15px;font-weight:700;color:#0f172a;margin-bottom:8px;">"${dkEscapeHtml(cleanTxt(data.hook))}"</div>
+            <div style="font-size:12.5px;color:#475569;background:#f8fafc;padding:8px 12px;border-radius:8px;border:1px solid #e2e8f0;">
+              <strong>Ekrana Büyük Harfle Yazılacak Yazı:</strong> ${dkEscapeHtml(cleanTxt(data.hookOverlayText))}
             </div>
+          </div>
 
-            <div style="margin-top: 14px;">
-              <div class="reels-box-header" style="margin-bottom: 4px;">
-                <span class="badge-reels-tag badge-broll">GÖRSEL ÇEKİM &amp; SAHNE PLANI (B-ROLL)</span>
-              </div>
-              <div style="font-size: 12px; color: var(--text-main); white-space: pre-line; line-height: 1.55; background: var(--bg-page); padding: 10px; border-radius: 6px; border: 1px solid var(--border-color);">${dkEscapeHtml(data.broll)}</div>
+          <div class="dk-reels-card-block">
+            <div class="dk-reels-card-head">
+              <span class="dk-reels-card-label">02 | GÖRSEL ÇEKİM &amp; SAHNE PLANI (B-ROLL)</span>
+              <button type="button" onclick="copyReelsBlock('broll', this)" class="dk-reels-copy-mini">Kopyala</button>
             </div>
+            <div style="white-space:pre-line;color:#334155;">${dkEscapeHtml(cleanTxt(data.broll))}</div>
+          </div>
 
-            <div style="margin-top: 14px;">
-              <div class="reels-box-header" style="margin-bottom: 4px;">
-                <span class="badge-reels-tag badge-script">KAMERA ÖNÜ KONUŞMA METNİ (VOICEOVER)</span>
-              </div>
-              <div style="font-size: 12.5px; color: var(--text-main); line-height: 1.55; background: var(--bg-page); padding: 10px; border-radius: 6px; border: 1px solid var(--border-color);">"${dkEscapeHtml(data.voiceover)}"</div>
+          <div class="dk-reels-card-block">
+            <div class="dk-reels-card-head">
+              <span class="dk-reels-card-label">03 | KAMERA ÖNÜ KONUŞMA METNİ (VOICEOVER)</span>
+              <button type="button" onclick="copyReelsBlock('voiceover', this)" class="dk-reels-copy-mini">Kopyala</button>
             </div>
-
-            <div style="margin-top: 14px;">
-              <div class="reels-box-header" style="margin-bottom: 4px;">
-                <span class="badge-reels-tag badge-cta">BİTİŞ ETKİLEŞİM ÇAĞRISI (CTA)</span>
-              </div>
-              <div style="font-size: 12px; font-weight: 700; color: var(--dark-slate); background: var(--bg-page); padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border-color);">${dkEscapeHtml(data.cta)}</div>
-            </div>
+            <div style="color:#1e293b;">"${dkEscapeHtml(cleanTxt(data.voiceover))}"</div>
           </div>
         `;
       }
 
       if (currentReelsMode === 'full' || currentReelsMode === 'caption') {
         html += `
-          <div class="reels-card-box" style="border-left: 4px solid #1e3a8a;">
-            <div class="reels-box-header">
-              <span class="badge-reels-tag badge-caption">INSTAGRAM AÇIKLAMA (CAPTION) &amp; HASHTAG'LER</span>
-              <button type="button" onclick="copyReelsBlock('caption', this)" class="btn btn-pastel-green" style="padding: 4px 10px; font-size: 11px;">Instagram'a Kopyala</button>
+          <div class="dk-reels-card-block" style="margin-bottom:0;">
+            <div class="dk-reels-card-head">
+              <span class="dk-reels-card-label">04 | BİTİŞ ÇAĞRISI (CTA) &amp; CAPTION</span>
+              <button type="button" onclick="copyReelsBlock('caption', this)" class="dk-reels-copy-mini" style="background:var(--dk-primary,#059669);color:#ffffff;border-color:var(--dk-primary,#059669);">Instagram Açıklaması &amp; Hashtag Kopyala</button>
             </div>
-            <div style="font-size: 12px; color: var(--text-main); white-space: pre-line; line-height: 1.6; background: var(--bg-page); padding: 12px; border-radius: 6px; border: 1px solid var(--border-color); max-height: 320px; overflow-y: auto;" id="reels-caption-content">${dkEscapeHtml(data.caption)}</div>
+            <div style="font-weight:700;color:#065f46;margin-bottom:10px;padding:8px 12px;background:#ecfdf5;border-radius:8px;border:1px solid rgba(5,150,105,0.2);">${dkEscapeHtml(cleanTxt(data.cta))}</div>
+            <div style="white-space:pre-line;color:#334155;background:#f8fafc;padding:12px 14px;border-radius:10px;border:1px solid #e2e8f0;max-height:300px;overflow-y:auto;" id="reels-caption-content">${dkEscapeHtml(cleanTxt(data.caption))}</div>
           </div>
         `;
       }
@@ -14127,7 +14134,7 @@ window.addEventListener('DOMContentLoaded', function() {
   </div>
 </div>
 
-<script src="diyetkalfa_license_db.js?v=20261213o"></script>
+<script src="diyetkalfa_license_db.js?v=20261213r"></script>
 <script>
 window._pendingRequiredUpgradePlan = 'Profesyonel Paket';
 
@@ -14467,9 +14474,9 @@ window.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <script src="diyetkalfa_luxury_ui.js"></script>
-  <script src="diyetkalfa_legal_modal.js?v=20261213o"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261213r"></script>
   <script src="diyetkalfa_foods_12k.js"></script>
-  <script src="diyetkalfa_clinical_suite.js?v=20261213p"></script>
+  <script src="diyetkalfa_clinical_suite.js?v=20261213r"></script>
 <style id="dk-panel-production-overhaul">
 :root {
   --dk-theme-primary: #065f46;

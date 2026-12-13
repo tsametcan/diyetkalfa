@@ -173,10 +173,10 @@
       var nextProf = {
         version: '4.0_COMMERCIAL',
         dietitianName: licObj.dietitianName || existingProf.dietitianName || '',
-        clinicName: licObj.clinicName || existingProf.clinicName || 'DiyetKalfa Klinik',
+        clinicName: licObj.clinicName || existingProf.clinicName || 'DiyetKalfa Beslenme Merkezi',
         title: licObj.title || existingProf.title || 'Uzman Klinik Diyetisyen',
         phone: (licObj.phone && String(licObj.phone).indexOf('@') < 0) ? licObj.phone : (existingProf.phone || ''),
-        instagram: existingProf.instagram || '@diyetkalfaklinik',
+        instagram: existingProf.instagram || '@diyetkalfamerkez',
         slogan: existingProf.slogan || 'Kişiye Özel Bilimsel Beslenme & Sağlıklı Yaşam Protokolü',
         theme: existingProf.theme || 'default',
         customColor: existingProf.customColor || null
@@ -312,7 +312,7 @@
       licenseKey: key,
       dietitianName: displayName,
       title: info.title || 'Uzman Diyetisyen',
-      clinicName: info.clinic || (cleanName ? (cleanName + ' Kliniği') : 'DiyetKalfa Klinik'),
+      clinicName: info.clinic || (cleanName ? (cleanName + ' Kliniği') : 'DiyetKalfa Beslenme Merkezi'),
       email: String(info.email || '').trim().toLowerCase(),
       phone: String(info.phone || '').trim(),
       passwordHash: info.password ? hashPassword(info.password) : '',
@@ -376,7 +376,7 @@
       licenseKey: key,
       dietitianName: resolvedBuyer || 'Uzman Diyetisyen',
       title: (existing && existing.title) || 'Uzman Klinik Diyetisyen',
-      clinicName: cleanClinic || (existing && existing.clinicName) || (resolvedBuyer ? (resolvedBuyer + ' Kliniği') : 'DiyetKalfa Klinik'),
+      clinicName: cleanClinic || (existing && existing.clinicName) || (resolvedBuyer ? (resolvedBuyer + ' Kliniği') : 'DiyetKalfa Beslenme Merkezi'),
       email: isEmail ? String(emailOrPhone).trim().toLowerCase() : ((existing && existing.email) || ''),
       phone: !isEmail ? String(emailOrPhone || '').trim() : ((existing && existing.phone) || ''),
       passwordHash: (existing && existing.passwordHash) || '',
@@ -497,7 +497,7 @@
       localStorage.setItem('diyetkalfa_tier', found.tier || 'Profesyonel Paket');
       if (found.licenseKey) localStorage.setItem('diyetkalfa_license_key', found.licenseKey);
       localStorage.setItem('diyetkalfa_dietitian_name', found.dietitianName || 'Uzman Diyetisyen');
-      localStorage.setItem('diyetkalfa_clinic_name', found.clinicName || 'DiyetKalfa Klinik');
+      localStorage.setItem('diyetkalfa_clinic_name', found.clinicName || 'DiyetKalfa Beslenme Merkezi');
       if (found.email) localStorage.setItem('diyetkalfa_user_email', found.email);
       syncClinicProfileFromLicense(found);
       syncCanonicalSessionStorage(found, false);
