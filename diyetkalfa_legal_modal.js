@@ -783,7 +783,7 @@
             '<h3 class="dk-mega-aside-title">12 Modülün Tamamı Tek Panelde</h3>' +
             '<p class="dk-mega-aside-desc">Ayrı eklenti ücreti olmadan beslenme planlamadan tahsilat takibine tüm altyapıyı tek merkezden yönetin.</p>' +
           '</div>' +
-          '<a href="fiyatlar.html" class="dk-mega-aside-cta">Paketleri İncele →</a>' +
+          '<a href="fiyatlar.html" class="dk-mega-aside-cta">Paketleri ve Kapsamı İncele →</a>' +
         '</aside>' +
       '</div>';
   }

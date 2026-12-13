@@ -60,7 +60,7 @@
   <meta charset="UTF-8">
   <script src="diyetkalfa_notify.js"></script>
   <script src="dk-license.js"></script>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213j">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213l">
   <script>
     (function dkPanelRouteGuard() {
       try {
@@ -3281,14 +3281,9 @@ a.dk-brand-pod, .dk-brand-pod {
 
             <!-- BUTONLAR (MOBİLDE TAM UYUMLU) -->
             <div class="action-button-group">
-              <button onclick="changeCurrentDayDiet()" class="btn dk-btn-secondary-clean" title="Bu gün için farklı bir alternatif menü üret">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-                <span>Menüyü Değiştir</span>
-              </button>
-
-              <button onclick="regenerateAll7Days()" class="btn dk-btn-secondary-clean" title="Tüm 7 günün menülerini yepyeni tariflerle yenile">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
-                <span>7 Günü Yenile</span>
+              <button type="button" id="btn-refresh-7day-menu" onclick="regenerateAll7Days(); if(typeof showToastNotification==='function'){showToastNotification('7 günlük program güncellendi');}" class="dk-btn-refresh-7day" title="Tüm 7 günün menülerini hedef kalori ve alerjenlere uygun yeni alternatiflerle yenile">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 2v6h-6"/><path d="M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                <span>7 Günlük Menüyü Yenile</span>
               </button>
 
               <button onclick="shareActiveDayWhatsApp()" class="btn dk-btn-secondary-clean dk-btn-copy-plan">
@@ -3305,41 +3300,38 @@ a.dk-brand-pod, .dk-brand-pod {
 
           <div class="card-body">
 
-            <!-- DSÖ 5 Altın Parametre Çubuğu -->
-            <div class="who-audit-bar">
-              <div class="who-metric">
-                <h6>Tuz / Sodyum</h6>
-                <div class="num" id="who-val-na">1,420 mg</div>
-                <div class="guideline">&lt; 2000mg</div>
+            <!-- Günlük Mikro & Mineral Dengesi Şeridi -->
+            <div class="dk-micro-telemetry-grid" aria-label="Günlük Mikro ve Mineral Dengesi">
+              <div class="dk-micro-card">
+                <span class="dk-micro-label">Günlük Tuz</span>
+                <span class="dk-micro-val" id="who-val-salt">3,6 g</span>
+                <span class="dk-micro-badge">DSÖ Limitine Uygun</span>
               </div>
-              <div class="who-metric">
-                <h6>İlave Şeker</h6>
-                <div class="num" id="who-val-sugar">%0 (0g)</div>
-                <div class="guideline">&lt; %5 Enerji</div>
+              <div class="dk-micro-card">
+                <span class="dk-micro-label">Sodyum (Na)</span>
+                <span class="dk-micro-val" id="who-val-na">1.420 mg</span>
+                <span class="dk-micro-badge">DSÖ Limitine Uygun</span>
               </div>
-              <div class="who-metric">
-                <h6>Diyet Lifi</h6>
-                <div class="num" id="who-val-fiber">34g</div>
-                <div class="guideline">&gt; 25g Posa</div>
+              <div class="dk-micro-card">
+                <span class="dk-micro-label">Diyet Lifi</span>
+                <span class="dk-micro-val" id="who-val-fiber">34 g</span>
+                <span class="dk-micro-badge">DSÖ Limitine Uygun</span>
               </div>
-              <div class="who-metric">
-                <h6>Sebze & Meyve</h6>
-                <div class="num" id="who-val-veg">530g</div>
-                <div class="guideline">&gt; 400g</div>
+              <div class="dk-micro-card">
+                <span class="dk-micro-label">Potasyum</span>
+                <span class="dk-micro-val" id="who-val-potassium">3.620 mg</span>
+                <span class="dk-micro-badge">DSÖ Limitine Uygun</span>
               </div>
-              <div class="who-metric">
-                <h6>DSÖ Su İhtiyacı</h6>
-                <div class="num" style="color: #10b981;" id="who-val-water">2,730 ml</div>
-                <div class="guideline">Kilo x 35 ml</div>
+              <div class="dk-micro-card">
+                <span class="dk-micro-label">Hedef Su</span>
+                <span class="dk-micro-val" id="who-val-water">2.730 ml</span>
+                <span class="dk-micro-badge">DSÖ Limitine Uygun</span>
               </div>
             </div>
 
-            <!-- DSÖ Kriterleri & Hızlı Kılavuz Çubuğu -->
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px; margin-bottom: 6px; padding: 0 4px; flex-wrap: wrap; gap: 6px;">
-              <span style="font-size: 11px; font-weight: 700; color: #0f172a; display: inline-flex; align-items: center; gap: 5px;">
-                <span class="live-status-pill"><span class="pulsing-dot"></span> DSÖ 2024 UYUMLU</span>
-                Tuz &lt;2g • Şeker &lt;%5 • Lif &gt;25g
-              </span>
+            <!-- DSÖ & Porsiyon Referans Butonları -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px; margin-bottom: 10px; padding: 0 2px; flex-wrap: wrap; gap: 6px;">
+              <span style="font-size: 11.5px; font-weight: 700; color: #475569;">DSÖ 2024 ve TÜBER Günlük Referans Aralığı</span>
               <div style="display: flex; gap: 6px;">
                 <button onclick="openWhoModal()" class="btn btn-swap-mini" title="DSÖ &amp; TÜBER Beslenme Referanslarını Aç">
                   DSÖ Standartları
@@ -3957,7 +3949,8 @@ a.dk-brand-pod, .dk-brand-pod {
           <button onclick="downloadSampleExcelTemplate()" class="btn btn-secondary" title="Diyetisyenler için hazırlanmış standart Excel şablonunu indirin">
             <span>Standart Danışan Şablonu İndir</span>
           </button>
-          <button onclick="addNewExcelRow()" class="btn btn-pastel-green" style="" title="Tabloya yeni danışan satırı ekle">
+          <button type="button" id="btn-add-excel-row" onclick="addNewExcelRow()" class="dk-btn-new-client-row" title="Tabloya yeni danışan satırı ekle">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             <span>Yeni Danışan Satırı</span>
           </button>
         </div>
@@ -9311,10 +9304,21 @@ a.dk-brand-pod, .dk-brand-pod {
         payment: "Bekliyor",
         notes: "Yeni danışan kaydı"
       };
-      excelClientsList.unshift(newClient);
+      excelClientsList.push(newClient);
       saveExcelClients();
       renderExcelSheet();
       showToastNotification("Yeni danışan satırı eklendi. Doğrudan düzenleyebilirsiniz.");
+      setTimeout(function() {
+        var tbody = document.querySelector('#excel-main-table tbody');
+        if (tbody && tbody.lastElementChild) {
+          tbody.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          var nameInp = tbody.lastElementChild.querySelector('input[type="text"], input:not([type])');
+          if (nameInp) {
+            nameInp.focus();
+            if (typeof nameInp.select === 'function') nameInp.select();
+          }
+        }
+      }, 60);
     }
 
     function updateExcelCell(id, field, value) {
@@ -13789,7 +13793,7 @@ window.addEventListener('DOMContentLoaded', function() {
   </div>
 </div>
 
-<script src="diyetkalfa_license_db.js?v=20261213k"></script>
+<script src="diyetkalfa_license_db.js?v=20261213l"></script>
 <script>
 window._pendingRequiredUpgradePlan = 'Profesyonel Paket';
 
@@ -14129,7 +14133,7 @@ window.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <script src="diyetkalfa_luxury_ui.js"></script>
-  <script src="diyetkalfa_legal_modal.js?v=20261213j"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261213l"></script>
   <script src="diyetkalfa_foods_12k.js"></script>
   <script src="diyetkalfa_clinical_suite.js"></script>
 <style id="dk-panel-production-overhaul">

@@ -864,7 +864,7 @@
   stroke: #ffffff !important;
 }
 </style>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213j">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213l">
 </head>
 <body>
 
@@ -1181,22 +1181,13 @@
     <div style="max-width: 820px; margin: 0 auto;">
       <div class="dk-eyebrow" style="justify-content: center; margin-bottom: 14px;">
         <span class="dk-eyebrow-line" aria-hidden="true"></span>
-        <span>2026 LİSANS PAKETLERİ • ŞEFFAF ABONELİK</span>
+        <span>2026 LİSANS PAKETLERİ | ŞEFFAF ABONELİK</span>
       </div>
 
       <h1>Merkezinizin Ölçeğine Uygun Şeffaf Lisans Planları</h1>
-      <p>
+      <p style="margin-bottom: 0;">
         Danışan başı komisyon veya gizli eklenti ücreti olmadan tüm modüllere erişin; 7 gün boyunca hiçbir ödeme bilgisi girmeden test edin.
       </p>
-
-      <!-- Lüks Fatura Dönemi Seçici (Aylık / Yıllık) -->
-      <div class="cycle-selector-wrap" role="group" aria-label="Fatura Dönemi Seçimi">
-        <button type="button" id="cycle-btn-monthly" class="cycle-pill active" onclick="setPricingCycleMode('monthly')">Aylık</button>
-        <button type="button" id="cycle-btn-yearly" class="cycle-pill" onclick="setPricingCycleMode('yearly')">
-          <span>Yıllık</span>
-          <span class="cycle-pill-badge">%17 Avantaj • 2 Ay Ücretsiz</span>
-        </button>
-      </div>
     </div>
   </section>
 
@@ -1209,26 +1200,22 @@
 
   <!-- Üst Bilgi Bandı -->
   <div class="dk-pricing-top-banner">
-    Fiyatlarımıza KDV dahildir. <strong>7 gün boyunca Ücretsiz deneyin!</strong> Kredi kartı gerekmez ve devam etmek zorunda değilsiniz. Üstelik yıllık planlarda anlaşmalı kredi kartlarına taksit imkanı!
+    Fiyatlarımıza KDV dahildir. <strong>7 gün boyunca Ücretsiz deneyin!</strong> Kredi kartı gerekmez ve devam etmek zorunda değilsiniz.
   </div>
 
-  <!-- Kontrol Barı -->
-  <div class="dk-pricing-control-bar">
-    <div class="dk-toggle-wrap">
-      <span>Aylık</span>
-      <label class="dk-switch">
-        <input type="checkbox" id="dk-pricing-cycle-toggle" onchange="togglePricingCycle(this)">
-        <span class="dk-slider"></span>
-      </label>
-      <span>Yıllık</span>
-      <span class="dk-free-badge">Yıllık alımlarda 2 Ay Ücretsiz!</span>
-    </div>
-
-    <div>
-      <button type="button" class="dk-details-trigger" id="dk-details-trigger-btn" onclick="togglePricingMatrix()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-        <span>Paket detaylarını görüntüle</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+  <!-- Tekil 3 Periyotlu Segmente Dönem Seçici (Aylık | 6 Aylık | 1 Yıllık) -->
+  <div style="display:flex;justify-content:center;align-items:center;margin:22px 0 30px;">
+    <div id="dk-3period-control" role="tablist" aria-label="Abonelik Dönemi" style="display:inline-flex;align-items:center;gap:4px;background:#f1f5f9;padding:5px;border-radius:14px;border:1px solid #e2e8f0;flex-wrap:wrap;justify-content:center;">
+      <button type="button" id="period-btn-aylik" class="dk-3p-btn is-active" onclick="setPricingPeriod('aylik')" style="height:40px;padding:0 18px;border-radius:10px;border:none;background:#ffffff;color:#0f172a;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,0.08);transition:all 0.22s ease;display:inline-flex;align-items:center;gap:7px;">
+        <span>Aylık</span>
+      </button>
+      <button type="button" id="period-btn-6-aylik" class="dk-3p-btn" onclick="setPricingPeriod('6-aylik')" style="height:40px;padding:0 18px;border-radius:10px;border:none;background:transparent;color:#475569;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;transition:all 0.22s ease;display:inline-flex;align-items:center;gap:7px;">
+        <span>6 Aylık</span>
+        <span style="background:#ecfdf5;color:#059669;border:1px solid rgba(5,150,105,0.2);padding:2px 8px;border-radius:7px;font-size:11px;font-weight:700;">%10 Avantaj</span>
+      </button>
+      <button type="button" id="period-btn-1-yillik" class="dk-3p-btn" onclick="setPricingPeriod('1-yillik')" style="height:40px;padding:0 18px;border-radius:10px;border:none;background:transparent;color:#475569;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;transition:all 0.22s ease;display:inline-flex;align-items:center;gap:7px;">
+        <span>1 Yıllık</span>
+        <span style="background:#ecfdf5;color:#059669;border:1px solid rgba(5,150,105,0.2);padding:2px 8px;border-radius:7px;font-size:11px;font-weight:700;">%20 Avantaj</span>
       </button>
     </div>
   </div>
@@ -1237,16 +1224,16 @@
   <div class="dk-pricing-4grid">
 
     <!-- 1. BAŞLANGIÇ -->
-    <div class="dk-pcard">
+    <div class="dk-pcard" data-pkg-slug="baslangic">
       <div>
         <h3 class="dk-pcard-title">Başlangıç</h3>
         <div class="dk-pcard-price-row">
-          <span class="dk-pcard-price" data-monthly="₺1.570" data-yearly="₺1.308">₺1.570</span>
+          <span class="dk-pcard-price" data-aylik="₺1.490" data-6-aylik="₺1.340" data-1-yillik="₺1.190">₺1.490</span>
           <span class="dk-pcard-unit">/ Ay</span>
         </div>
-        <div class="dk-pcard-kdv" data-yearly-note="* Yıllık alımda ₺15.700 / Yıl">* KDV Dahildir</div>
-        <span class="dk-pcard-save-badge">₺3.144 Tasarruf</span>
-        <p class="dk-pcard-desc">Bireysel başlangıç ihtiyaçlarını karşılayan temel beslenme planlama paketi</p>
+        <div class="dk-pcard-kdv" data-aylik-note="Aylık faturalandırılır | KDV Dahil" data-6-aylik-note="6 Aylık Toplam: ₺8.040 | KDV Dahil" data-1-yillik-note="Yıllık Toplam: ₺14.280 | KDV Dahil">Aylık faturalandırılır | KDV Dahil</div>
+        <span class="dk-pcard-save-badge" data-6-aylik-save="₺900 Tasarruf" data-1-yillik-save="₺3.600 Tasarruf"></span>
+        <p class="dk-pcard-desc">Bireysel başlangıç ihtiyaçları ve 15 aktif danışan kapasitesi</p>
         <ul class="dk-pcard-features">
           <li><span style="color:#059669;font-weight:700;">✓</span><span>15 Aktif Danışan Kapasitesi</span></li>
           <li><span style="color:#059669;font-weight:700;">✓</span><span>7 Günlük Beslenme Planlayıcı</span></li>
@@ -1256,26 +1243,26 @@
         </ul>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
-        <a href="kayit.html?plan=Başlangıç%20Paketi" class="dk-btn-cyan-outline" style="margin-top:0;display:block;text-align:center;text-decoration:none;">
+        <a href="kayit.html?paket=baslangic&donem=aylik" class="dk-btn-cyan-outline dk-pkg-trial-link" data-base-slug="baslangic" style="margin-top:0;display:block;text-align:center;text-decoration:none;">
           7 Gün Ücretsiz Dene
         </a>
-        <button type="button" onclick="openLicenseOrderModal('Başlangıç Paketi')" style="background:transparent;border:none;font-size:12.5px;font-weight:800;color:#059669;cursor:pointer;text-align:center;padding:6px;font-family:inherit;">
+        <a href="kayit.html?paket=baslangic&donem=aylik&mod=satinal" class="dk-pkg-buy-link" data-base-slug="baslangic" style="font-size:12.5px;font-weight:800;color:#059669;text-align:center;padding:6px;text-decoration:none;">
           Hemen Başla →
-        </button>
+        </a>
       </div>
     </div>
 
     <!-- 2. STANDART -->
-    <div class="dk-pcard">
+    <div class="dk-pcard" data-pkg-slug="standart">
       <div>
         <h3 class="dk-pcard-title">Standart</h3>
         <div class="dk-pcard-price-row">
-          <span class="dk-pcard-price" data-monthly="₺2.280" data-yearly="₺1.900">₺2.280</span>
+          <span class="dk-pcard-price" data-aylik="₺2.190" data-6-aylik="₺1.970" data-1-yillik="₺1.750">₺2.190</span>
           <span class="dk-pcard-unit">/ Ay</span>
         </div>
-        <div class="dk-pcard-kdv" data-yearly-note="* Yıllık alımda ₺22.800 / Yıl">* KDV Dahildir</div>
-        <span class="dk-pcard-save-badge">₺4.560 Tasarruf</span>
-        <p class="dk-pcard-desc">Biyokimya takibi, hatırlatma mesajları ve antetli A4 PDF dahil kapsamlı paket</p>
+        <div class="dk-pcard-kdv" data-aylik-note="Aylık faturalandırılır | KDV Dahil" data-6-aylik-note="6 Aylık Toplam: ₺11.820 | KDV Dahil" data-1-yillik-note="Yıllık Toplam: ₺21.000 | KDV Dahil">Aylık faturalandırılır | KDV Dahil</div>
+        <span class="dk-pcard-save-badge" data-6-aylik-save="₺1.320 Tasarruf" data-1-yillik-save="₺5.280 Tasarruf"></span>
+        <p class="dk-pcard-desc">Gelişen merkezler için 50 aktif danışan, Biyokimya ve A4 PDF paketi</p>
         <ul class="dk-pcard-features">
           <li><span style="color:#059669;font-weight:700;">✓</span><span>50 Aktif Danışan Kapasitesi</span></li>
           <li><span style="color:#059669;font-weight:700;">✓</span><span>Biyokimya &amp; HOMA-IR Takibi</span></li>
@@ -1285,27 +1272,27 @@
         </ul>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
-        <a href="kayit.html?plan=Standart%20Paketi" class="dk-btn-cyan-outline" style="margin-top:0;display:block;text-align:center;text-decoration:none;">
+        <a href="kayit.html?paket=standart&donem=aylik" class="dk-btn-cyan-outline dk-pkg-trial-link" data-base-slug="standart" style="margin-top:0;display:block;text-align:center;text-decoration:none;">
           7 Gün Ücretsiz Dene
         </a>
-        <button type="button" onclick="openLicenseOrderModal('Standart Paket')" style="background:transparent;border:none;font-size:12.5px;font-weight:800;color:#059669;cursor:pointer;text-align:center;padding:6px;font-family:inherit;">
+        <a href="kayit.html?paket=standart&donem=aylik&mod=satinal" class="dk-pkg-buy-link" data-base-slug="standart" style="font-size:12.5px;font-weight:800;color:#059669;text-align:center;padding:6px;text-decoration:none;">
           Hemen Başla →
-        </button>
+        </a>
       </div>
     </div>
 
     <!-- 3. PROFESYONEL (ÖNE ÇIKAN KART) -->
-    <div class="dk-pcard dk-pcard-pro-featured">
+    <div class="dk-pcard dk-pcard-pro-featured" data-pkg-slug="profesyonel">
       <div>
         <div style="display:inline-block;background:rgba(16,185,129,0.22);border:1px solid rgba(110,231,183,0.35);color:#6ee7b7;font-size:10.5px;font-weight:700;padding:4px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">En Çok Tercih Edilen</div>
         <h3 class="dk-pcard-title">Profesyonel</h3>
         <div class="dk-pcard-price-row">
-          <span class="dk-pcard-price" data-monthly="₺2.930" data-yearly="₺2.440" style="color:#ffffff;">₺2.930</span>
+          <span class="dk-pcard-price" data-aylik="₺2.890" data-6-aylik="₺2.590" data-1-yillik="₺2.290" style="color:#ffffff;">₺2.890</span>
           <span class="dk-pcard-unit">/ Ay</span>
         </div>
-        <div class="dk-pcard-kdv" data-yearly-note="* Yıllık alımda ₺29.300 / Yıl">* KDV Dahildir</div>
-        <span class="dk-pcard-save-badge">₺5.880 Tasarruf</span>
-        <p class="dk-pcard-desc">Sınırsız danışan, tahsilat kasası, Reels stüdyosu ve 12 modülün tamamı</p>
+        <div class="dk-pcard-kdv" data-aylik-note="Aylık faturalandırılır | KDV Dahil" data-6-aylik-note="6 Aylık Toplam: ₺15.540 | KDV Dahil" data-1-yillik-note="Yıllık Toplam: ₺27.480 | KDV Dahil">Aylık faturalandırılır | KDV Dahil</div>
+        <span class="dk-pcard-save-badge" data-6-aylik-save="₺1.800 Tasarruf" data-1-yillik-save="₺7.200 Tasarruf"></span>
+        <p class="dk-pcard-desc">Sınırsız danışan kapasitesi ve 12 modülün tamamına tam erişim</p>
         <ul class="dk-pcard-features">
           <li><span style="color:#34d399;font-weight:700;">✓</span><span><strong>Sınırsız</strong> Aktif Danışan Kaydı</span></li>
           <li><span style="color:#34d399;font-weight:700;">✓</span><span>12 Modülün Tamamına Tam Erişim</span></li>
@@ -1315,26 +1302,26 @@
         </ul>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
-        <a href="kayit.html?plan=Profesyonel%20Paket" class="dk-btn-orange-solid" style="margin-top:0;display:block;text-align:center;text-decoration:none;">
+        <a href="kayit.html?paket=profesyonel&donem=aylik" class="dk-btn-orange-solid dk-pkg-trial-link" data-base-slug="profesyonel" style="margin-top:0;display:block;text-align:center;text-decoration:none;">
           7 Gün Ücretsiz Dene
         </a>
-        <button type="button" onclick="openLicenseOrderModal('Profesyonel Paket')" style="background:transparent;border:none;font-size:12.5px;font-weight:800;color:#6ee7b7;cursor:pointer;text-align:center;padding:6px;font-family:inherit;">
+        <a href="kayit.html?paket=profesyonel&donem=aylik&mod=satinal" class="dk-pkg-buy-link" data-base-slug="profesyonel" style="font-size:12.5px;font-weight:800;color:#6ee7b7;text-align:center;padding:6px;text-decoration:none;">
           Hemen Başla →
-        </button>
+        </a>
       </div>
     </div>
 
     <!-- 4. KURUMSAL -->
-    <div class="dk-pcard">
+    <div class="dk-pcard" data-pkg-slug="kurumsal">
       <div>
         <h3 class="dk-pcard-title">Kurumsal</h3>
         <div class="dk-pcard-price-row">
-          <span class="dk-pcard-price" data-monthly="₺4.850" data-yearly="₺3.950">₺4.850</span>
+          <span class="dk-pcard-price" data-aylik="₺4.490" data-6-aylik="₺4.040" data-1-yillik="₺3.590">₺4.490</span>
           <span class="dk-pcard-unit">/ Ay</span>
         </div>
-        <div class="dk-pcard-kdv" data-yearly-note="* Yıllık alımda ₺47.400 / Yıl">* KDV Dahildir</div>
-        <span class="dk-pcard-save-badge">₺10.800 Tasarruf</span>
-        <p class="dk-pcard-desc">Çok şubeli beslenme merkezleri ve diyetisyen ekipleri için sınırsız altyapı</p>
+        <div class="dk-pcard-kdv" data-aylik-note="Aylık faturalandırılır | KDV Dahil" data-6-aylik-note="6 Aylık Toplam: ₺24.240 | KDV Dahil" data-1-yillik-note="Yıllık Toplam: ₺43.080 | KDV Dahil">Aylık faturalandırılır | KDV Dahil</div>
+        <span class="dk-pcard-save-badge" data-6-aylik-save="₺2.700 Tasarruf" data-1-yillik-save="₺10.800 Tasarruf"></span>
+        <p class="dk-pcard-desc">Çok şubeli beslenme merkezleri ve çoklu diyetisyen/ekip yönetimi</p>
         <ul class="dk-pcard-features">
           <li><span style="color:#059669;font-weight:700;">✓</span><span>Çoklu Diyetisyen &amp; Şube Yönetimi</span></li>
           <li><span style="color:#059669;font-weight:700;">✓</span><span>Profesyonel Paketin Tüm Özellikleri</span></li>
@@ -1344,12 +1331,12 @@
         </ul>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;width:100%;">
-        <a href="kayit.html?plan=Kurumsal%20Paket" class="dk-btn-cyan-outline" style="margin-top:0;display:block;text-align:center;text-decoration:none;">
+        <a href="kayit.html?paket=kurumsal&donem=aylik" class="dk-btn-cyan-outline dk-pkg-trial-link" data-base-slug="kurumsal" style="margin-top:0;display:block;text-align:center;text-decoration:none;">
           7 Gün Ücretsiz Dene
         </a>
-        <button type="button" onclick="openLicenseOrderModal('Kurumsal Paket')" style="background:transparent;border:none;font-size:12.5px;font-weight:800;color:#059669;cursor:pointer;text-align:center;padding:6px;font-family:inherit;">
+        <a href="kayit.html?paket=kurumsal&donem=aylik&mod=satinal" class="dk-pkg-buy-link" data-base-slug="kurumsal" style="font-size:12.5px;font-weight:800;color:#059669;text-align:center;padding:6px;text-decoration:none;">
           Hemen Başla →
-        </button>
+        </a>
       </div>
     </div>
 
@@ -1358,10 +1345,10 @@
   <!-- Ücretsiz Başlangıç Planı Bilgi Bandı -->
   <div style="margin-top: 22px; background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 16px; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
     <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-      <span style="background: #ecfdf5; color: #059669; border: 1px solid rgba(5,150,105,0.22); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;">ÜCRETSİZ BAŞLANGIÇ PLANI • ₺0 / Ay</span>
-      <span style="font-size: 13px; color: #334155; font-weight: 600;">3 danışana kadar sürekli ücretsiz kullanım • Temel beslenme planı oluşturma ve danışan takibi</span>
+      <span style="background: #ecfdf5; color: #059669; border: 1px solid rgba(5,150,105,0.22); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;">ÜCRETSİZ BAŞLANGIÇ PLANI | ₺0 / Ay</span>
+      <span style="font-size: 13px; color: #334155; font-weight: 600;">3 danışana kadar sürekli ücretsiz kullanım | Temel beslenme planı oluşturma ve danışan takibi</span>
     </div>
-    <a href="kayit.html?plan=Ücretsiz%20Başlangıç%20Planı" style="background: #059669; color: #ffffff; text-decoration: none; padding: 9px 16px; border-radius: 10px; font-size: 12.5px; font-weight: 700; white-space: nowrap;">Ücretsiz Başla →</a>
+    <a href="kayit.html?paket=baslangic&donem=aylik" style="background: #059669; color: #ffffff; text-decoration: none; padding: 9px 16px; border-radius: 10px; font-size: 12.5px; font-weight: 700; white-space: nowrap;">Ücretsiz Başla →</a>
   </div>
 
   <!-- Satın Alma Ön Bilgilendirme Notu -->
@@ -1370,25 +1357,49 @@
   </div>
 
 <script>
-  function setPricingCycleMode(mode) {
-    var isYearly = (mode === 'yearly');
-    var chk = document.getElementById('dk-pricing-cycle-toggle');
-    if (chk) chk.checked = isYearly;
-    var bm = document.getElementById('cycle-btn-monthly');
-    var by = document.getElementById('cycle-btn-yearly');
-    if (bm) bm.classList.toggle('active', !isYearly);
-    if (by) by.classList.toggle('active', isYearly);
-    document.querySelectorAll('.dk-pcard-save-badge').forEach(function(el) {
-      el.style.display = isYearly ? 'inline-block' : 'none';
+  window.dkActivePricingPeriod = 'aylik';
+  function setPricingPeriod(period) {
+    window.dkActivePricingPeriod = period;
+    ['aylik', '6-aylik', '1-yillik'].forEach(function(p) {
+      var btn = document.getElementById('period-btn-' + p);
+      if (!btn) return;
+      var active = (p === period);
+      btn.classList.toggle('is-active', active);
+      btn.style.background = active ? '#ffffff' : 'transparent';
+      btn.style.color = active ? '#0f172a' : '#475569';
+      btn.style.fontWeight = active ? '700' : '600';
+      btn.style.boxShadow = active ? '0 4px 12px rgba(15,23,42,0.08)' : 'none';
     });
-    if (typeof togglePricingCycle === 'function' && chk) {
-      togglePricingCycle(chk);
-    } else {
-      document.querySelectorAll('.dk-pcard-price').forEach(function(el) {
-        var val = isYearly ? el.getAttribute('data-yearly') : el.getAttribute('data-monthly');
-        if (val) el.textContent = val;
-      });
-    }
+    document.querySelectorAll('.dk-pcard').forEach(function(card) {
+      var priceEl = card.querySelector('.dk-pcard-price');
+      var kdvEl = card.querySelector('.dk-pcard-kdv');
+      var saveEl = card.querySelector('.dk-pcard-save-badge');
+      if (priceEl) {
+        var val = priceEl.getAttribute('data-' + period);
+        if (val) {
+          priceEl.style.opacity = '0.35';
+          setTimeout(function() { priceEl.textContent = val; priceEl.style.opacity = '1'; }, 110);
+        }
+      }
+      if (kdvEl) {
+        var note = kdvEl.getAttribute('data-' + period + '-note');
+        if (note) kdvEl.textContent = note;
+      }
+      if (saveEl) {
+        var sv = saveEl.getAttribute('data-' + period + '-save');
+        if (sv) {
+          saveEl.textContent = sv;
+          saveEl.style.display = 'inline-block';
+        } else {
+          saveEl.style.display = 'none';
+        }
+      }
+      var slug = card.getAttribute('data-pkg-slug') || 'profesyonel';
+      var tLink = card.querySelector('.dk-pkg-trial-link');
+      var bLink = card.querySelector('.dk-pkg-buy-link');
+      if (tLink) tLink.href = 'kayit.html?paket=' + encodeURIComponent(slug) + '&donem=' + encodeURIComponent(period);
+      if (bLink) bLink.href = 'kayit.html?paket=' + encodeURIComponent(slug) + '&donem=' + encodeURIComponent(period) + '&mod=satinal';
+    });
   }
 </script>
 
@@ -1506,10 +1517,10 @@
         <div style="margin-bottom:14px;">
           <div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:8px;">Değerlendirilecek Paket</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="dk-roi-pill" data-roi-plan="starter" onclick="selectRoiPackage('starter', this)">Başlangıç (₺1.570)</button>
-            <button type="button" class="dk-roi-pill" data-roi-plan="core" onclick="selectRoiPackage('core', this)">Standart (₺2.280)</button>
-            <button type="button" class="dk-roi-pill active" data-roi-plan="pro" onclick="selectRoiPackage('pro', this)">Profesyonel (₺2.930)</button>
-            <button type="button" class="dk-roi-pill" data-roi-plan="enterprise" onclick="selectRoiPackage('enterprise', this)">Kurumsal (₺4.850)</button>
+            <button type="button" class="dk-roi-pill" data-roi-plan="starter" onclick="selectRoiPackage('starter', this)">Başlangıç (₺1.490)</button>
+            <button type="button" class="dk-roi-pill" data-roi-plan="core" onclick="selectRoiPackage('core', this)">Standart (₺2.190)</button>
+            <button type="button" class="dk-roi-pill active" data-roi-plan="pro" onclick="selectRoiPackage('pro', this)">Profesyonel (₺2.890)</button>
+            <button type="button" class="dk-roi-pill" data-roi-plan="enterprise" onclick="selectRoiPackage('enterprise', this)">Kurumsal (₺4.490)</button>
           </div>
         </div>
 
@@ -1558,10 +1569,10 @@
 <script>
   var dkRoiState = { clients: 35, pkgKey: 'pro', fee: 1500 };
   var dkRoiPackages = {
-    starter: { name: 'Başlangıç Paketi', price: 1570 },
-    core: { name: 'Standart Paket', price: 2280 },
-    pro: { name: 'Profesyonel Paket', price: 2930 },
-    enterprise: { name: 'Kurumsal Paket', price: 4850 }
+    starter: { name: 'Başlangıç Paketi', price: 1490 },
+    core: { name: 'Standart Paket', price: 2190 },
+    pro: { name: 'Profesyonel Paket', price: 2890 },
+    enterprise: { name: 'Kurumsal Paket', price: 4490 }
   };
   function selectRoiPackage(key, btn) {
     dkRoiState.pkgKey = key;
@@ -1630,19 +1641,19 @@
             <th>Modüller &amp; Yetkiler</th>
             <th>
               <span class="th-title">Başlangıç Paketi</span>
-              <span class="th-sub">₺1.570 / Ay • 15 Danışan</span>
+              <span class="th-sub">₺1.490 / Ay | 15 Danışan</span>
             </th>
             <th>
               <span class="th-title">Standart Paket</span>
-              <span class="th-sub">₺2.280 / Ay • 50 Danışan</span>
+              <span class="th-sub">₺2.190 / Ay | 50 Danışan</span>
             </th>
             <th class="th-featured" style="background: #ecfdf5; border-top: 3px solid #059669;">
               <span class="th-title">Profesyonel Paket</span>
-              <span class="th-sub">₺2.930 / Ay • Sınırsız Danışan</span>
+              <span class="th-sub">₺2.890 / Ay | Sınırsız Danışan</span>
             </th>
             <th>
               <span class="th-title">Kurumsal Paket</span>
-              <span class="th-sub">₺4.850 / Ay • Çoklu Şube</span>
+              <span class="th-sub">₺4.490 / Ay | Çoklu Şube</span>
             </th>
           </tr>
         </thead>
@@ -2425,7 +2436,7 @@
     </div>
   </div>
 </div>
-<script src="diyetkalfa_license_db.js?v=20261213k"></script>
+<script src="diyetkalfa_license_db.js?v=20261213l"></script>
 <script src="diyetkalfa_ai_engine.js"></script>
 <script src="diyetkalfa_luxury_ui.js"></script>
 
@@ -2746,7 +2757,7 @@ function handleClientMatchingSubmit(e) {
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }
 </script>
-  <script src="diyetkalfa_legal_modal.js?v=20261213j"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261213l"></script>
   <script src="diyetkalfa_luxury_showcase.js"></script>
   <script>
     window.togglePricingMatrix = function () {
