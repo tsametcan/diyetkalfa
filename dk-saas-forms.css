@@ -1371,14 +1371,127 @@ html, body {
   }
 }
 
-/* 14. Aydınlık İnci-Zümrüt Mimari Kurumsal Footer (.dk-light-footer) */
+/* 14. 2 Katmanlı Lüks Mimari Kurumsal Footer (.dk-footer-cta-stage + .dk-light-footer) */
+.dk-footer-cta-wrap {
+  padding: 40px 24px 0;
+  position: relative;
+  z-index: 10;
+}
+
+.dk-footer-cta-stage {
+  max-width: 1240px;
+  margin: 0 auto -48px;
+  position: relative;
+  z-index: 10;
+  background: radial-gradient(circle at 82% 18%, #0d5c46 0%, #05291f 55%, #02140f 100%);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+  border-radius: 28px;
+  padding: 48px 52px;
+  color: #ffffff;
+  box-shadow: 0 28px 64px -20px rgba(2, 20, 15, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+
+.dk-footer-cta-copy {
+  max-width: 620px;
+}
+
+.dk-footer-cta-eyebrow {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6ee7b7;
+  margin-bottom: 10px;
+}
+
+.dk-footer-cta-title {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: clamp(24px, 2.8vw, 32px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin: 0 0 10px;
+}
+
+.dk-footer-cta-desc {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+}
+
+.dk-footer-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dk-footer-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #064e3b;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.dk-footer-cta-primary:hover {
+  transform: translateY(-2px);
+  background: #ecfdf5;
+}
+
+.dk-footer-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.dk-footer-cta-secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
 footer.dk-light-footer {
-  background: #f8fafc !important;
+  background: #f1f5f9 !important;
   border-top: 1px solid #e2e8f0 !important;
   color: #334155 !important;
-  padding: 64px 24px 36px !important;
+  padding: 96px 24px 40px !important;
   font-family: 'Inter', -apple-system, sans-serif !important;
   box-sizing: border-box !important;
+  position: relative;
+  z-index: 1;
+}
+
+footer.dk-light-footer.no-cta-stage {
+  padding-top: 56px !important;
 }
 
 .dk-lf-inner {
@@ -1477,6 +1590,9 @@ footer.dk-light-footer {
 }
 
 @media (max-width: 960px) {
+  .dk-footer-cta-stage {
+    padding: 36px 28px;
+  }
   .dk-lf-grid {
     grid-template-columns: 1fr 1fr;
     gap: 28px;
@@ -1484,8 +1600,27 @@ footer.dk-light-footer {
 }
 
 @media (max-width: 640px) {
+  .dk-footer-cta-wrap {
+    padding: 28px 16px 0;
+  }
+  .dk-footer-cta-stage {
+    padding: 28px 22px;
+    border-radius: 22px;
+    margin-bottom: -36px;
+  }
+  .dk-footer-cta-actions {
+    width: 100%;
+  }
+  .dk-footer-cta-primary,
+  .dk-footer-cta-secondary {
+    width: 100%;
+    justify-content: center;
+  }
   footer.dk-light-footer {
-    padding: 48px 18px 28px !important;
+    padding: 72px 18px 28px !important;
+  }
+  footer.dk-light-footer.no-cta-stage {
+    padding-top: 44px !important;
   }
   .dk-lf-grid {
     grid-template-columns: 1fr;
