@@ -831,7 +831,7 @@
 
   /* Luxury Scroll-Reveal (IntersectionObserver, Single-Run Cascade) */
   function initDkScrollReveal() {
-    if (document.getElementById('view-diet') || document.getElementById('panel-shell')) return;
+    if (/panel\.html/i.test(window.location.pathname || '')) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     var textSel = 'main h1, main h2, section h1, section h2, section > p, .dk-wf-head > *, .section-header > *';
