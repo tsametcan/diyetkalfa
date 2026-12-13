@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Çözümler &amp; Modül Vitrini | DiyetKalfa</title>
+  <meta name="description" content="DiyetKalfa beslenme planlama motoru, biyokimya referans takibi, Türkomp cetveli, antetli A4 PDF, danışan kasası ve randevu modüllerini canlı inceleyin.">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213c">
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: clip !important;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      background: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(5, 150, 105, 0.07) 0%, transparent 65%), #f8fafc;
+      -webkit-font-smoothing: antialiased;
+    }
+    .dk-sol-tabs-wrap {
+      max-width: 1240px;
+      margin: 8px auto 0;
+      padding: 0 16px;
+    }
+    .dk-sol-tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 16px;
+      padding: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.05);
+    }
+    .dk-sol-tabs-bar::-webkit-scrollbar { display: none; }
+    .dk-sol-tab {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dk-sol-tab:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .dk-sol-tab.active {
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .dk-sol-hero {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 44px 20px 64px;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .dk-sol-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(32px, 3.8vw, 48px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      color: #0f172a;
+      margin: 14px 0 16px;
+    }
+    .dk-sol-desc {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #475569;
+      margin: 0 0 22px;
+      max-width: 520px;
+    }
+    .dk-sol-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px;
+      display: grid;
+      gap: 10px;
+    }
+    .dk-sol-bullets li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .dk-sol-ctas {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .dk-sol-btn-primary {
+      height: 48px;
+      padding: 0 24px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 26px -8px rgba(5, 150, 105, 0.45);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dk-sol-btn-primary:hover { transform: translateY(-2px); }
+    .dk-sol-btn-sec {
+      height: 48px;
+      padding: 0 22px;
+      border-radius: 13px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+    .dk-sol-btn-sec:hover { border-color: #059669; transform: translateY(-2px); }
+    .dk-sol-stage-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 60px -18px rgba(15, 23, 42, 0.12);
+      transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dk-sol-stage-card.is-switching {
+      opacity: 0.35;
+      transform: translateY(6px);
+    }
+    .dk-sol-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .dk-sol-table th {
+      text-align: left;
+      padding: 10px 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #475569;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .dk-sol-table td {
+      padding: 11px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1e293b;
+      vertical-align: top;
+      line-height: 1.45;
+    }
+    .dk-sol-footer-shell {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 44px 20px 28px;
+      font-size: 13px;
+    }
+    .dk-sol-footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .dk-sol-footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .dk-sol-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .dk-sol-footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 12.5px;
+    }
+    .dk-sol-footer-links a:hover { color: #34d399; }
+    @media (max-width: 1024px) {
+      .dk-sol-hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 28px 18px 48px;
+      }
+    }
+    @media (max-width: 768px) {
+      .dk-sol-stage-card { padding: 16px; }
+      .dk-sol-table { font-size: 11.5px; }
+      .dk-sol-table th, .dk-sol-table td { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="app-header dk-top-architecture">
+  <div class="dk-main-command-header">
+    <div class="dk-command-inner">
+      <a href="index.html" class="dk-brand-pod" title="DiyetKalfa Beslenme Merkezi &amp; Diyetisyen Platformu">
+        <img src="logo.png" alt="DiyetKalfa" class="dk-embossed-logo">
+      </a>
+
+      <nav class="header-nav header-nav-links dk-segmented-nav">
+        <a href="index.html" class="dk-nav-pill">Ana Sayfa</a>
+        <a href="ozellikler.html" class="dk-nav-pill">Özellikler</a>
+
+        <div class="dropdown-solutions-container" style="position: relative; display: inline-block;">
+          <button type="button" id="btn-toggle-solutions" onclick="toggleSolutionsMenu(event)" class="dk-nav-pill active">
+            <span>Çözümler</span>
+            <span id="solutions-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div id="solutions-dropdown-panel" class="solutions-dropdown-box dk-bento-mega-menu">
+            <div class="dk-mega-layout">
+              <div class="dk-mega-grid">
+                <a href="cozumler.html?modul=diyet-planlayici" class="dk-mega-item">
+                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+                  <div><div class="dk-mega-title">7 Günlük Beslenme Planlayıcı</div><div class="dk-mega-desc">DSÖ &amp; TÜBER referanslı otomatik makro ve öğün motoru</div></div>
+                </a>
+                <a href="cozumler.html?modul=biyokimya" class="dk-mega-item">
+                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/></svg></span>
+                  <div><div class="dk-mega-title">Biyokimya &amp; HOMA-IR Takibi</div><div class="dk-mega-desc">Kan parametreleri ve insülin direnci referans analizi</div></div>
+                </a>
+                <a href="cozumler.html?modul=turkomp" class="dk-mega-item">
+                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+                  <div><div class="dk-mega-title">Türkomp 13.440+ Besin Cetveli</div><div class="dk-mega-desc">Glisemik indeks ve porsiyon değişim kütüphanesi</div></div>
+                </a>
+                <a href="cozumler.html?modul=a4-pdf" class="dk-mega-item">
+                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
+                  <div><div class="dk-mega-title">Kurumsal Antetli A4 PDF</div><div class="dk-mega-desc">Kendi logonuz ve markanızla tek tıkla danışan çıktısı</div></div>
+                </a>
+                <a href="cozumler.html?modul=danisan-kasasi" class="dk-mega-item">
+                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                  <div><div class="dk-mega-title">Danışan Kasası &amp; Anamnez</div><div class="dk-mega-desc">Dijital ölçüm, vücut analizi ve yerel danışan arşivi</div></div>
+                </a>
+                <a href="cozumler.html?modul=randevu-tahsilat" class="dk-mega-item">
+                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+                  <div><div class="dk-mega-title">Randevu &amp; Tahsilat Yönetimi</div><div class="dk-mega-desc">Seans paketleri, bakiye takibi ve WhatsApp hatırlatma</div></div>
+                </a>
+                <a href="cozumler.html?modul=bio-link" class="dk-mega-item">
+                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+                  <div><div class="dk-mega-title">Bio Link &amp; Dijital Vitrin</div><div class="dk-mega-desc">Instagram profiliniz için kişisel randevu kartviziti</div></div>
+                </a>
+                <a href="cozumler.html?modul=reels-studyosu" class="dk-mega-item">
+                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
+                  <div><div class="dk-mega-title">Reels &amp; İçerik Stüdyosu</div><div class="dk-mega-desc">Diyetisyenlere özel viral içerik senaryo ve kanca üretici</div></div>
+                </a>
+              </div>
+              <div class="dk-mega-spotlight">
+                <div>
+                  <span style="display: inline-block; background: #ffffff; color: #065f46; border: 1px solid rgba(5, 150, 105, 0.2); font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;">14 ENTEGRE MODÜL</span>
+                  <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; color: #0f172a; line-height: 1.3; margin-bottom: 8px;">Paneli Kurulumsuz Canlı Deneyin</div>
+                  <p style="font-family: 'Inter', sans-serif; font-size: 12.5px; color: #475569; line-height: 1.5; margin: 0;">Kayıt olmadan tüm modülleri gerçek verilerle test edin.</p>
+                </div>
+                <a href="demo.html" class="dk-btn-primary" style="width: 100%; margin-top: 16px; text-decoration: none; justify-content: center;">Canlı Demoyu Aç →</a>
+              </div>
+            </div>
+            <div class="dk-mega-footer">
+              <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: #334155;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                <span>KVKK Uyumlu %100 Yerel Veri Güvenliği</span>
+              </div>
+              <a href="ozellikler.html" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12.5px; font-weight: 700; color: #059669; text-decoration: none;">Tüm Özellikleri İncele →</a>
+            </div>
+          </div>
+        </div>
+        <a href="fiyatlar.html" class="dk-nav-pill">Fiyatlar</a>
+        <a href="sss.html" class="dk-nav-pill">SSS</a>
+        <a href="iletisim.html" class="dk-nav-pill">İletişim</a>
+      </nav>
+
+      <div class="header-actions dk-action-pod">
+        <a href="demo.html" class="dk-btn-sim">Canlı Demo</a>
+        <span class="dk-action-divider" aria-hidden="true"></span>
+        <a href="giris.html" class="dk-btn-login">Giriş Yap</a>
+        <a href="kayit.html" class="dk-btn-start"><span>Ücretsiz Başla</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Üst 8'li Modül Geçiş Şeridi -->
+  <div class="dk-sol-tabs-wrap">
+    <div class="dk-sol-tabs-bar" id="dk-sol-tabs-bar" role="tablist" aria-label="Çözüm Modülleri">
+      <button type="button" class="dk-sol-tab active" data-modul="diyet-planlayici" onclick="selectSolutionModule('diyet-planlayici')">7 Günlük Beslenme Planlayıcı</button>
+      <button type="button" class="dk-sol-tab" data-modul="biyokimya" onclick="selectSolutionModule('biyokimya')">Biyokimya &amp; HOMA-IR Takibi</button>
+      <button type="button" class="dk-sol-tab" data-modul="turkomp" onclick="selectSolutionModule('turkomp')">Türkomp 13.440+ Besin Cetveli</button>
+      <button type="button" class="dk-sol-tab" data-modul="a4-pdf" onclick="selectSolutionModule('a4-pdf')">Kurumsal Antetli A4 PDF</button>
+      <button type="button" class="dk-sol-tab" data-modul="danisan-kasasi" onclick="selectSolutionModule('danisan-kasasi')">Danışan Kasası &amp; Anamnez</button>
+      <button type="button" class="dk-sol-tab" data-modul="randevu-tahsilat" onclick="selectSolutionModule('randevu-tahsilat')">Randevu &amp; Tahsilat Yönetimi</button>
+      <button type="button" class="dk-sol-tab" data-modul="bio-link" onclick="selectSolutionModule('bio-link')">Bio Link &amp; Dijital Vitrin</button>
+      <button type="button" class="dk-sol-tab" data-modul="reels-studyosu" onclick="selectSolutionModule('reels-studyosu')">Reels &amp; İçerik Stüdyosu</button>
+    </div>
+  </div>
+
+  <!-- 2 Sütunlu Editoryal Vitrin -->
+  <section class="dk-sol-hero">
+    <div class="dk-reveal-text is-revealed">
+      <div class="dk-eyebrow">
+        <span class="dk-eyebrow-line" aria-hidden="true"></span>
+        <span id="sol-eyebrow">BESLENME PLANLAMA MOTORU</span>
+      </div>
+      <h1 id="sol-title" class="dk-sol-title">Kişiye Özel Beslenme Listelerini Saniyeler İçinde Hazırlayın</h1>
+      <p id="sol-desc" class="dk-sol-desc">
+        DSÖ 2024 ve TÜBER enerji/makro referanslarıyla 7 günlük dengeli öğün planları oluşturun; alerjen filtreleri ve kategori bazlı sınırsız öğün değişimiyle danışan uyumunu en üst düzeye çıkarın.
+      </p>
+      <ul id="sol-bullets" class="dk-sol-bullets"></ul>
+      <div class="dk-sol-ctas">
+        <a href="kayit.html" class="dk-sol-btn-primary">
+          <span>7 Gün Ücretsiz Başla</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="demo.html" class="dk-sol-btn-sec">Canlı Demoda Dene</a>
+      </div>
+    </div>
+
+    <div id="sol-stage-card" class="dk-sol-stage-card dk-reveal-stage is-revealed"></div>
+  </section>
+</main>
+
+<footer class="dk-sol-footer-shell">
+  <div class="dk-sol-footer-inner">
+    <div style="margin-bottom: 16px; padding: 14px 18px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); font-size: 12px; line-height: 1.6; color: #cbd5e1; display: grid; gap: 6px;">
+      <div><strong style="color: #34d399;">Yasal Uyarı &amp; Tıbbi Sorumluluk Reddi:</strong> DiyetKalfa, yalnızca yetkili beslenme ve diyet uzmanlarının planlama süreçlerini kolaylaştıran bir karar destek yazılımıdır; tıbbi tanı, teşhis veya tedavi amacı taşımaz. Hesaplamalarda Dünya Sağlık Örgütü (DSÖ 2024) kılavuzları ile Türkomp ve TÜBER veri tabanları referans alınmıştır.</div>
+      <div style="font-size: 11.5px; color: #94a3b8;">Besin bileşimi ve referans değerler T.C. Tarım ve Orman Bakanlığı Türkomp ve TÜBER veri tabanları ile DSÖ 2024 kılavuzları kaynak alınarak derlenmiştir. DiyetKalfa resmi bir kamu kurumu uygulaması değildir.</div>
+    </div>
+    <div class="dk-sol-footer-bottom">
+      <div>
+        <div>© 2026 <strong>Ticari Unvan:</strong> DiyetKalfa Yazılım ve Teknoloji Hizmetleri <em>(Vergi Levhası Unvanı Eklenecek)</em>. Tüm hakları saklıdır.</div>
+        <div style="font-size: 11.5px; color: #94a3b8; margin-top: 4px;">Vergi Dairesi / VKN: <em>[Resmi Kayıt Sonrası Eklenecek]</em> | KEP / Resmi E-Posta: destek@diyetkalfa.com | Hizmet Merkezi: Türkiye (Çevrimiçi SaaS Altyapısı)</div>
+      </div>
+      <div class="dk-sol-footer-links">
+        <a href="javascript:void(0)" onclick="openLegalModal('kvkk')">KVKK Metni</a>
+        <a href="javascript:void(0)" onclick="openLegalModal('terms')">Kullanım Koşulları</a>
+        <a href="javascript:void(0)" onclick="openLegalModal('distance')">Mesafeli Satış Sözleşmesi</a>
+        <a href="javascript:void(0)" onclick="openLegalModal('refund')">İptal ve İade Koşulları</a>
+        <a href="javascript:void(0)" onclick="openLegalModal('cookies')">Çerez Politikası</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleSolutionsMenu(e) {
+    if (e) e.stopPropagation();
+    var p = document.getElementById('solutions-dropdown-panel');
+    var b = document.getElementById('btn-toggle-solutions');
+    if (!p) return;
+    var open = p.classList.toggle('dk-mega-open');
+    if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  document.addEventListener('click', function(e) {
+    var p = document.getElementById('solutions-dropdown-panel');
+    var c = document.querySelector('.dropdown-solutions-container');
+    if (p && c && !c.contains(e.target)) {
+      p.classList.remove('dk-mega-open');
+      var b = document.getElementById('btn-toggle-solutions');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  var DK_SOLUTIONS_DATA = {
+    'diyet-planlayici': {
+      eyebrow: 'BESLENME PLANLAMA MOTORU',
+      title: 'Kişiye Özel Beslenme Listelerini Saniyeler İçinde Hazırlayın',
+      desc: 'DSÖ 2024 ve TÜBER enerji/makro referanslarıyla 7 günlük dengeli öğün planları oluşturun; alerjen filtreleri ve kategori bazlı sınırsız öğün değişimiyle danışan uyumunu en üst düzeye çıkarın.',
+      bullets: [
+        'BMR, TDEE ve PAL aktivite düzeyine göre otomatik kalori hedefi',
+        'Glüten, laktoz, kuruyemiş ve yumurta hassasiyetine özel akıllı filtreleme',
+        'Öğün kategorisine sadık kalarak tek tıkla alternatif menü üretimi'
+      ],
+      renderStage: function() {
+        return '' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;">' +
+            '<div><div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:15px;font-weight:700;color:#0f172a;">7 Günlük Beslenme Programı Önizleme</div><div style="font-size:12px;color:#64748b;">Hedef: 1.900 kcal | Alerjen Filtresi: Laktozsuz &amp; Düşük Gİ</div></div>' +
+            '<span style="background:#ecfdf5;color:#065f46;border:1px solid rgba(5,150,105,0.22);font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;">Hedef Kalori Uyumu %98</span>' +
+          '</div>' +
+          '<div style="border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">' +
+            '<table class="dk-sol-table">' +
+              '<thead><tr><th>Öğün</th><th>1. Gün</th><th>2. Gün</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td><strong>Kahvaltı</strong><br><span style="color:#64748b;font-size:11px;">08:00</span></td><td>2 Haşlanmış Yumurta, Roka, Zeytin, 1 Dilim Siyez Ekmeği <strong style="color:#059669;">(420 kcal)</strong></td><td>Avokadolu Yulaf Kasesi, Chia Tohumu &amp; Badem <strong style="color:#059669;">(450 kcal)</strong></td></tr>' +
+                '<tr><td><strong>Ara Öğün</strong><br><span style="color:#64748b;font-size:11px;">11:00</span></td><td>1 Yeşil Elma &amp; 12 Çiğ Badem <strong style="color:#059669;">(180 kcal)</strong></td><td>Şekersiz Filtre Kahve &amp; 2 Tam Ceviz <strong style="color:#059669;">(160 kcal)</strong></td></tr>' +
+                '<tr><td><strong>Öğle</strong><br><span style="color:#64748b;font-size:11px;">13:30</span></td><td>Izgara Hindi Göğsü, Kinoa &amp; Semizotu Salatası <strong style="color:#059669;">(590 kcal)</strong></td><td>Zeytinyağlı Yeşil Mercimek &amp; Karabuğday Pilavı <strong style="color:#059669;">(640 kcal)</strong></td></tr>' +
+                '<tr><td><strong>Akşam</strong><br><span style="color:#64748b;font-size:11px;">19:00</span></td><td>Fırında Somon Fileto &amp; Buharda Brokoli <strong style="color:#059669;">(650 kcal)</strong></td><td>Izgara Levrek &amp; Mevsim Yeşillikleri Salatası <strong style="color:#059669;">(740 kcal)</strong></td></tr>' +
+              '</tbody>' +
+            '</table>' +
+          '</div>' +
+          '<div style="margin-top:14px;background:linear-gradient(135deg,#064e3b 0%,#059669 100%);color:#ffffff;border-radius:12px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">' +
+            '<span style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:13px;font-weight:700;">Gün Toplamı: 1.840 kcal / 1.990 kcal</span>' +
+            '<span style="font-size:12px;color:#d1fae5;font-weight:600;">Karb %40 | Protein %28 | Yağ %32</span>' +
+          '</div>';
+      }
+    },
+    'biyokimya': {
+      eyebrow: 'BİYOKİMYA & REFERANS TAKİBİ',
+      title: 'Kan Parametreleri ve HOMA-IR Değerlerini Tek Tabloda İzleyin',
+      desc: 'Açlık glukozu, insülin, HbA1c, lipid profili ve vitamin düzeylerini bilimsel referans aralıklarıyla karşılaştırın; beslenme planlarınızı ölçülebilir verilerle destekleyin.',
+      bullets: [
+        'Otomatik HOMA-IR hesaplama ve referans aralığı eşleştirme',
+        'Zaman içindeki biyokimya değişimlerini dönemsel kıyaslama',
+        '1219 sayılı Kanun uyumlu karar destek bilgilendirme şeridi'
+      ],
+      renderStage: function() {
+        return '' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">' +
+            '<div><div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:15px;font-weight:700;color:#0f172a;">Biyokimya &amp; Referans Değer Tablosu</div><div style="font-size:12px;color:#64748b;">Danışan Profili: 12 Haftalık Takip Özeti</div></div>' +
+            '<span style="background:#ecfdf5;color:#065f46;font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;">HOMA-IR: 1.8</span>' +
+          '</div>' +
+          '<div style="border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">' +
+            '<table class="dk-sol-table">' +
+              '<thead><tr><th>Parametre</th><th>Ölçülen</th><th>Referans Aralığı</th><th>Durum</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td><strong>Açlık Glukozu</strong></td><td>89 mg/dL</td><td>70 – 99 mg/dL</td><td><span style="color:#059669;font-weight:700;">Referans İçi</span></td></tr>' +
+                '<tr><td><strong>Açlık İnsülini</strong></td><td>8.2 µU/mL</td><td>2.6 – 24.9 µU/mL</td><td><span style="color:#059669;font-weight:700;">Dengeli</span></td></tr>' +
+                '<tr><td><strong>HbA1c</strong></td><td>%5.3</td><td>%4.0 – %5.6</td><td><span style="color:#059669;font-weight:700;">Referans İçi</span></td></tr>' +
+                '<tr><td><strong>25-OH Vitamin D</strong></td><td>24 ng/mL</td><td>30 – 80 ng/mL</td><td><span style="color:#b45309;font-weight:700;">Takip Önerilir</span></td></tr>' +
+              '</tbody>' +
+            '</table>' +
+          '</div>' +
+          '<div style="margin-top:12px;padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-size:11.5px;color:#475569;">Planlama karar desteği amaçlıdır; tıbbi tanı veya tedavi yerine geçmez.</div>';
+      }
+    },
+    'turkomp': {
+      eyebrow: 'TÜRKOMP 13.440+ BESİN VERİTABANI',
+      title: '13.440+ Besinin Makro ve Glisemik İndeksine Anında Ulaşın',
+      desc: 'T.C. Tarım ve Orman Bakanlığı Türkomp ve TÜBER verileriyle derlenen kapsamlı besin cetvelinde gramaj bazlı kalori, lif ve makro hesaplamalarını hatasız yapın.',
+      bullets: [
+        '10 farklı besin grubunda milisaniyeler içinde akıllı arama',
+        'Glisemik indeks, posa ve mikro besin özet değerleri',
+        'Porsiyon değişim listeleriyle birebir uyumlu gramaj hesabı'
+      ],
+      renderStage: function() {
+        return '' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">' +
+            '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:15px;font-weight:700;color:#0f172a;">Türkomp Besin Cetveli &amp; Gramaj Özeti</div>' +
+            '<span style="background:#0f172a;color:#ffffff;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:8px;">13.440+ Kayıt</span>' +
+          '</div>' +
+          '<div style="border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">' +
+            '<table class="dk-sol-table">' +
+              '<thead><tr><th>Besin (100g)</th><th>Enerji</th><th>Protein</th><th>Karb / Lif</th><th>Gİ</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td><strong>Haşlanmış Kinoa</strong></td><td>120 kcal</td><td>4.4 g</td><td>21.3 g / 2.8 g</td><td>53 (Düşük)</td></tr>' +
+                '<tr><td><strong>Izgara Somon</strong></td><td>206 kcal</td><td>22.1 g</td><td>0 g / 0 g</td><td>0 (Düşük)</td></tr>' +
+                '<tr><td><strong>Yeşil Mercimek (Pişmiş)</strong></td><td>116 kcal</td><td>9.0 g</td><td>20.1 g / 7.9 g</td><td>29 (Düşük)</td></tr>' +
+                '<tr><td><strong>Avokado</strong></td><td>160 kcal</td><td>2.0 g</td><td>8.5 g / 6.7 g</td><td>15 (Düşük)</td></tr>' +
+              '</tbody>' +
+            '</table>' +
+          '</div>';
+      }
+    },
+    'a4-pdf': {
+      eyebrow: 'KURUMSAL MARKA & ANTETLİ ÇIKTI',
+      title: 'Kendi Logonuzla Antetli A4 PDF Programları Tek Tıkla Üretin',
+      desc: 'Merkez ve Marka Ayarları üzerinden logonuzu, renk temanızı ve iletişim bilgilerinizi tanımlayın; tüm beslenme planlarını ve ölçüm özetlerini profesyonel A4 belgeye dönüştürün.',
+      bullets: [
+        'Otomatik merkez logosu/monogramı ve alt imza bloğu',
+        'Tarayıcı URL ve karmaşasından arındırılmış temiz @media print A4 çıktısı',
+        'Tek tıkla WhatsApp paylaşımına uygun düzenli belge formatı'
+      ],
+      renderStage: function() {
+        return '' +
+          '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:18px;">' +
+            '<div style="background:#ffffff;border:1px solid rgba(15,23,42,0.08);border-radius:12px;padding:18px;box-shadow:0 8px 24px -8px rgba(15,23,42,0.08);">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:2px solid #059669;margin-bottom:14px;">' +
+                '<div><div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:14px;font-weight:700;color:#0f172a;">Sağlıklı Yaşam &amp; Beslenme Merkezi</div><div style="font-size:11.5px;font-weight:600;color:#059669;">Uzm. Dyt. Kurumsal Antet</div></div>' +
+                '<div style="text-align:right;font-size:10.5px;color:#64748b;">@uzmandiyetisyen<br>İstanbul, Türkiye</div>' +
+              '</div>' +
+              '<div style="background:#f8fafc;border-left:3px solid #059669;border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:12px;color:#334155;"><strong>7 Günlük Beslenme Planı:</strong> Kişiselleştirilmiş makro dağılımı, öğün saatleri ve su hedefi (2.5 L/gün).</div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #e2e8f0;font-size:11px;color:#64748b;"><span>Kişiye özel bilimsel beslenme programıdır.</span><strong style="color:#0f172a;">A4 Baskıya Hazır</strong></div>' +
+            '</div>' +
+          '</div>';
+      }
+    },
+    'danisan-kasasi': {
+      eyebrow: 'YEREL DANIŞAN ARŞİVİ & ANAMNEZ',
+      title: 'Danışan Dosyalarını, Ölçümleri ve Anamnezi Güvenle Saklayın',
+      desc: 'Her danışan için kilo, yağ oranı, bel-kalça çevresi ve çoklu anamnez kayıtlarını kendi tarayıcınızda yerel olarak saklayın; KVKK uyumlu tam veri hakimiyeti elde edin.',
+      bullets: [
+        'İnteraktif seçilebilir hap kartlarıyla 14 bölümlü dijital anamnez',
+        'Vücut kompozisyonu değişim grafik ve seans ilerleme özeti',
+        'JSON ve Excel uyumlu dışa aktarma ile sıfır veri kaybı'
+      ],
+      renderStage: function() {
+        return '' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">' +
+            '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:15px;font-weight:700;color:#0f172a;">Danışan Kasası &amp; Ölçüm Özeti</div>' +
+            '<span style="background:#ecfdf5;color:#065f46;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;">%100 Yerel Bellek</span>' +
+          '</div>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">' +
+            '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;"><div style="font-size:11px;color:#64748b;font-weight:700;">BAŞLANGIÇ / GÜNCEL</div><div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:18px;font-weight:800;color:#0f172a;margin-top:4px;">78.4 kg → 71.9 kg</div></div>' +
+            '<div style="background:#ecfdf5;border:1px solid rgba(5,150,105,0.2);border-radius:12px;padding:12px;"><div style="font-size:11px;color:#065f46;font-weight:700;">YAĞ KÜTLESİ DEĞİŞİMİ</div><div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:18px;font-weight:800;color:#059669;margin-top:4px;">-5.8 kg (%24.1)</div></div>' +
+          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+            '<span style="background:#ecfdf5;border:1.5px solid #059669;color:#065f46;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700;">İnsülin Direnci</span>' +
+            '<span style="background:#ecfdf5;border:1.5px solid #059669;color:#065f46;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700;">Düşük Glisemik İndeks</span>' +
+            '<span style="background:#ffffff;border:1.5px solid #e2e8f0;color:#475569;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:600;">Laktoz Hassasiyeti</span>' +
+          '</div>';
+      }
+    },
+    'randevu-tahsilat': {
+      eyebrow: 'RANDEVU & SEANS PAKETİ TAKİBİ',
+      title: 'Seans Paketlerini, Randevuları ve Tahsilatları Tek Ekranda Yönetin',
+      desc: 'Danışanlarınızın kalan seans haklarını, paket ödemelerini ve yaklaşan kontrol randevularını düzenli çizelgelerle takip edin; tek tıkla WhatsApp veya SMS hatırlatması gönderin.',
+      bullets: [
+        'Aylık / 4 seanslık / 8 seanslık paket bakiye takibi',
+        'Bekleyen ve tahsil edilen seans ödemeleri için net gelir özeti',
+        'Randevu öncesi otomatik WhatsApp &amp; SMS bilgilendirme şablonları'
+      ],
+      renderStage: function() {
+        return '' +
+          '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:15px;font-weight:700;color:#0f172a;margin-bottom:14px;">Seans Paketi &amp; Randevu Çizelgesi</div>' +
+          '<div style="border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">' +
+            '<table class="dk-sol-table">' +
+              '<thead><tr><th>Danışan</th><th>Paket</th><th>Kalan Seans</th><th>Tahsilat</th></tr></thead>' +
+              '<tbody>' +
+                '<tr><td><strong>Danışan #104</strong></td><td>8 Seans Takip</td><td>5 / 8 Seans</td><td><span style="color:#059669;font-weight:700;">Tahsil Edildi</span></td></tr>' +
+                '<tr><td><strong>Danışan #108</strong></td><td>4 Seans Online</td><td>2 / 4 Seans</td><td><span style="color:#059669;font-weight:700;">Tahsil Edildi</span></td></tr>' +
+                '<tr><td><strong>Danışan #112</strong></td><td>Aylık Beslenme</td><td>3 / 4 Seans</td><td><span style="color:#b45309;font-weight:700;">Kısmi Ödeme</span></td></tr>' +
+              '</tbody>' +
+            '</table>' +
+          '</div>';
+      }
+    },
+    'bio-link': {
+      eyebrow: 'DİJİTAL VİTRİN & BIO LINK',
+      title: 'Instagram Profiliniz İçin Kurumsal Dijital Randevu Kartviziti',
+      desc: 'Danışan adaylarının tek dokunuşla uzmanlık alanlarınızı gördüğü, WhatsApp veya randevu talebi oluşturabildiği kişisel dijital vitrin sayfanızı saniyeler içinde yayınlayın.',
+      bullets: [
+        'Marka renginiz ve logonuzla senkronize çalışan canlı vitrin sayfası',
+        'Online diyet ve yüz yüze danışmanlık hizmet kartları',
+        'Instagram ve TikTok biyografileri için hazır tekil bağlantı'
+      ],
+      renderStage: function() {
+        return '' +
+          '<div style="max-width:340px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:22px;padding:22px;text-align:center;box-shadow:0 16px 40px -12px rgba(15,23,42,0.12);">' +
+            '<div style="width:54px;height:54px;border-radius:16px;background:#ecfdf5;border:1px solid rgba(5,150,105,0.25);color:#059669;font-family:\'Plus Jakarta Sans\',sans-serif;font-weight:800;font-size:18px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;">DK</div>' +
+            '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:16px;font-weight:800;color:#0f172a;">Uzm. Dyt. Dijital Vitrini</div>' +
+            '<div style="font-size:12px;color:#059669;font-weight:700;margin-bottom:14px;">Sürdürülebilir Beslenme Danışmanlığı</div>' +
+            '<div style="display:grid;gap:8px;">' +
+              '<div style="background:#059669;color:#ffffff;padding:10px;border-radius:11px;font-size:12.5px;font-weight:700;">Online Randevu Talebi Oluştur</div>' +
+              '<div style="background:#f8fafc;border:1px solid #e2e8f0;color:#0f172a;padding:10px;border-radius:11px;font-size:12.5px;font-weight:600;">Beslenme Programlarım</div>' +
+            '</div>' +
+          '</div>';
+      }
+    },
+    'reels-studyosu': {
+      eyebrow: 'REELS & İÇERİK STÜDYOSU',
+      title: 'Diyetisyenlere Özel Bilimsel Reels Senaryoları Üretin',
+      desc: 'Hedef kitlenizin ilgisini çekecek ilk 3 saniye kanca cümleleri, akıcı içerik gövdesi ve etik kurallara uygun çağrı metinlerini saniyeler içinde oluşturun.',
+      bullets: [
+        'İnsülin direnci, ödem, sporcu beslenmesi ve aralıklı oruç şablonları',
+        'Kanca, ana bilgi ve aksiyon çağrısı olarak bölünmüş çekim senaryosu',
+        'Tek tıkla kopyalanabilir sosyal medya açıklama metni ve etiketler'
+      ],
+      renderStage: function() {
+        return '' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">' +
+            '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:15px;font-weight:700;color:#0f172a;">Reels Senaryo Kartı • 35 Saniye</div>' +
+            '<span style="background:#ecfdf5;color:#065f46;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;">Hazır Çekim Akışı</span>' +
+          '</div>' +
+          '<div style="display:grid;gap:10px;">' +
+            '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:3px solid #059669;border-radius:10px;padding:11px 14px;"><div style="font-size:11px;font-weight:700;color:#059669;">0-3 SN KANCA</div><div style="font-size:13px;color:#0f172a;font-weight:600;margin-top:2px;">"Öğleden sonra gelen tatlı isteğinin 3 bilimsel sebebi..."</div></div>' +
+            '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:11px 14px;"><div style="font-size:11px;font-weight:700;color:#475569;">4-28 SN ANLATIM</div><div style="font-size:12.5px;color:#334155;margin-top:2px;">Kahvaltıda yetersiz protein, düşük su tüketimi ve uyku düzensizliğinin kan şekeri dalgalanmasına etkisi.</div></div>' +
+            '<div style="background:#ecfdf5;border:1px solid rgba(5,150,105,0.2);border-radius:10px;padding:11px 14px;"><div style="font-size:11px;font-weight:700;color:#065f46;">29-35 SN ÇAĞRI</div><div style="font-size:12.5px;color:#065f46;font-weight:600;margin-top:2px;">"Yarınki kahvaltı tabağına 1 yumurta ve yeşillik ekleyip sonucu kaydet."</div></div>' +
+          '</div>';
+      }
+    }
+  };
+
+  function selectSolutionModule(key, skipHistory) {
+    var mod = DK_SOLUTIONS_DATA[key] || DK_SOLUTIONS_DATA['diyet-planlayici'];
+    var activeKey = DK_SOLUTIONS_DATA[key] ? key : 'diyet-planlayici';
+
+    document.querySelectorAll('.dk-sol-tab').forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-modul') === activeKey);
+    });
+
+    var ey = document.getElementById('sol-eyebrow');
+    var tt = document.getElementById('sol-title');
+    var ds = document.getElementById('sol-desc');
+    var bl = document.getElementById('sol-bullets');
+    var st = document.getElementById('sol-stage-card');
+
+    if (ey) ey.textContent = mod.eyebrow;
+    if (tt) tt.textContent = mod.title;
+    if (ds) ds.textContent = mod.desc;
+    if (bl) {
+      var chk = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+      bl.innerHTML = mod.bullets.map(function(b) { return '<li>' + chk + '<span>' + b + '</span></li>'; }).join('');
+    }
+    if (st) {
+      st.classList.add('is-switching');
+      setTimeout(function() {
+        st.innerHTML = mod.renderStage();
+        st.classList.remove('is-switching');
+      }, 120);
+    }
+
+    if (!skipHistory && window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', '?modul=' + encodeURIComponent(activeKey));
+    }
+  }
+
+  (function() {
+    var params = new URLSearchParams(window.location.search || '');
+    var m = params.get('modul') || 'diyet-planlayici';
+    selectSolutionModule(m, true);
+  })();
+</script>
+<script src="diyetkalfa_luxury_ui.js?v=20261213c"></script>
+<script src="diyetkalfa_legal_modal.js?v=20261213c"></script>
+</body>
+</html>

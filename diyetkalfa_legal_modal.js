@@ -756,14 +756,14 @@
           '<a href="ozellikler.html" class="dk-mobile-nav-item' + (activeHref === 'ozellikler.html' ? ' active' : '') + '"><span>Özellikler</span>' + arrowSvg + '</a>' +
           '<button type="button" id="dk-mob-sol-toggle" class="dk-mobile-nav-item" aria-expanded="false"><span>Çözümler</span>' + chevSvg + '</button>' +
           '<div id="dk-mob-sol-sub" class="dk-mobile-solutions-sub">' +
-            '<a href="ozellikler.html#planlayici" class="dk-mobile-sol-link">7 Günlük Beslenme Planlayıcı</a>' +
-            '<a href="ozellikler.html#biyokimya" class="dk-mobile-sol-link">Biyokimya &amp; HOMA-IR Takibi</a>' +
-            '<a href="ozellikler.html#besin-cetveli" class="dk-mobile-sol-link">Türkomp 13.440+ Besin Cetveli</a>' +
-            '<a href="ozellikler.html#pdf" class="dk-mobile-sol-link">Kurumsal Antetli A4 PDF</a>' +
-            '<a href="ozellikler.html#kasa" class="dk-mobile-sol-link">Danışan Kasası &amp; Anamnez</a>' +
-            '<a href="ozellikler.html#tahsilat" class="dk-mobile-sol-link">Randevu &amp; Tahsilat Yönetimi</a>' +
-            '<a href="ozellikler.html#biolink" class="dk-mobile-sol-link">Bio Link &amp; Dijital Vitrin</a>' +
-            '<a href="ozellikler.html#reels" class="dk-mobile-sol-link">Reels &amp; İçerik Stüdyosu</a>' +
+            '<a href="cozumler.html?modul=diyet-planlayici" class="dk-mobile-sol-link">7 Günlük Beslenme Planlayıcı</a>' +
+            '<a href="cozumler.html?modul=biyokimya" class="dk-mobile-sol-link">Biyokimya &amp; HOMA-IR Takibi</a>' +
+            '<a href="cozumler.html?modul=turkomp" class="dk-mobile-sol-link">Türkomp 13.440+ Besin Cetveli</a>' +
+            '<a href="cozumler.html?modul=a4-pdf" class="dk-mobile-sol-link">Kurumsal Antetli A4 PDF</a>' +
+            '<a href="cozumler.html?modul=danisan-kasasi" class="dk-mobile-sol-link">Danışan Kasası &amp; Anamnez</a>' +
+            '<a href="cozumler.html?modul=randevu-tahsilat" class="dk-mobile-sol-link">Randevu &amp; Tahsilat Yönetimi</a>' +
+            '<a href="cozumler.html?modul=bio-link" class="dk-mobile-sol-link">Bio Link &amp; Dijital Vitrin</a>' +
+            '<a href="cozumler.html?modul=reels-studyosu" class="dk-mobile-sol-link">Reels &amp; İçerik Stüdyosu</a>' +
           '</div>' +
           '<a href="fiyatlar.html" class="dk-mobile-nav-item' + (activeHref === 'fiyatlar.html' ? ' active' : '') + '"><span>Fiyatlar</span>' + arrowSvg + '</a>' +
           '<a href="sss.html" class="dk-mobile-nav-item' + (activeHref === 'sss.html' ? ' active' : '') + '"><span>SSS</span>' + arrowSvg + '</a>' +
@@ -827,5 +827,67 @@
     document.addEventListener('DOMContentLoaded', initMobileNavDrawer);
   } else {
     initMobileNavDrawer();
+  }
+
+  /* Luxury Scroll-Reveal (IntersectionObserver, Single-Run Cascade) */
+  function initDkScrollReveal() {
+    if (document.getElementById('view-diet') || document.getElementById('panel-shell')) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var textSel = 'main h1, main h2, section h1, section h2, section > p, .dk-wf-head > *, .section-header > *';
+    var cardSel = '.feature-card, .dk-pcard, .faq-item, .bench-card, .dk-iso-card, .dk-why-card, .contact-item, .dk-step-card';
+    var stageSel = '.dk-obsidian-stage, .dk-wf-stage, .dk-sol-stage-card, .bottom-cta-banner, .dk-pcard-popular, .login-preview-card';
+
+    var targets = [];
+    document.querySelectorAll(textSel).forEach(function (el) {
+      if (!el.classList.contains('dk-reveal-text')) el.classList.add('dk-reveal-text');
+      targets.push(el);
+    });
+    document.querySelectorAll(stageSel).forEach(function (el) {
+      if (!el.classList.contains('dk-reveal-stage')) el.classList.add('dk-reveal-stage');
+      targets.push(el);
+    });
+    document.querySelectorAll(cardSel).forEach(function (el) {
+      if (!el.classList.contains('dk-reveal-card')) el.classList.add('dk-reveal-card');
+      var parent = el.parentElement;
+      if (parent) {
+        var siblings = Array.prototype.filter.call(parent.children, function (c) {
+          return c.matches && c.matches(cardSel);
+        });
+        var idx = siblings.indexOf(el);
+        if (idx > 0) el.style.transitionDelay = ((idx % 4) * 75) + 'ms';
+      }
+      targets.push(el);
+    });
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(function (el) { el.classList.add('is-revealed'); });
+      return;
+    }
+
+    var vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    var io = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    targets.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.94) {
+        el.classList.add('is-revealed');
+      } else {
+        io.observe(el);
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDkScrollReveal);
+  } else {
+    initDkScrollReveal();
   }
 })();
