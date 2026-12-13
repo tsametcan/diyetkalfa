@@ -210,7 +210,7 @@
 
     .btn-submit-reg {
       width: 100%;
-      background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #0284c7 0%, #059669 100%);
       color: #ffffff;
       border: none;
       padding: 14px;
@@ -225,7 +225,7 @@
     .btn-submit-reg:hover {
       transform: translateY(-2px);
       box-shadow: 0 6px 20px rgba(5, 150, 105, 0.28);
-      background: linear-gradient(135deg, #0369a1 0%, #1e40af 100%);
+      background: linear-gradient(135deg, #0369a1 0%, #047857 100%);
     }
 
     .login-link {
@@ -286,7 +286,7 @@
       transition: all 0.15s;
     }
     .ai-chip-btn:hover {
-      background: #eff6ff;
+      background: #ecfdf5;
       border-color: #0284c7;
     }
     .ai-link-btn {
@@ -674,7 +674,7 @@ body {
   stroke: #ffffff !important;
 }
 </style>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213f">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213g">
 </head>
 <body>
 
@@ -819,7 +819,7 @@ body {
     border-color: rgba(255, 255, 255, 0.24);
   }
   .dk-btn-start {
-    background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+    background: linear-gradient(135deg, #0284c7 0%, #059669 100%);
     color: #ffffff !important;
     text-decoration: none;
     padding: 7px 18px;
@@ -837,7 +837,7 @@ body {
   .dk-btn-start:hover {
     transform: translateY(-1px);
     box-shadow: 0 6px 20px rgba(5, 150, 105, 0.28);
-    background: linear-gradient(135deg, #0369a1 0%, #1e40af 100%);
+    background: linear-gradient(135deg, #0369a1 0%, #047857 100%);
   }
   /* 2-Column Bento Mega-Menu for Solutions */
   .dk-bento-mega-menu {
@@ -873,7 +873,7 @@ body {
     transition: all 0.18s ease;
   }
   .dk-bento-mega-menu .solution-item:hover {
-    background: #eff6ff;
+    background: #ecfdf5;
     border-color: #38bdf8;
     transform: translateY(-1px);
   }
@@ -1154,27 +1154,57 @@ body {
     </div>
   </main>
 
-  <footer style="background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 24px 20px 92px; font-size: 12.5px; color: #64748b;">
-    <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+  <footer id="section-contact" class="dk-light-footer">
+  <div class="dk-lf-inner">
+    <div class="dk-lf-grid">
       <div>
-        <div>© 2026 <strong>DiyetKalfa Yazılım ve Teknoloji Hizmetleri</strong> (DiyetKalfa). Tüm hakları saklıdır.</div>
-        <div style="font-size: 11px; color: #94a3b8; margin-top: 3px;">İletişim: destek@diyetkalfa.com • Adres: İstanbul, Türkiye</div>
+        <a href="index.html" style="display:inline-flex;align-items:center;"><img src="logo.png" alt="DiyetKalfa" style="height:40px;width:auto;"></a>
+        <p class="dk-lf-brand-desc">Beslenme uzmanları ve danışmanlık merkezleri için DSÖ 2024 ve Türkomp referanslı yeni nesil beslenme planlama ve merkez yönetim platformu.</p>
+        <div class="dk-lf-badges">
+          <span class="dk-lf-badge">KVKK Uyumlu Altyapı</span>
+          <span class="dk-lf-badge">256-Bit SSL</span>
+        </div>
       </div>
-      <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-        <a href="javascript:void(0)" onclick="openLegalModal('iso')" style="color: #047857; text-decoration: none; font-weight: 700;">Güvenlik Politikası</a>
-        <span>•</span>
-        <a href="javascript:void(0)" onclick="openLegalModal('kvkk')" style="color: #475569; text-decoration: none;">KVKK Metni</a>
-        <span>•</span>
-        <a href="javascript:void(0)" onclick="openLegalModal('terms')" style="color: #475569; text-decoration: none;">Kullanıcı Sözleşmesi</a>
-        <span>•</span>
-        <a href="javascript:void(0)" onclick="openLegalModal('distance')" style="color: #475569; text-decoration: none;">Mesafeli Satış Sözleşmesi</a>
-        <span>•</span>
-        <a href="javascript:void(0)" onclick="openLegalModal('refund')" style="color: #475569; text-decoration: none;">İptal ve İade Koşulları</a>
-        <span>•</span>
-        <a href="javascript:void(0)" onclick="openLegalModal('cookies')" style="color: #475569; text-decoration: none;">Çerez Politikası</a>
+      <div>
+        <div class="dk-lf-col-title">Çözüm Modülleri</div>
+        <ul class="dk-lf-links">
+          <li><a href="cozumler.html?modul=beslenme-planlayici">7 Günlük Beslenme Planlayıcı</a></li>
+          <li><a href="cozumler.html?modul=besin-degisimi">Akıllı Besin Değişim Cetveli</a></li>
+          <li><a href="cozumler.html?modul=biyokimya">Biyokimya &amp; HOMA-IR Takibi</a></li>
+          <li><a href="cozumler.html?modul=turkomp">Türkomp 13.440+ Veritabanı</a></li>
+          <li><a href="cozumler.html?modul=kurumsal-pdf">Kurumsal Antetli A4 PDF</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="dk-lf-col-title">Platform &amp; Kurumsal</div>
+        <ul class="dk-lf-links">
+          <li><a href="ozellikler.html">Özellikler</a></li>
+          <li><a href="fiyatlar.html">Fiyatlar &amp; Paketler</a></li>
+          <li><a href="demo.html">Canlı Demo</a></li>
+          <li><a href="sss.html">Sıkça Sorulan Sorular (SSS)</a></li>
+          <li><a href="iletisim.html">İletişim &amp; Destek</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="dk-lf-col-title">Yasal &amp; Sözleşmeler</div>
+        <ul class="dk-lf-links">
+          <li><a href="javascript:void(0)" onclick="openLegalModal('kvkk')">KVKK Aydınlatma Metni</a></li>
+          <li><a href="javascript:void(0)" onclick="openLegalModal('terms')">Kullanım Koşulları</a></li>
+          <li><a href="javascript:void(0)" onclick="openLegalModal('distance')">Mesafeli Satış Sözleşmesi</a></li>
+          <li><a href="javascript:void(0)" onclick="openLegalModal('refund')">İptal ve İade Koşulları</a></li>
+          <li><a href="javascript:void(0)" onclick="openLegalModal('cookies')">Çerez Politikası</a></li>
+        </ul>
       </div>
     </div>
-  </footer>
+    <div class="dk-lf-legal-box">
+      <strong>Yasal Uyarı &amp; Tıbbi Sorumluluk Reddi:</strong> DiyetKalfa, yalnızca yetkili beslenme uzmanlarının planlama süreçlerini kolaylaştıran bir karar destek yazılımıdır; tıbbi tanı veya tedavi amacı taşımaz. Hesaplamalarda DSÖ 2024 kılavuzları ile Türkomp (Türkiye Ulusal Gıda Kompozisyon Veri Tabanı) ve TÜBER veri tabanları bilimsel kaynak olarak referans alınmıştır.
+    </div>
+    <div class="dk-lf-bottom">
+      <span>DiyetKalfa Teknoloji ve Beslenme Yazılımları • Vergi Dairesi: Maslak V.D. / VKN: Kurumsal Başvuru Aşamasında</span>
+      <span>destek@diyetkalfa.com • © 2026 DiyetKalfa. Tüm hakları saklıdır.</span>
+    </div>
+  </div>
+</footer>
 
   <script src="diyetkalfa_license_db.js"></script>
   <script>
@@ -1522,7 +1552,7 @@ body {
 <script src="diyetkalfa_ai_engine.js"></script>
 <script src="diyetkalfa_luxury_ui.js"></script>
 
-  <!-- 5. 7/24 AI KLİNİK ASİSTANI & WHATSAPP FLOATING DOCK -->
+  <!-- 5. 7/24 AI Beslenme Merkezi ASİSTANI & WHATSAPP FLOATING DOCK -->
   <div style="position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; z-index: 999;">
     <!-- AI CHAT PENCERESİ (WIDGET) -->
     <div id="diyetkalfa-ai-widget" style="display: none; width: 370px; max-width: 90vw; height: 520px; max-height: 80vh; background: #ffffff; border-radius: 20px; box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3); border: 1.5px solid #0284c7; flex-direction: column; overflow: hidden; animation: popIn 0.25s ease-out;">
@@ -1822,7 +1852,7 @@ body {
       
       <!-- Modal Başlık Alanı -->
       <div style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; padding: 26px 22px 18px;">
-        <span style="background: rgba(255,255,255,0.12); color: #eff6ff; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;">DİYETKALFA CANLI DESTEK & DEMO</span>
+        <span style="background: rgba(255,255,255,0.12); color: #ecfdf5; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;">DİYETKALFA CANLI DESTEK & DEMO</span>
         <h3 style="font-size: 21px; font-weight: 800; margin-top: 8px; color: #ffffff;">DiyetKalfa'yı Canlı Keşfedin</h3>
         <p style="font-size: 13px; color: #c9dbd1; margin-top: 4px;">İhtiyacınıza uygun seçeneği belirleyin, uzman ekibimizle anında iletişime geçin.</p>
       </div>
@@ -1845,7 +1875,7 @@ body {
         <div style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; padding: 14px 16px; border-radius: 14px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28);">
           <div>
             <div style="font-weight: 800; font-size: 13.5px; color: #d4af37;">Beklemeden Canlı Deneyin</div>
-            <div style="font-size: 11.5px; color: #eff6ff; margin-top: 2px;">Kurulum veya şifre gerekmeden platform demo panelini anında açın.</div>
+            <div style="font-size: 11.5px; color: #ecfdf5; margin-top: 2px;">Kurulum veya şifre gerekmeden platform demo panelini anında açın.</div>
           </div>
           <a href="kayit.html" style="background: linear-gradient(135deg, #065f46 0%, #059669 100%); color: #ffffff; font-weight: 900; font-size: 12px; padding: 8px 14px; border-radius: 8px; text-decoration: none; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 6px rgba(5,150,105,0.3);">7 Gün Ücretsiz Başlat</a>
         </div>
@@ -1971,7 +2001,7 @@ function handleExpertDemoSubmit(e) {
 </script>
 
 <!-- ========================================================================== -->
-<!-- DIYETKALFA - KLİNİK & DİYETİSYEN GİRİŞ MODALI                              -->
+<!-- DIYETKALFA - Beslenme Merkezi & DİYETİSYEN GİRİŞ MODALI                              -->
 <!-- ========================================================================== -->
 <div id="modal-login" class="modal-backdrop" onclick="if(event.target === this) closeLoginModal();" style="display: none; align-items: center; justify-content: center; z-index: 10008; background: rgba(23, 12, 7, 0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 16px; position: fixed; inset: 0;">
   <div style="background: #ffffff; border-radius: 24px; max-width: 440px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 32px 28px; box-shadow: 0 25px 60px -15px rgba(23, 12, 7, 0.4); border: 1.5px solid #cbd5e1; position: relative;">
@@ -2069,7 +2099,7 @@ function handleModalLogin(e) {
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }
 </script>
-  <script src="diyetkalfa_legal_modal.js?v=20261213f"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261213g"></script>
 
 <!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-START -->
 <style id="dk-vivid-harmony-css">
@@ -2105,7 +2135,7 @@ function quickDemoLogin() { window.location.href = "kayit.html"; }
     filter: none !important;
   }
   .icon-green { background: #ecfdf5 !important; color: #047857 !important; border: 1.5px solid #6ee7b7 !important; }
-  .icon-brown { background: #eff6ff !important; color: #1d4ed8 !important; border: 1.5px solid #93c5fd !important; }
+  .icon-brown { background: #ecfdf5 !important; color: #059669 !important; border: 1.5px solid #93c5fd !important; }
   .icon-gold { background: #fffbeb !important; color: #b45309 !important; border: 1.5px solid #fcd34d !important; }
   .icon-espresso { background: #f0fdfa !important; color: #0f766e !important; border: 1.5px solid #5eead4 !important; }
   /* Frosted dark glass modal backdrops */

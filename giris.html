@@ -473,7 +473,7 @@
   stroke: #ffffff !important;
 }
 </style>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213f">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213g">
 </head>
 <body>
 
@@ -711,24 +711,54 @@
   </div>
 </div>
 
-<footer style="background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 24px 20px 92px; font-size: 12.5px; color: #64748b;">
-  <div style="max-width: 1240px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
-    <div>
-      <div>© 2026 <strong>DiyetKalfa Yazılım ve Teknoloji Hizmetleri</strong> (DiyetKalfa). Tüm hakları saklıdır.</div>
-      <div style="font-size: 11px; color: #94a3b8; margin-top: 3px;">İletişim: destek@diyetkalfa.com • Adres: İstanbul, Türkiye</div>
+<footer id="section-contact" class="dk-light-footer">
+  <div class="dk-lf-inner">
+    <div class="dk-lf-grid">
+      <div>
+        <a href="index.html" style="display:inline-flex;align-items:center;"><img src="logo.png" alt="DiyetKalfa" style="height:40px;width:auto;"></a>
+        <p class="dk-lf-brand-desc">Beslenme uzmanları ve danışmanlık merkezleri için DSÖ 2024 ve Türkomp referanslı yeni nesil beslenme planlama ve merkez yönetim platformu.</p>
+        <div class="dk-lf-badges">
+          <span class="dk-lf-badge">KVKK Uyumlu Altyapı</span>
+          <span class="dk-lf-badge">256-Bit SSL</span>
+        </div>
+      </div>
+      <div>
+        <div class="dk-lf-col-title">Çözüm Modülleri</div>
+        <ul class="dk-lf-links">
+          <li><a href="cozumler.html?modul=beslenme-planlayici">7 Günlük Beslenme Planlayıcı</a></li>
+          <li><a href="cozumler.html?modul=besin-degisimi">Akıllı Besin Değişim Cetveli</a></li>
+          <li><a href="cozumler.html?modul=biyokimya">Biyokimya &amp; HOMA-IR Takibi</a></li>
+          <li><a href="cozumler.html?modul=turkomp">Türkomp 13.440+ Veritabanı</a></li>
+          <li><a href="cozumler.html?modul=kurumsal-pdf">Kurumsal Antetli A4 PDF</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="dk-lf-col-title">Platform &amp; Kurumsal</div>
+        <ul class="dk-lf-links">
+          <li><a href="ozellikler.html">Özellikler</a></li>
+          <li><a href="fiyatlar.html">Fiyatlar &amp; Paketler</a></li>
+          <li><a href="demo.html">Canlı Demo</a></li>
+          <li><a href="sss.html">Sıkça Sorulan Sorular (SSS)</a></li>
+          <li><a href="iletisim.html">İletişim &amp; Destek</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="dk-lf-col-title">Yasal &amp; Sözleşmeler</div>
+        <ul class="dk-lf-links">
+          <li><a href="javascript:void(0)" onclick="openLegalModal('kvkk')">KVKK Aydınlatma Metni</a></li>
+          <li><a href="javascript:void(0)" onclick="openLegalModal('terms')">Kullanım Koşulları</a></li>
+          <li><a href="javascript:void(0)" onclick="openLegalModal('distance')">Mesafeli Satış Sözleşmesi</a></li>
+          <li><a href="javascript:void(0)" onclick="openLegalModal('refund')">İptal ve İade Koşulları</a></li>
+          <li><a href="javascript:void(0)" onclick="openLegalModal('cookies')">Çerez Politikası</a></li>
+        </ul>
+      </div>
     </div>
-    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-      <a href="javascript:void(0)" onclick="openLegalModal('iso')" style="color: #047857; text-decoration: none; font-weight: 700;">Güvenlik Politikası</a>
-      <span>•</span>
-      <a href="javascript:void(0)" onclick="openLegalModal('kvkk')" style="color: #475569; text-decoration: none;">KVKK Metni</a>
-      <span>•</span>
-      <a href="javascript:void(0)" onclick="openLegalModal('terms')" style="color: #475569; text-decoration: none;">Kullanıcı Sözleşmesi</a>
-      <span>•</span>
-      <a href="javascript:void(0)" onclick="openLegalModal('distance')" style="color: #475569; text-decoration: none;">Mesafeli Satış Sözleşmesi</a>
-      <span>•</span>
-      <a href="javascript:void(0)" onclick="openLegalModal('refund')" style="color: #475569; text-decoration: none;">İptal ve İade Koşulları</a>
-      <span>•</span>
-      <a href="javascript:void(0)" onclick="openLegalModal('cookies')" style="color: #475569; text-decoration: none;">Çerez Politikası</a>
+    <div class="dk-lf-legal-box">
+      <strong>Yasal Uyarı &amp; Tıbbi Sorumluluk Reddi:</strong> DiyetKalfa, yalnızca yetkili beslenme uzmanlarının planlama süreçlerini kolaylaştıran bir karar destek yazılımıdır; tıbbi tanı veya tedavi amacı taşımaz. Hesaplamalarda DSÖ 2024 kılavuzları ile Türkomp (Türkiye Ulusal Gıda Kompozisyon Veri Tabanı) ve TÜBER veri tabanları bilimsel kaynak olarak referans alınmıştır.
+    </div>
+    <div class="dk-lf-bottom">
+      <span>DiyetKalfa Teknoloji ve Beslenme Yazılımları • Vergi Dairesi: Maslak V.D. / VKN: Kurumsal Başvuru Aşamasında</span>
+      <span>destek@diyetkalfa.com • © 2026 DiyetKalfa. Tüm hakları saklıdır.</span>
     </div>
   </div>
 </footer>
@@ -755,7 +785,7 @@
   </div>
 </div>
 
-<!-- 7/24 AI KLİNİK ASİSTANI FLOATING WIDGET -->
+<!-- 7/24 AI Beslenme Merkezi ASİSTANI FLOATING WIDGET -->
 <div style="position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; z-index: 999;">
   <div id="diyetkalfa-ai-widget" style="display: none; width: 370px; max-width: 90vw; height: 500px; max-height: 80vh; background: #ffffff; border-radius: 20px; box-shadow: 0 15px 45px rgba(15, 23, 42, 0.22); border: 1.5px solid #059669; flex-direction: column; overflow: hidden;">
     <div style="background: linear-gradient(135deg, #065f46, #047857); padding: 14px 16px; color: #ffffff; display: flex; align-items: center; justify-content: space-between;">
@@ -792,7 +822,7 @@
 <script src="diyetkalfa_ai_engine.js"></script>
 <script src="diyetkalfa_luxury_ui.js"></script>
 <script src="diyetkalfa_solutions_engine.js"></script>
-<script src="diyetkalfa_legal_modal.js?v=20261213f"></script>
+<script src="diyetkalfa_legal_modal.js?v=20261213g"></script>
 <script>
 var dkLoginMode = 'email';
 
@@ -969,7 +999,7 @@ function openLoginModal() {
     filter: none !important;
   }
   .icon-green { background: #ecfdf5 !important; color: #047857 !important; border: 1.5px solid #6ee7b7 !important; }
-  .icon-brown { background: #eff6ff !important; color: #1d4ed8 !important; border: 1.5px solid #93c5fd !important; }
+  .icon-brown { background: #ecfdf5 !important; color: #059669 !important; border: 1.5px solid #93c5fd !important; }
   .icon-gold { background: #fffbeb !important; color: #b45309 !important; border: 1.5px solid #fcd34d !important; }
   .icon-espresso { background: #f0fdfa !important; color: #0f766e !important; border: 1.5px solid #5eead4 !important; }
   /* Frosted dark glass modal backdrops */

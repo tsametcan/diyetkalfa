@@ -1369,5 +1369,127 @@ html, body {
   }
 }
 
+/* 14. Aydınlık İnci-Zümrüt Mimari Kurumsal Footer (.dk-light-footer) */
+footer.dk-light-footer {
+  background: #f8fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+  color: #334155 !important;
+  padding: 64px 24px 36px !important;
+  font-family: 'Inter', -apple-system, sans-serif !important;
+  box-sizing: border-box !important;
+}
+
+.dk-lf-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.dk-lf-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.dk-lf-brand-desc {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #475569;
+  margin: 14px 0 18px;
+  max-width: 340px;
+}
+
+.dk-lf-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dk-lf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.dk-lf-col-title {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0f172a;
+  margin: 0 0 14px;
+}
+
+.dk-lf-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dk-lf-links a {
+  color: #475569;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.dk-lf-links a:hover {
+  color: #059669;
+}
+
+.dk-lf-legal-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #059669;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 36px 0 24px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+.dk-lf-bottom {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+@media (max-width: 960px) {
+  .dk-lf-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  footer.dk-light-footer {
+    padding: 48px 18px 28px !important;
+  }
+  .dk-lf-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+}
+
 
 
