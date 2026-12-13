@@ -824,7 +824,7 @@
   stroke: #ffffff !important;
 }
 </style>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213o">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213q">
 </head>
 <body>
 
@@ -1136,448 +1136,898 @@
   </div>
 </header>
 
-  <!-- 2. AYDINLIK & ZÜMRÜT MİMARİ KARŞILAMA ALANI (2 SÜTUN) -->
-  <style>
-    .dk-oz-hero {
-      max-width: 1240px;
-      margin: 28px auto 44px;
-      padding: 52px 48px;
-      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      border-radius: 28px;
-      box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.07);
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
-      align-items: center;
-    }
-    .dk-oz-obsidian {
-      background: radial-gradient(circle at 25% 20%, #0d5c46 0%, #04241b 100%);
-      color: #ffffff;
-      border-radius: 22px;
-      padding: 30px;
-      display: grid;
-      gap: 16px;
-    }
-    .dk-oz-std-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .dk-oz-std-row:last-child { padding-bottom: 0; border-bottom: none; }
-    .dk-oz-mod-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .dk-oz-mod-card {
-      background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      border-radius: 20px;
-      padding: 26px;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
-    }
-    .dk-oz-mod-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(5, 150, 105, 0.35);
-      box-shadow: 0 22px 44px -16px rgba(15, 23, 42, 0.1);
-    }
-    @media (max-width: 1024px) {
-      .dk-oz-hero { grid-template-columns: 1fr; padding: 34px 24px; gap: 28px; margin: 16px 16px 36px; }
-      .dk-oz-mod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 640px) {
-      .dk-oz-mod-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+<style id="dk-ozellikler-architectural-v2">
+  .dk-oz-main {
+    padding: 32px 20px 16px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 35%, #f8fafc 100%);
+  }
+  .dk-oz-wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .dk-oz-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #059669;
+    margin-bottom: 14px;
+  }
+  .dk-oz-eyebrow-line {
+    width: 26px;
+    height: 2px;
+    border-radius: 999px;
+    background: #059669;
+    display: inline-block;
+  }
+  .dk-oz-hero {
+    max-width: 1240px;
+    margin: 0 auto 56px;
+    padding: 52px 48px;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px -18px rgba(15, 23, 42, 0.08);
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+    align-items: center;
+  }
+  .dk-oz-hero h1 {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: clamp(30px, 3.4vw, 44px);
+    font-weight: 800;
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    margin: 0 0 18px;
+  }
+  .dk-oz-hero-lead {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: #475569;
+    margin: 0 0 28px;
+  }
+  .dk-oz-hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .dk-oz-btn-primary {
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 12px 26px -8px rgba(5, 150, 105, 0.42);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  }
+  .dk-oz-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px -8px rgba(5, 150, 105, 0.5);
+  }
+  .dk-oz-btn-secondary {
+    height: 48px;
+    padding: 0 22px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: #0f172a;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .dk-oz-btn-secondary:hover {
+    border-color: #059669;
+    background: #f8fafc;
+  }
+  .dk-oz-obsidian {
+    background: radial-gradient(circle at 25% 20%, #0d5c46 0%, #05291f 55%, #02140f 100%);
+    color: #ffffff;
+    border-radius: 22px;
+    padding: 30px;
+    display: grid;
+    gap: 16px;
+    border: 1px solid rgba(52, 211, 153, 0.22);
+  }
+  .dk-oz-std-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .dk-oz-std-row:last-child { padding-bottom: 0; border-bottom: none; }
+  .dk-oz-std-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(52, 211, 153, 0.16);
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    color: #6ee7b7;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
 
+  /* BÖLÜM BAŞLIKLARI */
+  .dk-oz-sec-head {
+    max-width: 740px;
+    margin: 0 auto 34px;
+    text-align: center;
+  }
+  .dk-oz-sec-head h2 {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: clamp(24px, 2.8vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #0f172a;
+    margin: 0 0 10px;
+  }
+  .dk-oz-sec-head p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #475569;
+    margin: 0;
+  }
+
+  /* BÖLÜM 1: 4 TEMEL MİMARİ GÜÇ (BENTO) */
+  .dk-bento-grid {
+    max-width: 1240px;
+    margin: 0 auto 64px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+  .dk-bento-card {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 10px 30px -14px rgba(15, 23, 42, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+  }
+  .dk-bento-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(5, 150, 105, 0.35);
+    box-shadow: 0 22px 44px -18px rgba(15, 23, 42, 0.12);
+  }
+  .dk-bento-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .dk-bento-tag {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #059669;
+    background: #ecfdf5;
+    border: 1px solid rgba(5, 150, 105, 0.2);
+    padding: 5px 11px;
+    border-radius: 8px;
+  }
+  .dk-bento-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #059669;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .dk-bento-card h3 {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+    line-height: 1.3;
+  }
+  .dk-bento-card p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #475569;
+    margin: 0;
+  }
+
+  /* BÖLÜM 2: GELENEKSEL VS. DİYETKALFA KARŞILAŞTIRMA */
+  .dk-compare-stage {
+    max-width: 1240px;
+    margin: 0 auto 64px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 26px;
+    padding: 44px;
+  }
+  .dk-compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  .dk-compare-card-old {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .dk-compare-card-new {
+    background: radial-gradient(circle at 82% 18%, #0d5c46 0%, #05291f 55%, #02140f 100%);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+    border-radius: 20px;
+    padding: 32px;
+    color: #ffffff;
+    box-shadow: 0 24px 48px -18px rgba(2, 20, 15, 0.36);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .dk-compare-badge-old {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #64748b;
+    background: #f1f5f9;
+    padding: 5px 12px;
+    border-radius: 8px;
+    width: fit-content;
+  }
+  .dk-compare-badge-new {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #022c22;
+    background: #6ee7b7;
+    padding: 5px 12px;
+    border-radius: 8px;
+    width: fit-content;
+  }
+  .dk-compare-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .dk-compare-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .dk-compare-card-old .dk-compare-list li { color: #475569; }
+  .dk-compare-card-new .dk-compare-list li { color: rgba(255, 255, 255, 0.9); }
+
+  /* BÖLÜM 3: TEKNİK YETENEK MATRİSİ (6 KART) */
+  .dk-matrix-grid {
+    max-width: 1240px;
+    margin: 0 auto 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .dk-matrix-card {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    border-radius: 20px;
+    padding: 26px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.28s ease;
+  }
+  .dk-matrix-card:hover {
+    transform: translateY(-4px);
+    border-color: #059669;
+    box-shadow: 0 20px 42px -18px rgba(5, 150, 105, 0.22);
+  }
+  .dk-matrix-num {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    color: #059669;
+    background: #ecfdf5;
+    border: 1px solid rgba(5, 150, 105, 0.2);
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .dk-matrix-card h3 {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 8px;
+    line-height: 1.3;
+  }
+  .dk-matrix-card p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #475569;
+    margin: 0;
+  }
+  .dk-matrix-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #059669;
+    padding-top: 12px;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  /* 2 SÜTUNLU ZÜMRÜT-OBSİDYEN STÜDYO MODALI */
+  .dk-oz-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10060;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .dk-oz-modal-backdrop.is-open { display: flex; }
+  .dk-oz-studio-dialog {
+    width: 100%;
+    max-width: 960px;
+    max-height: 88vh;
+    background: #ffffff;
+    border-radius: 26px;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    box-shadow: 0 32px 80px -20px rgba(15, 23, 42, 0.42);
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    overflow: hidden;
+    position: relative;
+  }
+  .dk-oz-studio-left {
+    background: radial-gradient(circle at 80% 18%, #0d5c46 0%, #05291f 55%, #02140f 100%);
+    color: #ffffff;
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    overflow-y: auto;
+  }
+  .dk-oz-studio-right {
+    background: #f8fafc;
+    padding: 32px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .dk-oz-studio-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #475569;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+  .dk-oz-studio-close:hover { background: #f1f5f9; color: #0f172a; }
+  .dk-sim-chip {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .dk-sim-chip.is-on {
+    border-color: #059669;
+    background: #ecfdf5;
+    color: #065f46;
+  }
+
+  @media (max-width: 1024px) {
+    .dk-oz-hero { grid-template-columns: 1fr; padding: 34px 26px; gap: 28px; }
+    .dk-matrix-grid { grid-template-columns: repeat(2, 1fr); }
+    .dk-oz-studio-dialog { grid-template-columns: 1fr; max-height: 92vh; overflow-y: auto; }
+  }
+  @media (max-width: 820px) {
+    .dk-bento-grid,
+    .dk-compare-grid { grid-template-columns: 1fr; }
+    .dk-compare-stage { padding: 26px 20px; }
+  }
+  @media (max-width: 640px) {
+    .dk-matrix-grid { grid-template-columns: 1fr; }
+    .dk-oz-main { padding: 22px 14px 10px; }
+  }
+</style>
+
+<main class="dk-oz-main">
+  <!-- HERO: MİMARİ KARŞILAMA -->
   <section class="dk-oz-hero">
     <div>
-      <div class="dk-eyebrow" style="margin-bottom: 14px;">
-        <span class="dk-eyebrow-line" aria-hidden="true"></span>
-        <span>PLATFORM MİMARİSİ &amp; MODÜLLER</span>
+      <div class="dk-oz-eyebrow">
+        <span class="dk-oz-eyebrow-line" aria-hidden="true"></span>
+        <span>PLATFORM MİMARİSİ &amp; TEKNİK YETKİNLİKLER</span>
       </div>
-      <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(32px,3.6vw,46px);font-weight:800;line-height:1.12;letter-spacing:-0.035em;color:#0f172a;margin:0 0 18px;">
-        Bilimsel Beslenme Planlama ve Eksiksiz Merkez Yönetimi
-      </h1>
-      <p style="font-family:'Inter',sans-serif;font-size:16px;line-height:1.65;color:#475569;margin:0 0 28px;">
-        Danışan kabulünden biyokimya takibine, DSÖ 2024 ve Türkomp referanslı 7 günlük beslenme programlarından marka antetli A4 PDF çıktılarına kadar tüm süreçleri tek merkezden yönetin.
+      <h1>Bilimsel Beslenme Planlama ve Eksiksiz Merkez Yönetimi</h1>
+      <p class="dk-oz-hero-lead">
+        DiyetKalfa, beslenme uzmanlarının günlük iş yükünü azaltmak için DSÖ 2024 ve TÜBER referanslı hesaplama motorunu, 6698 sayılı KVKK uyumlu yerel veri kasasını ve kurumsal A4 PDF stüdyosunu tek bir mimaride birleştirir.
       </p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;">
-        <a href="kayit.html" style="height:48px;padding:0 24px;border-radius:13px;background:linear-gradient(135deg,#064e3b 0%,#059669 100%);color:#ffffff;font-family:'Plus Jakarta Sans',sans-serif;font-size:14.5px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:0 12px 26px -8px rgba(5,150,105,0.45);">
-          <span>7 Gün Ücretsiz Başla →</span>
-        </a>
-        <a href="fiyatlar.html" style="height:48px;padding:0 22px;border-radius:13px;background:#ffffff;border:1.5px solid #cbd5e1;color:#0f172a;font-family:'Plus Jakarta Sans',sans-serif;font-size:14.5px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;">
-          <span>Fiyatları İncele</span>
-        </a>
+      <div class="dk-oz-hero-actions">
+        <a href="kayit.html" class="dk-oz-btn-primary">7 Gün Ücretsiz Başla &rarr;</a>
+        <a href="demo.html" class="dk-oz-btn-secondary">Canlı Demoyu İncele</a>
       </div>
     </div>
 
     <div class="dk-oz-obsidian">
       <div class="dk-oz-std-row">
-        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:800;color:#6ee7b7;padding-top:2px;">01</span>
+        <span class="dk-oz-std-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        </span>
         <div>
-          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:#ffffff;">Hızlı Program Motoru</div>
-          <div style="font-size:13px;color:rgba(255,255,255,0.75);margin-top:2px;">DSÖ 2024 &amp; TÜBER referanslı 7 günlük planlama</div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14.5px;font-weight:700;margin-bottom:3px;">DSÖ 2024 &amp; TÜBER Referans Motoru</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.5;">13.440+ Türkomp verisiyle makro, lif, tuz ve su hedeflerini anlık dengeler.</div>
         </div>
       </div>
       <div class="dk-oz-std-row">
-        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:800;color:#6ee7b7;padding-top:2px;">02</span>
+        <span class="dk-oz-std-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </span>
         <div>
-          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:#ffffff;">13.440+ Türkomp Besin</div>
-          <div style="font-size:13px;color:rgba(255,255,255,0.75);margin-top:2px;">Gramaj, glisemik indeks ve mikro besin verisi</div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14.5px;font-weight:700;margin-bottom:3px;">6698 Sayılı KVKK Yerel Veri Kasası</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.5;">Danışan kayıtları harici buluta aktarılmadan yalnızca kendi cihazınızda korunur.</div>
         </div>
       </div>
       <div class="dk-oz-std-row">
-        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:800;color:#6ee7b7;padding-top:2px;">03</span>
+        <span class="dk-oz-std-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </span>
         <div>
-          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:#ffffff;">Biyokimya &amp; HOMA-IR</div>
-          <div style="font-size:13px;color:rgba(255,255,255,0.75);margin-top:2px;">Referans aralığı odaklı karar destek takibi</div>
-        </div>
-      </div>
-      <div class="dk-oz-std-row">
-        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:800;color:#6ee7b7;padding-top:2px;">04</span>
-        <div>
-          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:#ffffff;">KVKK Yerel Veri Kasası</div>
-          <div style="font-size:13px;color:rgba(255,255,255,0.75);margin-top:2px;">Tarayıcı içi şifreli saklama ve 256-Bit SSL</div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14.5px;font-weight:700;margin-bottom:3px;">Kurumsal Antetli 7 Günlük A4 PDF</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.5;">Logonuz ve marka renginizle sayfa bölünmeden indirmeye hazır çok sayfalı çıktılar.</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. GERÇEKÇİ TEKNİK METRİK ŞERİDİ -->
-  <section class="stats-strip" style="background:#ffffff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;">
-    <div class="stats-inner">
-      <div class="stat-item">
-        <h3 style="color:#059669;font-family:'Plus Jakarta Sans',sans-serif;">12 Entegre Modül</h3>
-        <p>Tek Lisans Paketinde Tam Erişim</p>
+  <!-- BÖLÜM 1: 4 TEMEL MİMARİ GÜÇ (BENTO IZGARASI) -->
+  <section class="dk-oz-wrap" aria-labelledby="oz-bento-heading">
+    <div class="dk-oz-sec-head">
+      <div class="dk-oz-eyebrow" style="justify-content:center;">
+        <span class="dk-oz-eyebrow-line" aria-hidden="true"></span>
+        <span>4 TEMEL MİMARİ GÜÇ</span>
       </div>
-      <div class="stat-item">
-        <h3 style="color:#0f172a;font-family:'Plus Jakarta Sans',sans-serif;">13.440+ Türkomp Besin</h3>
-        <p>Yerel Gıda Kompozisyon Verisi</p>
-      </div>
-      <div class="stat-item">
-        <h3 style="color:#059669;font-family:'Plus Jakarta Sans',sans-serif;">A4 Marka Antetli PDF</h3>
-        <p>Kendi Logonuzla Baskıya Hazır Plan</p>
-      </div>
-      <div class="stat-item">
-        <h3 style="color:#0f172a;font-family:'Plus Jakarta Sans',sans-serif;">KVKK Yerel Mimari</h3>
-        <p>256-Bit SSL ve Cihaz İçi Saklama</p>
-      </div>
+      <h2 id="oz-bento-heading">Sıradan Tablolardan Farklı, Mesleki Odaklı Altyapı</h2>
+      <p>Her katmanı diyetisyenlerin gerçek seans ritmine göre mühendislik hassasiyetiyle kurgulanan dört ana teknoloji sütunu.</p>
+    </div>
+
+    <div class="dk-bento-grid">
+      <article class="dk-bento-card">
+        <div class="dk-bento-top">
+          <span class="dk-bento-tag">01 | BİLİMSEL REFERANS &amp; HESAPLAMA MOTORU</span>
+          <span class="dk-bento-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </span>
+        </div>
+        <h3>DSÖ 2024 ve TÜBER Uyumlu Makro-Mikro Dengeleme</h3>
+        <p>Danışanın yaş, boy, kilo ve fiziksel aktivite katsayısına (PAL) göre bazal metabolizma hızını ve günlük enerji gereksinimini hesaplar; karbonhidrat, protein, yağ oranlarının yanında günlük tuz, sodyum, lif ve su hedeflerini DSÖ 2024 referans limitleriyle eş zamanlı denetler.</p>
+      </article>
+
+      <article class="dk-bento-card">
+        <div class="dk-bento-top">
+          <span class="dk-bento-tag">02 | 6698 SAYILI KVKK YEREL MİMARİ</span>
+          <span class="dk-bento-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+        </div>
+        <h3>Cihaz İçi Şifreli Veri Kasası (Sıfır Bulut Sızıntısı)</h3>
+        <p>Hassas danışan ölçümleri, biyokimya sonuçları ve anamnez kayıtları harici üçüncü taraf sunuculara gönderilmeden doğrudan kendi cihazınızın yerel kasasında saklanır. Tek tıkla tam yedek alabilir, verilerinizi dilediğiniz cihaza güvenle taşıyabilirsiniz.</p>
+      </article>
+
+      <article class="dk-bento-card">
+        <div class="dk-bento-top">
+          <span class="dk-bento-tag">03 | KURUMSAL MARKA &amp; A4 PDF STÜDYOSU</span>
+          <span class="dk-bento-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+        </div>
+        <h3>Tek Tıkla Çok Sayfalı Antetli Çıktı Üretimi</h3>
+        <p>Merkezinizin logosunu, unvanını, iletişim bilgilerini ve imza alanını bir kez tanımlayın; oluşturduğunuz 7 günlük beslenme programları ve anamnez formları sayfa bölünmesi olmadan kusursuz A4 PDF formatında indirmeye ve yazdırmaya hazır hale gelsin.</p>
+      </article>
+
+      <article class="dk-bento-card">
+        <div class="dk-bento-top">
+          <span class="dk-bento-tag">04 | KURULUMSUZ &amp; AKICI ÇALIŞMA ALANI</span>
+          <span class="dk-bento-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </span>
+        </div>
+        <h3>Masaüstü, Tablet ve Mobilde Anında Erişim</h3>
+        <p>Herhangi bir program kurulumu, güncelleme beklemesi veya karmaşık sekme kalabalığı olmadan; tarayıcı üzerinden saniyeler içinde açılan, yerel Türk mutfağı besin havuzuyla saniyeler içinde alternatif üreten kesintisiz arayüz.</p>
+      </article>
     </div>
   </section>
 
-  <!-- 4. TÜM MODÜLLER GRID (9 ANA ÖZELLİK) -->
-  <section class="modules-section">
-    <div class="section-header">
-      <div class="dk-eyebrow" style="justify-content:center;margin-bottom:10px;">
-        <span class="dk-eyebrow-line" aria-hidden="true"></span>
-        <span>12 ENTEGRE PLATFORM MODÜLÜ</span>
+  <!-- BÖLÜM 2: GELENEKSEL YÖNTEM VS. DİYETKALFA -->
+  <section class="dk-compare-stage" aria-labelledby="oz-compare-heading">
+    <div class="dk-oz-sec-head" style="margin-bottom:32px;">
+      <div class="dk-oz-eyebrow" style="justify-content:center;">
+        <span class="dk-oz-eyebrow-line" aria-hidden="true"></span>
+        <span>İŞ AKIŞI KARŞILAŞTIRMASI</span>
       </div>
-      <h2 class="section-title" style="font-family:'Plus Jakarta Sans',sans-serif;">Merkezinizi Hızlandıran ve Büyüten Tüm Modüller</h2>
-      <p class="section-sub">Her modül kartına tıklayarak canlı etkileşimli önizleme ve detaylı çalışma adımlarını inceleyebilirsiniz.</p>
+      <h2 id="oz-compare-heading">Geleneksel Yöntem vs. DiyetKalfa</h2>
+      <p>Dağınık ofis dosyalarından tek merkezli, otomatik hesaplamalı profesyonel beslenme yönetimine geçin.</p>
     </div>
 
-    <div class="dk-oz-mod-grid">
-      <a href="cozumler.html?modul=beslenme-planlayici" class="dk-oz-mod-card dk-reveal-card"><div><div style="font-size:12px;font-weight:800;color:#059669;margin-bottom:8px;">01</div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;color:#0f172a;margin:0 0 8px;">7 Günlük Beslenme Planlayıcı</h3><p style="font-size:13.5px;color:#475569;line-height:1.6;margin:0;">DSÖ 2024 ve TÜBER referanslı otomatik makro, kalori ve alerjen filtreli 7 günlük planlama motoru.</p></div><span style="font-size:13px;font-weight:700;color:#059669;">Modülü İncele →</span></a>
-      <a href="cozumler.html?modul=besin-degisimi" class="dk-oz-mod-card dk-reveal-card"><div><div style="font-size:12px;font-weight:800;color:#059669;margin-bottom:8px;">02</div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;color:#0f172a;margin:0 0 8px;">Akıllı Besin Değişim Cetveli</h3><p style="font-size:13.5px;color:#475569;line-height:1.6;margin:0;">Ekmek, et, süt, meyve ve yağ değişim gruplarında kalori ve karbonhidrat eşdeğerli porsiyon hesabı.</p></div><span style="font-size:13px;font-weight:700;color:#059669;">Modülü İncele →</span></a>
-      <a href="cozumler.html?modul=biyokimya" class="dk-oz-mod-card dk-reveal-card"><div><div style="font-size:12px;font-weight:800;color:#059669;margin-bottom:8px;">03</div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;color:#0f172a;margin:0 0 8px;">Biyokimya &amp; HOMA-IR Takibi</h3><p style="font-size:13.5px;color:#475569;line-height:1.6;margin:0;">Açlık glukozu, insülin, HbA1c ve HOMA-IR referans aralığı odaklı beslenme planlama karar desteği.</p></div><span style="font-size:13px;font-weight:700;color:#059669;">Modülü İncele →</span></a>
-      <a href="cozumler.html?modul=turkomp" class="dk-oz-mod-card dk-reveal-card"><div><div style="font-size:12px;font-weight:800;color:#059669;margin-bottom:8px;">04</div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;color:#0f172a;margin:0 0 8px;">Besin Değişim &amp; Türkomp Veritabanı Kütüphanesi</h3><p style="font-size:13.5px;color:#475569;line-height:1.6;margin:0;">Glisemik indeks, posa ve mikro/makro değerleriyle Türkiye mutfağına tam uyumlu besin veri tabanı.</p></div><span style="font-size:13px;font-weight:700;color:#059669;">Modülü İncele →</span></a>
-      <a href="cozumler.html?modul=vucut-analizi" class="dk-oz-mod-card dk-reveal-card"><div><div style="font-size:12px;font-weight:800;color:#059669;margin-bottom:8px;">05</div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;color:#0f172a;margin:0 0 8px;">Vücut Kompozisyonu &amp; BIA Analizi</h3><p style="font-size:13.5px;color:#475569;line-height:1.6;margin:0;">Yağ yüzdesi, iskelet kas kütlesi, su oranı ve çevre ölçümlerinin haftalık gelişim grafikleri.</p></div><span style="font-size:13px;font-weight:700;color:#059669;">Modülü İncele →</span></a>
-      <a href="cozumler.html?modul=anamnez" class="dk-oz-mod-card dk-reveal-card"><div><div style="font-size:12px;font-weight:800;color:#059669;margin-bottom:8px;">06</div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;color:#0f172a;margin:0 0 8px;">Dijital Anamnez &amp; Danışan Formu</h3><p style="font-size:13.5px;color:#475569;line-height:1.6;margin:0;">Hastalık öyküsü, alerjen kısıtlamaları ve yaşam tarzı verileri için tıklanabilir dijital form.</p></div><span style="font-size:13px;font-weight:700;color:#059669;">Modülü İncele →</span></a>
-      <a href="cozumler.html?modul=danisan-kasasi" class="dk-oz-mod-card dk-reveal-card"><div><div style="font-size:12px;font-weight:800;color:#059669;margin-bottom:8px;">07</div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;color:#0f172a;margin:0 0 8px;">Danışan Kasası &amp; Yerel Arşiv</h3><p style="font-size:13.5px;color:#475569;line-height:1.6;margin:0;">KVKK uyumlu cihaz içi yerel bellekte hızlı arama, Excel aktarımı ve dosya arşivleme.</p></div><span style="font-size:13px;font-weight:700;color:#059669;">Modülü İncele →</span></a>
-      <a href="cozumler.html?modul=randevu-takvimi" class="dk-oz-mod-card dk-reveal-card"><div><div style="font-size:12px;font-weight:800;color:#059669;margin-bottom:8px;">08</div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;color:#0f172a;margin:0 0 8px;">Randevu &amp; WhatsApp Hatırlatıcı</h3><p style="font-size:13.5px;color:#475569;line-height:1.6;margin:0;">Online ve yüz yüze seans takvimi ile tek tıkla kişiselleştirilmiş hatırlatma mesajları.</p></div><span style="font-size:13px;font-weight:700;color:#059669;">Modülü İncele →</span></a>
-      <a href="cozumler.html?modul=kurumsal-pdf" class="dk-oz-mod-card dk-reveal-card"><div><div style="font-size:12px;font-weight:800;color:#059669;margin-bottom:8px;">09</div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;color:#0f172a;margin:0 0 8px;">Kurumsal Antetli A4 PDF Çıktı</h3><p style="font-size:13.5px;color:#475569;line-height:1.6;margin:0;">Kendi merkez logonuz ve marka renklerinizle tek tıkla yazdırılabilir prestijli A4 planlar.</p></div><span style="font-size:13px;font-weight:700;color:#059669;">Modülü İncele →</span></a>
-      <a href="cozumler.html?modul=pazar-listesi" class="dk-oz-mod-card dk-reveal-card"><div><div style="font-size:12px;font-weight:800;color:#059669;margin-bottom:8px;">10</div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;color:#0f172a;margin:0 0 8px;">Akıllı Pazar &amp; Alışveriş Listesi</h3><p style="font-size:13.5px;color:#475569;line-height:1.6;margin:0;">7 günlük menüden otomatik derlenen ve süpermarket reyonlarına göre gruplanan alışveriş listesi.</p></div><span style="font-size:13px;font-weight:700;color:#059669;">Modülü İncele →</span></a>
-      <a href="cozumler.html?modul=tahsilat-paket" class="dk-oz-mod-card dk-reveal-card"><div><div style="font-size:12px;font-weight:800;color:#059669;margin-bottom:8px;">11</div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;color:#0f172a;margin:0 0 8px;">Seans Paketi &amp; Tahsilat Yönetimi</h3><p style="font-size:13.5px;color:#475569;line-height:1.6;margin:0;">Kalan seans sayacı, paket yenileme takibi ve merkez gelir görünürlüğü.</p></div><span style="font-size:13px;font-weight:700;color:#059669;">Modülü İncele →</span></a>
-      <a href="cozumler.html?modul=bio-link-studyo" class="dk-oz-mod-card dk-reveal-card"><div><div style="font-size:12px;font-weight:800;color:#059669;margin-bottom:8px;">12</div><h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;color:#0f172a;margin:0 0 8px;">Bio Link &amp; Sosyal Medya Stüdyosu</h3><p style="font-size:13.5px;color:#475569;line-height:1.6;margin:0;">Kişisel dijital randevu vitrini ve diyetisyenlere özel Reels içerik kurguları.</p></div><span style="font-size:13px;font-weight:700;color:#059669;">Modülü İncele →</span></a>
-    </div>
-  </section>
-
-  <!-- 5. DERİNLEMESİNE İNCELEME & CANLI ÖNİZLEME -->
-  <section class="preview-section">
-    <div class="preview-inner">
-      <div>
-        <span class="section-badge">BİLİMSEL KANIT & HIZ</span>
-        <h2 class="section-title">Geleneksel Yazılımları Unutun, Zamanınızı Danışanlarınıza Ayırın</h2>
-        <p class="section-sub" style="margin-bottom: 24px;">
-          Eski Excel tabloları veya yavaş web siteleriyle saatlerinizi harcamayın. DiyetKalfa beslenme planlama motoru, bir haftalık beslenme programını tüm makro ve mikrolarıyla birlikte saniyeler içinde önünüze serer.
-        </p>
-        <ul style="list-style: none; margin-bottom: 30px;">
-          <li style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 700; color: var(--text-main);">
-            <span style="color: var(--luxury-green); font-size: 18px;">✓</span> Tek tıkla WhatsApp ve Lüks PDF paylaşımı
+    <div class="dk-compare-grid">
+      <div class="dk-compare-card-old">
+        <span class="dk-compare-badge-old">KLASİK DAĞINIK YÖNTEM</span>
+        <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:700;color:#0f172a;margin:0;">Manuel Dosya &amp; Zaman Kaybı</h3>
+        <ul class="dk-compare-list">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span>Her danışan için ayrı Word/Excel dosyaları arasında kopyala-yapıştır yapmak</span>
           </li>
-          <li style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 700; color: var(--text-main);">
-            <span style="color: var(--luxury-green); font-size: 18px;">✓</span> İnternet kopmalarına karşı otomatik yerel güvenli hafıza (Local Vault)
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span>Besin değişimlerini ve kalori/makro toplamlarını hesap makinesiyle tek tek kontrol etmek</span>
           </li>
-          <li style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 700; color: var(--text-main);">
-            <span style="color: var(--luxury-green); font-size: 18px;">✓</span> 7/24 Akıllı Beslenme Merkezi Asistanı ile anlık vaka, makro ve HOMA-IR hesaplama
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span>Alışveriş listesini ve tuz/sodyum dengesini manuel yazmak</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span>Farklı klasörlerde dağılan seans, tahsilat ve ölçüm notlarını aramak</span>
           </li>
         </ul>
-        <a href="fiyatlar.html" class="btn-gold">
-          <span>Paketleri ve Karşılaştırma Tablosunu Gör</span>
-          <span>→</span>
-        </a>
       </div>
 
-      <!-- Sağ Canlı Görsel Kartı -->
-      <div class="preview-visual">
-        <div class="preview-card-header">
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            <div>
-              <div style="font-weight: 800; font-size: 15px;">DiyetKalfa AI Protokol Motoru</div>
-              <div style="font-size: 11.5px; color: #b5a498;">Danışan Profili Analizi</div>
-            </div>
-          </div>
-          <span class="preview-badge-status">CANLI SİSTEM</span>
-        </div>
-
-        <div class="preview-item">
-          <div>
-            <div style="font-weight: 700; font-size: 13.5px;">DSÖ 2024 Glisemik İndeks Algoritması</div>
-            <div style="font-size: 11px; color: #94a3b8;">İnsülin salınımı ve tokluk hormon optimizasyonu</div>
-          </div>
-          <span style="color: #38bdf8; font-weight: 800; font-size: 12px;">Referanslı</span>
-        </div>
-
-        <div class="preview-item">
-          <div>
-            <div style="font-weight: 700; font-size: 13.5px;">Türkomp Besin Eşleştirme & Değişim</div>
-            <div style="font-size: 11px; color: #94a3b8;">Gramaj, porsiyon ve ev ölçüleri dönüşümü</div>
-          </div>
-          <span style="color: #38bdf8; font-weight: 800; font-size: 12px;">Aktif</span>
-        </div>
-
-        <div class="preview-item">
-          <div>
-            <div style="font-weight: 700; font-size: 13.5px;">Sonsuz Tekrarsız Beslenme Planı Motoru</div>
-            <div style="font-size: 11px; color: #94a3b8;">40 adımlık hafıza ile asla aynı menü gelmez</div>
-          </div>
-          <span style="color: #d4af37; font-weight: 800; font-size: 12px;">Sonsuz</span>
-        </div>
-
-        <div class="preview-item">
-          <div>
-            <div style="font-weight: 700; font-size: 13.5px;">KVKK 256-Bit SSL Çift Katmanlı Güvenlik</div>
-            <div style="font-size: 11px; color: #94a3b8;">Danışan ve biyokimya verileri dışarıya kapalı şifrelenir</div>
-          </div>
-          <span style="color: #38bdf8; font-weight: 800; font-size: 12px;">Şifreli</span>
-        </div>
+      <div class="dk-compare-card-new">
+        <span class="dk-compare-badge-new">DİYETKALFA BÜTÜNLEŞİK SİSTEM</span>
+        <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:700;color:#ffffff;margin:0;">Tek Profil, Otomatik Çıktı &amp; Tam Kontrol</h3>
+        <ul class="dk-compare-list">
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Tek danışan profilinden 7 günlük menü, alışveriş listesi ve A4 PDF'i aynı anda üretmek</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>13.440+ Türkomp verisiyle öğün değiştirirken kalori ve makro dengesini otomatik korumak</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Alerjen, glütensiz ve laktozsuz kısıtlamalarını tüm haftaya tek tıkla uygulamak</span>
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Ölçüm geçmişi, HOMA-IR takibi, seans paketi ve randevuları tek merkezde tutmak</span>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- 6. BOTTOM CALL TO ACTION -->
-  <!-- ============================================================== -->
-<!-- 3D İZOMETRİK ÖZELLİKLER MATRİSİ (IMAGE 2)                      -->
-<!-- ============================================================== -->
-<section class="dk-iso-features-section" id="dk-iso-features">
-  <div style="text-align: center; margin-bottom: 40px;">
-    <div class="dk-showcase-badge">
-      <span>GÜÇLÜ Beslenme Merkezi ENSTRÜMANLARI</span>
-    </div>
-    <h2 class="dk-showcase-title">Beslenme Merkezi Süreçlerinizi Büyüten Entegre Modüller</h2>
-    <p class="dk-showcase-subtitle">
-      Tek panel üzerinden randevu, tahsilat, seans paketi, finans ve SMS süreçlerinizi kesintisiz yönetin.
-    </p>
-  </div>
-
-  <div class="dk-iso-grid">
-    
-    <!-- 1. SMS Yönetimi -->
-    <div class="dk-iso-card">
-      <div class="dk-iso-icon-wrap">
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="6" y="10" width="46" height="34" rx="10" fill="url(#sms_grad)" filter="drop-shadow(0 6px 12px rgba(37,99,235,0.3))"/>
-          <path d="M16 44L10 52L26 44H52C55 44 57 42 57 39V15C57 12 55 10 52 10H16C13 10 11 12 11 15V39C11 42 13 44 16 44Z" fill="url(#sms_grad)"/>
-          <rect x="18" y="20" width="22" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.9"/>
-          <rect x="18" y="27" width="16" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.9"/>
-          <circle cx="48" cy="16" r="10" fill="#ef4444" filter="drop-shadow(0 4px 8px rgba(239,68,68,0.4))"/>
-          <path d="M48 21.5L44.5 18C43.5 17 43.5 15.4 44.5 14.4C45.5 13.4 47.1 13.4 48.1 14.4L48 14.5L47.9 14.4C48.9 13.4 50.5 13.4 51.5 14.4C52.5 15.4 52.5 17 51.5 18L48 21.5Z" fill="#ffffff"/>
-          <defs>
-            <linearGradient id="sms_grad" x1="6" y1="10" x2="52" y2="44" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#10b981"/>
-              <stop offset="1" stop-color="#059669"/>
-            </linearGradient>
-          </defs>
-        </svg>
+  <!-- BÖLÜM 3: TEKNİK YETENEK MATRİSİ & İNTERAKTİF ÖNİZLEME (6 KART) -->
+  <section class="dk-oz-wrap" aria-labelledby="oz-matrix-heading">
+    <div class="dk-oz-sec-head">
+      <div class="dk-oz-eyebrow" style="justify-content:center;">
+        <span class="dk-oz-eyebrow-line" aria-hidden="true"></span>
+        <span>TEKNİK YETENEK MATRİSİ</span>
       </div>
-      <h3 class="dk-iso-title">SMS Yönetimi</h3>
-      <p class="dk-iso-desc">
-        Danışanlarınıza randevularını hatırlatmayı sağlayan SMS, randevu tarihinden 1 gün önce sistem tarafından atılır. Böylelikle SMS atmak için uğraşmanıza gerek kalmaz.
-      </p>
-      <a href="javascript:void(0)" onclick="openDkFeatureDetail('sms')" class="dk-iso-link">Devamını oku →</a>
+      <h2 id="oz-matrix-heading">6 Somut Teknik Yetenek &amp; Canlı Stüdyo Önizlemesi</h2>
+      <p>Herhangi bir karta tıklayarak ilgili teknik mekanizmayı 2 sütunlu etkileşimli stüdyo penceresinde canlı test edin.</p>
     </div>
 
-    <!-- 2. Randevu Yönetimi -->
-    <div class="dk-iso-card">
-      <div class="dk-iso-icon-wrap">
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="8" y="14" width="48" height="42" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" filter="drop-shadow(0 6px 12px rgba(15,23,42,0.1))"/>
-          <rect x="8" y="14" width="48" height="14" rx="8" fill="url(#cal_grad)"/>
-          <rect x="18" y="8" width="6" height="10" rx="3" fill="#cbd5e1"/>
-          <rect x="40" y="8" width="6" height="10" rx="3" fill="#cbd5e1"/>
-          <circle cx="18" cy="36" r="3" fill="#f43f5e"/>
-          <circle cx="28" cy="36" r="3" fill="#10b981"/>
-          <circle cx="38" cy="36" r="3" fill="#10b981"/>
-          <circle cx="48" cy="36" r="3" fill="#cbd5e1"/>
-          <circle cx="18" cy="46" r="3" fill="#10b981"/>
-          <circle cx="28" cy="46" r="3" fill="#f43f5e"/>
-          <circle cx="38" cy="46" r="3" fill="#10b981"/>
-          <circle cx="48" cy="46" r="3" fill="#10b981"/>
-          <defs>
-            <linearGradient id="cal_grad" x1="8" y1="14" x2="56" y2="28" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#60a5fa"/>
-              <stop offset="1" stop-color="#059669"/>
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-      <h3 class="dk-iso-title">Randevu Yönetimi</h3>
-      <p class="dk-iso-desc">
-        Danışanlarınız online randevu bağlantısı üzerinden kolaylıkla randevu talebinde bulunabilir, siz de bu randevuları tek bir panel üzerinden yenilikçi bir şekilde yönetebilirsiniz.
-      </p>
-      <a href="javascript:void(0)" onclick="openDkFeatureDetail('randevu')" class="dk-iso-link">Devamını oku →</a>
-    </div>
+    <div class="dk-matrix-grid">
+      <button type="button" class="dk-matrix-card" onclick="openOzStudioModal('allergen')">
+        <div>
+          <span class="dk-matrix-num">01</span>
+          <h3>Otomatik Alerjen &amp; İntolerans Filtreleme</h3>
+          <p>Glütensiz, laktozsuz ve özel besin kısıtlamalarını 7 günlük menü üretiminde otomatik dışlar.</p>
+        </div>
+        <span class="dk-matrix-cta">Canlı Önizlemeyi Aç &rarr;</span>
+      </button>
 
-    <!-- 3. Tahsilat & Seans Paketi Takibi -->
-    <div class="dk-iso-card">
-      <div class="dk-iso-icon-wrap">
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 24C12 22 15 21 18 22L34 26C37 27 38 29 38 31L32 34L18 31C14 30 12 27 12 24Z" fill="#f59e0b" fill-opacity="0.8"/>
-          <ellipse cx="36" cy="18" rx="8" ry="4" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
-          <ellipse cx="38" cy="24" rx="8" ry="4" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
-          <path d="M16 46C16 43 19 41 24 42L44 47C48 48 50 51 49 54L43 57L24 53C19 52 16 49 16 46Z" fill="#ea580c"/>
-          <rect x="26" y="32" width="18" height="12" rx="2" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" transform="rotate(-8 26 32)"/>
-          <line x1="28" y1="36" x2="38" y2="35" stroke="#94a3b8" stroke-width="1.5"/>
-          <line x1="29" y1="40" x2="36" y2="39" stroke="#94a3b8" stroke-width="1.5"/>
-        </svg>
-      </div>
-      <h3 class="dk-iso-title">Tahsilat &amp; Seans Paketi Takibi</h3>
-      <p class="dk-iso-desc">
-        Danışanlarınızın tahsilat ve seans paketi bilgilerini kolay ve pratik bir şekilde tutabilir, hesap takibini belirli bir sistem dahilinde gerçekleştirerek tüm bilgilere tek panelden ulaşabilirsiniz.
-      </p>
-      <a href="javascript:void(0)" onclick="openDkFeatureDetail('adisyon')" class="dk-iso-link">Devamını oku →</a>
-    </div>
+      <button type="button" class="dk-matrix-card" onclick="openOzStudioModal('homair')">
+        <div>
+          <span class="dk-matrix-num">02</span>
+          <h3>HOMA-IR &amp; Referans Aralığı Karar Desteği</h3>
+          <p>Açlık glukozu ve insülin değerlerinden HOMA-IR skorunu anında hesaplayıp referans aralığını gösterir.</p>
+        </div>
+        <span class="dk-matrix-cta">Canlı Önizlemeyi Aç &rarr;</span>
+      </button>
 
-    <!-- 4. Hizmet & Seans Paketi Kataloğu -->
-    <div class="dk-iso-card">
-      <div class="dk-iso-icon-wrap">
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="8" y="48" width="48" height="6" rx="2" fill="#b45309"/>
-          <rect x="14" y="54" width="8" height="4" fill="#78350f"/>
-          <rect x="28" y="54" width="8" height="4" fill="#78350f"/>
-          <rect x="42" y="54" width="8" height="4" fill="#78350f"/>
-          <rect x="12" y="30" width="18" height="16" rx="2" fill="#059669" stroke="#059669" stroke-width="1.5"/>
-          <rect x="34" y="30" width="18" height="16" rx="2" fill="#059669" stroke="#059669" stroke-width="1.5"/>
-          <rect x="23" y="14" width="18" height="15" rx="2" fill="#10b981" stroke="#059669" stroke-width="1.5"/>
-          <line x1="21" y1="30" x2="21" y2="46" stroke="#fbbf24" stroke-width="1.5"/>
-          <line x1="43" y1="30" x2="43" y2="46" stroke="#fbbf24" stroke-width="1.5"/>
-          <line x1="32" y1="14" x2="32" y2="29" stroke="#fbbf24" stroke-width="1.5"/>
-        </svg>
-      </div>
-      <h3 class="dk-iso-title">Hizmet &amp; Seans Paketi Kataloğu</h3>
-      <p class="dk-iso-desc">
-        Diyet danışmanlığı, ölçüm analizi ve seans paketlerinizi tanımlayın; danışan bazlı paket kalan seanslarını tek ekrandan takip edin.
-      </p>
-      <a href="javascript:void(0)" onclick="openDkFeatureDetail('stok')" class="dk-iso-link">Devamını oku →</a>
-    </div>
+      <button type="button" class="dk-matrix-card" onclick="openOzStudioModal('grocery')">
+        <div>
+          <span class="dk-matrix-num">03</span>
+          <h3>Kategorize Pazar &amp; Alışveriş Listesi</h3>
+          <p>Oluşturulan 7 günlük menüdeki tüm malzemeleri reyon bazlı gruplayıp tek tıkla paylaşılabilir listeye dönüştürür.</p>
+        </div>
+        <span class="dk-matrix-cta">Canlı Önizlemeyi Aç &rarr;</span>
+      </button>
 
-    <!-- 5. Muhasebe Yönetimi -->
-    <div class="dk-iso-card">
-      <div class="dk-iso-icon-wrap">
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="22" y="18" width="30" height="40" rx="6" fill="#1e293b" filter="drop-shadow(0 6px 12px rgba(15,23,42,0.2))"/>
-          <rect x="26" y="24" width="22" height="9" rx="3" fill="#f59e0b"/>
-          <rect x="26" y="37" width="5" height="4" rx="1" fill="#e2e8f0"/>
-          <rect x="34" y="37" width="5" height="4" rx="1" fill="#e2e8f0"/>
-          <rect x="42" y="37" width="5" height="4" rx="1" fill="#ea580c"/>
-          <rect x="26" y="44" width="5" height="4" rx="1" fill="#e2e8f0"/>
-          <rect x="34" y="44" width="5" height="4" rx="1" fill="#e2e8f0"/>
-          <rect x="42" y="44" width="5" height="4" rx="1" fill="#10b981"/>
-          <ellipse cx="16" cy="48" rx="8" ry="4" fill="#fbbf24" stroke="#d97706"/>
-          <ellipse cx="16" cy="44" rx="8" ry="4" fill="#fbbf24" stroke="#d97706"/>
-          <ellipse cx="16" cy="40" rx="8" ry="4" fill="#fbbf24" stroke="#d97706"/>
-        </svg>
-      </div>
-      <h3 class="dk-iso-title">Ön Muhasebe &amp; Gelir Takibi</h3>
-      <p class="dk-iso-desc">
-        Finansal süreçleri çok daha kolay hale getiren ön muhasebe ve gelir takibi; sistem üzerinden stok, ciro ve gelir-gider kontrollerini gerçekleştirmenizi sağlar.
-      </p>
-      <a href="javascript:void(0)" onclick="openDkFeatureDetail('muhasebe')" class="dk-iso-link">Devamını oku →</a>
-    </div>
+      <button type="button" class="dk-matrix-card" onclick="openOzStudioModal('bia')">
+        <div>
+          <span class="dk-matrix-num">04</span>
+          <h3>BIA &amp; Çevre Ölçümü Gelişim Grafikleri</h3>
+          <p>Kilo, yağ yüzdesi, kas kütlesi ve bel-kalça değişimlerini seans bazlı karşılaştırmalı grafiklerle sunar.</p>
+        </div>
+        <span class="dk-matrix-cta">Canlı Önizlemeyi Aç &rarr;</span>
+      </button>
 
-    <!-- 6. Her Cihazdan Mobil Erişim -->
-    <div class="dk-iso-card">
-      <div class="dk-iso-icon-wrap">
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="18" y="10" width="28" height="48" rx="7" fill="#0f172a" filter="drop-shadow(0 8px 16px rgba(15,23,42,0.25))"/>
-          <rect x="21" y="15" width="22" height="38" rx="4" fill="url(#phone_screen)"/>
-          <circle cx="32" cy="12.5" r="1.5" fill="#64748b"/>
-          <rect x="24" y="20" width="16" height="4" rx="2" fill="#38bdf8"/>
-          <rect x="24" y="28" width="10" height="3" rx="1.5" fill="#ffffff" fill-opacity="0.8"/>
-          <rect x="24" y="34" width="16" height="8" rx="3" fill="#ffffff" fill-opacity="0.9"/>
-          <defs>
-            <linearGradient id="phone_screen" x1="21" y1="15" x2="43" y2="53" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#059669"/>
-              <stop offset="1" stop-color="#0284c7"/>
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-      <h3 class="dk-iso-title">Her Cihazdan Mobil Erişim</h3>
-      <p class="dk-iso-desc">
-        Bilgisayar, tablet ve telefonunuzdan hiçbir kurulum gerektirmeden tarayıcı üzerinden tüm danışan ve randevu süreçlerinizi yönetin.
-      </p>
-      <a href="javascript:void(0)" onclick="openDkFeatureDetail('mobil')" class="dk-iso-link">Devamını oku →</a>
-    </div>
+      <button type="button" class="dk-matrix-card" onclick="openOzStudioModal('sessions')">
+        <div>
+          <span class="dk-matrix-num">05</span>
+          <h3>Seans Paketi &amp; Bakiye Takip Mekanizması</h3>
+          <p>Tanımlanan danışmanlık paketlerinden kalan seansları ve ödeme durumunu sade finans kartlarıyla izler.</p>
+        </div>
+        <span class="dk-matrix-cta">Canlı Önizlemeyi Aç &rarr;</span>
+      </button>
 
-  </div>
-</section>
-
-<!-- ============================================================== -->
-
-
-<section class="bottom-cta-banner" style="background: linear-gradient(160deg, #064e3b 0%, #022c22 100%) !important; border-top: none !important;">
-    <div class="cta-inner">
-      <div class="dk-eyebrow" style="color: #a7f3d0; margin-bottom: 18px;">
-        <span class="dk-eyebrow-line" style="background: #34d399;" aria-hidden="true"></span>
-        <span>7 GÜN ÜCRETSİZ &amp; KURULUMSUZ DENEYİM</span>
-      </div>
-      <h2>Beslenme Merkezinizi Geleceğin Teknolojisiyle Donatın</h2>
-      <p>
-        Kredi kartı bilgisi girmeden 7 günlük tam yetkili denemenizi hemen başlatın; kendi logonuzu tanımlayın ve danışanlarınıza bilimsel standartlarda hizmet verin.
-      </p>
-      <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
-        <a href="kayit.html" class="dk-cta-btn-white">
-          <span>7 Günlük Ücretsiz Denemeyi Başlat</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-        </a>
-        <a href="demo.html" class="dk-cta-btn-glass">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><polygon points="10 7 15 10 10 13 10 7"/></svg>
-          <span>Canlı Demoyu İncele</span>
-        </a>
-      </div>
+      <button type="button" class="dk-matrix-card" onclick="openOzStudioModal('biolink')">
+        <div>
+          <span class="dk-matrix-num">06</span>
+          <h3>Kişisel Randevu Vitrini (Bio Link)</h3>
+          <p>Danışanlarınızın uzmanlık alanlarınızı ve iletişim kanallarınızı tek bağlantıda görebileceği kurumsal vitrin sayfası.</p>
+        </div>
+        <span class="dk-matrix-cta">Canlı Önizlemeyi Aç &rarr;</span>
+      </button>
     </div>
   </section>
+</main>
 
-  <!-- 7. FOOTER -->
-    <!-- ============================================================ -->
-  <!-- KURUMSAL ROYAL SAPPHIRE & 3D EMBOSSED PRESTİJ FOOTER          -->
-  <!-- ============================================================ -->
-    <!-- ============================================================ -->
-  <!-- DİYETKALFA LUXURY 4-COLUMN JUSTIFIED SAPPHIRE FOOTER         -->
-  <!-- ============================================================ -->
-    <!-- KATMAN A: YÜKSELTİLMİŞ LÜKS OBSİDYEN-ZÜMRÜT CTA SAHNESİ -->
+<!-- 2 SÜTUNLU ZÜMRÜT-OBSİDYEN STÜDYO MODALI -->
+<div id="dk-oz-studio-modal" class="dk-oz-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="dk-oz-modal-title" onclick="if(event.target===this) closeOzStudioModal();">
+  <div class="dk-oz-studio-dialog">
+    <button type="button" class="dk-oz-studio-close" onclick="closeOzStudioModal()" aria-label="Pencereyi Kapat">&times;</button>
+    <div class="dk-oz-studio-left">
+      <div>
+        <div id="dk-oz-modal-num" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.14em;color:#6ee7b7;margin-bottom:10px;">TEKNİK YETENEK 01</div>
+        <h2 id="dk-oz-modal-title" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:23px;font-weight:700;line-height:1.25;margin:0 0 12px;color:#ffffff;"></h2>
+        <p id="dk-oz-modal-desc" style="font-size:14px;line-height:1.6;color:rgba(255,255,255,0.82);margin:0 0 20px;"></p>
+        <ul id="dk-oz-modal-bullets" style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:13px;color:rgba(255,255,255,0.88);"></ul>
+      </div>
+      <div style="padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="kayit.html" style="height:42px;padding:0 20px;border-radius:10px;background:#ffffff;color:#064e3b;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;">7 Gün Ücretsiz Dene &rarr;</a>
+        <a href="demo.html" style="height:42px;padding:0 16px;border-radius:10px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.25);color:#ffffff;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;">Canlı Demo</a>
+      </div>
+    </div>
+    <div class="dk-oz-studio-right">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;color:#059669;text-transform:uppercase;">CANLI ETKİLEŞİMLİ SİMÜLATÖR</div>
+      <div id="dk-oz-modal-sim"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    var STUDIO_DATA = {
+      allergen: {
+        num: 'TEKNİK YETENEK 01',
+        title: 'Otomatik Alerjen & İntolerans Filtreleme',
+        desc: 'Seçilen besin kısıtlamaları 7 günlük Türk mutfağı havuzunda anlık dışlanır; her öğün değişiminde güvenli alternatifler sunulur.',
+        bullets: [
+          'Glütensiz, Laktozsuz ve Vejetaryen filtreleri tüm haftaya eş zamanlı uygulanır',
+          'Yerel Türk mutfağı havuzundan dengeli alternatifler seçilir',
+          'Öğün değiştirme sırasında seçili kısıtlamalar korunur'
+        ],
+        render: function() {
+          return '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">' +
+            '<button type="button" class="dk-sim-chip is-on" data-alg="gluten" onclick="dkToggleOzAlg(this)">Glütensiz</button>' +
+            '<button type="button" class="dk-sim-chip" data-alg="laktoz" onclick="dkToggleOzAlg(this)">Laktozsuz</button>' +
+            '<button type="button" class="dk-sim-chip" data-alg="vejetaryen" onclick="dkToggleOzAlg(this)">Vejetaryen</button>' +
+          '</div>' +
+          '<div id="dk-oz-alg-result" style="display:grid;gap:10px;"></div>';
+        },
+        init: function() { window.dkRenderOzAlg(); }
+      },
+      homair: {
+        num: 'TEKNİK YETENEK 02',
+        title: 'HOMA-IR & Referans Aralığı Karar Desteği',
+        desc: 'Açlık glukozu ve açlık insülini değerlerinden HOMA-IR skorunu standart formülle hesaplayıp referans aralığıyla birlikte raporlar.',
+        bullets: [
+          'Standart formül: (Açlık Glukozu x Açlık İnsülini) / 405',
+          'Referans aralığı bilgilendirmesi ile hızlı takip',
+          'Tıbbi tanı amacı taşımayan bilimsel karar destek notu'
+        ],
+        render: function() {
+          return '<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;display:grid;gap:14px;">' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">' +
+              '<div><label style="display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:5px;">Açlık Glukozu (mg/dL)</label><input id="oz-sim-glu" type="number" value="96" oninput="dkCalcOzHoma()" style="width:100%;height:40px;padding:0 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;"></div>' +
+              '<div><label style="display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:5px;">Açlık İnsülini (uIU/mL)</label><input id="oz-sim-ins" type="number" value="11" oninput="dkCalcOzHoma()" style="width:100%;height:40px;padding:0 12px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:14px;"></div>' +
+            '</div>' +
+            '<div id="oz-sim-homa-out" style="background:#ecfdf5;border:1px solid rgba(5,150,105,0.25);border-radius:12px;padding:14px;"></div>' +
+          '</div>';
+        },
+        init: function() { window.dkCalcOzHoma(); }
+      },
+      grocery: {
+        num: 'TEKNİK YETENEK 03',
+        title: 'Kategorize Pazar & Alışveriş Listesi',
+        desc: '7 günlük beslenme programındaki malzemeler otomatik olarak Manav, Protein, Süt-Peynir ve Kuru Bakliyat reyonlarına ayrılır.',
+        bullets: [
+          'Tekrarlanan ürünler otomatik birleştirilir',
+          'Reyon bazlı temiz liste tek tıkla kopyalanır veya yazdırılır',
+          'Danışanların alışveriş uyumunu doğrudan artırır'
+        ],
+        render: function() {
+          return '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">' +
+            '<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;"><div style="font-size:12px;font-weight:700;color:#059669;margin-bottom:8px;">MANAV &amp; YEŞİLLİKLER</div><div style="font-size:13px;color:#334155;line-height:1.7;">Domates, Salatalık, Roka<br>Taze Ispanak, Kabak<br>Elma, Armut, Limon</div></div>' +
+            '<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;"><div style="font-size:12px;font-weight:700;color:#059669;margin-bottom:8px;">PROTEİN &amp; SÜT GRUBU</div><div style="font-size:13px;color:#334155;line-height:1.7;">Yumurta (12 adet)<br>Tavuk Göğsü, Levrek<br>Ev Yoğurdu, Lor Peyniri</div></div>' +
+          '</div>';
+        }
+      },
+      bia: {
+        num: 'TEKNİK YETENEK 04',
+        title: 'BIA & Çevre Ölçümü Gelişim Grafikleri',
+        desc: 'Vücut ağırlığı, yağ oranı, kas kütlesi ve bel-kalça ölçümlerini seanslar arasında net kıyaslama kartlarıyla izleyin.',
+        bullets: [
+          'Seanslar arası net değişim otomatik hesaplanır',
+          'Yağ kaybı ve kas koruma dengesi tek bakışta görülür',
+          'Danışan motivasyonunu destekleyen görsel takip'
+        ],
+        render: function() {
+          return '<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;display:grid;gap:12px;">' +
+            '<div style="display:flex;justify-content:space-between;font-size:13px;"><span>Vücut Ağırlığı (4 Hafta)</span><strong style="color:#059669;">76.4 kg &rarr; 72.1 kg (-4.3 kg)</strong></div>' +
+            '<div style="height:8px;background:#f1f5f9;border-radius:999px;overflow:hidden;"><div style="width:74%;height:100%;background:linear-gradient(90deg,#059669,#34d399);"></div></div>' +
+            '<div style="display:flex;justify-content:space-between;font-size:13px;"><span>Vücut Yağ Oranı</span><strong style="color:#059669;">%31.8 &rarr; %28.4 (-%3.4)</strong></div>' +
+            '<div style="height:8px;background:#f1f5f9;border-radius:999px;overflow:hidden;"><div style="width:68%;height:100%;background:linear-gradient(90deg,#059669,#34d399);"></div></div>' +
+            '<div style="display:flex;justify-content:space-between;font-size:13px;"><span>Kas Kütlesi Koruması</span><strong style="color:#0f172a;">47.2 kg (+0.3 kg)</strong></div>' +
+          '</div>';
+        }
+      },
+      sessions: {
+        num: 'TEKNİK YETENEK 05',
+        title: 'Seans Paketi & Bakiye Takip Mekanizması',
+        desc: 'Tanımlanan 4, 8 veya 12 seanslık paketlerde kalan seans adedini ve tahsilat durumunu tek ekranda takip edin.',
+        bullets: [
+          'Kalan seans ve tamamlanan seans sayaçları',
+          'Tahsilat tamamlandı / kısmi bakiye net durumu',
+          'Danışan kasasıyla tam entegre kayıt yapısı'
+        ],
+        render: function() {
+          return '<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;display:grid;gap:12px;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-weight:700;color:#0f172a;font-size:14px;">8 Seanslık Takip Paketi</div><div style="font-size:12px;color:#64748b;">Tamamlanan: 5 | Kalan: 3 Seans</div></div><span style="background:#ecfdf5;color:#065f46;font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:8px;">Tahsilat Tamam</span></div>' +
+            '<div style="height:8px;background:#f1f5f9;border-radius:999px;overflow:hidden;"><div style="width:62.5%;height:100%;background:#059669;"></div></div>' +
+          '</div>';
+        }
+      },
+      biolink: {
+        num: 'TEKNİK YETENEK 06',
+        title: 'Kişisel Randevu Vitrini (Bio Link)',
+        desc: 'Instagram ve WhatsApp profilinizde paylaşabileceğiniz, merkezinizin renk ve logosunu taşıyan canlı kurumsal vitrin bağlantısı.',
+        bullets: [
+          'Uzmanlık alanları, adres ve iletişim tek sayfada',
+          'Mobil uyumlu, hızlı açılan kurumsal profil görünümü',
+          'Doğrudan randevu talebi ve mesaj yönlendirmesi'
+        ],
+        render: function() {
+          return '<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;padding:20px;text-align:center;">' +
+            '<div style="width:46px;height:46px;border-radius:14px;background:#059669;color:#ffffff;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;">DK</div>' +
+            '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-weight:700;color:#0f172a;font-size:15px;">Merkez veya Ofis Adınız</div>' +
+            '<div style="font-size:12px;color:#64748b;margin:4px 0 14px;">Kişiye Özel Beslenme &amp; Online Takip</div>' +
+            '<div style="display:grid;gap:8px;"><div style="padding:9px;border-radius:10px;background:#059669;color:#ffffff;font-size:12.5px;font-weight:700;">Online Randevu Talebi</div><div style="padding:9px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;color:#0f172a;font-size:12.5px;font-weight:600;">Uzmanlık Alanları &amp; Konum</div></div>' +
+          '</div>';
+        }
+      }
+    };
+
+    window.dkToggleOzAlg = function(btn) {
+      btn.classList.toggle('is-on');
+      window.dkRenderOzAlg();
+    };
+
+    window.dkRenderOzAlg = function() {
+      var box = document.getElementById('dk-oz-alg-result');
+      if (!box) return;
+      var active = Array.from(document.querySelectorAll('#dk-oz-modal-sim .dk-sim-chip.is-on')).map(function(b) { return b.getAttribute('data-alg'); });
+      var pool = [
+        { name: 'Ispanaklı & Lor Peynirli Tava Omleti', tags: ['gluten', 'vejetaryen'] },
+        { name: 'Fırında Sebzeli Levrek & Bol Roka Salatası', tags: ['gluten', 'laktoz'] },
+        { name: 'Zeytinyağlı Mercimekli & Sebzeli Karabuğday Kasesi', tags: ['gluten', 'laktoz', 'vejetaryen'] },
+        { name: 'Zeytinyağlı Nohutlu Sebze Güveç & Salata', tags: ['gluten', 'laktoz', 'vejetaryen'] }
+      ];
+      var filtered = pool.filter(function(item) {
+        return active.every(function(f) { return item.tags.indexOf(f) !== -1; });
+      });
+      box.innerHTML = filtered.map(function(it) {
+        return '<div style="background:#ffffff;border:1px solid #e2e8f0;border-left:3px solid #059669;border-radius:10px;padding:11px 14px;font-size:13px;font-weight:600;color:#0f172a;">' + it.name + '</div>';
+      }).join('');
+    };
+
+    window.dkCalcOzHoma = function() {
+      var g = parseFloat(document.getElementById('oz-sim-glu').value) || 0;
+      var i = parseFloat(document.getElementById('oz-sim-ins').value) || 0;
+      var score = ((g * i) / 405).toFixed(2);
+      var out = document.getElementById('oz-sim-homa-out');
+      if (!out) return;
+      var note = Number(score) < 2.5 ? 'Referans aralığı içinde (< 2.5)' : 'Referans eşiği üzeri (>= 2.5) — Düşük glisemik yüklü planlama önerilir';
+      out.innerHTML = '<div style="font-size:12px;color:#065f46;font-weight:700;">HESAPLANAN HOMA-IR SKORU</div>' +
+        '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:26px;font-weight:800;color:#0f172a;margin:4px 0;">' + score + '</div>' +
+        '<div style="font-size:12.5px;color:#334155;">' + note + '</div>';
+    };
+
+    window.openOzStudioModal = function(key) {
+      var data = STUDIO_DATA[key];
+      if (!data) return;
+      document.getElementById('dk-oz-modal-num').textContent = data.num;
+      document.getElementById('dk-oz-modal-title').textContent = data.title;
+      document.getElementById('dk-oz-modal-desc').textContent = data.desc;
+      document.getElementById('dk-oz-modal-bullets').innerHTML = data.bullets.map(function(b) {
+        return '<li style="display:flex;align-items:flex-start;gap:8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><polyline points="20 6 9 17 4 12"/></svg><span>' + b + '</span></li>';
+      }).join('');
+      document.getElementById('dk-oz-modal-sim').innerHTML = data.render();
+      if (typeof data.init === 'function') data.init();
+      document.getElementById('dk-oz-studio-modal').classList.add('is-open');
+    };
+
+    window.closeOzStudioModal = function() {
+      var m = document.getElementById('dk-oz-studio-modal');
+      if (m) m.classList.remove('is-open');
+    };
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') window.closeOzStudioModal();
+    });
+  })();
+</script>
+<!-- KATMAN A: YÜKSELTİLMİŞ LÜKS OBSİDYEN-ZÜMRÜT CTA SAHNESİ -->
 <div class="dk-footer-cta-wrap">
   <div class="dk-footer-cta-stage">
     <div class="dk-footer-cta-copy">
@@ -2197,7 +2647,7 @@ function handleModalLogin(e) {
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }
 </script>
-  <script src="diyetkalfa_legal_modal.js?v=20261213o"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261213q"></script>
   <script src="diyetkalfa_luxury_showcase.js"></script>
 
 <!-- DK-OZELLIKLER-SCROLL-REVEAL-START -->
