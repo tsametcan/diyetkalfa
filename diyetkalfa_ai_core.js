@@ -47,7 +47,7 @@ function getAiResponse(rawQuery) {
       '<div style="margin-top: 6px; color: #475569; line-height: 1.5;">' +
         'DiyetKalfa; klinik sahibi diyetisyenlerin danışan kabulünden diyet listesi oluşturmaya, tahlil yorumlamadan randevu ve SMS yönetimine kadar tüm süreçlerini tek ekrandan yürüten <strong>Yapay Zeka Destekli Klinik İşletim Sistemi</strong>dir.' +
         '<div style="margin-top: 6px;">• 🥗 <strong>DSÖ 2024 Diyet Planlayıcı:</strong> Saniyeler içinde kişiye özel 7 günlük beslenme planı ve sonsuz menü değişimi.</div>' +
-        '<div>• 🩸 <strong>HOMA-IR Laboratuvar Analizi:</strong> Açlık glukoz & insülin metabolik risk analizi.</div>' +
+        '<div>• <strong>HOMA-IR Referans Aralığı Takibi:</strong> Açlık glukoz ve insülin değerleri için referans aralığı değerlendirmesi.</div>' +
         '<div>• 📅 <strong>Akıllı Randevu Takvimi:</strong> Telefon rehberi bağlama & otomatik seans SMS bildirimi.</div>' +
         '<div>• 📊 <strong>Excel Danışan Çizelgesi:</strong> Excel’den toplu kopyala-yapıştır ve canlı kilo takibi.</div>' +
       '</div>' +
@@ -172,7 +172,7 @@ function getAiResponse(rawQuery) {
       '<div style="margin-top: 6px; color: #475569; line-height: 1.55;">' +
         'Metformin kullanan veya insülin direnci tespit edilen danışanlar için klinik yönergelerimiz:' +
         '<ul style="margin: 4px 0 0 16px; padding: 0;">' +
-          '<li><strong>Düşük Glisemik İndeks (GI):</strong> Diyet Planlayıcı modülünden <em>\"İnsülin Direnci & HOMA-IR > 2.5\"</em> hazır klinik protokolünü seçebilirsiniz.</li>' +
+          '<li><strong>Düşük Glisemik İndeks (GI):</strong> Diyet Planlayıcı modülünden <em>\"İnsülin Direnci & HOMA-IR > 2.5\"</em> hazır bilimsel beslenme programını seçebilirsiniz.</li>' +
           '<li><strong>Kompleks Posa & Lif Dağılımı:</strong> Günlük en az 28-30g posa hedeflenir; rafine karbonhidratlar yerine kinoa, karabuğday ve baklagil entegre edilir.</li>' +
           '<li><strong>Gece Hipoglisemi Kalkanı:</strong> Metformin kaynaklı gece açlık krizlerini önlemek için tarçınlı kefir veya cevizli yoğurt gece metabolik ara öğünü olarak verilir.</li>' +
           '<li><strong>HOMA-IR Takibi:</strong> Tahlil & Laboratuvar modülünden açlık glukoz ve insülin değerlerini kaydederek metabolik düzelmeyi grafik üzerinden takip edebilirsiniz.</li>' +
@@ -188,7 +188,7 @@ function getAiResponse(rawQuery) {
   if (qNorm.includes('tahlil') || qNorm.includes('laboratuvar') || qNorm.includes('homa') || qNorm.includes('kan') || qNorm.includes('insulin') || qNorm.includes('glukoz') || qNorm.includes('glisemik') || qNorm.includes('dso') || qNorm.includes('who')) {
     return '<div><strong>🩺 DSÖ 2024 & HOMA-IR Akıllı Analiz Motoru:</strong></div>' +
       '<div style="margin-top: 6px; color: #475569; line-height: 1.5;">' +
-        'Danışanınızın açlık kan şekeri (glukoz) ve açlık insülin değerlerini girerek saniyeler içinde <strong>HOMA-IR metabolik risk skoru</strong>nu ve insülin direnci seviyesini hesaplayabilirsiniz. Sistem, değere göre düşük glisemik indeksli bilimsel beslenme protokolleri önerir.' +
+        'Danışanınızın açlık kan şekeri (glukoz) ve açlık insülin değerlerini girerek saniyeler içinde <strong>HOMA-IR referans aralığı takibi</strong>ni yapabilirsiniz. Sistem, değere göre düşük glisemik indeksli bilimsel beslenme programları önerir.' +
       '</div>' +
       '<div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">' +
         '<a href="ozellikler.html" class="ai-link-btn" style="background: #163b2c; color: #fff;">🔬 Klinik Özellikleri İncele →</a>' +
@@ -223,7 +223,7 @@ function getAiResponse(rawQuery) {
 
   // 14. PCOS (POLİKİSTİK OVER SENDROMU)
   if (qNorm.includes('pcos') || qNorm.includes('polikistik') || qNorm.includes('over')) {
-    return '<div><strong>🌸 PCOS (Polikistik Over Sendromu) Klinik Protokolü:</strong></div>' +
+    return '<div><strong>PCOS (Polikistik Over Sendromu) Bilimsel Beslenme Programı:</strong></div>' +
       '<div style="margin-top: 6px; color: #475569; line-height: 1.5;">' +
         'PCOS vakalarında hedef; hiperinsülinemi ve androjen seviyesini dengelemektir:' +
         '<ul style="margin: 4px 0 0 16px; padding: 0;">' +

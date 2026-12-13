@@ -275,7 +275,7 @@
           'Biyokimya Laboratuvarı & 3 Branşlı Örnek Anamnez Formları',
           [
             '<strong>Tahlil &amp; Kan Laboratuvarı</strong> sekmesine tıklayın.',
-            'Açlık glukozu, insülin, HbA1c, lipid, tiroid ve vitamin değerlerini girerek HOMA-IR ve kardiyovasküler risk analizini anında alın.',
+            'Açlık glukozu, insülin, HbA1c, lipid, tiroid ve vitamin değerlerini girerek HOMA-IR ve referans aralığı takibini anında alın.',
             'Sayfanın alt bölümündeki <strong>Örnek Klinik Anamnez, Postür &amp; Onam Formları</strong> alanından Diyet (14 Bölüm), Klinik Pilates &amp; Postür veya Zayıflama Cihazı formunu seçip kaydedebilir veya yazdırabilirsiniz.'
           ],
           'Anamnez şablonları yalnızca Tahlil & Biyokimya sekmesinde düzenli tek bir alanda bulunur.',
@@ -653,8 +653,8 @@
         '<div style="margin-top:6px;color:inherit;line-height:1.55;">Bana doğrudan şu konularda soru sorabilirsiniz:</div>' +
         '<ul style="margin:6px 0 0 16px;padding:0;color:inherit;line-height:1.55;">' +
           '<li><strong>Canlı Hesaplama:</strong> <em>"68 kg 165 cm 30 yaş kadın günlük kalori ve su"</em> veya <em>"Glukoz 112 insülin 17 HOMA-IR"</em></li>' +
-          '<li><strong>Klinik Protokol:</strong> PCOS, Hashimoto, İnsülin Direnci, Sporcu, Aralıklı Oruç, Gebelik, Ödem</li>' +
-          '<li><strong>Panel İşlemleri:</strong> Adisyon/Kasa, Reels Üretimi, Gerçek SMS, Bio Link, Tema Renkleri, Fiyatlar</li>' +
+          '<li><strong>Bilimsel Beslenme Programı:</strong> PCOS, Hashimoto, İnsülin Direnci, Sporcu, Aralıklı Oruç, Gebelik, Ödem</li>' +
+          '<li><strong>Panel İşlemleri:</strong> Tahsilat / Seans Paketi Kasası, Reels Üretimi, Gerçek SMS, Bio Link, Tema Renkleri, Fiyatlar</li>' +
         '</ul>';
     }
 

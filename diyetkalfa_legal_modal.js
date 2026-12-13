@@ -457,8 +457,14 @@
             <div id="legal-doc-body" class="dk-modal-body" style="flex: 1; overflow-y: auto; background: #ffffff; padding: 18px 26px; font-size: 13.5px; color: #334155; line-height: 1.65;"></div>
 
             <div class="dk-modal-footer" style="padding: 14px 26px; border-top: 1.5px solid #e2e8f0; background: #f8fafc; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-              <span style="font-size: 11px; color: #64748b;">${LEGAL_COMPANY_INFO.companyName} • Yürürlük: ${LEGAL_COMPANY_INFO.effectiveYear}</span>
-              <button type="button" onclick="closeLegalModal()" style="background: #065f46; color: #ffffff; border: none; padding: 10px 22px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">Okudum &amp; Kapat</button>
+              <span style="font-size: 11px; color: #64748b;">${LEGAL_COMPANY_INFO.companyName} | Yürürlük: ${LEGAL_COMPANY_INFO.effectiveYear}</span>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <button type="button" onclick="printLegalModalDoc()" style="background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; padding: 9px 16px; border-radius: 10px; font-weight: 700; font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  <span>Yazdır</span>
+                </button>
+                <button type="button" onclick="closeLegalModal()" style="background: #065f46; color: #ffffff; border: none; padding: 10px 22px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer;">Okudum &amp; Kapat</button>
+              </div>
             </div>
           </div>
         </div>
@@ -662,6 +668,21 @@
   window.closeLegalModal = function () {
     var modal = document.getElementById('modal-legal-doc');
     if (modal) modal.style.display = 'none';
+  };
+
+  window.printLegalModalDoc = function () {
+    var titleEl = document.getElementById('legal-doc-title');
+    var subEl = document.getElementById('legal-doc-subtitle');
+    var bodyEl = document.getElementById('legal-doc-body');
+    var title = titleEl ? titleEl.textContent : 'Yasal Bilgilendirme';
+    var sub = subEl ? subEl.textContent : '';
+    var body = bodyEl ? bodyEl.innerHTML : '';
+    var w = window.open('', '_blank', 'width=820,height=720');
+    if (!w) { window.print(); return; }
+    w.document.write('<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>' + title + ' - DiyetKalfa</title><style>body{font-family:system-ui,-apple-system,sans-serif;padding:32px;color:#0f172a;line-height:1.6;max-width:760px;margin:0 auto;}h1{font-size:20px;margin:0 0 6px;}p.sub{color:#475569;font-size:13px;margin:0 0 18px;border-bottom:1px solid #e2e8f0;padding-bottom:12px;}h4{font-size:14px;margin:16px 0 6px;}ul{padding-left:18px;}</style></head><body><h1>' + title + '</h1><p class="sub">' + sub + '</p>' + body + '</body></html>');
+    w.document.close();
+    w.focus();
+    setTimeout(function () { w.print(); }, 250);
   };
 
   document.addEventListener('keydown', function (e) {
