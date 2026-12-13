@@ -715,34 +715,76 @@
   }
 
   var DK_MEGA_MODULES_12 = [
-    { num: '01', slug: 'beslenme-planlayici', title: '7 Günlük Beslenme Planlayıcı', desc: 'DSÖ 2024 & TÜBER referanslı otomatik makro ve öğün motoru' },
-    { num: '02', slug: 'besin-degisimi', title: 'Akıllı Besin Değişim Cetveli', desc: 'Kalori ve karbonhidrat eşdeğerli anlık porsiyon dönüşümü' },
-    { num: '03', slug: 'biyokimya', title: 'Biyokimya & HOMA-IR Takibi', desc: 'Kan parametreleri ve insülin direnci referans aralığı analizi' },
-    { num: '04', slug: 'turkomp', title: 'Türkomp 13.440+ Besin Kütüphanesi', desc: 'Glisemik indeks ve mikro/makro besin ögesi veritabanı' },
-    { num: '05', slug: 'vucut-analizi', title: 'Vücut Kompozisyonu & BIA Analizi', desc: 'Yağ, kas, su oranı ve haftalık gelişim grafikleri' },
-    { num: '06', slug: 'anamnez', title: 'Dijital Anamnez & Danışan Formu', desc: 'Hastalık öyküsü, alerjen ve beslenme alışkanlığı kaydı' },
-    { num: '07', slug: 'danisan-kasasi', title: 'Danışan Kasası & Yerel Arşiv', desc: 'KVKK uyumlu, cihaz içi şifreli danışan dosya yönetimi' },
-    { num: '08', slug: 'kurumsal-pdf', title: 'Kurumsal Antetli A4 PDF Çıktı', desc: 'Kendi logonuz ve markanızla tek tıkla yazdırılabilir plan' },
-    { num: '09', slug: 'pazar-listesi', title: 'Akıllı Pazar & Alışveriş Listesi', desc: '7 günlük menüden otomatik derlenen kategorize malzeme listesi' },
-    { num: '10', slug: 'randevu-takvimi', title: 'Randevu & WhatsApp Hatırlatıcı', desc: 'Seans takvimi ve danışanlara tek tıkla bilgilendirme' },
-    { num: '11', slug: 'tahsilat-paket', title: 'Seans Paketi & Tahsilat Yönetimi', desc: 'Kalan seans, paket yenileme ve gelir-gider takibi' },
-    { num: '12', slug: 'bio-link-studyo', title: 'Bio Link & Sosyal Medya Stüdyosu', desc: 'Kişisel randevu vitrini ve diyetisyen içerik kurguları' }
+    { cat: 'Beslenme & Bilimsel Analiz', num: '01', slug: 'beslenme-planlayici', title: '7 Günlük Beslenme Planlayıcı', desc: 'DSÖ 2024 & TÜBER referanslı otomatik makro motoru' },
+    { cat: 'Beslenme & Bilimsel Analiz', num: '02', slug: 'besin-degisimi', title: 'Akıllı Besin Değişim Cetveli', desc: 'Kalori ve karbonhidrat eşdeğerli porsiyon dönüşümü' },
+    { cat: 'Beslenme & Bilimsel Analiz', num: '03', slug: 'biyokimya', title: 'Biyokimya & HOMA-IR Takibi', desc: 'Kan parametreleri ve insülin direnci referans aralığı' },
+    { cat: 'Beslenme & Bilimsel Analiz', num: '04', slug: 'turkomp', title: 'Türkomp 13.440+ Besin Kütüphanesi', desc: 'Glisemik indeks ve mikro/makro besin veritabanı' },
+    { cat: 'Danışan & Merkez Operasyonu', num: '05', slug: 'vucut-analizi', title: 'Vücut Kompozisyonu & BIA Analizi', desc: 'Yağ, kas, su oranı ve haftalık gelişim grafikleri' },
+    { cat: 'Danışan & Merkez Operasyonu', num: '06', slug: 'anamnez', title: 'Dijital Anamnez & Danışan Formu', desc: 'Hastalık öyküsü, alerjen ve alışkanlık kaydı' },
+    { cat: 'Danışan & Merkez Operasyonu', num: '07', slug: 'danisan-kasasi', title: 'Danışan Kasası & Yerel Arşiv', desc: 'KVKK uyumlu cihaz içi şifreli danışan dosyaları' },
+    { cat: 'Danışan & Merkez Operasyonu', num: '08', slug: 'randevu-takvimi', title: 'Randevu & WhatsApp Hatırlatıcı', desc: 'Seans takvimi ve otomatik danışan bilgilendirme' },
+    { cat: 'Kurumsal Çıktı & Büyüme', num: '09', slug: 'kurumsal-pdf', title: 'Kurumsal Antetli A4 PDF Çıktı', desc: 'Kendi logonuzla tek tıkla yazdırılabilir plan' },
+    { cat: 'Kurumsal Çıktı & Büyüme', num: '10', slug: 'pazar-listesi', title: 'Akıllı Pazar & Alışveriş Listesi', desc: '7 günlük menüden otomatik kategorize alışveriş listesi' },
+    { cat: 'Kurumsal Çıktı & Büyüme', num: '11', slug: 'tahsilat-paket', title: 'Seans Paketi & Tahsilat Yönetimi', desc: 'Kalan seans, paket yenileme ve gelir takibi' },
+    { cat: 'Kurumsal Çıktı & Büyüme', num: '12', slug: 'bio-link-studyo', title: 'Bio Link & Sosyal Medya Stüdyosu', desc: 'Kişisel randevu vitrini ve içerik kurguları' }
   ];
+
+  function handleSolutionLinkClick(e, slug) {
+    if (typeof window.selectSolutionModule === 'function') {
+      e.preventDefault();
+      window.selectSolutionModule(slug, false, true);
+      var panel = document.getElementById('solutions-dropdown-panel');
+      if (panel) panel.classList.remove('dk-mega-open');
+      var drawer = document.getElementById('dk-mobile-drawer');
+      if (drawer) {
+        drawer.classList.remove('is-open');
+        drawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return false;
+    }
+    return true;
+  }
+  window.dkHandleSolutionClick = handleSolutionLinkClick;
 
   function upgradeSolutionsMegaMenu() {
     var panel = document.getElementById('solutions-dropdown-panel');
     if (!panel) return;
-    var itemsHtml = DK_MEGA_MODULES_12.map(function (m, i) {
-      return '<a href="cozumler.html?modul=' + m.slug + '" class="dk-mega-item" style="transition-delay:' + (i * 18) + 'ms;">' +
-        '<span class="dk-mega-num">' + m.num + '</span>' +
-        '<div><div class="dk-mega-title">' + m.title + '</div><div class="dk-mega-desc">' + m.desc + '</div></div>' +
-      '</a>';
+    var cats = [
+      'Beslenme & Bilimsel Analiz',
+      'Danışan & Merkez Operasyonu',
+      'Kurumsal Çıktı & Büyüme'
+    ];
+    var idxGlobal = 0;
+    var catsHtml = cats.map(function (catName) {
+      var list = DK_MEGA_MODULES_12.filter(function (m) { return m.cat === catName; });
+      var items = list.map(function (m) {
+        var delay = (idxGlobal++) * 16;
+        return '<a href="cozumler.html?modul=' + m.slug + '" class="dk-mega-item" data-dk-slug="' + m.slug + '" style="transition-delay:' + delay + 'ms;" onclick="return window.dkHandleSolutionClick ? window.dkHandleSolutionClick(event, \'' + m.slug + '\') : true;">' +
+          '<div class="dk-mega-item-left">' +
+            '<span class="dk-mega-num">' + m.num + '</span>' +
+            '<div><div class="dk-mega-title">' + m.title + '</div><div class="dk-mega-desc">' + m.desc + '</div></div>' +
+          '</div>' +
+          '<span class="dk-mega-arrow" aria-hidden="true">→</span>' +
+        '</a>';
+      }).join('');
+      return '<div><div class="dk-mega-cat-label">' + catName + '</div><div class="dk-mega-cat-list">' + items + '</div></div>';
     }).join('');
+
     panel.innerHTML =
-      '<div class="dk-mega-grid-12">' + itemsHtml + '</div>' +
-      '<div class="dk-mega-footer">' +
-        '<span style="font-family:\'Inter\',sans-serif;font-size:12.5px;font-weight:600;color:#475569;">Tüm Modüller Tek Lisans Paketinde Dahildir</span>' +
-        '<a href="demo.html" style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:13px;font-weight:700;color:#059669;text-decoration:none;">Canlı Demoyu İncele →</a>' +
+      '<div class="dk-mega-split">' +
+        '<div class="dk-mega-main">' +
+          '<div class="dk-mega-cats">' + catsHtml + '</div>' +
+        '</div>' +
+        '<aside class="dk-mega-aside">' +
+          '<div>' +
+            '<span class="dk-mega-aside-tag">TEK LİSANS • TAM YETKİ</span>' +
+            '<h3 class="dk-mega-aside-title">12 Modülün Tamamı Tek Panelde Entegre</h3>' +
+            '<p class="dk-mega-aside-desc">Ayrı eklenti ücreti olmadan beslenme planlamadan tahsilat takibine tüm altyapıyı tek merkezden yönetin.</p>' +
+          '</div>' +
+          '<a href="fiyatlar.html" class="dk-mega-aside-cta">Paketleri ve Kapsamı İncele →</a>' +
+        '</aside>' +
       '</div>';
   }
 
@@ -790,7 +832,7 @@
           '<button type="button" id="dk-mob-sol-toggle" class="dk-mobile-nav-item" aria-expanded="false"><span>Çözümler</span>' + chevSvg + '</button>' +
           '<div id="dk-mob-sol-sub" class="dk-mobile-solutions-sub">' +
             DK_MEGA_MODULES_12.map(function (m) {
-              return '<a href="cozumler.html?modul=' + m.slug + '" class="dk-mobile-sol-link"><span style="color:#059669;font-weight:700;margin-right:6px;">' + m.num + '</span>' + m.title + '</a>';
+              return '<a href="cozumler.html?modul=' + m.slug + '" class="dk-mobile-sol-link" onclick="return window.dkHandleSolutionClick ? window.dkHandleSolutionClick(event, \'' + m.slug + '\') : true;"><span style="color:#059669;font-weight:700;margin-right:6px;">' + m.num + '</span>' + m.title + '</a>';
             }).join('') +
           '</div>' +
           '<a href="fiyatlar.html" class="dk-mobile-nav-item' + (activeHref === 'fiyatlar.html' ? ' active' : '') + '"><span>Fiyatlar</span>' + arrowSvg + '</a>' +
