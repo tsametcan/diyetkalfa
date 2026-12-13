@@ -67,7 +67,7 @@
   <meta charset="UTF-8">
   <script src="diyetkalfa_notify.js"></script>
   <script src="dk-license.js"></script>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213s">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213t">
   <script>
     (function dkPanelRouteGuard() {
       try {
@@ -3623,10 +3623,10 @@ a.dk-brand-pod, .dk-brand-pod {
             <!-- 7 Günlük Viral Reels Takvimi Çıktısı -->
             <div id="reels-weekly-plan-drawer" style="display: none; padding: 16px; border-top: 1.5px dashed var(--border-color); background: var(--bg-page);"></div>
 
-            <!-- Klinik Footer İmzası -->
-            <div style="background: #eef2ff; border-top: 1px solid #e6d3c9; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #743f29; flex-wrap: wrap; gap: 4px;">
-              <span><b class="dynamic-clinic-name">DiyetKalfa:</b> Viral İçerik & Reels Üretim Motoru</span>
-              <span class="clinic-signature dynamic-instagram">@diyetkalfamerkez</span>
+            <!-- Alt Bilgi Şeridi (Zümrüt & İnci) -->
+            <div style="background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #475569; flex-wrap: wrap; gap: 8px;">
+              <span><strong class="dynamic-clinic-name" style="color: #0f172a;">DiyetKalfa Beslenme Merkezi</strong> | İçerik &amp; Reels Stüdyosu</span>
+              <span class="dynamic-instagram" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 700; color: #065f46; background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.25); padding: 3px 10px; border-radius: 999px;">@diyetkalfamerkez</span>
             </div>
           </div>
 
@@ -11468,7 +11468,7 @@ a.dk-brand-pod, .dk-brand-pod {
     let currentReelsTopic = 'belly_fat';
     let currentReelsMode = 'full'; // 'full', 'script', 'caption', 'recipe'
     let lastGeneratedReelsData = null;
-    let reelsAgenda = []; try { const _ra = JSON.parse(localStorage.getItem('diyetkalfa_reels_agenda') || '[]'); reelsAgenda = Array.isArray(_ra) ? _ra : []; } catch(e) { reelsAgenda = []; }
+    let reelsAgenda = []; try { const _ra = JSON.parse(localStorage.getItem(dkUserStorageKey('diyetkalfa_reels_agenda')) || '[]'); reelsAgenda = Array.isArray(_ra) ? _ra.filter(it => it && !/PCOS & Hormon Dengeleyen Beslenme Reçetesi/i.test(String(it.title || ''))) : []; } catch(e) { reelsAgenda = []; }
 
     const reelsTopicsDatabase = {
       belly_fat: {
@@ -12210,7 +12210,28 @@ Sen hangi semptomla en çok zorlanıyorsun? Yorumda paylaş #diyetkalfa #diyetis
 
       const container = document.getElementById('reels-display-container');
       if (!container) return;
-      const cleanTxt = (s) => String(s || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F]/gu, '').replace(/\s{2,}/g, ' ').trim();
+      const cleanTxt = (s) => String(s || '')
+        .replace(/([0-9])\uFE0F?\u20E3/g, '$1. ')
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u20E3]/gu, '')
+        .replace(/[ \t]{2,}/g, ' ')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+      const formatCaptionHtml = (rawCap) => {
+        const cleaned = cleanTxt(rawCap);
+        const lines = cleaned.split('\n');
+        const bodyLines = [];
+        const hashLines = [];
+        lines.forEach(ln => {
+          const t = ln.trim();
+          if (t && /^#\S+/.test(t)) hashLines.push(t);
+          else bodyLines.push(ln);
+        });
+        const bodyHtml = dkEscapeHtml(bodyLines.join('\n').trim());
+        const hashHtml = hashLines.length
+          ? `<div style="margin-top:12px;padding-top:10px;border-top:1px dashed #cbd5e1;color:#065f46;font-weight:600;font-size:13px;line-height:1.65;">${dkEscapeHtml(hashLines.join(' '))}</div>`
+          : '';
+        return `<div style="white-space:pre-line;line-height:1.72;color:#334155;">${bodyHtml}</div>${hashHtml}`;
+      };
       let html = `
         <div class="dk-reels-telemetry-row">
           <div class="dk-reels-tel-pill"><span>Strateji</span><strong>${dkEscapeHtml(cleanTxt(data.hookType || 'Yüksek Tutma Kancası'))}</strong></div>
@@ -12257,34 +12278,34 @@ Sen hangi semptomla en çok zorlanıyorsun? Yorumda paylaş #diyetkalfa #diyetis
               <span class="dk-reels-card-label">04 | BİTİŞ ÇAĞRISI (CTA) &amp; CAPTION</span>
               <button type="button" onclick="copyReelsBlock('caption', this)" class="dk-reels-copy-mini" style="background:var(--dk-primary,#059669);color:#ffffff;border-color:var(--dk-primary,#059669);">Instagram Açıklaması &amp; Hashtag Kopyala</button>
             </div>
-            <div style="font-weight:700;color:#065f46;margin-bottom:10px;padding:8px 12px;background:#ecfdf5;border-radius:8px;border:1px solid rgba(5,150,105,0.2);">${dkEscapeHtml(cleanTxt(data.cta))}</div>
-            <div style="white-space:pre-line;color:#334155;background:#f8fafc;padding:12px 14px;border-radius:10px;border:1px solid #e2e8f0;max-height:300px;overflow-y:auto;" id="reels-caption-content">${dkEscapeHtml(cleanTxt(data.caption))}</div>
+            <div style="font-weight:700;color:#065f46;margin-bottom:10px;padding:10px 14px;background:#ecfdf5;border-radius:10px;border:1px solid rgba(5,150,105,0.2);">${dkEscapeHtml(cleanTxt(data.cta))}</div>
+            <div style="background:#f8fafc;padding:14px 16px;border-radius:10px;border:1px solid #e2e8f0;max-height:340px;overflow-y:auto;" id="reels-caption-content">${formatCaptionHtml(data.caption)}</div>
           </div>
         `;
       }
 
       if ((currentReelsMode === 'full' || currentReelsMode === 'recipe') && data.recipe) {
         html += `
-          <div class="reels-card-box" style="border-left: 4px solid #0284c7;">
-            <div class="reels-box-header">
-              <span class="badge-reels-tag badge-recipe">VİRAL FİT TARİF &amp; PLAN</span>
-              <span style="font-size: 11px; font-weight: 800; color: #059669;">${dkEscapeHtml(data.recipe.calories)} • ${dkEscapeHtml(data.recipe.prepTime)}</span>
+          <div class="dk-reels-card-block" style="margin-top:14px;">
+            <div class="dk-reels-card-head">
+              <span class="dk-reels-card-label">FİT TARİF &amp; PLAN</span>
+              <span style="font-size: 12px; font-weight: 700; color: #059669;">${dkEscapeHtml(cleanTxt(data.recipe.calories))} | ${dkEscapeHtml(cleanTxt(data.recipe.prepTime))}</span>
             </div>
-            <div style="font-size: 14px; font-weight: 800; color: var(--dark-slate); margin-bottom: 8px;">${dkEscapeHtml(data.recipe.title)}</div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 10px;">${dkEscapeHtml(cleanTxt(data.recipe.title))}</div>
 
-            <div style="font-size: 11.5px; color: var(--text-main); margin-bottom: 8px;">
-              <b>Malzemeler:</b>
-              <ul style="margin: 4px 0 0 18px; padding: 0;">
-                ${(data.recipe.ingredients || []).map(ing => `<li>${dkEscapeHtml(ing)}</li>`).join('')}
+            <div style="font-size: 13.5px; color: #334155; margin-bottom: 10px;">
+              <strong>Malzemeler:</strong>
+              <ul style="margin: 6px 0 0 18px; padding: 0; line-height: 1.65;">
+                ${(data.recipe.ingredients || []).map(ing => `<li>${dkEscapeHtml(cleanTxt(ing))}</li>`).join('')}
               </ul>
             </div>
 
-            <div style="font-size: 11.5px; color: var(--text-main); margin-bottom: 8px;">
-              <b>Hazırlanışı:</b> ${dkEscapeHtml(data.recipe.instructions)}
+            <div style="font-size: 13.5px; color: #334155; margin-bottom: 10px; line-height: 1.65;">
+              <strong>Hazırlanışı:</strong> ${dkEscapeHtml(cleanTxt(data.recipe.instructions))}
             </div>
 
-            <div style="font-size: 11.5px; color: var(--dark-slate); background: var(--bg-page); padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border-color);">
-              <b>Klinik Diyetisyen Notu:</b> ${dkEscapeHtml(data.recipe.clinicalNote)}
+            <div style="font-size: 13px; color: #065f46; background: #ecfdf5; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(5, 150, 105, 0.2);">
+              <strong>Beslenme Uzmanı Notu:</strong> ${dkEscapeHtml(cleanTxt(data.recipe.clinicalNote))}
             </div>
           </div>
         `;
@@ -12421,7 +12442,7 @@ Sen hangi semptomla en çok zorlanıyorsun? Yorumda paylaş #diyetkalfa #diyetis
 
       reelsAgenda.unshift(item);
       try {
-        try { localStorage.setItem('diyetkalfa_reels_agenda', JSON.stringify(reelsAgenda)); } catch(e) {}
+        try { localStorage.setItem(dkUserStorageKey('diyetkalfa_reels_agenda'), JSON.stringify(reelsAgenda)); } catch(e) {}
       } catch (e) {}
       renderAgendaList();
       showToastNotification(`"${lastGeneratedReelsData.title}" çekim ajandanıza eklendi.`);
@@ -12446,25 +12467,20 @@ Sen hangi semptomla en çok zorlanıyorsun? Yorumda paylaş #diyetkalfa #diyetis
       let html = '';
       reelsAgenda.forEach((item, idx) => {
         html += `
-          <div class="agenda-card-item ${item.done ? 'done' : ''}">
-            <div style="flex: 1; min-width: 0;">
-              <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 2px;">
-                <span style="font-size: 12px; font-weight: 800; color: var(--dark-slate);" class="agenda-text">${dkEscapeHtml(item.title)}</span>
-                <span style="font-size: 9px; padding: 1px 6px; border-radius: 4px; background: #eef2ff; color: #743f29;">${item.date}</span>
+          <div class="agenda-card-item ${item.done ? 'done' : ''}" style="display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid #e2e8f0;border-radius:12px;background:#ffffff;margin-bottom:8px;">
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px;flex-wrap:wrap;">
+                <span style="font-size:12.5px;font-weight:700;color:#0f172a;word-break:break-word;" class="agenda-text">${dkEscapeHtml(item.title)}</span>
+                <span style="font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:6px;background:#ecfdf5;color:#065f46;flex-shrink:0;">${item.date}</span>
               </div>
-              <div style="font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+              <div style="font-size:11.5px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                 "${dkEscapeHtml(item.hook)}"
               </div>
             </div>
-            <div style="display: flex; gap: 4px; flex-shrink: 0;">
-              <button onclick="toggleAgendaDone(${idx})" class="btn ${item.done ? 'btn-pastel-sage' : 'btn-pastel-green'}" style="padding: 4px 8px; font-size: 10px;" title="${item.done ? 'Çekilmedi Yap' : 'Çekildi Olarak İşaretle'}">
-                ${item.done ? '↩️' : 'Çekildi'}
-              </button>
-              <button onclick="loadAgendaItem(${idx})" class="btn btn-outline-pink" style="padding: 4px 8px; font-size: 10px;" title="İçeriği Aç">
-                👀 Aç
-              </button>
-              <button onclick="deleteAgendaItem(${idx})" class="btn btn-outline-pink" style="padding: 4px 6px; font-size: 10px; color: #dc2626;" title="Sil">
-                </button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" onclick="toggleAgendaDone(${idx})" class="dk-reels-copy-mini" style="flex:1;min-width:74px;height:30px;font-size:11.5px;">${item.done ? 'Geri Al' : 'Çekildi'}</button>
+              <button type="button" onclick="loadAgendaItem(${idx})" class="dk-reels-copy-mini" style="flex:1;min-width:60px;height:30px;font-size:11.5px;">Aç</button>
+              <button type="button" onclick="deleteAgendaItem(${idx})" class="dk-reels-copy-mini" style="height:30px;padding:0 10px;font-size:11.5px;color:#dc2626;border-color:#fecaca;">Sil</button>
             </div>
           </div>
         `;
@@ -12476,7 +12492,7 @@ Sen hangi semptomla en çok zorlanıyorsun? Yorumda paylaş #diyetkalfa #diyetis
     function toggleAgendaDone(idx) {
       if (!reelsAgenda[idx]) return;
       reelsAgenda[idx].done = !reelsAgenda[idx].done;
-      try { localStorage.setItem('diyetkalfa_reels_agenda', JSON.stringify(reelsAgenda)); } catch(e) {}
+      try { localStorage.setItem(dkUserStorageKey('diyetkalfa_reels_agenda'), JSON.stringify(reelsAgenda)); } catch(e) {}
       renderAgendaList();
     }
 
@@ -12484,7 +12500,7 @@ Sen hangi semptomla en çok zorlanıyorsun? Yorumda paylaş #diyetkalfa #diyetis
       dkConfirm('Bu videoyu ajandanızdan silmek istediğinize emin misiniz?', { danger: true, okText: 'Sil' }).then(function(ok) {
         if (!ok) return;
         reelsAgenda.splice(idx, 1);
-        try { localStorage.setItem('diyetkalfa_reels_agenda', JSON.stringify(reelsAgenda)); } catch(e) {}
+        try { localStorage.setItem(dkUserStorageKey('diyetkalfa_reels_agenda'), JSON.stringify(reelsAgenda)); } catch(e) {}
         renderAgendaList();
       });
     }
@@ -14166,7 +14182,7 @@ window.addEventListener('DOMContentLoaded', function() {
   </div>
 </div>
 
-<script src="diyetkalfa_license_db.js?v=20261213s"></script>
+<script src="diyetkalfa_license_db.js?v=20261213t"></script>
 <script>
 window._pendingRequiredUpgradePlan = 'Profesyonel Paket';
 
@@ -14506,9 +14522,9 @@ window.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <script src="diyetkalfa_luxury_ui.js"></script>
-  <script src="diyetkalfa_legal_modal.js?v=20261213s"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261213t"></script>
   <script src="diyetkalfa_foods_12k.js"></script>
-  <script src="diyetkalfa_clinical_suite.js?v=20261213s"></script>
+  <script src="diyetkalfa_clinical_suite.js?v=20261213t"></script>
 <style id="dk-panel-production-overhaul">
 :root {
   --dk-theme-primary: #065f46;

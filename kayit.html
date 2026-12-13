@@ -974,7 +974,7 @@ body {
   stroke: #ffffff !important;
 }
 </style>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213s">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213t">
   <link rel="prefetch" href="ozellikler.html">
   <link rel="prefetch" href="fiyatlar.html">
   <link rel="prefetch" href="giris.html">
@@ -1291,87 +1291,215 @@ body {
 </header>
 
   <!-- MAIN -->
-  <main class="register-main">
-    <div class="register-card-wrap">
-      
-      <!-- SOL: DERİN ZÜMRÜT-OBSİDYEN & HOLOGRAM LOGOLU VİTRİN -->
-      <div class="register-left">
-        <div>
-          <div class="dk-kayit-holo-wrap">
-            <img src="logo.png" alt="DiyetKalfa" style="height: 36px; width: auto; filter: brightness(0) invert(1);">
-          </div>
+  <style id="dk-kayit-workspace-studio-v3">
+  .dk-setup-studio {
+    max-width: 1200px;
+    width: 100%;
+    margin: 24px auto 64px;
+    padding: 0 20px;
+    box-sizing: border-box;
+  }
+  .dk-setup-hero {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 36px;
+  }
+  .dk-setup-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #059669;
+    background: #ecfdf5;
+    border: 1px solid rgba(5, 150, 105, 0.22);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .dk-setup-hero h1 {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: clamp(28px, 3.4vw, 40px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    margin: 0 0 12px;
+  }
+  .dk-setup-hero p {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: #475569;
+    margin: 0;
+  }
+  .dk-setup-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 28px;
+    align-items: start;
+  }
+  .dk-setup-form-card {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: 0 24px 60px -18px rgba(15, 23, 42, 0.08);
+    color: #0f172a;
+  }
+  .dk-setup-step {
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .dk-setup-step:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+  .dk-setup-step-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .dk-setup-step-num {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #059669;
+    background: #ecfdf5;
+    border: 1px solid rgba(5, 150, 105, 0.24);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .dk-setup-step-title {
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+  }
+  .dk-setup-form-card .form-group label {
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    color: #334155 !important;
+    margin-bottom: 6px !important;
+    display: block;
+  }
+  .dk-setup-form-card .form-group input,
+  .dk-setup-form-card .form-group select {
+    width: 100%;
+    height: 44px !important;
+    padding: 0 14px !important;
+    border-radius: 11px !important;
+    border: 1.5px solid #e2e8f0 !important;
+    background: #f8fafc !important;
+    color: #0f172a !important;
+    font-size: 14px !important;
+    box-sizing: border-box;
+  }
+  .dk-setup-form-card .form-group input:focus,
+  .dk-setup-form-card .form-group select:focus {
+    background: #ffffff !important;
+    border-color: #059669 !important;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14) !important;
+    outline: none;
+  }
+  .dk-setup-sticky-aside {
+    position: sticky;
+    top: 102px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .dk-setup-summary-card {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 24px;
+    padding: 26px;
+    box-shadow: 0 20px 50px -18px rgba(15, 23, 42, 0.08);
+  }
+  .dk-mini-a4-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  .dk-mini-a4-paper {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.12);
+  }
+  .dk-setup-plan-pill {
+    background: #ecfdf5;
+    border: 1px solid rgba(5, 150, 105, 0.24);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .dk-setup-trust-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dk-setup-trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 10px 12px;
+  }
+  @media (max-width: 980px) {
+    .dk-setup-grid { grid-template-columns: 1fr; }
+    .dk-setup-sticky-aside { position: static; }
+    .dk-setup-form-card { padding: 26px 20px; }
+  }
+</style>
 
-          <h2>Mesleki İş Yükünüzü Hafifletmeye Hazır Mısınız?</h2>
-          <p class="dk-kayit-lead">
-            7 günlük ücretsiz denemenizi kart bilgisi vermeden başlatın; 13.440+ Türkomp besin cetveli, antetli 7 günlük A4 PDF ve danışan kasasını merkezinizde hemen test edin.
-          </p>
+<main class="dk-setup-studio">
+  <!-- ÜST MERKEZ BAŞLIK BANDI -->
+  <header class="dk-setup-hero">
+    <div class="dk-setup-eyebrow">7 GÜNLÜK ÜCRETSİZ DENEME | KART BİLGİSİ İSTENMEZ</div>
+    <h1>Kendi Beslenme Merkezinizi Dakikalar İçinde Kurun</h1>
+    <p>Paketinizi seçin, uzmanlık bilgilerinizi girin; size özel antetli A4 PDF ve danışan yönetim paneliniz anında hazırlansın.</p>
+  </header>
 
-          <!-- CANLI SEÇİLİ PLAN ÖZET CAM KARTI -->
-          <div id="dk-kayit-live-plan-card" class="dk-live-plan-glass">
-            <div class="dk-live-plan-top">
-              <span class="dk-live-plan-eyebrow">SEÇİLİ PLAN ÖZETİ</span>
-              <span class="dk-live-plan-trial-tag">İlk 7 Gün ₺0 Ücretsiz Deneme</span>
-            </div>
-            <div id="dk-live-plan-name" class="dk-live-plan-name">Kalfa Profesyonel</div>
-            <div class="dk-live-plan-meta">
-              <span id="dk-live-plan-period">Dönem: Aylık Ödeme</span>
-              <strong id="dk-live-plan-price" style="color: #6ee7b7; font-family: 'Plus Jakarta Sans', sans-serif;">Deneme Sonrası: ₺2.890/ay</strong>
-            </div>
-          </div>
-
-          <div class="dk-kayit-guarantees">
-            <div class="dk-kayit-g-item">
-              <span class="dk-kayit-g-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <div><strong>Kart Bilgisi İstenmez:</strong> 7 günlük ücretsiz deneme sürecinde ödeme veya kredi kartı bilgisi talep edilmez.</div>
-            </div>
-            <div class="dk-kayit-g-item">
-              <span class="dk-kayit-g-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <div><strong>Kendi Markanızla A4 PDF Çıktı:</strong> Merkezinizin logosu ve kurumsal rengiyle 7 günlük A4 planlar üretin.</div>
-            </div>
-            <div class="dk-kayit-g-item">
-              <span class="dk-kayit-g-icon" aria-hidden="true">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              </span>
-              <div><strong>14 Gün Koşulsuz İade:</strong> Lisans geçişi sonrasında 14 gün içinde hiçbir şart aranmaksızın tam iade güvencesi.</div>
-            </div>
-          </div>
-        </div>
-
-        <div style="font-size: 12px; color: rgba(255,255,255,0.68); border-top: 1px solid rgba(255,255,255,0.12); padding-top: 16px; display: flex; align-items: center; gap: 7px;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span>256-Bit SSL | 6698 Sayılı KVKK Uyumlu Yerel Veri Mimarisi</span>
-        </div>
+  <div class="dk-setup-grid">
+    <!-- SOL ANA ALAN: 3 ADIMLI AKICI KURULUM KARTI -->
+    <section class="dk-setup-form-card" aria-label="Çalışma Alanı Kurulum Formu">
+      <div id="dk-auth-gate-banner" style="display: none; background: #ecfdf5; border: 1.5px solid #34d399; color: #065f46; border-radius: 14px; padding: 13px 15px; margin-bottom: 20px; font-size: 13px; line-height: 1.5;">
+        <div style="font-weight: 700; color: #064e3b; margin-bottom: 2px;">7 Günlük Ücretsiz Deneme ile Anında Erişin</div>
+        <div id="dk-auth-gate-banner-text">Bu modülü canlı panelde kullanmak için 7 günlük ücretsiz deneme hesabınızı oluşturun (Kredi kartı gerekmez).</div>
+        <div id="dk-auth-gate-module" style="display: none; margin-top: 6px; font-size: 11.5px; font-weight: 700; color: #047857; background: #ffffff; border: 1px solid #a7f3d0; padding: 3px 10px; border-radius: 999px;"></div>
       </div>
 
-      <!-- SAĞ: KAYIT FORMU -->
-      <div class="register-right">
-        <div id="dk-auth-gate-banner" style="display: none; background: linear-gradient(135deg, #ecfdf5 0%, #ecfdf5 100%); border: 1.5px solid #34d399; color: #065f46; border-radius: 14px; padding: 13px 15px; margin-bottom: 18px; font-size: 13px; line-height: 1.5; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.08);">
-          <div style="display: flex; align-items: flex-start; gap: 10px;">
-            <span style="display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; color: #059669;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-            <div>
-              <div style="font-weight: 800; color: #064e3b; margin-bottom: 2px;">7 Günlük Ücretsiz Deneme İle Anında Erişin</div>
-              <div id="dk-auth-gate-banner-text">Bu modülü canlı panelde kullanmak için 7 günlük ücretsiz deneme hesabınızı 15 saniyede oluşturun (Kredi kartı gerekmez).</div>
-              <div id="dk-auth-gate-module" style="display: none; margin-top: 6px; font-size: 11.5px; font-weight: 800; color: #047857; background: #ffffff; border: 1px solid #a7f3d0; padding: 3px 10px; border-radius: 999px;"></div>
-            </div>
+      <form id="reg-form" onsubmit="handleRegistration(event)">
+        <!-- ADIM 01 -->
+        <div class="dk-setup-step">
+          <div class="dk-setup-step-head">
+            <span class="dk-setup-step-num">ADIM 01</span>
+            <h2 class="dk-setup-step-title">Uzman &amp; Merkez Bilgileri</h2>
           </div>
-        </div>
-        <h1 class="form-title">Hesabınızı Oluşturun</h1>
-        <p class="form-subtitle">7 gün ücretsiz denemeniz form sonrasında anında aktifleşir.</p>
 
-        <form id="reg-form" onsubmit="handleRegistration(event)">
           <div class="dk-kayit-2col-inputs">
             <div class="form-group">
               <label for="reg-name">Adınız Soyadınız *</label>
-              <input type="text" id="reg-name" required placeholder="Örn. Uzm. Dyt. Ad Soyad">
+              <input type="text" id="reg-name" required placeholder="Örn. Uzm. Dyt. Ad Soyad" oninput="dkSyncKayitSummaryCard()">
             </div>
-
             <div class="form-group">
               <label for="reg-title">Mesleki Unvanınız *</label>
-              <select id="reg-title" required>
+              <select id="reg-title" required onchange="dkSyncKayitSummaryCard()">
                 <option value="Uzm. Diyetisyen">Uzm. Diyetisyen</option>
                 <option value="Diyetisyen" selected>Diyetisyen</option>
                 <option value="Merkez Sahibi / Yönetici">Merkez Sahibi / Yönetici</option>
@@ -1386,46 +1514,59 @@ body {
               <label for="reg-email">Kurumsal veya Kişisel E-Posta *</label>
               <input type="email" id="reg-email" required placeholder="diyetisyen@merkeziniz.com">
             </div>
-
             <div class="form-group">
               <label for="reg-phone">Telefon Numarası (Opsiyonel)</label>
               <input type="tel" id="reg-phone" placeholder="05XX XXX XX XX">
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="reg-clinic">Beslenme / Danışmanlık Merkezi Adınız (Opsiyonel)</label>
-            <input type="text" id="reg-clinic" placeholder="Örn. Merkez veya Ofis Adınız">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="reg-clinic">Beslenme Merkezi Adı (Opsiyonel — A4 Antette Görünür)</label>
+            <input type="text" id="reg-clinic" placeholder="Örn. Merkez veya Ofis Adınız" oninput="dkSyncKayitSummaryCard()">
+          </div>
+        </div>
+
+        <!-- ADIM 02 -->
+        <div class="dk-setup-step">
+          <div class="dk-setup-step-head">
+            <span class="dk-setup-step-num">ADIM 02</span>
+            <h2 class="dk-setup-step-title" id="reg-package-label">Dönem &amp; Kalfa Lisans Paketi Seçimi</h2>
           </div>
 
-          <div class="form-group">
-            <label id="reg-package-label" style="font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 8px; display: block;">Denemek İstediğiniz Platform Paketi ve Dönemi *</label>
-            <input type="hidden" id="reg-package" name="reg-package" value="Kalfa Profesyonel">
-            <input type="hidden" id="reg-period" name="reg-period" value="aylik">
-            <div style="display:flex;gap:4px;background:#f1f5f9;padding:4px;border-radius:11px;border:1px solid #e2e8f0;margin-bottom:10px;">
-              <button type="button" id="reg-per-aylik" onclick="setRegBillingPeriod('aylik')" style="flex:1;height:34px;border-radius:8px;border:none;background:#ffffff;color:#0f172a;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,0.08);">Aylık</button>
-              <button type="button" id="reg-per-6-aylik" onclick="setRegBillingPeriod('6-aylik')" style="flex:1;height:34px;border-radius:8px;border:none;background:transparent;color:#475569;font-size:12px;font-weight:600;cursor:pointer;">6 Aylık (%10)</button>
-              <button type="button" id="reg-per-1-yillik" onclick="setRegBillingPeriod('1-yillik')" style="flex:1;height:34px;border-radius:8px;border:none;background:transparent;color:#475569;font-size:12px;font-weight:600;cursor:pointer;">1 Yıllık (%20)</button>
-            </div>
-            <div id="package-card-grid" class="dk-pkg-grid" role="radiogroup" aria-labelledby="reg-package-label">
-              <button type="button" class="dk-pkg-card" role="radio" aria-checked="false" tabindex="-1" data-plan-slug="baslangic" data-plan-name="Kalfa Başlangıç" onclick="selectPackageCard('baslangic', true)">
-                <span class="dk-pkg-card-name">Kalfa Başlangıç</span>
-                <span class="dk-pkg-card-price" data-aylik="₺1.490/ay" data-6-aylik="₺1.340/ay" data-1-yillik="₺1.190/ay">₺1.490/ay</span>
-              </button>
-              <button type="button" class="dk-pkg-card" role="radio" aria-checked="false" tabindex="-1" data-plan-slug="standart" data-plan-name="Kalfa Standart" onclick="selectPackageCard('standart', true)">
-                <span class="dk-pkg-card-name">Kalfa Standart</span>
-                <span class="dk-pkg-card-price" data-aylik="₺2.190/ay" data-6-aylik="₺1.970/ay" data-1-yillik="₺1.750/ay">₺2.190/ay</span>
-              </button>
-              <button type="button" class="dk-pkg-card is-selected" role="radio" aria-checked="true" tabindex="0" data-plan-slug="profesyonel" data-plan-name="Kalfa Profesyonel" onclick="selectPackageCard('profesyonel', true)">
-                <span class="dk-pkg-card-name">Kalfa Profesyonel</span>
-                <span class="dk-pkg-card-price" data-aylik="₺2.890/ay" data-6-aylik="₺2.590/ay" data-1-yillik="₺2.290/ay">₺2.890/ay</span>
-              </button>
-              <button type="button" class="dk-pkg-card" role="radio" aria-checked="false" tabindex="-1" data-plan-slug="kurumsal" data-plan-name="Kalfa Kurumsal" onclick="selectPackageCard('kurumsal', true)">
-                <span class="dk-pkg-card-name">Kalfa Kurumsal</span>
-                <span class="dk-pkg-card-price" data-aylik="₺4.490/ay" data-6-aylik="₺4.040/ay" data-1-yillik="₺3.590/ay">₺4.490/ay</span>
-              </button>
-            </div>
-            <div id="reg-period-summary" style="margin-top:8px;font-size:12px;color:#065f46;font-weight:600;background:#ecfdf5;border:1px solid rgba(5,150,105,0.2);border-radius:9px;padding:7px 11px;">Seçili Dönem: Aylık Ödeme | 7 Gün Ücretsiz Deneme (₺0)</div>
+          <input type="hidden" id="reg-package" name="reg-package" value="Kalfa Profesyonel">
+          <input type="hidden" id="reg-period" name="reg-period" value="aylik">
+          <div style="display:flex;gap:4px;background:#f1f5f9;padding:4px;border-radius:11px;border:1px solid #e2e8f0;margin-bottom:12px;">
+            <button type="button" id="reg-per-aylik" onclick="setRegBillingPeriod('aylik')" style="flex:1;height:36px;border-radius:8px;border:none;background:#ffffff;color:#0f172a;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,0.08);">Aylık</button>
+            <button type="button" id="reg-per-6-aylik" onclick="setRegBillingPeriod('6-aylik')" style="flex:1;height:36px;border-radius:8px;border:none;background:transparent;color:#475569;font-size:12.5px;font-weight:600;cursor:pointer;">6 Aylık (%10)</button>
+            <button type="button" id="reg-per-1-yillik" onclick="setRegBillingPeriod('1-yillik')" style="flex:1;height:36px;border-radius:8px;border:none;background:transparent;color:#475569;font-size:12.5px;font-weight:600;cursor:pointer;">1 Yıllık (%20)</button>
+          </div>
+
+          <div id="package-card-grid" class="dk-pkg-grid" role="radiogroup" aria-labelledby="reg-package-label">
+            <button type="button" class="dk-pkg-card" role="radio" aria-checked="false" tabindex="-1" data-plan-slug="baslangic" data-plan-name="Kalfa Başlangıç" onclick="selectPackageCard('baslangic', true)">
+              <span class="dk-pkg-card-name">Kalfa Başlangıç</span>
+              <span class="dk-pkg-card-price" data-aylik="₺1.490/ay" data-6-aylik="₺1.340/ay" data-1-yillik="₺1.190/ay">₺1.490/ay</span>
+            </button>
+            <button type="button" class="dk-pkg-card" role="radio" aria-checked="false" tabindex="-1" data-plan-slug="standart" data-plan-name="Kalfa Standart" onclick="selectPackageCard('standart', true)">
+              <span class="dk-pkg-card-name">Kalfa Standart</span>
+              <span class="dk-pkg-card-price" data-aylik="₺2.190/ay" data-6-aylik="₺1.970/ay" data-1-yillik="₺1.750/ay">₺2.190/ay</span>
+            </button>
+            <button type="button" class="dk-pkg-card is-selected" role="radio" aria-checked="true" tabindex="0" data-plan-slug="profesyonel" data-plan-name="Kalfa Profesyonel" onclick="selectPackageCard('profesyonel', true)">
+              <span class="dk-pkg-card-name">Kalfa Profesyonel</span>
+              <span class="dk-pkg-card-price" data-aylik="₺2.890/ay" data-6-aylik="₺2.590/ay" data-1-yillik="₺2.290/ay">₺2.890/ay</span>
+            </button>
+            <button type="button" class="dk-pkg-card" role="radio" aria-checked="false" tabindex="-1" data-plan-slug="kurumsal" data-plan-name="Kalfa Kurumsal" onclick="selectPackageCard('kurumsal', true)">
+              <span class="dk-pkg-card-name">Kalfa Kurumsal</span>
+              <span class="dk-pkg-card-price" data-aylik="₺4.490/ay" data-6-aylik="₺4.040/ay" data-1-yillik="₺3.590/ay">₺4.490/ay</span>
+            </button>
+          </div>
+          <div id="reg-period-summary" style="margin-top:10px;font-size:12px;color:#065f46;font-weight:600;background:#ecfdf5;border:1px solid rgba(5,150,105,0.2);border-radius:9px;padding:8px 12px;">Seçili Dönem: Aylık Ödeme | 7 Gün Ücretsiz Deneme (₺0)</div>
+        </div>
+
+        <!-- ADIM 03 -->
+        <div class="dk-setup-step">
+          <div class="dk-setup-step-head">
+            <span class="dk-setup-step-num">ADIM 03</span>
+            <h2 class="dk-setup-step-title">Hesap Güvenliği &amp; Başlatma</h2>
           </div>
 
           <div class="dk-kayit-2col-inputs" style="margin-bottom: 8px;">
@@ -1451,36 +1592,80 @@ body {
           <div id="reg-pass-match-indicator" style="font-size: 11.5px; font-weight: 700; min-height: 18px; margin-bottom: 10px; color: #64748b;"></div>
           <div id="reg-inline-error" style="display: none; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px;"></div>
 
-          <div style="background: #ecfdf5; border: 1px solid rgba(5, 150, 105, 0.22); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; font-size: 11.5px; color: #065f46; line-height: 1.45; display: flex; align-items: flex-start; gap: 9px;">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-            <div><strong>7 Gün Ücretsiz &amp; Otomatik Lisans Koruması:</strong> Kayıt olduğunuz an seçtiğiniz paket özellikleriyle paneliniz açılır. <strong>7. günün sonunda</strong> devam etmek için ödeme/para çekim onayı talep edilir; ödeme yapılmazsa erişim otomatik durdurulur.</div>
-          </div>
-
-          <label style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 14px; font-size: 12px; color: #334155; line-height: 1.45; cursor: pointer;">
+          <label style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 16px; font-size: 12.5px; color: #334155; line-height: 1.5; cursor: pointer;">
             <input type="checkbox" id="reg-kvkk-consent" required style="margin-top: 3px; width: 16px; height: 16px; accent-color: #065f46; flex-shrink: 0;">
-            <span><a href="javascript:void(0)" onclick="openLegalModal('terms')" style="color: #047857; font-weight: 800; text-decoration: underline;">Kullanım Koşulları</a>'nı okudum, kabul ediyorum ve <a href="javascript:void(0)" onclick="openLegalModal('kvkk')" style="color: #047857; font-weight: 800; text-decoration: underline;">6698 Sayılı KVKK Aydınlatma Metni</a> kapsamında bilgilendirildim. *</span>
+            <span><a href="javascript:void(0)" onclick="openLegalModal('terms')" style="color: #047857; font-weight: 700; text-decoration: underline;">Kullanım Koşulları</a>'nı okudum, kabul ediyorum ve <a href="javascript:void(0)" onclick="openLegalModal('kvkk')" style="color: #047857; font-weight: 700; text-decoration: underline;">6698 Sayılı KVKK Aydınlatma Metni</a> kapsamında bilgilendirildim. *</span>
           </label>
 
           <button type="submit" class="btn-submit-reg">
-            7 Günlük Ücretsiz Denememi Başlat &rarr;
+            Çalışma Alanımı Oluştur ve 7 Gün Ücretsiz Başla &rarr;
           </button>
-          <p style="font-size: 11.5px; color: #64748b; text-align: center; margin: 10px 0 0 0; line-height: 1.5;">
+          <p style="font-size: 11.5px; color: #64748b; text-align: center; margin: 10px 0 0; line-height: 1.5;">
             Tüm abonelik işlemleri resmi e-Arşiv / e-Fatura karşılığında faturalandırılır; 7 gün ücretsiz deneme süresince kart bilgisi talep edilmez.
           </p>
-        </form>
+        </div>
+      </form>
 
-        <!-- KURUMSAL LİSANS SERTİFİKASI ONAY KARTI -->
-        <div id="kayit-license-cert" style="display: none; background: linear-gradient(155deg, #ffffff 0%, #f0fdf4 100%); border: 1.5px solid #059669; border-radius: 20px; padding: 24px; color: #0f172a;">
+      <!-- KURUMSAL LİSANS SERTİFİKASI ONAY KARTI -->
+      <div id="kayit-license-cert" style="display: none; background: linear-gradient(155deg, #ffffff 0%, #f0fdf4 100%); border: 1.5px solid #059669; border-radius: 20px; padding: 24px; color: #0f172a;"></div>
+    </section>
+
+    <!-- SAĞ SABİT ALAN: CANLI KURULUM ÖZETİ & A4 ANTET ÖNİZLEMESİ -->
+    <aside class="dk-setup-sticky-aside" aria-label="Canlı Kurulum Özeti ve A4 Antet Önizlemesi">
+      <div class="dk-setup-summary-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;color:#059669;text-transform:uppercase;">CANLI A4 ANTET ÖNİZLEMESİ</span>
+          <span style="font-size:10.5px;font-weight:700;color:#065f46;background:#ecfdf5;padding:3px 9px;border-radius:999px;">A4 PDF</span>
         </div>
 
-        <div class="login-link">
-          Zaten lisansınız veya hesabınız var mı? <br>
-          <a href="giris.html">Yönetim Paneline Doğrudan Giriş Yapın →</a>
+        <div class="dk-mini-a4-box">
+          <div class="dk-mini-a4-paper">
+            <div style="display:flex;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:10px;border-bottom:2px solid #059669;">
+              <div id="dk-live-a4-mono" style="width:36px;height:36px;border-radius:9px;background:#059669;color:#ffffff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">DK</div>
+              <div style="min-width:0;">
+                <div id="dk-live-a4-clinic" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Beslenme Merkeziniz</div>
+                <div id="dk-live-a4-owner" style="font-size:11.5px;font-weight:600;color:#059669;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Uzman Adınız | Diyetisyen</div>
+              </div>
+            </div>
+            <div style="font-size:11px;font-weight:700;color:#0f172a;margin-bottom:4px;">7 Günlük Kişiselleştirilmiş Beslenme Planı</div>
+            <div style="font-size:10.5px;color:#64748b;line-height:1.45;">DSÖ 2024 ve TÜBER referanslı yerel Türk mutfağı öğün planı, makro özeti ve su takip çizelgesi hazır olarak gelir.</div>
+          </div>
+        </div>
+
+        <div id="dk-kayit-live-plan-card" class="dk-setup-plan-pill">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+            <span style="font-size:10.5px;font-weight:700;letter-spacing:0.08em;color:#065f46;text-transform:uppercase;">SEÇİLİ PAKET</span>
+            <span style="font-size:11px;font-weight:700;color:#ffffff;background:#059669;padding:2px 9px;border-radius:999px;">İlk 7 Gün ₺0</span>
+          </div>
+          <div id="dk-live-plan-name" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:#0f172a;margin-bottom:2px;">Kalfa Profesyonel</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:#334155;flex-wrap:wrap;gap:6px;">
+            <span id="dk-live-plan-period">Dönem: Aylık Ödeme</span>
+            <strong id="dk-live-plan-price" style="color:#059669;">Deneme Sonrası: ₺2.890/ay</strong>
+          </div>
+        </div>
+
+        <div class="dk-setup-trust-list">
+          <div class="dk-setup-trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Kart Bilgisi İstenmez</span>
+          </div>
+          <div class="dk-setup-trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Kurumsal Antetli 7 Günlük A4 PDF</span>
+          </div>
+          <div class="dk-setup-trust-item">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>14 Gün Koşulsuz İade</span>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;padding-top:14px;border-top:1px solid #f1f5f9;text-align:center;font-size:13px;color:#475569;">
+          Zaten hesabınız var mı? <a href="giris.html" style="color:#059669;font-weight:700;text-decoration:none;">Giriş Yapın &rarr;</a>
         </div>
       </div>
-
-    </div>
-  </main>
+    </aside>
+  </div>
+</main>
 
   <footer id="section-contact" class="dk-light-footer no-cta-stage">
   <div class="dk-lf-inner">
@@ -1531,7 +1716,7 @@ body {
   </div>
 </footer>
 
-  <script src="diyetkalfa_license_db.js?v=20261213s"></script>
+  <script src="diyetkalfa_license_db.js?v=20261213t"></script>
   <script>
     window.addEventListener('DOMContentLoaded', function() {
       try {
@@ -1649,6 +1834,21 @@ body {
       if (liveName) liveName.textContent = planName;
       if (livePer) livePer.textContent = perLabel;
       if (livePrice) livePrice.textContent = 'Deneme Sonrası: ' + priceText;
+      var nmInp = document.getElementById('reg-name');
+      var tlInp = document.getElementById('reg-title');
+      var clInp = document.getElementById('reg-clinic');
+      var cVal = (clInp && clInp.value.trim()) ? clInp.value.trim() : 'Beslenme Merkeziniz';
+      var nVal = (nmInp && nmInp.value.trim()) ? nmInp.value.trim() : 'Uzman Adınız';
+      var tVal = (tlInp && tlInp.value) ? tlInp.value : 'Diyetisyen';
+      var a4Clinic = document.getElementById('dk-live-a4-clinic');
+      var a4Owner = document.getElementById('dk-live-a4-owner');
+      var a4Mono = document.getElementById('dk-live-a4-mono');
+      if (a4Clinic) a4Clinic.textContent = cVal;
+      if (a4Owner) a4Owner.textContent = nVal + ' | ' + tVal;
+      if (a4Mono) {
+        var words = cVal.split(/\s+/).filter(Boolean);
+        a4Mono.textContent = words.slice(0, 2).map(function(w) { return w[0]; }).join('').toUpperCase() || 'DK';
+      }
     }
 
     function normalizePlanKey(val) {
@@ -2471,7 +2671,7 @@ function handleModalLogin(e) {
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }
 </script>
-  <script src="diyetkalfa_legal_modal.js?v=20261213s"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261213t"></script>
 
 <!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-START -->
 <style id="dk-vivid-harmony-css">
