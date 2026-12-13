@@ -2,1355 +2,372 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <script src="diyetkalfa_notify.js"></script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sıkça Sorulan Sorular &amp; Destek Rehberi | DiyetKalfa</title>
-  <meta name="description" content="DiyetKalfa beslenme planlama algoritması, DSÖ 2024 standartları, 7 günlük kartsız deneme, 14 gün iade koşulları, meslek etiği ve KVKK veri güvenliği hakkında merak edilen tüm sorular.">
-  <meta property="og:title" content="Sıkça Sorulan Sorular &amp; Destek Rehberi | DiyetKalfa">
-  <meta property="og:description" content="7 gün ücretsiz deneme, 14 gün iade, KVKK uyumu ve tüm modül soruları için hızlı yanıtlar.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://tsametcan.github.io/diyetkalfa/sss.html">
-  <meta property="og:image" content="https://tsametcan.github.io/diyetkalfa/logo.png">
-  <meta property="og:locale" content="tr_TR">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sıkça Sorulan Sorular | DiyetKalfa">
-  <meta name="twitter:description" content="DiyetKalfa kullanımı, KVKK, iade ve lisans süreçleri hakkında sıkça sorulan sorular.">
-  <meta name="twitter:image" content="https://tsametcan.github.io/diyetkalfa/logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Sıkça Sorulan Sorular &amp; Bilgi Merkezi | DiyetKalfa</title>
+  <meta name="description" content="DiyetKalfa Kalfa Başlangıç, Kalfa Standart, Kalfa Profesyonel ve Kalfa Kurumsal lisans paketleri, 7 gün ücretsiz deneme, KVKK veri güvenliği, 14 gün iade ve DSÖ 2024 beslenme motoru hakkında sıkça sorulan sorular.">
   <link rel="canonical" href="https://tsametcan.github.io/diyetkalfa/sss.html">
   <link rel="icon" type="image/png" href="logo.png">
-
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213m">
   <style>
-    :root {
-      --luxury-green: #059669;
-      --luxury-green-dark: #0f172a;
-      --luxury-green-light: #ecfdf5;
-      --earth-taba: #6366f1;
-      --earth-taba-dark: #874921;
-      --deep-espresso: #0f172a;
-      --espresso-dark: #120904;
-      --cream-beige: #f4f7fb;
-      --cream-beige-card: #fdfbf7;
-      --cream-beige-border: #cbd5e1;
-      --gold-accent: #d4af37;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-light: #fbf8f3;
-      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: var(--font-family);
-      background-color: var(--cream-beige);
-      color: var(--text-main);
-      line-height: 1.6;
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: clip !important;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      background: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(5, 150, 105, 0.07) 0%, transparent 65%), #f8fafc;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
-    /* 1. HEADER */
-    .app-header {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1.5px solid var(--cream-beige-border);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-    .header-inner {
+    /* Aydınlık-Zümrüt Bilgi Merkezi Karşılama Alanı */
+    .dk-sss-hero {
       max-width: 1240px;
+      margin: 28px auto 48px;
+      padding: 48px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.06);
+      text-align: center;
+    }
+    .dk-sss-hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(32px, 3.8vw, 46px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      color: #0f172a;
+      margin: 12px auto 16px;
+      max-width: 780px;
+    }
+    .dk-sss-hero p {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: #475569;
+      margin: 0 auto 28px;
+      max-width: 640px;
+    }
+
+    /* Canlı Arama Konsolu */
+    .dk-sss-search-bar {
+      max-width: 640px;
+      height: 54px;
       margin: 0 auto;
-      padding: 14px 24px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      padding: 0 10px 0 16px;
+      gap: 10px;
+      box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.08);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dk-sss-search-bar:focus-within {
+      border-color: #059669;
+      box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1);
+    }
+    .dk-sss-search-bar input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: 'Inter', sans-serif;
+      font-size: 14.5px;
+      color: #0f172a;
+    }
+    .dk-sss-count-pill {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #059669;
+      background: #ecfdf5;
+      padding: 5px 10px;
+      border-radius: 9px;
+      white-space: nowrap;
+    }
+    .dk-sss-clear-btn {
+      display: none;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dk-sss-clear-btn:hover { color: #0f172a; border-color: #cbd5e1; }
+
+    /* Hızlı Konu Etiketleri */
+    .dk-sss-quick-tags {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .dk-sss-qtag {
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 9px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #475569;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dk-sss-qtag:hover {
+      border-color: #059669;
+      color: #059669;
+      background: #ecfdf5;
+    }
+
+    /* 2 Sütunlu Mimari Bilgi Bankası */
+    .dk-sss-grid {
+      max-width: 1240px;
+      margin: 0 auto 72px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .dk-sss-aside {
+      position: sticky;
+      top: 102px;
+    }
+    .dk-sss-cat-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.06);
+    }
+    .dk-sss-cat-btn {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-    }
-    .logo-area { display: flex; align-items: center; text-decoration: none; }
-    .logo-area img { height: 48px; width: auto; object-fit: contain; }
-
-    .header-nav { display: flex; align-items: center; gap: 28px; }
-    .header-nav a {
-      color: #334155;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14.5px;
-      transition: color 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px !important;
-    }
-    .header-nav a:hover, .header-nav a.active { color: var(--luxury-green); }
-    .header-nav a.active { font-weight: 800; border-bottom: 2.5px solid var(--luxury-green); }
-
-    .header-actions { display: flex; align-items: center; gap: 12px; }
-    .btn-header-demo {
-      background: #ffffff;
-      color: var(--luxury-green);
-      border: 1.5px solid #059669;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 13.5px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s;
-    }
-    .btn-header-demo:hover {
-      background: var(--luxury-green-light);
-      transform: translateY(-1px);
-    }
-    .btn-header-primary {
-      background: linear-gradient(135deg, var(--luxury-green) 0%, var(--luxury-green-dark) 100%);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 9px 22px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 13.5px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28);
-      transition: all 0.2s;
-    }
-    .btn-header-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.28);
-    }
-
-    /* 2. SSS HERO */
-    .faq-hero {
-      background: radial-gradient(circle at 75% 20%, #04241b 0%, #0f172a 48%, #020617 100%);
-      padding: 60px 24px 82px;
-      color: #ffffff;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      border-bottom: 1px solid rgba(56, 189, 248, 0.18);
-    }
-    .faq-hero-inner {
-      max-width: 860px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-    .faq-hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-      padding: 6px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 20px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .faq-hero h1 {
-      font-size: clamp(34px, 5vw, 50px);
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 16px;
-      letter-spacing: -0.03em;
-    }
-    .faq-hero p {
-      font-size: 16.5px;
-      color: #e2e8f0;
-      line-height: 1.65;
-      max-width: 700px;
-      margin: 0 auto 30px;
-    }
-
-    /* SEARCH INPUT */
-    .faq-search-box {
-      max-width: 640px;
-      margin: 0 auto;
-      position: relative;
-    }
-    .faq-search-input {
-      width: 100%;
-      padding: 16px 24px 16px 52px;
-      border-radius: 999px;
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      background: rgba(255, 255, 255, 0.95);
-      color: #0f172a;
-      font-size: 15px;
-      font-weight: 600;
-      outline: none;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-      font-family: inherit;
-      transition: all 0.2s;
-    }
-    .faq-search-input:focus {
-      border-color: #38bdf8;
-      background: #ffffff;
-      box-shadow: 0 12px 35px rgba(56, 189, 248, 0.3);
-    }
-    .faq-search-icon {
-      position: absolute;
-      left: 18px;
-      top: 50%;
-      transform: translateY(-50%);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #059669;
-      pointer-events: none;
-    }
-
-    /* 3. CATEGORY TABS */
-    .faq-tabs-container {
-      max-width: 1260px;
-      margin: -24px auto 38px;
-      padding: 0 12px;
-      display: flex;
-      justify-content: center;
-      position: relative;
-      z-index: 10;
-    }
-    .faq-tabs-inner {
-      display: inline-flex;
-      flex-wrap: wrap;
-      background: #ffffff;
-      padding: 6px;
-      border-radius: 18px;
-      border: 1.5px solid #cbd5e1;
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.09);
-      gap: 6px;
-      justify-content: center;
-      align-items: center;
-      max-width: 100%;
-    }
-    .faq-cat-btn {
-      padding: 6px 12px 6px 6px;
+      gap: 10px;
+      padding: 11px 12px;
       border-radius: 12px;
-      font-weight: 800;
-      font-size: 12px;
-      border: 1.5px solid #e2e8f0;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
       cursor: pointer;
-      transition: all 0.2s ease;
-      background: #ffffff;
-      color: #0f172a;
-      display: inline-flex;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .dk-sss-cat-btn:hover { background: #f8fafc; color: #0f172a; }
+    .dk-sss-cat-btn.is-active {
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .dk-sss-cat-left {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      white-space: nowrap;
-      line-height: 1.2;
-      outline: none;
+      gap: 10px;
+      min-width: 0;
     }
-    .faq-cat-btn > span:not(.dk-faq-ico) {
-      background: transparent !important;
+    .dk-sss-cat-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: #94a3b8;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
     }
-    .faq-cat-btn .dk-faq-ico {
-      width: 30px !important;
-      height: 30px !important;
-      border-radius: 8px !important;
-      background: #ecfdf5 !important;
-      border: 1px solid rgba(5, 150, 105, 0.18) !important;
-      color: #059669 !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      flex-shrink: 0 !important;
-      transition: all 0.2s ease !important;
+    .dk-sss-cat-btn.is-active .dk-sss-cat-num { color: #059669; }
+    .dk-sss-cat-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
     }
-    .faq-cat-btn .dk-faq-ico svg {
-      stroke: #059669 !important;
-      stroke-width: 1.75 !important;
-      transition: stroke 0.2s ease !important;
-    }
-    .faq-cat-btn:hover {
-      background: #f0fdf4;
-      border-color: rgba(5, 150, 105, 0.35);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.08);
-    }
-    .faq-cat-btn.active {
-      background: #059669;
-      color: #ffffff;
-      border-color: #059669;
-      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.28);
-    }
-    .faq-cat-btn.active .dk-faq-ico {
-      background: rgba(255, 255, 255, 0.16) !important;
-      border-color: rgba(255, 255, 255, 0.3) !important;
-      color: #ffffff !important;
-      box-shadow: none !important;
-    }
-    .faq-cat-btn.active .dk-faq-ico svg {
-      stroke: #ffffff !important;
+    .dk-sss-cat-btn.is-active .dk-sss-cat-count {
+      background: #ffffff;
+      color: #059669;
     }
 
-    /* 4. ACCORDION LIST */
-    .faq-list-container {
-      max-width: 920px;
-      margin: 0 auto 60px;
-      padding: 0 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    /* Koyu Zümrüt-Obsidyen Uzman Destek Masası Kartı */
+    .dk-sss-support-card {
+      margin-top: 18px;
+      background: radial-gradient(circle at 25% 15%, #0d5c46 0%, #04241b 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 44px -16px rgba(4, 36, 27, 0.35);
     }
-    .faq-item {
+    .dk-sss-support-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      line-height: 1.3;
+    }
+    .dk-sss-support-card p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.78);
+      margin: 0 0 18px;
+    }
+    .dk-sss-support-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 42px;
+      border-radius: 11px;
+      background: #10b981;
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-bottom: 12px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .dk-sss-support-cta:hover { background: #059669; transform: translateY(-1px); }
+
+    /* Sağ Sütun: Numaralı Akordeon Kartları */
+    .dk-faq-item {
       background: #ffffff;
       border: 1px solid rgba(15, 23, 42, 0.08);
       border-radius: 18px;
+      margin-bottom: 12px;
       overflow: hidden;
-      transition: all 0.25s ease;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .faq-item:hover {
-      border-color: rgba(5, 150, 105, 0.24);
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    .dk-faq-item.is-open {
+      border-color: rgba(5, 150, 105, 0.35);
+      box-shadow: 0 14px 32px -16px rgba(5, 150, 105, 0.16);
     }
-    .faq-item.open {
-      border: 1.5px solid rgba(5, 150, 105, 0.35);
-      box-shadow: 0 16px 36px -12px rgba(5, 150, 105, 0.12);
-    }
-    .faq-question-btn {
+    .dk-faq-trigger {
       width: 100%;
-      text-align: left;
-      background: none;
+      background: transparent;
       border: none;
-      padding: 22px 26px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      color: #0f172a;
-      cursor: pointer;
+      padding: 20px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      text-align: left;
+      cursor: pointer;
     }
-    .faq-toggle-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
+    .dk-faq-qwrap {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 17px;
+      gap: 14px;
+      min-width: 0;
+    }
+    .dk-faq-code {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #059669;
+      background: #ecfdf5;
+      padding: 4px 9px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .dk-faq-qtext {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15.5px;
       font-weight: 700;
       color: #0f172a;
-      flex-shrink: 0;
-      transition: all 0.25s ease;
+      line-height: 1.4;
     }
-    .faq-item.open .faq-toggle-icon {
+    .dk-faq-plus {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+    }
+    .dk-faq-item.is-open .dk-faq-plus {
+      transform: rotate(45deg);
       background: #059669;
       border-color: #059669;
       color: #ffffff;
-      transform: rotate(45deg);
     }
-    .faq-answer-body {
+    .dk-faq-body {
       display: none;
-      padding: 0 26px 24px 26px;
-    }
-    .faq-item.open .faq-answer-body {
-      display: block;
-    }
-    .faq-answer-card {
-      background: linear-gradient(145deg, #f8fafc 0%, #f0fdf4 100%);
-      border-left: 3px solid #059669;
-      border-radius: 14px;
-      padding: 20px 24px;
-      margin-top: 4px;
-    }
-    .faq-cat-pill {
-      display: inline-block;
-      background: #ecfdf5;
-      color: #065f46;
-      border: 1px solid rgba(5, 150, 105, 0.2);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .faq-answer-text {
-      font-family: 'Inter', sans-serif;
+      padding: 0 22px 22px 68px;
       font-size: 14.5px;
       line-height: 1.7;
-      color: #334155;
-      margin: 0;
+      color: #475569;
     }
-    .faq-answer-foot {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(15, 23, 42, 0.07);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .faq-benefit-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .faq-benefit-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #ffffff;
-      border: 1px solid rgba(5, 150, 105, 0.2);
-      color: #065f46;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .faq-cta-link {
-      color: #059669;
-      font-weight: 700;
-      font-size: 13px;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .faq-cta-link:hover {
-      text-decoration: underline;
+    .dk-faq-item.is-open .dk-faq-body {
+      display: block;
     }
 
-    /* 5. DIRECT HELP CALLOUT BANNER */
-    .faq-contact-card {
-      max-width: 920px;
-      margin: 0 auto 60px;
-      padding: 0 16px;
-    }
-    .faq-contact-card-inner {
-      background: linear-gradient(135deg, var(--luxury-green) 0%, var(--luxury-green-dark) 100%);
-      border-radius: 22px;
-      padding: 36px 30px;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-      box-shadow: 0 16px 36px rgba(5, 150, 105, 0.28);
-    }
-
-    /* 6. FOOTER */
-    .app-footer {
-      background: #060d1f;
-      color: #ffffff;
-      padding: 60px 24px 30px;
-      border-top: 3px solid #059669;
-    }
-    .footer-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1.5fr;
-      gap: 40px;
-      margin-bottom: 40px;
-    }
-    .footer-col h4 {
-      font-size: 15px;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 16px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .footer-col a { color: #94a3b8; text-decoration: none; font-size: 13.5px; transition: color 0.15s; }
-    .footer-col a:hover { color: #ffffff; }
-
-    /* DEMO MODAL */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      top: 0; left: 0;
-      width: 100vw; height: 100vh;
-      background: rgba(23, 12, 7, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 10006;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-box {
-      background: #ffffff;
-      border-radius: 22px;
-      max-width: 540px;
-      width: 100%;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
-      border: 1.5px solid #cbd5e1;
-      overflow: hidden;
-      position: relative;
-      max-height: 94vh;
-      overflow-y: auto;
-    }
-    .modal-close-btn {
-      position: absolute;
-      top: 16px; right: 16px;
-      background: rgba(255, 255, 255, 0.25);
-      border: none;
-      width: 32px; height: 32px;
-      border-radius: 50%;
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 10;
-    }
-
-    @media (max-width: 900px) {
-      .header-nav { display: none; }
-      .footer-inner { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 960px) {
+      .dk-sss-hero { margin: 16px 16px 32px; padding: 32px 20px; border-radius: 22px; }
+      .dk-sss-grid { grid-template-columns: 1fr; gap: 24px; padding: 0 16px; }
+      .dk-sss-aside { position: static; }
     }
     @media (max-width: 640px) {
-      .footer-inner { grid-template-columns: 1fr; }
-      .faq-contact-card-inner { text-align: center; justify-content: center; }
-    }
-
-    /* 7/24 DİYETKALFA AI ASİSTAN VE İLETİŞİM PANELİ STİLLERİ */
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.92) translateY(12px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .ai-msg-bubble {
-      max-width: 86%;
-      padding: 10px 14px;
-      border-radius: 14px;
-      line-height: 1.45;
-      word-break: break-word;
-    }
-    .ai-msg-bot {
-      background: #ffffff;
-      color: #0f172a;
-      border: 1px solid #e2e8f0;
-      align-self: flex-start;
-      border-bottom-left-radius: 4px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
-    }
-    .ai-msg-user {
-      background: linear-gradient(135deg, #059669 0%, #047857 100%);
-      color: #ffffff;
-      align-self: flex-end;
-      border-bottom-right-radius: 4px;
-    }
-    .ai-chip-btn {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      color: #0284c7;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.15s;
-    }
-    .ai-chip-btn:hover {
-      background: #ecfdf5;
-      border-color: #0284c7;
-    }
-    .ai-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px !important;
-      margin-top: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 800;
-      text-decoration: none;
+      .dk-faq-trigger { padding: 16px; }
+      .dk-faq-body { padding: 0 16px 18px; }
+      .dk-sss-count-pill { display: none; }
     }
   </style>
-<style id="dk-luxury-logo-guaranteed-styles">
-  .dk-brand-pod {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 8px !important;
-    text-decoration: none !important;
-    flex-shrink: 0 !important;
-    padding: 2px 6px !important;
-    border-radius: 12px !important;
-    background: transparent !important;
-    transition: all 0.2s ease !important;
-    max-height: 48px !important;
-  }
-  .dk-brand-pod:hover {
-    transform: translateY(-1px) !important;
-  }
-  .dk-original-logo-img,
-  img.dk-original-logo-img,
-  a.dk-brand-pod img {
-    height: 42px !important;
-    max-height: 42px !important;
-    width: auto !important;
-    max-width: 160px !important;
-    object-fit: contain !important;
-    display: inline-block !important;
-    vertical-align: middle !important;
-    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45)) !important;
-    transition: transform 0.2s ease, filter 0.2s ease !important;
-  }
-  .dk-brand-pod:hover .dk-original-logo-img,
-  .dk-brand-pod:hover img {
-    filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.4)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6)) !important;
-    transform: scale(1.02) !important;
-  }
-  .dk-logo-edition-tag {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 4px !important;
-    font-size: 10px !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.05em !important;
-    color: #38bdf8 !important;
-    background: rgba(5, 150, 105, 0.28) !important;
-    border: 1px solid rgba(56, 189, 248, 0.35) !important;
-    padding: 2px 8px !important;
-    border-radius: 999px !important;
-    text-decoration: none !important;
-    white-space: nowrap !important;
-  }
-  .dk-tag-pulse {
-    width: 6px !important;
-    height: 6px !important;
-    border-radius: 50% !important;
-    background: #38bdf8 !important;
-    box-shadow: 0 0 6px #38bdf8 !important;
-    display: inline-block !important;
-  }
-</style>
-<style>
-/* RESTORED 3D EMBOSSED DIYETKALFA LOGO (NO AI) */
-a.dk-brand-pod, .dk-brand-pod {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  text-decoration: none !important;
-  flex-shrink: 0 !important;
-  padding: 4px 12px 4px 5px !important;
-  border-radius: 15px !important;
-  background: linear-gradient(145deg, rgba(5, 150, 105, 0.28), rgba(15, 23, 42, 0.88)) !important;
-  border: 1px solid rgba(56, 189, 248, 0.32) !important;
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 6px 16px rgba(2, 6, 23, 0.45) !important;
-  transition: all 0.22s ease !important;
-  max-height: none !important;
-}
-a.dk-brand-pod:hover, .dk-brand-pod:hover {
-  transform: translateY(-1px) !important;
-  border-color: rgba(251, 191, 36, 0.65) !important;
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), 0 8px 22px rgba(14, 165, 233, 0.35) !important;
-}
-.dk-3d-crest-box {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: radial-gradient(circle at 30% 25%, #059669 0%, #091024 100%);
-  border: 1.5px solid rgba(251, 191, 36, 0.7);
-  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.45), inset 0 -3px 5px rgba(0, 0, 0, 0.8), 0 4px 10px rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.dk-3d-wordmark-wrap {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.05;
-}
-.dk-3d-wordmark {
-  font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 17px;
-  font-weight: 900;
-  letter-spacing: 0.03em;
-  display: flex;
-  align-items: center;
-}
-.dk-3d-diyet {
-  color: #f8fafc;
-  text-shadow: 0 1px 0 #cbd5e1, 0 2px 4px rgba(0, 0, 0, 0.75);
-}
-.dk-3d-kalfa {
-  background: linear-gradient(180deg, #fef08a 0%, #f59e0b 55%, #d97706 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
-  margin-left: 1px;
-}
-.dk-3d-sub {
-  font-size: 7.5px;
-  font-weight: 800;
-  color: #38bdf8;
-  letter-spacing: 0.13em;
-  margin-top: 2px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
-}</style>
-<style id="dk-white-header-theme">
-header.app-header.dk-top-architecture, .dk-top-architecture, .dk-main-command-header {
-  position: sticky !important; top: 0 !important; z-index: 9999 !important;
-  background: rgba(255, 255, 255, 0.97) !important;
-  backdrop-filter: blur(18px) !important; -webkit-backdrop-filter: blur(18px) !important;
-  border-bottom: 1px solid #e2e8f0 !important;
-  box-shadow: 0 2px 18px rgba(15, 23, 42, 0.04) !important;
-  color: #0f172a !important;
-}
-.dk-command-inner {
-  max-width: 1320px !important; margin: 0 auto !important; padding: 10px 24px !important;
-  display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 16px !important;
-}
-a.dk-brand-pod, .dk-brand-pod {
-  display: inline-flex !important; align-items: center !important; gap: 8px !important;
-  text-decoration: none !important; padding: 2px 0 !important; background: transparent !important;
-  border: none !important; box-shadow: none !important; border-radius: 0 !important;
-}
-.dk-embossed-logo {
-  height: 48px !important; max-height: 48px !important; width: auto !important; max-width: 195px !important;
-  object-fit: contain !important; display: block !important;
-  filter: drop-shadow(0 3px 6px rgba(6, 78, 59, 0.16)) drop-shadow(0 1px 2px rgba(180, 130, 20, 0.28)) !important;
-}
-.dk-footer-logo-badge {
-  display: inline-flex !important; align-items: center !important; justify-content: center !important;
-  background: #ffffff !important; padding: 8px 18px !important; border-radius: 14px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.26) !important;
-}
-.dk-footer-logo-badge .dk-embossed-logo { height: 42px !important; max-height: 42px !important; }
-.dk-segmented-nav {
-  background: #f8fafc !important; border: 1px solid #e2e8f0 !important;
-  border-radius: 12px !important; padding: 4px 6px !important; display: flex !important; align-items: center !important; gap: 2px !important;
-}
-.dk-nav-pill {
-  color: #334155 !important; text-decoration: none !important; font-size: 13.5px !important; font-weight: 700 !important;
-  padding: 7px 14px !important; border-radius: 9px !important; display: inline-flex !important; align-items: center !important; gap: 5px !important;
-  border: 1px solid transparent !important; background: transparent !important; cursor: pointer !important; white-space: nowrap !important;
-}
-.dk-nav-pill:hover { color: #065f46 !important; background: #ecfdf5 !important; }
-.dk-nav-pill.active { background: #ecfdf5 !important; color: #065f46 !important; border-color: #a7f3d0 !important; font-weight: 800 !important; }
-.dk-action-pod { display: flex !important; align-items: center !important; gap: 8px !important; }
-.dk-btn-sim {
-  background: transparent !important; color: #475569 !important; border: 1px solid transparent !important;
-  padding: 8px 13px !important; border-radius: 9px !important; font-weight: 700 !important; font-size: 13px !important; text-decoration: none !important; white-space: nowrap !important;
-}
-.dk-btn-sim:hover { color: #065f46 !important; background: #ecfdf5 !important; border-color: #a7f3d0 !important; }
-.dk-btn-login {
-  background: #ffffff !important; color: #0f172a !important; border: 1px solid #e2e8f0 !important;
-  padding: 8px 15px !important; border-radius: 9px !important; font-weight: 700 !important; font-size: 13px !important;
-  text-decoration: none !important; display: inline-flex !important; align-items: center !important; white-space: nowrap !important;
-}
-.dk-btn-login:hover { background: #f8fafc !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
-.dk-btn-start {
-  background: linear-gradient(135deg, #065f46 0%, #059669 100%) !important; color: #ffffff !important;
-  text-decoration: none !important; padding: 8px 18px !important; border-radius: 9px !important;
-  font-weight: 800 !important; font-size: 13px !important; display: inline-flex !important; align-items: center !important;
-  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.24) !important; white-space: nowrap !important;
-}
-.dk-bento-mega-menu {
-  display: none; position: absolute; top: calc(100% + 12px); left: 50%; transform: translateX(-50%);
-  width: 640px; max-width: 92vw; background: #ffffff !important; border: 1.5px solid #e2e8f0 !important;
-  border-radius: 22px !important; box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.18) !important;
-  padding: 16px !important; z-index: 10005 !important; max-height: 82vh; overflow-y: auto; text-align: left;
-}
-.dk-bento-mega-menu .dk-bento-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
-.dk-bento-mega-menu .sol-icon { background: linear-gradient(145deg, #065f46, #047857) !important; color: #fef3c7 !important; }
-</style>
-<style id="dk-sss-footer-css">
-/* ========================================================================== */
-/* SPACIOUS EXECUTIVE FOOTER & PERFORMANCE / MULTI-DEVICE STABILITY           */
-/* ========================================================================== */
-.dk-showcase-section,
-.dk-bento-section,
-.dk-iso-features-section {
-  content-visibility: auto;
-  contain-intrinsic-size: 620px;
-}
-
-.dk-executive-footer {
-  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%) !important;
-  color: #334155 !important;
-  border-top: 1px solid #e2e8f0 !important;
-  padding: 68px 28px 92px !important;
-  margin-top: 72px !important;
-  width: 100%;
-  box-sizing: border-box;
-}
-.dk-footer-inner {
-  max-width: 1260px;
-  margin: 0 auto;
-}
-.dk-footer-grid {
-  display: grid;
-  grid-template-columns: 1.45fr 1fr 1fr 1.25fr;
-  gap: 48px;
-  align-items: start;
-  margin-bottom: 48px;
-}
-.dk-footer-about {
-  font-size: 14px;
-  color: #475569;
-  line-height: 1.72;
-  margin: 0 0 20px 0;
-  max-width: 340px;
-}
-.dk-footer-trust-line {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.dk-footer-trust-line span {
-  font-size: 11px;
-  font-weight: 800;
-  color: #065f46;
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  padding: 5px 10px;
-  border-radius: 7px;
-}
-.dk-footer-heading {
-  font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: 13px;
-  font-weight: 800;
-  color: #0f172a;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin: 0 0 18px 0;
-}
-.dk-footer-links {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-}
-.dk-footer-links a {
-  color: #475569;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  transition: color 0.18s ease;
-}
-.dk-footer-links a:hover {
-  color: #065f46;
-}
-.dk-footer-help-desc {
-  font-size: 13.5px;
-  color: #475569;
-  line-height: 1.65;
-  margin: 0 0 18px 0;
-}
-.dk-footer-cta-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.dk-footer-btn-primary {
-  background: linear-gradient(135deg, #065f46 0%, #059669 100%);
-  color: #ffffff;
-  border: none;
-  padding: 12px 18px;
-  border-radius: 10px;
-  font-size: 13.5px;
-  font-weight: 800;
-  cursor: pointer;
-  text-align: center;
-  box-shadow: 0 8px 20px rgba(6, 95, 70, 0.18);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
-}
-.dk-footer-btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 26px rgba(6, 95, 70, 0.25);
-}
-.dk-footer-btn-secondary {
-  background: #ffffff;
-  color: #065f46;
-  border: 1.5px solid #a7f3d0;
-  padding: 11px 18px;
-  border-radius: 10px;
-  font-size: 13.5px;
-  font-weight: 800;
-  text-decoration: none;
-  text-align: center;
-  transition: all 0.18s ease;
-}
-.dk-footer-btn-secondary:hover {
-  background: #ecfdf5;
-  border-color: #059669;
-}
-.dk-footer-email-link {
-  font-size: 13px;
-  font-weight: 700;
-  color: #64748b;
-  text-decoration: none;
-  margin-top: 2px;
-}
-.dk-footer-email-link:hover {
-  color: #065f46;
-}
-.dk-footer-bottom {
-  border-top: 1px solid #e2e8f0;
-  padding-top: 26px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  font-size: 13px;
-  color: #64748b;
-}
-.dk-footer-legal-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 22px;
-  align-items: center;
-}
-.dk-footer-legal-row a {
-  color: #475569;
-  font-weight: 700;
-  text-decoration: none;
-  transition: color 0.18s ease;
-}
-.dk-footer-legal-row a:hover {
-  color: #065f46;
-}
-
-/* Tablet & Mobile Responsive Hardening across ALL pages */
-@media (max-width: 1024px) {
-  .dk-footer-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 36px;
-  }
-}
-@media (max-width: 640px) {
-  .dk-executive-footer {
-    padding: 48px 18px 88px !important;
-  }
-  .dk-footer-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .dk-footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .dk-footer-legal-row {
-    gap: 14px;
-  }
-  .dk-segmented-nav {
-    overflow-x: auto !important;
-    max-width: 100% !important;
-    -webkit-overflow-scrolling: touch;
-  }
-  .dk-action-pod {
-    width: 100%;
-    justify-content: center;
-  }
-}</style>
-
-<style id="dk-service-title-only-css">
-.dk-service-title-only {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 11px;
-  border-radius: 11px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  font-size: 12.5px;
-  font-weight: 800;
-  color: #0f172a;
-  cursor: default;
-  user-select: none;
-}
-.dk-service-title-only .dk-srv-ico {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  border: 1px solid;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-/* Ensure no icon next to text looks washed out or transparent */
-.dk-iso-icon-wrap svg, .module-icon-wrap, .contact-icon-bubble svg {
-  opacity: 1 !important;
-}
-</style>
-
-<style id="dk-vivid-service-icons-css">
-.dk-service-title-only {
-  display: flex !important;
-  align-items: center !important;
-  gap: 11px !important;
-  padding: 9px 12px !important;
-  border-radius: 12px !important;
-  background: #ffffff !important;
-  border: 1.5px solid #e2e8f0 !important;
-  color: #0f172a !important;
-  font-size: 12.5px !important;
-  font-weight: 800 !important;
-  cursor: default !important;
-  user-select: none !important;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03) !important;
-  transition: all 0.2s ease !important;
-}
-.dk-service-title-only:hover {
-  transform: translateY(-1px) !important;
-  background: #f0fdf4 !important;
-  border-color: rgba(5, 150, 105, 0.35) !important;
-  box-shadow: 0 6px 14px rgba(5, 150, 105, 0.08) !important;
-}
-.dk-service-title-only .dk-srv-ico {
-  width: 36px !important;
-  height: 36px !important;
-  border-radius: 10px !important;
-  background: #ecfdf5 !important;
-  border: 1px solid rgba(5, 150, 105, 0.16) !important;
-  color: #059669 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  flex-shrink: 0 !important;
-  opacity: 1 !important;
-  transition: all 0.2s ease !important;
-}
-.dk-service-title-only .dk-srv-ico svg {
-  width: 18px !important;
-  height: 18px !important;
-  stroke: #059669 !important;
-  stroke-width: 1.75 !important;
-  opacity: 1 !important;
-  transition: all 0.2s ease !important;
-}
-.dk-service-title-only:hover .dk-srv-ico {
-  background: #059669 !important;
-  border-color: #059669 !important;
-  color: #ffffff !important;
-}
-.dk-service-title-only:hover .dk-srv-ico svg {
-  stroke: #ffffff !important;
-}
-</style>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213l">
 </head>
 <body>
-
-  <!-- 1. HEADER -->
-  <!-- ========================================================================== -->
-<!-- DIYETKALFA 3D EMBOSSED LUXURY COMMAND HEADER (TEK KATMANLI MODERN MİMARİ)  -->
-<!-- ========================================================================== -->
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
-
-  .dk-top-architecture {
-    position: sticky;
-    top: 0;
-    z-index: 10000;
-    width: 100%;
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  }
-  .dk-main-command-header {
-    background: linear-gradient(135deg, #060d1f 0%, #0f172a 45%, #172554 100%);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-    border-bottom: 1.5px solid rgba(56, 189, 248, 0.32);
-    box-shadow: 0 14px 36px -8px rgba(2, 6, 23, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    padding: 11px 18px;
-  }
-  .dk-command-inner {
-    max-width: 1320px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  /* 3D Kabartmalı (Embossed) Logo Stili */
-  
-  /* 3D Kabartmalı Buton İkon Podları */
-  .dk-3d-btn-svg, .dk-3d-icon-pod {
-    width: 24px;
-    height: 24px;
-    border-radius: 8px;
-    background: linear-gradient(145deg, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.75));
-    border: 1px solid rgba(125, 211, 252, 0.35);
-    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 2px 5px rgba(0, 0, 0, 0.35);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: #38bdf8;
-    flex-shrink: 0;
-  }
-  .dk-nav-pill.active .dk-3d-btn-svg, .dk-btn-start .dk-3d-btn-svg {
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(15, 23, 42, 0.35));
-    border-color: rgba(255, 255, 255, 0.5);
-    color: #ffffff;
-  }
-  .dk-btn-login .dk-3d-btn-svg {
-    background: linear-gradient(145deg, rgba(251, 191, 36, 0.25), rgba(15, 23, 42, 0.75));
-    border-color: rgba(251, 191, 36, 0.5);
-    color: #fbbf24;
-  }
-    .dk-segmented-nav {
-    background: rgba(15, 23, 42, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-radius: 12px;
-    padding: 3px 5px;
-    display: flex;
-    align-items: center;
-    gap: 2px;
-  }
-  .dk-nav-pill {
-    color: #94a3b8;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 6px 13px;
-    border-radius: 9px;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    border: 1px solid transparent;
-    background: transparent;
-    cursor: pointer;
-    white-space: nowrap;
-    letter-spacing: -0.01em;
-  }
-  .dk-nav-pill:hover {
-    color: #f8fafc;
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.08);
-  }
-  .dk-nav-pill.active {
-    background: rgba(56, 189, 248, 0.12);
-    color: #38bdf8 !important;
-    border-color: rgba(56, 189, 248, 0.28);
-    font-weight: 700;
-  }
-  .dk-action-pod {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-  .dk-btn-sim {
-    background: transparent;
-    color: #94a3b8;
-    border: 1px solid transparent;
-    padding: 7px 13px;
-    border-radius: 9px;
-    font-weight: 600;
-    font-size: 13px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-    letter-spacing: -0.01em;
-  }
-  .dk-btn-sim:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.06);
-  }
-  .dk-btn-login {
-    background: rgba(255, 255, 255, 0.04);
-    color: #e2e8f0;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    padding: 7px 15px;
-    border-radius: 9px;
-    font-weight: 600;
-    font-size: 13px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    transition: all 0.2s ease;
-    white-space: nowrap;
-    letter-spacing: -0.01em;
-  }
-  .dk-btn-login:hover {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.24);
-  }
-  .dk-btn-start {
-    background: linear-gradient(135deg, #0284c7 0%, #059669 100%);
-    color: #ffffff !important;
-    text-decoration: none;
-    padding: 7px 18px;
-    border-radius: 9px;
-    font-weight: 700;
-    font-size: 13px;
-    display: inline-flex;
-    align-items: center;
-    border: 1px solid rgba(125, 211, 252, 0.4);
-    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28);
-    transition: all 0.2s ease;
-    white-space: nowrap;
-    letter-spacing: -0.01em;
-  }
-  .dk-btn-start:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(5, 150, 105, 0.28);
-    background: linear-gradient(135deg, #0369a1 0%, #047857 100%);
-  }
-  /* 2-Column Bento Mega-Menu for Solutions */
-  .dk-bento-mega-menu {
-    display: none;
-    position: absolute;
-    top: calc(100% + 14px);
-    left: 50%; transform: translateX(-50%);
-    width: 620px; max-width: 90vw;
-    max-width: 92vw;
-    background: #ffffff;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 22px;
-    box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.45);
-    padding: 16px;
-    z-index: 10005;
-    max-height: 82vh;
-    overflow-y: auto;
-  }
-  .dk-bento-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-  .dk-bento-mega-menu .solution-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    text-decoration: none;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    transition: all 0.18s ease;
-  }
-  .dk-bento-mega-menu .solution-item:hover {
-    background: #ecfdf5;
-    border-color: #38bdf8;
-    transform: translateY(-1px);
-  }
-  .dk-bento-mega-menu .sol-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: linear-gradient(145deg, #059669, #0f172a);
-    color: #38bdf8;
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    box-shadow: inset 0 1px 1px rgba(255,255,255,0.25), 0 3px 8px rgba(15,23,42,0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  @media (max-width: 1120px) {
-    .dk-command-inner { flex-wrap: wrap; justify-content: center; }
-    .dk-segmented-nav { flex-wrap: wrap; justify-content: center; }
-    .dk-bento-mega-menu { left: -40px; width: 90vw; }
-    .dk-bento-grid { grid-template-columns: 1fr; }
-  }
-</style>
 
 <header class="app-header dk-top-architecture">
   <div class="dk-main-command-header">
     <div class="dk-command-inner">
-            <!-- Orijinal Yüksek Çözünürlüklü Şeffaf DiyetKalfa Logosu -->
       <a href="index.html" class="dk-brand-pod" title="DiyetKalfa Beslenme Merkezi &amp; Diyetisyen Platformu">
-                <img src="logo.png" alt="DiyetKalfa" class="dk-embossed-logo">
+        <img src="logo.png" alt="DiyetKalfa" class="dk-embossed-logo">
       </a>
 
-      <!-- Center Segmented Pill Navigation Dock (3D Embossed Vector Icons) -->
-            <nav class="header-nav header-nav-links dk-segmented-nav">
+      <nav class="header-nav header-nav-links dk-segmented-nav">
         <a href="index.html" class="dk-nav-pill">Ana Sayfa</a>
         <a href="ozellikler.html" class="dk-nav-pill">Özellikler</a>
 
-        <!-- DIYETKALFA - 2 SÜTUNLU BENTO MEGA ÇÖZÜMLER MENÜSÜ -->
         <div class="dropdown-solutions-container" style="position: relative; display: inline-block;">
           <button type="button" id="btn-toggle-solutions" onclick="toggleSolutionsMenu(event)" class="dk-nav-pill">
             <span>Çözümler</span>
             <span id="solutions-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
           </button>
-                            <div id="solutions-dropdown-panel" class="solutions-dropdown-box dk-bento-mega-menu">
-            <div class="dk-mega-layout">
-              <div class="dk-mega-grid">
-                <a href="cozumler.html?modul=diyet-planlayici" class="dk-mega-item">
-                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
-                  <div><div class="dk-mega-title">7 Günlük Beslenme Planlayıcı</div><div class="dk-mega-desc">DSÖ &amp; TÜBER referanslı otomatik makro ve öğün motoru</div></div>
-                </a>
-                <a href="cozumler.html?modul=biyokimya" class="dk-mega-item">
-                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/></svg></span>
-                  <div><div class="dk-mega-title">Biyokimya &amp; HOMA-IR Takibi</div><div class="dk-mega-desc">Kan parametreleri ve insülin direnci referans analizi</div></div>
-                </a>
-                <a href="cozumler.html?modul=turkomp" class="dk-mega-item">
-                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-                  <div><div class="dk-mega-title">Türkomp 13.440+ Besin Cetveli</div><div class="dk-mega-desc">Glisemik indeks ve porsiyon değişim kütüphanesi</div></div>
-                </a>
-                <a href="cozumler.html?modul=a4-pdf" class="dk-mega-item">
-                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
-                  <div><div class="dk-mega-title">Kurumsal Antetli A4 PDF</div><div class="dk-mega-desc">Kendi logonuz ve markanızla tek tıkla danışan çıktısı</div></div>
-                </a>
-                <a href="cozumler.html?modul=danisan-kasasi" class="dk-mega-item">
-                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-                  <div><div class="dk-mega-title">Danışan Kasası &amp; Anamnez</div><div class="dk-mega-desc">Dijital ölçüm, vücut analizi ve yerel danışan arşivi</div></div>
-                </a>
-                <a href="cozumler.html?modul=randevu-tahsilat" class="dk-mega-item">
-                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
-                  <div><div class="dk-mega-title">Randevu &amp; Tahsilat Yönetimi</div><div class="dk-mega-desc">Seans paketleri, bakiye takibi ve WhatsApp hatırlatma</div></div>
-                </a>
-                <a href="cozumler.html?modul=bio-link" class="dk-mega-item">
-                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-                  <div><div class="dk-mega-title">Bio Link &amp; Dijital Vitrin</div><div class="dk-mega-desc">Instagram profiliniz için kişisel randevu kartviziti</div></div>
-                </a>
-                <a href="cozumler.html?modul=reels-studyosu" class="dk-mega-item">
-                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
-                  <div><div class="dk-mega-title">Reels &amp; İçerik Stüdyosu</div><div class="dk-mega-desc">Diyetisyenlere özel viral içerik senaryo ve kanca üretici</div></div>
-                </a>
-              </div>
-              <div class="dk-mega-spotlight">
-                <div>
-                  <span style="display: inline-block; background: #ffffff; color: #065f46; border: 1px solid rgba(5, 150, 105, 0.2); font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;">14 ENTEGRE MODÜL</span>
-                  <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; color: #0f172a; line-height: 1.3; margin-bottom: 8px;">Paneli Kurulumsuz Canlı Deneyin</div>
-                  <p style="font-family: 'Inter', sans-serif; font-size: 12.5px; color: #475569; line-height: 1.5; margin: 0;">Kayıt olmadan tüm modülleri gerçek verilerle test edin.</p>
-                </div>
-                <a href="demo.html" class="dk-btn-primary" style="width: 100%; margin-top: 16px; text-decoration: none; justify-content: center;">Canlı Demoyu Aç →</a>
-              </div>
-            </div>
-            <div class="dk-mega-footer">
-              <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: #334155;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-                <span>KVKK Uyumlu %100 Yerel Veri Güvenliği</span>
-              </div>
-              <a href="index.html#ozellikler" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12.5px; font-weight: 700; color: #059669; text-decoration: none;">Tüm Özellikleri İncele →</a>
-            </div>
-          </div>
-        </div>        <a href="fiyatlar.html" class="dk-nav-pill">Fiyatlar</a>
+          <div id="solutions-dropdown-panel" class="solutions-dropdown-box dk-bento-mega-menu"></div>
+        </div>
+        <a href="fiyatlar.html" class="dk-nav-pill">Fiyatlar</a>
         <a href="sss.html" class="dk-nav-pill active">SSS</a>
         <a href="iletisim.html" class="dk-nav-pill">İletişim</a>
       </nav>
 
-      <!-- Right Executive Action Pod (3D Embossed Vector Icons) -->
-            <div class="header-actions dk-action-pod">
+      <div class="header-actions dk-action-pod">
         <a href="demo.html" class="dk-btn-sim">Canlı Demo</a>
         <span class="dk-action-divider" aria-hidden="true"></span>
         <a href="giris.html" class="dk-btn-login">Giriş Yap</a>
@@ -1360,412 +377,74 @@ a.dk-brand-pod, .dk-brand-pod {
   </div>
 </header>
 
-  <!-- 2. SSS HERO -->
-  <section class="faq-hero">
-    <div class="faq-hero-inner">
-      <div class="faq-hero-badge" style="background:transparent !important;border:none !important;padding:0 !important;letter-spacing:0.14em;">
-        <span>PLATFORM VE LİSANS DESTEK MERKEZİ</span>
-      </div>
-      <h1>Sıkça Sorulan Sorular</h1>
-      <p>
-        DiyetKalfa Akıllı Beslenme Motoru, DSÖ 2024 ve TÜBER bilimsel uyumu, 7 günlük kartsız deneme lisansı, meslek etiği ve KVKK veri güvenliği hakkında merak edilen tüm sorular ve detaylı yanıtları.
-      </p>
+<main>
+  <!-- 1. AYDINLIK-ZÜMRÜT BİLGİ MERKEZİ KARŞILAMA ALANI -->
+  <section class="dk-sss-hero">
+    <div class="dk-eyebrow" style="justify-content:center;">
+      <span class="dk-eyebrow-line" aria-hidden="true"></span>
+      <span>PLATFORM VE LİSANS BİLGİ MERKEZİ</span>
+    </div>
+    <h1>Merak Edilen Tüm Teknik, Hukuki ve Lisans Yanıtları</h1>
+    <p>Beslenme planlama motoru, Kalfa lisans paketleri, KVKK yerel veri güvenliği ve kurumsal kullanım süreçleri hakkında aradığınız tüm yanıtlar tek merkezde.</p>
 
-      <!-- CANLI ARAMA ÇUBUĞU -->
-      <div class="faq-search-box">
-        <span class="faq-search-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-        <input type="text" id="faqSearchInput" oninput="filterFaq()" onkeyup="filterFaq()" placeholder="Aklınıza takılan soruyu arayın (İade, DSÖ, KVKK, Taksit, Kurumsal PDF)..." class="faq-search-input">
-      </div>
+    <div class="dk-sss-search-bar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="sss-search-input" placeholder="Konu, modül veya lisans sorusu ara..." oninput="filterSssList()">
+      <span id="sss-result-count" class="dk-sss-count-pill">14 Yanıt</span>
+      <button type="button" id="sss-clear-btn" class="dk-sss-clear-btn" onclick="clearSssSearch()">Temizle</button>
+    </div>
+
+    <div class="dk-sss-quick-tags">
+      <button type="button" class="dk-sss-qtag" onclick="quickSearchSss('7 Gün')">7 Gün Deneme</button>
+      <button type="button" class="dk-sss-qtag" onclick="quickSearchSss('KVKK')">KVKK &amp; Veri Güvenliği</button>
+      <button type="button" class="dk-sss-qtag" onclick="quickSearchSss('Türkomp')">DSÖ 2024 &amp; Türkomp</button>
+      <button type="button" class="dk-sss-qtag" onclick="quickSearchSss('iade')">14 Gün İade</button>
+      <button type="button" class="dk-sss-qtag" onclick="quickSearchSss('PDF')">A4 Marka Antetli PDF</button>
     </div>
   </section>
 
-  <!-- 3. KATEGORİ SEÇİCİ -->
-  <div class="faq-tabs-container">
-    <div class="faq-tabs-inner">
-      <button type="button" class="faq-cat-btn active" onclick="filterCategory('all', this)">
-        <span class="dk-faq-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
-        <span>Tüm Sorular</span>
-      </button>
-      <button type="button" class="faq-cat-btn" onclick="filterCategory('ai', this)">
-        <span class="dk-faq-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
-        <span>Beslenme Motoru &amp; DSÖ 2024</span>
-      </button>
-      <button type="button" class="faq-cat-btn" onclick="filterCategory('license', this)">
-        <span class="dk-faq-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/><path d="M6 15h4"/></svg></span>
-        <span>Lisans &amp; 7 Gün Deneme</span>
-      </button>
-      <button type="button" class="faq-cat-btn" onclick="filterCategory('compliance', this)">
-        <span class="dk-faq-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <span>Mevzuat &amp; KVKK</span>
-      </button>
-      <button type="button" class="faq-cat-btn" onclick="filterCategory('tech', this)">
-        <span class="dk-faq-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg></span>
-        <span>Kurumsal PDF &amp; Destek</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- 4. SSS LİSTESİ (AKORDİYON) -->
-  <main class="faq-list-container" id="faqAccordionContainer">
-
-    <!-- SORU 1: 7 GÜNLÜK DENEME -->
-    <div class="faq-item" data-category="license">
-      <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>7 Günlük Ücretsiz Deneme nasıl çalışır? Kredi kartımdan para çekilir mi?</span>
-        <span class="faq-toggle-icon">+</span>
-      </button>
-      <div class="faq-answer-body">
-        <div class="faq-answer-card">
-          <span class="faq-cat-pill">LİSANS &amp; DENEME</span>
-          <p class="faq-answer-text">
-            <strong>Asla kredi kartı gerekmez!</strong> 7 günlük ücretsiz deneme sürecini başlattığınızda hiçbir kredi kartı veya ödeme bilgisi girmeden anında tam yetkili beslenme yönetim panelinize erişirsiniz. 7 gün boyunca tüm DSÖ 2024 akıllı beslenme planlarını, HOMA-IR değerlendirme araçlarını ve Türkomp besin kütüphanesini kısıtlamasız deneyimleyebilirsiniz. Süre bitiminde devam etmek isterseniz dilediğiniz paketi seçebilirsiniz; iptal için hiçbir işlem yapmanız gerekmez.
-          </p>
-          <div class="faq-answer-foot">
-            <div class="faq-benefit-chips">
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Kredi Kartı Gerekmez</span>
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Otomatik Çekim Yok</span>
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tam Modül Erişimi</span>
-            </div>
-            <a href="kayit.html" class="faq-cta-link">7 Gün Ücretsiz Başlat →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SORU 2: DSÖ VE HOMA-IR -->
-    <div class="faq-item" data-category="ai">
-      <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>DSÖ 2024 ve HOMA-IR Akıllı Beslenme Motoru ne kadar güvenilirdir?</span>
-        <span class="faq-toggle-icon">+</span>
-      </button>
-      <div class="faq-answer-body">
-        <div class="faq-answer-card">
-          <span class="faq-cat-pill">BESLENME MOTORU</span>
-          <p class="faq-answer-text">
-            DiyetKalfa algoritması, Dünya Sağlık Örgütü'nün (DSÖ/WHO) 2024 Beslenme Kılavuzları ve Türkiye Beslenme Rehberi (TÜBER) referans alınarak geliştirilmiştir. Danışanınızın açlık glukozu ve insülin değerlerinden otomatik olarak HOMA-IR skorunu hesaplar; glisemik yükü optimize edilmiş bilimsel beslenme planları taslağını diyetisyen onayına sunar. Planlama motoru 42.000+ kombinasyon üzerinden çalışarak rastgele şablonlar yerine tutarlı beslenme planları oluşturur.
-          </p>
-          <div class="faq-answer-foot">
-            <div class="faq-benefit-chips">
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>DSÖ 2024 &amp; TÜBER Referanslı</span>
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Otomatik HOMA-IR Hesabı</span>
-            </div>
-            <a href="demo.html" class="faq-cta-link">Canlı Demoyu İncele →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SORU 3: KURUMSAL ANTETLİ PDF VE MARKA -->
-    <div class="faq-item" data-category="tech">
-      <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>Kendi merkez logom ve unvanımla danışanlarıma PDF beslenme planı verebilir miyim? (Kurumsal Antetli PDF)</span>
-        <span class="faq-toggle-icon">+</span>
-      </button>
-      <div class="faq-answer-body">
-        <div class="faq-answer-card">
-          <span class="faq-cat-pill">KURUMSAL PDF</span>
-          <p class="faq-answer-text">
-            <strong>%100 Evet.</strong> DiyetKalfa kurumsal prestijinize odaklanır. "Merkez &amp; Marka Ayarları" panelinden kendi adınızı, uzmanlık unvanınızı, merkez logonuzu ve kurumsal iletişim bilgilerinizi tanımlayabilirsiniz. Çıkaracağınız tüm günlük ve 7 günlük beslenme planları, alışveriş listeleri ve danışan gelişim raporları DiyetKalfa logosu olmadan, doğrudan merkezinizin kurumsal antetiyle yazdırılır ve A4 PDF olarak hazırlanır.
-          </p>
-          <div class="faq-answer-foot">
-            <div class="faq-benefit-chips">
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Özel Logo &amp; Antet</span>
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Temiz A4 PDF Çıktısı</span>
-            </div>
-            <a href="fiyatlar.html" class="faq-cta-link">Paketleri Gör →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SORU 4: MEVZUAT VE KVKK UYUMU -->
-    <div class="faq-item" data-category="compliance">
-      <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>DiyetKalfa resmi Sağlık Bakanlığı MBYS / e-Nabız sistemi midir ve mevzuata uyumu nasıldır?</span>
-        <span class="faq-toggle-icon">+</span>
-      </button>
-      <div class="faq-answer-body">
-        <div class="faq-answer-card">
-          <span class="faq-cat-pill">KVKK &amp; MEVZUAT</span>
-          <p class="faq-answer-text">
-            Hayır; DiyetKalfa resmi bir Sağlık Bakanlığı (MBYS / e-Nabız) bildirim sistemi veya tıbbi teşhis cihazı değildir. Tamamen kullanıcının kendi cihazındaki yerel tarayıcı belleği (<code>localStorage</code>) üzerinde çalışan bağımsız bir planlama ve danışan yönetim alanıdır; sağlık kuruluşlarının resmi MBYS veya e-Nabız bildirim yükümlülüklerinin yerine geçmez. 6698 sayılı KVKK uyarınca tüm danışan kayıtları ve biyokimya takip verileri merkezinizin kendi cihazında yerel olarak saklanır.
-          </p>
-          <div class="faq-answer-foot">
-            <div class="faq-benefit-chips">
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>6698 Sayılı KVKK Uyumlu</span>
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Yerel Veri Sahipliği</span>
-            </div>
-            <a href="kayit.html" class="faq-cta-link">7 Gün Ücretsiz Başlat →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SORU 5: VERİ GÜVENLİĞİ & KVKK -->
-    <div class="faq-item" data-category="compliance">
-      <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>Danışanlarımın biyokimya ve ölçüm ve kişisel verileri KVKK kapsamında nasıl korunur?</span>
-        <span class="faq-toggle-icon">+</span>
-      </button>
-      <div class="faq-answer-body">
-        <div class="faq-answer-card">
-          <span class="faq-cat-pill">KVKK &amp; MEVZUAT</span>
-          <p class="faq-answer-text">
-            Tüm danışan verileri, biyokimya ve ölçüm kayıtları ile anamnez notları <strong>256-Bit SSL şifreleme</strong> ve yerel tarayıcı belleği (Local Storage) mimarisiyle korunur. 6698 sayılı KVKK veri güvenliği ilkelerine tam uyumludur. Danışan verileri asla üçüncü şahıslarla, reklam ağlarıyla veya yapay zeka eğitim havuzlarıyla paylaşılmaz; mülkiyeti tamamen merkezinize aittir.
-          </p>
-          <div class="faq-answer-foot">
-            <div class="faq-benefit-chips">
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>256-Bit SSL Şifreleme</span>
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Üçüncü Tarafa Paylaşım Yok</span>
-            </div>
-            <a href="iletisim.html" class="faq-cta-link">Güvenlik Bilgisi Al →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SORU 6: KURULUM GEREKİR Mİ? -->
-    <div class="faq-item" data-category="tech">
-      <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>Programı kullanabilmek için bilgisayarıma bir kurulum yapmam gerekir mi?</span>
-        <span class="faq-toggle-icon">+</span>
-      </button>
-      <div class="faq-answer-body">
-        <div class="faq-answer-card">
-          <span class="faq-cat-pill">KURUMSAL PDF</span>
-          <p class="faq-answer-text">
-            <strong>Hayır.</strong> DiyetKalfa modern tarayıcı tabanlı bir beslenme yönetim platformudur. Herhangi bir program indirmeniz, güncelleme beklemeniz veya sunucu satın almanız gerekmez. Windows, macOS, iPad, Android tablet veya akıllı telefonunuzun tarayıcısından ürün anahtarınızla anında bağlanıp saniyeler içinde beslenme planı hazırlamaya başlayabilirsiniz.
-          </p>
-          <div class="faq-answer-foot">
-            <div class="faq-benefit-chips">
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Kurulumsuz Tarayıcı Erişimi</span>
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Bilgisayar, Tablet &amp; Mobil</span>
-            </div>
-            <a href="demo.html" class="faq-cta-link">Canlı Demoyu İncele →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SORU 7: TARİF TEKRARLAMA SORUNU -->
-    <div class="faq-item" data-category="ai">
-      <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>"Menüyü Değiştir" butonuna bastığımda aynı tarifler tekrar gelir mi?</span>
-        <span class="faq-toggle-icon">+</span>
-      </button>
-      <div class="faq-answer-body">
-        <div class="faq-answer-card">
-          <span class="faq-cat-pill">BESLENME MOTORU</span>
-          <p class="faq-answer-text">
-            Hayır. DiyetKalfa tescilli <em>AlgorithmicRecipeSynthesizer</em> ve <em>InfiniteRecipeEngine</em> motoruna sahiptir. Menüyü Değiştir butonuna her basışınızda veya tekil öğünlerde "Değiştir" tıklandığında; protein kaynakları, pişirme teknikleri, glisemik dengeleyiciler ve taze Akdeniz yeşillikleri matematiksel kombinasyonla eşleştirilir. Sistem son kullanılan tarif geçmişini belleğinde tuttuğu için aynı öğünler arka arkaya asla tekrarlamaz.
-          </p>
-          <div class="faq-answer-foot">
-            <div class="faq-benefit-chips">
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tekrarsız Öğün Motoru</span>
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tek Tıkla Alternatif</span>
-            </div>
-            <a href="demo.html" class="faq-cta-link">Canlı Demoyu İncele →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SORU 8: TÜRKOMP VERİTABANI -->
-    <div class="faq-item" data-category="ai">
-      <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>Türkomp Besin Veritabanı nedir ve Türk mutfağına uyumu nasıldır?</span>
-        <span class="faq-toggle-icon">+</span>
-      </button>
-      <div class="faq-answer-body">
-        <div class="faq-answer-card">
-          <span class="faq-cat-pill">BESLENME MOTORU</span>
-          <p class="faq-answer-text">
-            Yabancı menşeili diyet programlarının en büyük sorunu danışanın Türkiye'deki marketlerde bulamayacağı yabancı gıdaları önermesidir. DiyetKalfa, <strong>Türkomp (Türkiye Ulusal Gıda Kompozisyon Veritabanı)</strong> referanslı kütüphanesini kullanır. Siyez bulgurundan lor peynirine, yerli levrekten mevsim sebzelerine kadar 13.440'tan fazla yerli gıdanın gramaj, makro ve mikronutriyen değerlerini hızlı ve tutarlı şekilde hesaplar.
-          </p>
-          <div class="faq-answer-foot">
-            <div class="faq-benefit-chips">
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>13.440+ Yerli Besin</span>
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>10 Besin Grubu</span>
-            </div>
-            <a href="kayit.html" class="faq-cta-link">7 Gün Ücretsiz Başlat →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SORU 9: 14 GÜN İADE PROSEDÜRÜ -->
-    <div class="faq-item" data-category="license">
-      <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>14 Gün İptal ve Ücret İadesi nasıl işler?</span>
-        <span class="faq-toggle-icon">+</span>
-      </button>
-      <div class="faq-answer-body">
-        <div class="faq-answer-card">
-          <span class="faq-cat-pill">LİSANS &amp; DENEME</span>
-          <p class="faq-answer-text">
-            Ödemesi onaylanmış lisansınızı ilk 14 gün içerisinde <strong>destek@diyetkalfa.com</strong> adresine bildirimde bulunarak koşulsuz iptal edebilir; 6502 sayılı Kanun kapsamında ücretinizin %100 iadesini onay tarihinden itibaren banka süreçlerine bağlı olarak 3–14 iş günü içinde ödeme kanalınıza alabilirsiniz.
-          </p>
-          <div class="faq-answer-foot">
-            <div class="faq-benefit-chips">
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>14 Gün %100 İade</span>
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>6502 Sayılı Kanun Güvencesi</span>
-            </div>
-            <a href="fiyatlar.html" class="faq-cta-link">Paketleri Gör →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SORU 10: ÖDEME VE TAKSİT -->
-    <div class="faq-item" data-category="license">
-      <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>Ödeme yöntemleri nelerdir ve satın alma işlemi nasıl yapılır?</span>
-        <span class="faq-toggle-icon">+</span>
-      </button>
-      <div class="faq-answer-body">
-        <div class="faq-answer-card">
-          <span class="faq-cat-pill">LİSANS &amp; DENEME</span>
-          <p class="faq-answer-text">
-            Satın alma işlemini seçtiğiniz paketin aylık veya yıllık planına göre <strong>7/24 Havale / EFT / FAST</strong> ile veya kurumsal ödeme talebi üzerinden kolayca gerçekleştirebilirsiniz. Ödemeniz teyit edildiği anda benzersiz imzalı ürün anahtarınız üretilir ve beslenme yönetim paneliniz anında tam yetkiyle çalışmaya başlar.
-          </p>
-          <div class="faq-answer-foot">
-            <div class="faq-benefit-chips">
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Anında Lisans Aktivasyonu</span>
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Esnek Aylık / Yıllık Plan</span>
-            </div>
-            <a href="fiyatlar.html" class="faq-cta-link">Paketleri Gör →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SORU 10.1: EXCEL ENTEGRASYONU -->
-    <div class="faq-item" data-category="tech">
-      <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>Daha önce Excel'de tuttuğum danışanlarımı DiyetKalfa'ya nasıl aktarırım?</span>
-        <span class="faq-toggle-icon">+</span>
-      </button>
-      <div class="faq-answer-body">
-        <div class="faq-answer-card">
-          <span class="faq-cat-pill">KURUMSAL PDF</span>
-          <p class="faq-answer-text">
-            DiyetKalfa, diyetisyenlerin Excel alışkanlığına %100 duyarlı olarak geliştirilmiştir. Beslenme yönetim panelindeki <strong>"Excel Aktarım"</strong> sekmesinden mevcut .xlsx veya .csv dosyanızı doğrudan yükleyebilir ya da Google E-Tablolar/Excel'deki satırlarınızı kopyalayıp tek tıkla topluca yapıştırabilirsiniz. Sistem isim, telefon, başlangıç ve güncel kilo ile seans paketlerini otomatik ayrıştırır.
-          </p>
-          <div class="faq-answer-foot">
-            <div class="faq-benefit-chips">
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>XLSX &amp; CSV Desteği</span>
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Toplu Yapıştır &amp; Dışa Aktar</span>
-            </div>
-            <a href="demo.html" class="faq-cta-link">Canlı Demoyu İncele →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SORU 10.2: AKILLI RANDEVU TAKVİMİ & SMS BİLDİRİMİ -->
-    <div class="faq-item" data-category="tech">
-      <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>Akıllı Randevu Takvimi ve otomatik SMS bildirimi nasıl çalışır? Danışan rehberimi içe aktarabilir miyim?</span>
-        <span class="faq-toggle-icon">+</span>
-      </button>
-      <div class="faq-answer-body">
-        <div class="faq-answer-card">
-          <span class="faq-cat-pill">KURUMSAL PDF</span>
-          <p class="faq-answer-text">
-            Evet! DiyetKalfa Randevu Takvimi modülü sayesinde tek tıkla danışan rehberinizi (veya .vcf rehber yedeğinizi) sisteme aktarabilirsiniz. Danışanınızın seansını saatlik takvimden seçip kaydettiğinizde, sistem danışanınızın cep telefonuna <strong>randevu onay ve seans hatırlatma mesajı</strong> hazırlar. İster telefonunuzun kendi SMS uygulamasını, ister yerleşik SMS API gateway'ini kullanabilirsiniz.
-          </p>
-          <div class="faq-answer-foot">
-            <div class="faq-benefit-chips">
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>VCF Rehber Aktarımı</span>
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>SMS &amp; WhatsApp Hatırlatma</span>
-            </div>
-            <a href="kayit.html" class="faq-cta-link">7 Gün Ücretsiz Başlat →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SORU 11: WHATSAPP ENTEGRASYONU -->
-    <div class="faq-item" data-category="tech">
-      <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>Hazırladığım diyet listesini danışanıma WhatsApp'tan nasıl gönderebilirim?</span>
-        <span class="faq-toggle-icon">+</span>
-      </button>
-      <div class="faq-answer-body">
-        <div class="faq-answer-card">
-          <span class="faq-cat-pill">KURUMSAL PDF</span>
-          <p class="faq-answer-text">
-            Beslenme planı alanında "Metin Olarak Kopyala" veya Pazar Listesi bölümündeki "Listeyi Kopyala" butonuna bastığınızda, sistem danışanın adı, günlük öğün saatleri, porsiyon gramajları ve akıllı pazar alışveriş listesini içeren düzenli metni tek tıkla kopyalar; ayrıca A4 PDF çıktısını da danışanınızla paylaşabilirsiniz.
-          </p>
-          <div class="faq-answer-foot">
-            <div class="faq-benefit-chips">
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Tek Tıkla Metin Kopyalama</span>
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Antetli A4 PDF</span>
-            </div>
-            <a href="demo.html" class="faq-cta-link">Canlı Demoyu İncele →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SORU 12: BİRDEN FAZLA CİHAZ -->
-    <div class="faq-item" data-category="tech">
-      <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
-        <span>Aynı lisansı hem ofisimdeki bilgisayarımdan hem de evdeki tabletimden kullanabilir miyim?</span>
-        <span class="faq-toggle-icon">+</span>
-      </button>
-      <div class="faq-answer-body">
-        <div class="faq-answer-card">
-          <span class="faq-cat-pill">LİSANS &amp; DENEME</span>
-          <p class="faq-answer-text">
-            <strong>Evet.</strong> Kullanıcı bazlı lisans anahtarınızla ofisinizdeki masaüstü bilgisayardan, evdeki dizüstü bilgisayarınızdan veya seyahatteyken akıllı telefonunuzdan dilediğiniz an giriş yapabilirsiniz. Verilerinizi cihazlar arasında taşımak için Excel/JSON dışa aktarım araçlarını da tek tıkla kullanabilirsiniz.
-          </p>
-          <div class="faq-answer-foot">
-            <div class="faq-benefit-chips">
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Çoklu Cihaz Erişimi</span>
-              <span class="faq-benefit-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>JSON &amp; Excel Yedekleme</span>
-            </div>
-            <a href="giris.html" class="faq-cta-link">Panele Giriş Yap →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </main>
-
-  <!-- 5. OTONOM Uzman Desteği YÖNLENDİRME BANNER -->
-  <section class="faq-contact-card">
-    <div class="faq-contact-card-inner">
-      <div>
-        <span style="background: rgba(16,185,129,0.2); border: 1px solid rgba(110,231,183,0.4); color: #d1fae5; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 999px; text-transform: uppercase;">
-          7/24 OTONOM Uzman Desteği MERKEZİ
-        </span>
-        <h3 style="font-size: 24px; font-weight: 900; margin: 10px 0 6px 0;">Sorunuzun Cevabını Bulamadınız mı?</h3>
-        <p style="font-size: 14px; color: #e2e8f0; max-width: 560px;">
-          İleri düzey Akıllı Uzman Desteği asistanımız paketler, ödeme dönemleri, teknik kullanım, beslenme planlama ve modül kullanımlarıyla ilgili tüm sorularınızı beklemeden anında yanıtlar.
-        </p>
-      </div>
-
-      <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
-        <button type="button" id="btn-faq-ask-support" onclick="if(typeof toggleAiChat==='function')toggleAiChat();" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; border: 1px solid rgba(255,255,255,0.25); padding: 13px 26px; border-radius: 999px; font-weight: 800; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 6px 18px rgba(5, 150, 105, 0.38);">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <span>Beslenme Merkezi Desteğe Sorun →</span>
+  <!-- 2. 2 SÜTUNLU MİMARİ BİLGİ BANKASI -->
+  <section class="dk-sss-grid">
+    <!-- Sol Sabit Sütun -->
+    <aside class="dk-sss-aside">
+      <div class="dk-sss-cat-card" role="tablist" aria-label="Soru Kategorileri">
+        <button type="button" class="dk-sss-cat-btn is-active" data-cat="all" onclick="selectSssCategory('all', this)">
+          <span class="dk-sss-cat-left"><span class="dk-sss-cat-num">01</span><span>Tüm Sorular</span></span>
+          <span class="dk-sss-cat-count">14</span>
         </button>
-        <a href="mailto:destek@diyetkalfa.com" style="background: #ffffff; color: #0f172a; text-decoration: none; padding: 12px 22px; border-radius: 999px; font-weight: 800; font-size: 13.5px; display: inline-flex; align-items: center; gap: 7px;">
-          <span>destek@diyetkalfa.com</span>
-        </a>
+        <button type="button" class="dk-sss-cat-btn" data-cat="engine" onclick="selectSssCategory('engine', this)">
+          <span class="dk-sss-cat-left"><span class="dk-sss-cat-num">02</span><span>Beslenme Motoru &amp; DSÖ 2024</span></span>
+          <span class="dk-sss-cat-count">3</span>
+        </button>
+        <button type="button" class="dk-sss-cat-btn" data-cat="license" onclick="selectSssCategory('license', this)">
+          <span class="dk-sss-cat-left"><span class="dk-sss-cat-num">03</span><span>Lisans, Ödeme &amp; 7 Gün Deneme</span></span>
+          <span class="dk-sss-cat-count">4</span>
+        </button>
+        <button type="button" class="dk-sss-cat-btn" data-cat="legal" onclick="selectSssCategory('legal', this)">
+          <span class="dk-sss-cat-left"><span class="dk-sss-cat-num">04</span><span>Mevzuat, KVKK &amp; Veri Güvenliği</span></span>
+          <span class="dk-sss-cat-count">4</span>
+        </button>
+        <button type="button" class="dk-sss-cat-btn" data-cat="usage" onclick="selectSssCategory('usage', this)">
+          <span class="dk-sss-cat-left"><span class="dk-sss-cat-num">05</span><span>Kurumsal A4 PDF &amp; Kullanım</span></span>
+          <span class="dk-sss-cat-count">3</span>
+        </button>
       </div>
-    </div>
-  </section>
 
-  <!-- 6. FOOTER -->
-    <!-- ============================================================ -->
-  <!-- KURUMSAL ROYAL SAPPHIRE & 3D EMBOSSED PRESTİJ FOOTER          -->
-  <!-- ============================================================ -->
-    <!-- ============================================================ -->
-  <!-- DİYETKALFA LUXURY 4-COLUMN JUSTIFIED SAPPHIRE FOOTER         -->
-  <!-- ============================================================ -->
-    <footer id="section-contact" class="dk-light-footer">
+      <div class="dk-sss-support-card">
+        <div style="font-size:10.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#6ee7b7;margin-bottom:8px;">UZMAN DESTEK MASASI</div>
+        <h3>Aradığınız Yanıtı Bulamadınız mı?</h3>
+        <p>Lisans geçişleri, kurumsal kurulum veya teknik destek talepleriniz için doğrudan ekibimize ulaşabilirsiniz.</p>
+        <a href="iletisim.html" class="dk-sss-support-cta">İletişim Formunu Aç →</a>
+        <div style="font-size:12px;color:rgba(255,255,255,0.75);text-align:center;">destek@diyetkalfa.com</div>
+      </div>
+    </aside>
+
+    <!-- Sağ Sütun: Numaralı Akordeon Kartları -->
+    <div id="sss-faq-list"></div>
+  </section>
+</main>
+
+<footer id="section-contact" class="dk-light-footer">
   <div class="dk-lf-inner">
     <div class="dk-lf-grid">
       <div>
@@ -1814,671 +493,117 @@ a.dk-brand-pod, .dk-brand-pod {
   </div>
 </footer>
 
-  <!-- DEMO TALEP ET MODALI -->
-  <div id="modal-demo" class="modal-backdrop">
-    <div class="modal-box">
-      <button type="button" class="modal-close-btn" onclick="closeDemoModal()">✕</button>
-      
-      <div style="background: linear-gradient(135deg, var(--luxury-green) 0%, var(--luxury-green-dark) 100%); color: #ffffff; padding: 26px 22px 18px;">
-        <span style="background: rgba(255,255,255,0.12); color: #ecfdf5; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;">DİYETKALFA CANLI DESTEK & DEMO</span>
-        <h3 style="font-size: 21px; font-weight: 800; margin-top: 8px; color: #ffffff;">DiyetKalfa'yı Canlı Keşfedin</h3>
-        <p style="font-size: 13px; color: #c9dbd1; margin-top: 4px;">İhtiyacınıza uygun seçeneği belirleyin, uzman ekibimizle anında iletişime geçin.</p>
-      </div>
-
-      <div style="display: flex; border-bottom: 1.5px solid var(--cream-beige-border); background: #ffffff;">
-        <button type="button" id="tab-demo-expert" onclick="switchDemoTab('expert')" style="flex: 1; padding: 13px; background: #ecfdf5; border: none; font-size: 14px; font-weight: 800; color: #059669; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 2.5px solid #059669;">
-          <span>🩺</span> <span>Uzmanım (Diyetisyen)</span>
-        </button>
-        <button type="button" id="tab-demo-client" onclick="switchDemoTab('client')" style="flex: 1; padding: 13px; background: transparent; border: none; font-size: 14px; font-weight: 800; color: #64748b; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 2.5px solid transparent;">
-          <span>👥</span> <span>Danışanım (Bireysel)</span>
-        </button>
-      </div>
-
-      <!-- TAB 1: UZMANIM -->
-      <div id="demo-content-expert" style="padding: 22px;">
-        <!-- HIZLI DEMO PANELİ BAŞLATMA KARTI -->
-        <div style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; padding: 14px 16px; border-radius: 14px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28);">
-          <div>
-            <div style="font-weight: 800; font-size: 13.5px; color: #d4af37;">⚡ Beklemeden Canlı Deneyin</div>
-            <div style="font-size: 11.5px; color: #ecfdf5; margin-top: 2px;">Kurulum veya şifre gerekmeden Beslenme Merkezi demo panelini anında açın.</div>
-          </div>
-          <a href="kayit.html" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; font-weight: 900; font-size: 12px; padding: 8px 14px; border-radius: 8px; text-decoration: none; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.28);">🚀 7 Gün Ücretsiz Başlat</a>
-        </div>
-
-        <p style="font-size: 13px; color: #475569; margin-bottom: 16px; line-height: 1.45;">
-          Dilerseniz Beslenme Merkezi koordinatörümüz 15 dakikalık canlı ekran paylaşımı ile DiyetKalfa'nın tüm yapay zeka araçlarını Merkezinize özel tanıtsın:
-        </p>
-        <form onsubmit="handleExpertDemoSubmit(event)">
-          <div style="margin-bottom: 12px;">
-            <label style="font-size: 12px; font-weight: 800; color: #0f172a; display: block; margin-bottom: 4px;">Adınız Soyadınız *</label>
-            <input type="text" id="demo-expert-name" required placeholder="Uzman Diyetisyen" style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13px; font-family: inherit;">
-          </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
-            <div>
-              <label style="font-size: 12px; font-weight: 800; color: #0f172a; display: block; margin-bottom: 4px;">WhatsApp Telefon *</label>
-              <input type="tel" id="demo-expert-phone" required placeholder="05XX XXX XX XX" style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13px; font-family: inherit;">
-            </div>
-            <div>
-              <label style="font-size: 12px; font-weight: 800; color: #0f172a; display: block; margin-bottom: 4px;">Beslenme Merkezi Şehri</label>
-              <input type="text" id="demo-expert-city" placeholder="İstanbul, Ankara..." style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13px; font-family: inherit;">
-            </div>
-          </div>
-          <div style="margin-bottom: 16px;">
-            <label style="font-size: 12px; font-weight: 800; color: #0f172a; display: block; margin-bottom: 4px;">Tercih Edilen Demo Saati</label>
-            <select id="demo-expert-time" style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13px; font-family: inherit; background: #fff;">
-              <option value="Hemen / En Kısa Sürede">⚡ Hemen / En Kısa Sürede</option>
-              <option value="Bugün 14:00 - 16:00">Bugün 14:00 - 16:00</option>
-              <option value="Bugün 16:00 - 18:00">Bugün 16:00 - 18:00</option>
-              <option value="Yarın Sabah (10:00 - 12:00)">Yarın Sabah (10:00 - 12:00)</option>
-            </select>
-          </div>
-          <button type="submit" style="width: 100%; background: linear-gradient(135deg, var(--luxury-green) 0%, var(--luxury-green-dark) 100%); color: #ffffff; border: none; padding: 13px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: 0 4px 15px rgba(5, 150, 105, 0.28);">
-            🚀 Canlı Diyetisyen Demosunu Planla
-          </button>
-        </form>
-      </div>
-
-      <!-- TAB 2: DANIŞANIM -->
-      <div id="demo-content-client" style="padding: 22px; display: none;">
-        <div style="background: #ecfdf5; border: 1px solid #bae6fd; border-radius: 14px; padding: 14px; margin-bottom: 16px;">
-          <div style="display: flex; align-items: center; gap: 8px; font-weight: 800; color: #059669; font-size: 13px;">
-            <span>🤝</span> <span>Yapay Zeka Destekli Beslenme Ön Analizi</span>
-          </div>
-          <p style="font-size: 12px; color: #64748b; margin-top: 4px; line-height: 1.45;">
-            Yapay zeka destekli DSÖ 2024 ve Türkomp altyapımızla kişiselleştirilmiş bilimsel beslenme programınızı saniyeler içinde simüle edin.
-          </p>
-        </div>
-
-        <form onsubmit="handleClientMatchingSubmit(event)">
-          <div style="margin-bottom: 12px;">
-            <label style="font-size: 12px; font-weight: 800; color: #0f172a; display: block; margin-bottom: 4px;">Beslenme & Sağlık Hedefiniz *</label>
-            <select id="client-match-goal" style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13px; font-family: inherit; background: #fff;">
-              <option value="Kilo Verme & Yağ Yakımı">⚖️ Kilo Verme & İnatçı Yağ Yakımı</option>
-              <option value="İnsülin Direnci & HOMA-IR Dengeleme">🩸 İnsülin Direnci / HOMA-IR / Şeker Dengesi</option>
-              <option value="PCOS & Kadın Hormonal Beslenmesi">🌸 PCOS & Hormonal Denge Protokolü</option>
-              <option value="Sporcu Beslenmesi & Kas Kazanımı">🏃 Sporcu Beslenmesi & Hipertrofi</option>
-              <option value="Gastrointestinal & Bağırsak Sağlığı">🥑 Şişkinlik, İBS & Eliminasyon Diyeti</option>
-            </select>
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
-            <div>
-              <label style="font-size: 12px; font-weight: 800; color: #0f172a; display: block; margin-bottom: 4px;">Adınız Soyadınız *</label>
-              <input type="text" id="client-match-name" required placeholder="Adınız Soyadınız" style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13px; font-family: inherit;">
-            </div>
-            <div>
-              <label style="font-size: 12px; font-weight: 800; color: #0f172a; display: block; margin-bottom: 4px;">WhatsApp Numaranız *</label>
-              <input type="tel" id="client-match-phone" required placeholder="05XX XXX XX XX" style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13px; font-family: inherit;">
-            </div>
-          </div>
-
-          <div style="margin-bottom: 16px;">
-            <label style="font-size: 12px; font-weight: 800; color: #0f172a; display: block; margin-bottom: 4px;">Tercihiniz: Şehir veya Online Görüşme</label>
-            <input type="text" id="client-match-city" placeholder="Online Görüşme veya İstanbul/Kadıköy" style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13px; font-family: inherit;">
-          </div>
-
-          <button type="submit" style="width: 100%; background: linear-gradient(135deg, #6366f1 0%, #874921 100%); color: #ffffff; border: none; padding: 13px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; box-shadow: 0 4px 15px rgba(184, 107, 59, 0.35);">
-            🔍 Yapay Zeka ile Hedef Analizimi Oluştur
-          </button>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    /* FAQ ACCORDION TOGGLE */
-    function toggleFaqItem(btn) {
-      const item = btn.closest('.faq-item');
-      item.classList.toggle('open');
-    }
-
-    /* FAQ SEARCH & CATEGORY COMBINED FILTER */
-    var activeFaqCategory = 'all';
-    function applyFaqFilters() {
-      const inp = document.getElementById('faqSearchInput');
-      const raw = inp ? inp.value.trim() : '';
-      const filter1 = raw.toLowerCase();
-      const filter2 = raw.toLocaleLowerCase('tr-TR');
-      const items = document.querySelectorAll('.faq-item');
-
-      items.forEach(function(item) {
-        const matchCat = (activeFaqCategory === 'all' || item.getAttribute('data-category') === activeFaqCategory);
-        const text1 = item.textContent.toLowerCase();
-        const text2 = item.textContent.toLocaleLowerCase('tr-TR');
-        const matchSearch = (!raw || text1.includes(filter1) || text2.includes(filter2));
-        item.style.display = (matchCat && matchSearch) ? 'block' : 'none';
-      });
-    }
-
-    function filterFaq() {
-      applyFaqFilters();
-    }
-
-    /* FAQ CATEGORY TABS */
-    function filterCategory(cat, btn) {
-      activeFaqCategory = cat || 'all';
-      const tabs = document.querySelectorAll('.faq-cat-btn');
-      tabs.forEach(t => t.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      applyFaqFilters();
-    }
-
-    /* DEMO MODAL CONTROLS */
-    function openDemoModal() {
-      var modal = document.getElementById('modal-demo');
-      if (modal) modal.style.display = 'flex';
-    }
-    function closeDemoModal() {
-      var modal = document.getElementById('modal-demo');
-      if (modal) modal.style.display = 'none';
-    }
-    function switchDemoTab(tab) {
-      var btnExpert = document.getElementById('tab-demo-expert');
-      var btnClient = document.getElementById('tab-demo-client');
-      var contentExpert = document.getElementById('demo-content-expert');
-      var contentClient = document.getElementById('demo-content-client');
-      if (!btnExpert || !btnClient) return;
-
-      if (tab === 'expert') {
-        btnExpert.style.background = '#ecfdf5';
-        btnExpert.style.color = '#059669';
-        btnExpert.style.borderBottom = '2.5px solid #059669';
-        btnClient.style.background = 'transparent';
-        btnClient.style.color = '#64748b';
-        btnClient.style.borderBottom = '2.5px solid transparent';
-        if (contentExpert) contentExpert.style.display = 'block';
-        if (contentClient) contentClient.style.display = 'none';
-      } else {
-        btnClient.style.background = '#fcf7f3';
-        btnClient.style.color = '#6366f1';
-        btnClient.style.borderBottom = '2.5px solid #6366f1';
-        btnExpert.style.background = 'transparent';
-        btnExpert.style.color = '#64748b';
-        btnExpert.style.borderBottom = '2.5px solid transparent';
-        if (contentClient) contentClient.style.display = 'block';
-        if (contentExpert) contentExpert.style.display = 'none';
-      }
-    }
-    function handleExpertDemoSubmit(e) {
-      e.preventDefault();
-      var name = document.getElementById('demo-expert-name').value;
-      var phone = document.getElementById('demo-expert-phone').value;
-      var city = document.getElementById('demo-expert-city').value || 'Belirtilmedi';
-      var time = document.getElementById('demo-expert-time').value;
-      var msg = 'Canlı demo talebim var. Adım ' + name + ', Telefon: ' + phone + ', Şehir: ' + city + ', Tercih: ' + time;
-      if (typeof window.openAiWithPrompt === 'function') { window.openAiWithPrompt(msg); }
-      else if (typeof toggleAiChat === 'function') { toggleAiChat(); }
-      closeDemoModal();
-      dkConfirm('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nHemen 7 günlük ücretsiz Beslenme Merkezi denemesini başlatmak ister misiniz?', { title: 'Talebiniz Alındı', okText: 'Ücretsiz Denemeyi Başlat', cancelText: 'Daha Sonra' }).then(function(ok) { if (ok) window.location.href = 'kayit.html'; });
-    }
-    function handleClientMatchingSubmit(e) {
-      e.preventDefault();
-      var name = document.getElementById('client-match-name').value;
-      var phone = document.getElementById('client-match-phone').value;
-      var goal = document.getElementById('client-match-goal').value;
-      var city = document.getElementById('client-match-city').value || 'Online Görüşme';
-      var msg = 'Merhaba DiyetKalfa Yapay Zeka Asistanı, adım ' + name + '. \'' + goal + '\' hedefim için ' + city + ' lokasyonunda/online bana en uygun DiyetKalfa lisanslı uzman diyetisyenle eşleşmek ve ücretsiz ön değerlendirme almak istiyorum. Tel: ' + phone;
-      if(typeof toggleAiChat === 'function') { toggleAiChat(); }
-      closeDemoModal();
-      dkNotify('Talebiniz Hedef ön analiziniz oluşturuldu! Detaylı destek ve 7/24 sorularınız için Uzman Desteği asistanımızı kullanabilirsiniz.');
-    }
-    /* İLETİŞİM & Online Destek Masası MODALI JS */
-    function openContactModal() {
-      var modal = document.getElementById('modal-contact');
-      if (modal) modal.style.display = 'flex';
-    }
-    function closeContactModal() {
-      var modal = document.getElementById('modal-contact');
-      if (modal) modal.style.display = 'none';
-    }
-    function handleContactCallbackSubmit(e) {
-      e.preventDefault();
-      var name = document.getElementById('cb-name').value;
-      var phone = document.getElementById('cb-phone').value;
-      var subject = document.getElementById('cb-subject').value;
-      var note = document.getElementById('cb-note') ? document.getElementById('cb-note').value : '';
-      var msg = 'Merhaba DiyetKalfa Ekibi, adım ' + name + '. ' + subject + ' konusunda bilgi almak ve aranmak istiyorum. Telefonum: ' + phone + (note ? '. Not: ' + note : '');
-      closeContactModal();
-      dkNotify('Talebiniz başarıyla alındı Sn. ' + name + '!\n\nBeslenme Merkezi danışmanımız 15 dakika içinde ' + phone + ' numarasından sizi arayacaktır. Dilerseniz WhatsApp üzerinden de hemen yazabilirsiniz.');
-      if(typeof toggleAiChat === 'function') { toggleAiChat(); }
-    }
-
-    </script>
-<script src="diyetkalfa_license_db.js"></script>
-<script src="diyetkalfa_ai_engine.js"></script>
-<script src="diyetkalfa_luxury_ui.js"></script>
-
-  <!-- 5. 7/24 AI Beslenme Merkezi ASİSTANI & WHATSAPP FLOATING DOCK -->
-  <div style="position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; z-index: 999;">
-    <!-- AI CHAT PENCERESİ (WIDGET) -->
-    <div id="diyetkalfa-ai-widget" style="display: none; width: 370px; max-width: 90vw; height: 520px; max-height: 80vh; background: #ffffff; border-radius: 20px; box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3); border: 1.5px solid #059669; flex-direction: column; overflow: hidden; animation: popIn 0.25s ease-out;">
-      <div style="background: linear-gradient(135deg, #065f46 0%, #047857 100%); padding: 14px 16px; color: #ffffff; display: flex; align-items: center; justify-content: space-between;">
-        <div style="display: flex; align-items: center; gap: 10px;">
-          <div style="width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #059669 0%, #047857 100%); display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 2px 8px rgba(5, 150, 105, 0.28);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-          <div>
-            <div style="font-weight: 800; font-size: 13.5px; display: flex; align-items: center; gap: 6px;">
-              <span>DiyetKalfa Akıllı Asistan</span>
-              
-            </div>
-            <div style="font-size: 11px; color: #94a3b8;">SSS & Uzman Desteği Asistanı</div>
-          </div>
-        </div>
-                <div style="display: flex; align-items: center; gap: 8px;">
-          
-          <button type="button" onclick="toggleAiChat()" style="background: rgba(255, 255, 255, 0.1); border: none; width: 28px; height: 28px; border-radius: 50%; color: #ffffff; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center;">✕</button>
-        </div>
-      </div>
-
-      <div id="ai-chat-messages" style="flex: 1; padding: 14px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
-        <div class="ai-msg-bubble ai-msg-bot">
-          <div>Merhaba! <strong>DiyetKalfa Akıllı Asistan</strong> ile tüm işlemlerinizi anında halledebilirsiniz.</div>
-          <div style="margin-top: 6px; color: #475569;">
-            SSS, fiyatlar, 7 günlük ücretsiz deneme veya DSÖ 2024 protokollerimiz hakkında aklınıza takılan her şeyi sorabilirsiniz.
-          </div>
-        </div>
-        <div id="ai-quick-chips" style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px;">
-          <button type="button" onclick="triggerQuickPrompt('Paketler ve fiyatlar ne kadar?')" class="ai-chip-btn">💳 Fiyatlar ve İndirimler Nelerdir?</button>
-          <button type="button" onclick="triggerQuickPrompt('7 gün ücretsiz nasıl deneyebilirim?')" class="ai-chip-btn">7 Gün Ücretsiz Nasıl Başlarım?</button>
-          <button type="button" onclick="triggerQuickPrompt('DSÖ 2024 standartları nasıl çalışır?')" class="ai-chip-btn">🔬 DSÖ 2024 Algoritması Nedir?</button>
-          <button type="button" onclick="triggerQuickPrompt('7/24 Canlı Destek Masası canlı destek hattı')" class="ai-chip-btn">💬 7/24 Canlı Destek Masası WhatsApp Canlı Destek</button>
-        </div>
-      </div>
-
-      <form onsubmit="handleAiChatSubmit(event)" style="display: flex; align-items: center; gap: 6px; padding: 10px; background: #ffffff; border-top: 1px solid #e2e8f0; margin: 0;">
-        <input type="text" id="ai-chat-input" placeholder="Bir soru sorun veya konu yazın..." style="flex: 1; padding: 9px 12px; border-radius: 999px; border: 1.5px solid #cbd5e1; font-size: 13px; outline: none; font-family: inherit;">
-        <button type="submit" style="background: #0284c7; color: #ffffff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.28);">➔</button>
-      </form>
-    </div>
-
-    <!-- FLOATING TETIKLEYICILER (AI BUTON + WHATSAPP) -->
-    <div style="display: flex; align-items: center; gap: 10px;">
-      <button type="button" onclick="toggleAiChat()" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.22); padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(6, 95, 70, 0.28); transition: all 0.2s;" title="DiyetKalfa 7/24 Destek Asistanı">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>Destek Asistanı</span>
-      </button>
-
-      
-    </div>
-  </div>
-
-  <!-- DIYETKALFA İLETİŞİM & Online Destek Masası PANELİ (7/24 DESTEK) -->
-  <div id="modal-contact" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 10008; align-items: center; justify-content: center; padding: 16px;">
-    <div style="background: #ffffff; border-radius: 24px; max-width: 820px; width: 100%; box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.4); border: 1.5px solid #e2e8f0; overflow: hidden; position: relative; max-height: 92vh; overflow-y: auto;">
-      <button type="button" onclick="closeContactModal()" style="position: absolute; top: 16px; right: 16px; background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; color: #475569; font-size: 16px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 10; transition: all 0.2s;">✕</button>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
-        <!-- SOL FORM -->
-        <div style="padding: 36px 32px; background: #ffffff;">
-          <div style="display: inline-flex; align-items: center; gap: 6px; background: #ecfdf5; color: #059669; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(5, 150, 105, 0.25); text-transform: uppercase; margin-bottom: 12px;">
-            
-            7/24 Kesintisiz Uzman Desteği
-          </div>
-          <h3 style="font-size: 22px; font-weight: 900; color: #0f172a; margin: 0 0 6px 0; letter-spacing: -0.02em;">Online Danışma Formu</h3>
-          <p style="font-size: 13.5px; color: #64748b; margin: 0 0 22px 0; line-height: 1.5;">
-            İletişim bilgilerinizi bırakın, Beslenme Merkezi danışmanımız <b>15 dakika içinde</b> sizi arasın veya WhatsApp'tan yanıtlasın.
-          </p>
-
-          <form id="contact-callback-form" onsubmit="handleContactCallbackSubmit(event)" style="display: flex; flex-direction: column; gap: 14px;">
-            <div>
-              <label style="font-size: 12px; font-weight: 700; color: #334155; display: block; margin-bottom: 4px;">Adınız Soyadınız *</label>
-              <input type="text" id="cb-name" required placeholder="Dyt. Adınız Soyadınız" style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 14px; outline: none; font-family: inherit;">
-            </div>
-            <div>
-              <label style="font-size: 12px; font-weight: 700; color: #334155; display: block; margin-bottom: 4px;">Telefon Numaranız *</label>
-              <input type="tel" id="cb-phone" required placeholder="05xx xxx xx xx" style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 14px; outline: none; font-family: inherit;">
-            </div>
-            <div>
-              <label style="font-size: 12px; font-weight: 700; color: #334155; display: block; margin-bottom: 4px;">Görüşmek İstediğiniz Konu</label>
-              <select id="cb-subject" style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 14px; outline: none; font-family: inherit; background: #ffffff;">
-                <option value="Paketler & Lisanslama">💎 Paketler & Lisans Satın Alma</option>
-                <option value="Demo Tanıtımı">Canlı Platform Demo Tanıtımı</option>
-                <option value="7 Günlük Ücretsiz Deneme">7 Günlük Deneme Aktivasyonu</option>
-                <option value="Teknik Destek">🛠️ 7/24 Teknik Destek & Kurulum</option>
-              </select>
-            </div>
-            <div>
-              <label style="font-size: 12px; font-weight: 700; color: #334155; display: block; margin-bottom: 4px;">Notunuz (Opsiyonel)</label>
-              <textarea id="cb-note" rows="2" placeholder="Beslenme Merkezi ihtiyaçlarınız veya sorularınız..." style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 13.5px; outline: none; font-family: inherit; resize: none;"></textarea>
-            </div>
-            <button type="submit" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; border: none; padding: 13px; border-radius: 12px; font-weight: 800; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28); margin-top: 4px;">
-              <span>📞 Hemen Aranma Talebi Gönder</span>
-              <span>→</span>
-            </button>
-          </form>
-        </div>
-
-        <!-- SAĞ BİLGİ & DOĞRUDAN CANLI DESTEK -->
-        <div style="background: #0f172a; padding: 36px 32px; color: #ffffff; display: flex; flex-direction: column; justify-content: space-between;">
-          <div>
-            <div style="font-size: 11.5px; font-weight: 800; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">
-              DOĞRUDAN İLETİŞİM & 7/24 CANLI DESTEK
-            </div>
-            <h4 style="font-size: 20px; font-weight: 800; color: #ffffff; margin: 0 0 16px 0;">
-              Uzman Uzman Desteği Ekibiyle Görüşün
-            </h4>
-            <p style="font-size: 13.5px; color: #94a3b8; line-height: 1.6; margin: 0 0 24px 0;">
-              Diyetisyenler, Merkez Yöneticileri ve hastaneler için özel olarak tahsis edilmiş 7/24 kesintisiz iletişim hatlarımız:
-            </p>
-
-            <div style="display: flex; flex-direction: column; gap: 14px;">
-              <a href="javascript:void(0)" onclick="toggleAiChat(); return false;" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: rgba(255, 255, 255, 0.06); border: 1.5px solid rgba(255, 255, 255, 0.12); border-radius: 14px; text-decoration: none; color: #ffffff; transition: all 0.2s;">
-                <div style="width: 40px; height: 40px; border-radius: 50%; background: #059669; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; color: #ffffff;">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </div>
-                <div>
-                  <div style="font-size: 11px; color: #94a3b8; font-weight: 700; text-transform: uppercase;">Otonom Akıllı Asistan</div>
-                  <div style="font-size: 15px; font-weight: 900; color: #38bdf8;">7/24 Uzman Desteği Masası</div>
-                </div>
-              </a>
-
-              <a href="javascript:void(0)" onclick="toggleAiChat(); return false;" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: rgba(255, 255, 255, 0.06); border: 1.5px solid rgba(255, 255, 255, 0.12); border-radius: 14px; text-decoration: none; color: #ffffff; transition: all 0.2s;">
-                <div style="width: 40px; height: 40px; border-radius: 50%; background: #0284c7; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; color: #ffffff;">
-                  📞
-                </div>
-                <div>
-                  <div style="font-size: 11px; color: #94a3b8; font-weight: 700; text-transform: uppercase;">Doğrudan Çağrı Hattı</div>
-                  <div style="font-size: 15px; font-weight: 900; color: #ffffff;">7/24 Canlı Destek Masası</div>
-                </div>
-              </a>
-
-              <a href="mailto:destek@diyetkalfa.com" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: rgba(255, 255, 255, 0.06); border: 1.5px solid rgba(255, 255, 255, 0.12); border-radius: 14px; text-decoration: none; color: #ffffff; transition: all 0.2s;">
-                <div style="width: 40px; height: 40px; border-radius: 50%; background: #64748b; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; color: #ffffff;">
-                  📧
-                </div>
-                <div>
-                  <div style="font-size: 11px; color: #94a3b8; font-weight: 700; text-transform: uppercase;">Kurumsal Destek E-Posta</div>
-                  <div style="font-size: 14px; font-weight: 800; color: #e2e8f0;">destek@diyetkalfa.com</div>
-                </div>
-              </a>
-            </div>
-          </div>
-
-          <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 12px; color: #64748b; display: flex; align-items: center; justify-content: space-between;">
-            <div style="display: flex; align-items: center; gap: 6px;">
-              
-              <span style="color: #cbd5e1; font-weight: 600;">Hizmet Durumu: %100 Çevrimiçi</span>
-            </div>
-            <span style="color: #64748b;">7/24 Kesintisiz</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
-<style>
-/* DIYETKALFA - ÇÖZÜMLER DROPDOWN & ÇÖZÜMLER VİTRİNİ CSS                      */
-/* ========================================================================== */
-
-.dropdown-solutions-container {
-  position: relative;
-  display: inline-block;
-}
-
-.solutions-dropdown-box {
-  animation: fadeInDownSol 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes fadeInDownSol {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.solution-item {
-  display: flex !important;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  text-decoration: none;
-  transition: all 0.18s ease;
-  cursor: pointer;
-  border: 1px solid transparent;
-}
-
-.solution-item:hover {
-  background: #f4f7fb;
-  border-color: #cbd5e1;
-  transform: translateX(3px);
-}
-
-.solution-item .sol-icon {
-  font-size: 18px;
-  line-height: 1.3;
-  width: 26px;
-  text-align: center;
-  flex-shrink: 0;
-}
-
-.solution-item .sol-title {
-  font-size: 13px;
-  font-weight: 800;
-  color: #0f172a;
-  line-height: 1.25;
-  margin-bottom: 2px;
-  transition: color 0.15s;
-}
-
-.solution-item:hover .sol-title {
-  color: #059669;
-}
-
-.solution-item .sol-desc {
-  font-size: 11px;
-  color: #475569;
-  line-height: 1.35;
-}
-
-/* Tipografi ve Rakam Netliği */
-.num-font, .tabular-nums, #checkout-plan-price, #checkout-orig-price, .m-val, .day-title {
-  font-variant-numeric: tabular-nums !important;
-  font-feature-settings: "tnum" 1;
-  letter-spacing: -0.02em;
-}
-
-</style>
-
-
-
-<!-- ========================================================================== -->
-<!-- DIYETKALFA - ÇÖZÜMLER İNTERAKTİF MODAL VİTRİNİ                             -->
-<!-- ========================================================================== -->
-<div id="modal-solution-viewer" class="modal-backdrop modal-overlay" onclick="if(event.target === this) closeSolutionModal();" style="display: none; align-items: center; justify-content: center; z-index: 10006; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 16px;">
-  <div class="dk-modal-card-flex" style="background: #ffffff; border-radius: 24px; max-width: 780px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; padding: 0; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); border: 1.5px solid #cbd5e1; position: relative;">
-    <div class="dk-modal-header" style="padding: 22px 26px 16px; border-bottom: 1.5px solid #e2e8f0; background: #ffffff; flex-shrink: 0; position: relative;">
-      <!-- Kapatma Butonu -->
-      <button type="button" onclick="closeSolutionModal()" style="position: absolute; top: 18px; right: 18px; background: #e2e8f0; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; color: #0f172a; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;">✕</button>
-
-      <!-- Modal Başlık Alanı -->
-      <div style="display: flex; align-items: center; gap: 14px; padding-right: 36px;">
-        <div id="sol-modal-icon-badge" style="width: 50px; height: 50px; border-radius: 16px; background: #ecfdf5; color: #059669; font-size: 26px; display: flex; align-items: center; justify-content: center; border: 1.5px solid #059669; flex-shrink: 0;">
-          🥗
-        </div>
-        <div>
-          <div style="font-size: 11px; font-weight: 800; color: #4f46e5; text-transform: uppercase; letter-spacing: 0.06em;">DİYETKALFA Beslenme Merkezi ÇÖZÜMÜ</div>
-          <h2 id="sol-modal-title" style="font-size: 22px; font-weight: 900; color: #0f172a; margin: 2px 0 0; letter-spacing: -0.02em;">
-            Diyet Programı Hazırlama
-          </h2>
-          <p id="sol-modal-desc" style="font-size: 13px; color: #475569; margin: 3px 0 0;">
-            Kişiye özel 7 günlük beslenme planları ve Dünya Sağlık Örgütü referanslı besin değişim modeli
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Dinamik İnteraktif İçerik Gövdesi -->
-    <div id="sol-modal-body" class="dk-modal-body" style="padding: 20px 26px; overflow-y: auto; flex: 1; min-height: 180px;">
-      <!-- JavaScript ile 14 çözüme ait interaktif araç buraya enjekte edilir -->
-    </div>
-
-    <!-- Alt Çubuk: Lisans Başlatma & Aksiyon Butonları -->
-    <div class="dk-modal-footer" style="padding: 16px 26px; border-top: 1.5px solid #e2e8f0; background: #f8fafc; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-      <div style="font-size: 12px; color: #475569; display: flex; align-items: center; gap: 6px;">
-        <span>🛡️</span> <span>7 gün ücretsiz deneyin. Kredi kartı gerekmez.</span>
-      </div>
-      <div style="display: flex; gap: 10px;">
-        <button type="button" onclick="startClinicTrialOrRegister('Profesyonel Paket');" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);">
-          <span>Merkezimde Başlat (Ücretsiz Dene)</span>
-          <span>→</span>
-        </button>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-
-
-
-
-<script src="diyetkalfa_solutions_engine.js"></script>
-
-<!-- ========================================================================== -->
-<!-- DIYETKALFA - Beslenme Merkezi & DİYETİSYEN GİRİŞ MODALI                              -->
-<!-- ========================================================================== -->
-<div id="modal-login" class="modal-backdrop modal-overlay" onclick="if(event.target === this) closeLoginModal();" style="display: none; align-items: center; justify-content: center; z-index: 10008; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 16px; position: fixed; inset: 0;">
-  <div style="background: #ffffff; border-radius: 24px; max-width: 440px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 32px 28px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); border: 1.5px solid #cbd5e1; position: relative;">
-    
-    <!-- Kapatma Butonu -->
-    <button type="button" onclick="closeLoginModal()" style="position: absolute; top: 18px; right: 18px; background: #e2e8f0; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; color: #0f172a; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;">✕</button>
-
-    <!-- Modal Başlık Alanı -->
-    <div style="text-align: center; margin-bottom: 22px;">
-      <div style="width: 54px; height: 54px; border-radius: 18px; background: #ecfdf5; color: #059669; font-size: 26px; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #059669; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);">
-        🔐
-      </div>
-      <h2 style="font-size: 22px; font-weight: 900; color: #0f172a; margin: 0 0 6px 0; letter-spacing: -0.02em;">
-        Beslenme Merkezi & Diyetisyen Girişi
-      </h2>
-      <p style="font-size: 13px; color: #475569; margin: 0; line-height: 1.5;">
-        Lisanslı uzmanlar ve Beslenme Merkezi personeli için güvenli çalışma alanı portalı
-      </p>
-    </div>
-
-    <!-- Giriş Formu -->
-    <form id="modal-login-form" onsubmit="handleModalLogin(event)" style="display: flex; flex-direction: column; gap: 15px;">
-      <div>
-        <label style="font-size: 11.5px; font-weight: 800; color: #0f172a; display: block; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em;">E-Posta veya Lisans Kodu</label>
-        <input type="text" id="modal-login-email" placeholder="diyetisyen@Beslenme Merkezi.com veya Lisans Kodu" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #94a3b8; font-size: 13.5px; outline: none; background: #f4f7fb; color: #0f172a; font-family: inherit;">
-      </div>
-
-      <div>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-          <label style="font-size: 11.5px; font-weight: 800; color: #0f172a; text-transform: uppercase; letter-spacing: 0.04em;">Lisans Anahtarı veya Şifre</label>
-          <a href="javascript:void(0)" onclick="toggleAiChat(); return false;" style="font-size: 11px; color: #059669; font-weight: 700; text-decoration: underline;">Şifremi Unuttum</a>
-        </div>
-        <input type="password" id="modal-login-password" placeholder="••••••••••••" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #94a3b8; font-size: 13.5px; outline: none; background: #f4f7fb; color: #0f172a; font-family: inherit;">
-      </div>
-
-      <div style="display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: #475569;">
-        <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
-          <input type="checkbox" id="modal-login-remember" checked style="accent-color: #059669;">
-          <span>Beni Hatırla</span>
-        </label>
-        <span style="color: #059669; font-weight: 700; display: inline-flex; align-items: center; gap: 3px !important;">🛡️ 256-Bit SSL</span>
-      </div>
-
-      <button type="submit" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; border: none; padding: 13px; border-radius: 14px; font-weight: 800; font-size: 14.5px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 6px 18px rgba(5, 150, 105, 0.28); margin-top: 2px;">
-        <span>Giriş Yap & Panele Geç</span>
-        <span style="font-size: 16px;">→</span>
-      </button>
-
-      
-    </form>
-
-    <!-- Kayıt / Lisans Bilgisi -->
-    <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid #e2e8f0; text-align: center; font-size: 12.5px; color: #475569;">
-      Beslenme Merkezi lisansınız henüz yok mu? <br>
-      <a href="kayit.html" style="color: #059669; font-weight: 800; text-decoration: underline;">7 Gün Ücretsiz Deneyin</a> veya <a href="fiyatlar.html" style="color: #059669; font-weight: 800; text-decoration: underline;">Paketleri İnceleyin</a>
-    </div>
-
-  </div>
-</div>
-
 <script>
-function openLoginModal() { window.location.href = "giris.html"; }
+  function toggleSolutionsMenu(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    var p = document.getElementById('solutions-dropdown-panel');
+    if (p) p.classList.toggle('dk-mega-open');
+  }
+  document.addEventListener('click', function(e) {
+    var p = document.getElementById('solutions-dropdown-panel');
+    var b = document.getElementById('btn-toggle-solutions');
+    if (p && p.classList.contains('dk-mega-open') && !p.contains(e.target) && (!b || !b.contains(e.target))) {
+      p.classList.remove('dk-mega-open');
+    }
+  });
 
-function closeLoginModal() {
-  var modal = document.getElementById('modal-login');
-  if (modal) modal.style.display = 'none';
-}
+  var DK_SSS_ITEMS = [
+    { id: 'S-01', cat: 'engine', q: 'DiyetKalfa beslenme planlama motoru hangi bilimsel kaynakları referans alır?', a: 'Enerji gereksinimi, makro dağılımı, günlük tuz/sodyum, diyet lifi ve su hesaplamalarında Dünya Sağlık Örgütü (DSÖ 2024) beslenme kılavuzları, TÜBER (Türkiye Beslenme Rehberi) ve Türkomp (Türkiye Ulusal Gıda Kompozisyon Veri Tabanı) 13.440+ besin verisi bilimsel referans olarak kullanılır.' },
+    { id: 'S-02', cat: 'engine', q: 'Laktozsuz, glütensiz veya özel alerjen filtreleri 7 günlük menüyü nasıl günceller?', a: '7 Günlük Beslenme Planlayıcı içindeki alerjen filtreleri ve "7 Günlük Menüyü Yenile" butonu, hedef kalori ve makro oranlarını koruyarak kısıtlı gıdaları otomatik çıkarır ve yerine eşdeğer yerli besin alternatifleri yerleştirir.' },
+    { id: 'S-03', cat: 'engine', q: 'Biyokimya & HOMA-IR modülü nasıl çalışır?', a: 'Danışanın laboratuvar raporundaki açlık glukozu ve açlık insülini değerleri girildiğinde HOMA-IR indeksi otomatik hesaplanır. Referans aralığı karşılaştırmaları yalnızca beslenme planlama karar desteği amacıyla sunulur.' },
+    { id: 'S-04', cat: 'license', q: 'Hangi Kalfa lisans paketleri ve abonelik dönemleri sunulmaktadır?', a: 'DiyetKalfa dört kademeli lisans paketi sunar: Kalfa Başlangıç (₺1.490/ay), Kalfa Standart (₺2.190/ay), Kalfa Profesyonel (₺2.890/ay) ve Kalfa Kurumsal (₺4.490/ay). Ayrıca 3 danışana kadar sürekli kullanılabilen Kalfa Ücretsiz Başlangıç planı bulunur. Tüm ücretli paketlerde Aylık, 6 Aylık (%10 avantajlı) ve 1 Yıllık (%20 avantajlı) dönem seçenekleri mevcuttur.' },
+    { id: 'S-05', cat: 'license', q: '7 gün ücretsiz deneme için kredi kartı bilgisi gerekiyor mu?', a: 'Hayır. 7 günlük ücretsiz deneme sürecinde kredi kartı bilgisi talep edilmez ve otomatik ücret çekimi yapılmaz. Kayıt sonrası oluşturulan lisans kodunuzla yönetim panelini 7 gün boyunca özgürce test edebilirsiniz.' },
+    { id: 'S-06', cat: 'license', q: 'Satın alma sonrası iptal ve 14 gün koşulsuz iade hakkım var mı?', a: 'Evet. 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği kapsamında, satın alma tarihinden itibaren ilk 14 gün içinde hiçbir gerekçe göstermeden %100 ücret iadesi talep edebilirsiniz.' },
+    { id: 'S-07', cat: 'license', q: 'Paket yükseltme veya dönem değişikliği yapabilir miyim?', a: 'İstediğiniz zaman Kalfa Başlangıç veya Kalfa Standart paketinden Kalfa Profesyonel ya da Kalfa Kurumsal paketine geçebilir, Aylık dönemden 6 Aylık veya 1 Yıllık avantajlı dönemlere geçiş yapabilirsiniz.' },
+    { id: 'S-08', cat: 'legal', q: 'Danışan sağlık verileri nerede saklanır? KVKK açısından nasıl korunur?', a: 'DiyetKalfa yerel çalışma alanı mimarisiyle çalışır. Danışan dosyaları, anamnez kayıtları, ölçümler ve beslenme planları harici sunuculara aktarılmadan yalnızca kendi cihazınızın tarayıcı yerel belleğinde (localStorage) tutulur. 6698 sayılı KVKK kapsamında danışan verilerinde veri sorumlusu doğrudan yetkili beslenme uzmanıdır.' },
+    { id: 'S-09', cat: 'legal', q: 'DiyetKalfa tıbbi tanı koyar mı? Resmi MBYS veya e-Nabız yerine geçer mi?', a: 'Hayır. DiyetKalfa, 1219 sayılı Kanun ve ilgili sağlık mevzuatı çerçevesinde yalnızca yetkili beslenme uzmanlarının planlama süreçlerini kolaylaştıran bir karar destek yazılımıdır; tıbbi tanı veya tedavi amacı taşımaz. Ayrıca Sağlık Bakanlığı resmi MBYS veya e-Nabız bildirim sistemlerinin yerine geçmez.' },
+    { id: 'S-10', cat: 'legal', q: 'Çıkış yaptığımda cihazımdaki danışan kayıtları silinir mi?', a: 'Hayır. "Güvenli Çıkış" sonrasında onayladığınızda yalnızca aktif yönetim paneli oturumu kilitlenir; tarayıcınızın yerel belleğindeki danışan dosyaları ve beslenme planları korunur.' },
+    { id: 'S-11', cat: 'legal', q: 'Abonelik ödemelerim için resmi e-Fatura veya e-Arşiv düzenleniyor mu?', a: 'Evet. Tüm Kalfa lisans ödemeleriniz KDV dahil olarak şahıs merkeziniz veya şirketiniz adına resmi e-Arşiv / e-Fatura karşılığında belgelendirilir.' },
+    { id: 'S-12', cat: 'usage', q: 'Kendi merkez logom ve marka rengimle A4 PDF çıktısı alabilir miyim?', a: 'Evet. Yönetim panelindeki Merkez & Marka Ayarları üzerinden kendi logonuzu, unvanınızı ve marka renginizi bir kez tanımlamanız yeterlidir. Tüm A4 PDF beslenme planları tek tıkla kendi kurumsal antetinizle yazdırılabilir.' },
+    { id: 'S-13', cat: 'usage', q: 'Bilgisayar, tablet veya telefon üzerinden kurulumsuz erişebilir miyim?', a: 'Evet. DiyetKalfa tamamen tarayıcı tabanlı çalışır; herhangi bir program kurulumuna gerek kalmadan bilgisayar, tablet ve mobil cihazlardan yönetim panelinize erişebilirsiniz.' },
+    { id: 'S-14', cat: 'usage', q: 'Danışanlarıma hazırladığım pazar listesini ve randevu hatırlatmasını nasıl paylaşırım?', a: '7 günlük menüden otomatik oluşan ve süpermarket reyonlarına ayrılan Akıllı Pazar Listesi ile Randevu Takvimi hatırlatma taslaklarını tek tıkla kopyalayabilir veya WhatsApp üzerinden danışanınıza gönderebilirsiniz.' }
+  ];
 
-function handleModalLogin(e) {
-  if (e) e.preventDefault();
-  var email = document.getElementById('modal-login-email') ? document.getElementById('modal-login-email').value.trim() : '';
-  var pass = document.getElementById('modal-login-password') ? document.getElementById('modal-login-password').value.trim() : '';
+  var sssActiveCat = 'all';
 
-  if (email || pass) {
-    if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.loginExistingOrAuthorizedUser === 'function') {
-      var res = window.DiyetKalfaDB.loginExistingOrAuthorizedUser(email || pass, pass);
-      if (res && res.ok === false) {
-        dkNotify(res.error || 'Giriş bilgileri doğrulanamadı.');
-        return;
-      }
-      window.DiyetKalfaDB.launchPanelWithTransition('login', (res && res.user) ? res.user : res);
+  function renderSssList() {
+    var listEl = document.getElementById('sss-faq-list');
+    var countEl = document.getElementById('sss-result-count');
+    var clearBtn = document.getElementById('sss-clear-btn');
+    var q = (document.getElementById('sss-search-input') ? document.getElementById('sss-search-input').value : '').trim().toLowerCase();
+
+    if (clearBtn) clearBtn.style.display = q ? 'inline-block' : 'none';
+
+    var filtered = DK_SSS_ITEMS.filter(function(item) {
+      var catOk = (sssActiveCat === 'all' || item.cat === sssActiveCat);
+      var qOk = (!q || item.q.toLowerCase().indexOf(q) !== -1 || item.a.toLowerCase().indexOf(q) !== -1);
+      return catOk && qOk;
+    });
+
+    if (countEl) {
+      countEl.textContent = q ? (filtered.length + ' Sonuç Bulundu') : (filtered.length + ' Yanıt');
+    }
+
+    if (!listEl) return;
+    if (!filtered.length) {
+      listEl.innerHTML = '<div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:18px;padding:36px;text-align:center;color:#475569;font-size:14.5px;">Aradığınız ifadeyle eşleşen bir yanıt bulunamadı. Farklı bir anahtar kelime deneyin veya soldaki <strong>İletişim Formu</strong> üzerinden bize yazın.</div>';
       return;
     }
-  }
-  dkNotify('Lütfen geçerli e-posta ve şifrenizi (veya lisans kodunuzu) girin.');
-}
 
-function quickDemoLogin() { window.location.href = "kayit.html"; }
+    listEl.innerHTML = filtered.map(function(item, idx) {
+      var openClass = (idx === 0) ? ' is-open' : '';
+      return '<div class="dk-faq-item' + openClass + '">' +
+        '<button type="button" class="dk-faq-trigger" aria-expanded="' + (idx === 0 ? 'true' : 'false') + '" onclick="toggleSssAccordion(this)">' +
+          '<span class="dk-faq-qwrap">' +
+            '<span class="dk-faq-code">' + item.id + '</span>' +
+            '<span class="dk-faq-qtext">' + item.q + '</span>' +
+          '</span>' +
+          '<span class="dk-faq-plus" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>' +
+        '</button>' +
+        '<div class="dk-faq-body">' + item.a + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function toggleSssAccordion(btn) {
+    var item = btn.closest('.dk-faq-item');
+    if (!item) return;
+    var isOpen = item.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  }
+
+  function selectSssCategory(cat, btn) {
+    sssActiveCat = cat;
+    document.querySelectorAll('.dk-sss-cat-btn').forEach(function(b) {
+      b.classList.toggle('is-active', b === btn);
+    });
+    renderSssList();
+  }
+
+  function filterSssList() { renderSssList(); }
+
+  function clearSssSearch() {
+    var inp = document.getElementById('sss-search-input');
+    if (inp) inp.value = '';
+    renderSssList();
+  }
+
+  function quickSearchSss(term) {
+    var inp = document.getElementById('sss-search-input');
+    if (inp) {
+      inp.value = term;
+      sssActiveCat = 'all';
+      document.querySelectorAll('.dk-sss-cat-btn').forEach(function(b) {
+        b.classList.toggle('is-active', b.getAttribute('data-cat') === 'all');
+      });
+      renderSssList();
+      inp.focus();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', renderSssList);
 </script>
-  <script src="diyetkalfa_legal_modal.js?v=20261213l"></script>
-
-<!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-START -->
-<style id="dk-vivid-harmony-css">
-  .dk-service-title-only {
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    padding: 9px 11px !important;
-    border-radius: 11px !important;
-    background: #f8fafc !important;
-    border: 1px solid #e2e8f0 !important;
-    color: #0f172a !important;
-    font-size: 12.5px !important;
-    font-weight: 800 !important;
-    cursor: default !important;
-    user-select: none !important;
-    line-height: 1.3 !important;
-  }
-  .dk-srv-ico {
-    width: 36px !important;
-    height: 36px !important;
-    border-radius: 9px !important;
-    border: 1px solid !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex-shrink: 0 !important;
-    opacity: 1 !important;
-  }
-  /* Ensure ALL side-by-side icons across cards/lists have vivid color & 100% opacity */
-  .module-icon-wrap, .dk-iso-icon-wrap, .contact-icon-bubble, .trust-icon, .demo-card-icon, .bench-card-icon {
-    opacity: 1 !important;
-    filter: none !important;
-  }
-  .icon-green { background: #ecfdf5 !important; color: #047857 !important; border: 1.5px solid #6ee7b7 !important; }
-  .icon-brown { background: #ecfdf5 !important; color: #059669 !important; border: 1.5px solid #93c5fd !important; }
-  .icon-gold { background: #fffbeb !important; color: #b45309 !important; border: 1.5px solid #fcd34d !important; }
-  .icon-espresso { background: #f0fdfa !important; color: #0f766e !important; border: 1.5px solid #5eead4 !important; }
-  /* Frosted dark glass modal backdrops */
-  .modal-backdrop, .modal-overlay {
-    background: rgba(15, 23, 42, 0.62) !important;
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
-  }
-</style>
-<!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-END -->
-<script src="diyetkalfa_checkout_engine.js"></script>
+<script src="diyetkalfa_luxury_ui.js?v=20261213m"></script>
+<script src="diyetkalfa_legal_modal.js?v=20261213m"></script>
 </body>
 </html>
-
-

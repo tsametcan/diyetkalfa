@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213l">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261213m">
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -393,7 +393,7 @@
           <a href="kayit.html" class="dk-sol-btn-primary">
             <span>7 Gün Ücretsiz Hesapla Başla →</span>
           </a>
-          <div style="font-size:11.5px;color:#64748b;font-weight:500;margin-top:7px;">Kredi kartı gerekmez • Anında kurulumsuz erişim</div>
+          <div style="font-size:11.5px;color:#64748b;font-weight:500;margin-top:7px;">Kredi kartı gerekmez | Anında kurulumsuz erişim</div>
         </div>
         <button type="button" class="dk-sol-btn-sec" onclick="var el=document.getElementById('modul-detay-bolumu'); if(el) el.scrollIntoView({behavior:'smooth'});">
           <span>Çalışma Akışını İncele ↓</span>
@@ -629,7 +629,7 @@
           '</table>' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #f1f5f9;font-size:12.5px;color:#475569;">' +
             '<span>Toplam Günlük Hedef: <strong style="color:#0f172a;">' + totalKcal + ' kcal</strong></span>' +
-            '<span style="color:#059669;font-weight:700;">Makro Dengesi: %42 KH • %28 P • %30 Y</span>' +
+            '<span style="color:#059669;font-weight:700;">Makro Dengesi: %42 KH | %28 P | %30 Y</span>' +
           '</div>';
       }
     },
@@ -681,7 +681,7 @@
           '</div>' +
           '<div style="background:#ecfdf5;border:1px solid rgba(5,150,105,0.2);border-radius:12px;padding:12px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
             '<strong style="font-size:13px;color:#065f46;">' + g.label + ' (' + m + ' Porsiyon)</strong>' +
-            '<span style="font-size:12.5px;font-weight:700;color:#059669;">' + Math.round(g.baseKcal * m) + ' kcal • ' + (g.baseCarb * m) + 'g KH • ' + (g.baseProt * m) + 'g Prot • ' + (g.baseFat * m) + 'g Yağ</span>' +
+            '<span style="font-size:12.5px;font-weight:700;color:#059669;">' + Math.round(g.baseKcal * m) + ' kcal | ' + (g.baseCarb * m) + 'g KH | ' + (g.baseProt * m) + 'g Prot | ' + (g.baseFat * m) + 'g Yağ</span>' +
           '</div>' +
           '<div style="display:grid;gap:8px;">' +
             g.items.map(function(it) {
@@ -851,7 +851,7 @@
             '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;"><div style="font-size:11px;color:#64748b;font-weight:700;">GÜNCEL AĞIRLIK</div><div style="font-size:20px;font-weight:800;color:#0f172a;margin-top:4px;">' + w.weight + '</div></div>' +
             '<div style="background:#ecfdf5;border:1px solid rgba(5,150,105,0.2);border-radius:12px;padding:12px;"><div style="font-size:11px;color:#065f46;font-weight:700;">VÜCUT YAĞ ORANI</div><div style="font-size:20px;font-weight:800;color:#059669;margin-top:4px;">' + w.fat + '</div></div>' +
             '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;"><div style="font-size:11px;color:#64748b;font-weight:700;">İSKELET KASI</div><div style="font-size:20px;font-weight:800;color:#0f172a;margin-top:4px;">' + w.muscle + '</div></div>' +
-            '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;"><div style="font-size:11px;color:#64748b;font-weight:700;">BEL ÇEVRESİ / SU</div><div style="font-size:18px;font-weight:800;color:#0f172a;margin-top:4px;">' + w.waist + ' • ' + w.water + '</div></div>' +
+            '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;"><div style="font-size:11px;color:#64748b;font-weight:700;">BEL ÇEVRESİ / SU</div><div style="font-size:18px;font-weight:800;color:#0f172a;margin-top:4px;">' + w.waist + ' | ' + w.water + '</div></div>' +
           '</div>' +
           '<div style="background:#f8fafc;border-radius:12px;padding:12px 14px;">' +
             '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:6px;"><span>Hedef Kompozisyon İlerlemesi</span><span style="color:#059669;">%' + w.bar + '</span></div>' +
@@ -989,7 +989,7 @@
           '<div class="dk-sim-toolbar">' +
             '<div class="dk-sim-pills">' +
               slots.map(function(s, i) {
-                return '<button type="button" class="dk-sim-pill' + (dkSimState.apptSlot === i ? ' is-active' : '') + '" onclick="dkSimSetAppt(' + i + ',false)">' + s.time + ' • ' + s.name.split(' ')[0] + '</button>';
+                return '<button type="button" class="dk-sim-pill' + (dkSimState.apptSlot === i ? ' is-active' : '') + '" onclick="dkSimSetAppt(' + i + ',false)">' + s.time + ' | ' + s.name.split(' ')[0] + '</button>';
               }).join('') +
             '</div>' +
             '<button type="button" class="dk-sim-action-btn" onclick="dkSimSetAppt(null,true)">WhatsApp Önizle</button>' +
@@ -1054,7 +1054,7 @@
               '<div style="background:' + t.soft + ';padding:10px;border-radius:9px;"><strong style="color:' + t.primary + ';">Kahvaltı (08:30)</strong><div style="color:#1e293b;margin-top:2px;">Lor Peynirli Omlet + Tam Tahıl</div></div>' +
               '<div style="background:' + t.soft + ';padding:10px;border-radius:9px;"><strong style="color:' + t.primary + ';">Öğle (13:00)</strong><div style="color:#1e293b;margin-top:2px;">Izgara Tavuk + Kinoa Salatası</div></div>' +
             '</div>' +
-            '<div style="font-size:11px;color:#64748b;text-align:right;">Tema: <strong>' + t.name + '</strong> • Sayfa 1 / 1</div>' +
+            '<div style="font-size:11px;color:#64748b;text-align:right;">Tema: <strong>' + t.name + '</strong> | Sayfa 1 / 1</div>' +
           '</div>';
       }
     },
@@ -1333,7 +1333,7 @@
     selectSolutionModule(m, true);
   })();
 </script>
-<script src="diyetkalfa_luxury_ui.js?v=20261213l"></script>
-<script src="diyetkalfa_legal_modal.js?v=20261213l"></script>
+<script src="diyetkalfa_luxury_ui.js?v=20261213m"></script>
+<script src="diyetkalfa_legal_modal.js?v=20261213m"></script>
 </body>
 </html>

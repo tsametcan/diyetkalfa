@@ -779,7 +779,7 @@
         '</div>' +
         '<aside class="dk-mega-aside">' +
           '<div>' +
-            '<span class="dk-mega-aside-tag">TEK LİSANS • TAM YETKİ</span>' +
+            '<span class="dk-mega-aside-tag">TEK LİSANS | TAM YETKİ</span>' +
             '<h3 class="dk-mega-aside-title">12 Modülün Tamamı Tek Panelde</h3>' +
             '<p class="dk-mega-aside-desc">Ayrı eklenti ücreti olmadan beslenme planlamadan tahsilat takibine tüm altyapıyı tek merkezden yönetin.</p>' +
           '</div>' +

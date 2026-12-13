@@ -513,7 +513,7 @@
   function launchPanelWithTransition(mode, licObj, redirectTab) {
     var lic = licObj || getActiveSession() || {};
     var isPaid = (mode === 'paid' || lic.isPaid);
-    var tierName = (lic.tier || 'Profesyonel Lisans').replace(/Paket$/i, 'Lisans');
+    var tierName = (lic.tier || 'Kalfa Profesyonel').replace(/Paket$/i, '').replace(/^(?!Kalfa\s)/i, 'Kalfa ').trim();
     var accessLabel = isPaid
       ? ((lic.cycleMonths === 12 ? '12 Aylık Yıllık Erişim' : (lic.cycleMonths || 1) + ' Aylık Tam Erişim'))
       : '7 Günlük Tam Erişim';
