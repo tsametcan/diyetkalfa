@@ -1055,20 +1055,27 @@ body {
     var topic = subjEl ? subjEl.value : 'Genel Destek';
 
     try {
-      await fetch('https://formsubmit.co/ajax/destek@diyetkalfa.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          TakipNo: ticketId,
-          Konu: topic,
-          AdSoyad: nameEl.value.trim(),
-          Unvan: titleEl ? titleEl.value : '',
-          Merkez: cityEl ? cityEl.value.trim() : '',
-          Eposta: emailEl.value.trim(),
-          Mesaj: msgEl.value.trim(),
-          KVKK_Onay: new Date().toISOString()
-        })
-      });
+      var ac = typeof AbortController === 'function' ? new AbortController() : null;
+      var tOut = ac ? setTimeout(function() { try { ac.abort(); } catch (ae) {} }, 2500) : null;
+      await Promise.race([
+        fetch('https://formsubmit.co/ajax/destek@diyetkalfa.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          signal: ac ? ac.signal : undefined,
+          body: JSON.stringify({
+            TakipNo: ticketId,
+            Konu: topic,
+            AdSoyad: nameEl.value.trim(),
+            Unvan: titleEl ? titleEl.value : '',
+            Merkez: cityEl ? cityEl.value.trim() : '',
+            Eposta: emailEl.value.trim(),
+            Mesaj: msgEl.value.trim(),
+            KVKK_Onay: new Date().toISOString()
+          })
+        }),
+        new Promise(function(res) { setTimeout(res, 2500); })
+      ]);
+      if (tOut) clearTimeout(tOut);
     } catch (e) {}
 
     if (btn) { btn.disabled = false; btn.innerHTML = '<span>Talebi İlet &rarr;</span>'; }
