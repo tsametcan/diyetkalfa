@@ -513,13 +513,11 @@
   function launchPanelWithTransition(mode, licObj, redirectTab) {
     var lic = licObj || getActiveSession() || {};
     var isPaid = (mode === 'paid' || lic.isPaid);
-    var tierName = lic.tier || 'Profesyonel Paket';
-    var hasName = Boolean(lic.hasCustomUserName && lic.dietitianName && lic.dietitianName !== 'Uzman Diyetisyen' && lic.dietitianName !== 'Uzm. Diyetisyen' && lic.dietitianName !== 'Diyetisyen');
-    var welcomeLine = hasName ? ('Hoş geldiniz, ' + lic.dietitianName) : 'Hoş geldiniz, Değerli Diyetisyenimiz';
-    var cycleText = isPaid
-      ? ((lic.cycleMonths === 12 ? '12 Aylık Yıllık' : (lic.cycleMonths || 1) + ' Aylık') + ' Lisans • ' + (lic.paidAmount || ''))
-      : '7 Günlük Ücretsiz Deneme (0 TL)';
-    var badgeLabel = isPaid ? 'SATIN ALMA ONAYLANDI • LİSANS AKTİF' : (mode === 'login' ? 'OTURUM DOĞRULANDI • HOŞ GELDİNİZ' : '7 GÜNLÜK ÜCRETSİZ DENEME BAŞLATILDI');
+    var tierName = (lic.tier || 'Profesyonel Lisans').replace(/Paket$/i, 'Lisans');
+    var accessLabel = isPaid
+      ? ((lic.cycleMonths === 12 ? '12 Aylık Yıllık Erişim' : (lic.cycleMonths || 1) + ' Aylık Tam Erişim'))
+      : '7 Günlük Tam Erişim';
+    var stripText = tierName + ' | ' + accessLabel;
     var tab = redirectTab || '';
     try {
       if (!tab) tab = new URLSearchParams(window.location.search).get('redirect_tab') || '';
@@ -535,17 +533,9 @@
       var st = document.createElement('style');
       st.id = 'dk-launch-style';
       st.textContent =
-        '@keyframes dkLaunchFade{from{opacity:0}to{opacity:1}}' +
-        '@keyframes dkLaunchSpin{to{transform:rotate(360deg)}}' +
-        '#dk-panel-launch-overlay{position:fixed;inset:0;width:100vw;height:100vh;z-index:9999999;background:rgba(15,23,42,0.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;animation:dkLaunchFade .25s ease-out;}' +
-        '.dk-launch-card{position:relative;overflow:hidden;background:rgba(255,255,255,0.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.65);border-radius:24px;max-width:460px;width:100%;padding:34px 32px 28px;text-align:center;box-shadow:0 24px 48px rgba(15,23,42,0.14);color:#0f172a;}' +
-        '.dk-launch-step{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;color:#64748b;transition:color .25s ease;}' +
-        '.dk-launch-step.active{color:#0f172a;font-weight:700;}' +
-        '.dk-launch-step.done{color:#065f46;font-weight:700;}' +
-        '.dk-launch-dot{width:18px;height:18px;border-radius:50%;border:2px solid #cbd5e1;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;}' +
-        '.dk-launch-step.active .dk-launch-dot{border-color:#059669;border-top-color:transparent;animation:dkLaunchSpin .8s linear infinite;}' +
-        '.dk-launch-step.done .dk-launch-dot{background:#059669;border-color:#059669;animation:none;}' +
-        '.dk-launch-step.done .dk-launch-dot::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-0.5px,-0.5px);}';
+        '@keyframes dkLaunchFade{from{opacity:0;transform:translateY(8px) scale(0.985)}to{opacity:1;transform:translateY(0) scale(1)}}' +
+        '#dk-panel-launch-overlay{position:fixed;inset:0;width:100vw;height:100vh;z-index:9999999;background:rgba(15,23,42,0.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;}' +
+        '.dk-launch-card{max-width:430px;width:calc(100% - 32px);background:rgba(255,255,255,0.96);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(15,23,42,0.08);border-radius:24px;padding:36px 32px;box-shadow:0 32px 72px -16px rgba(15,23,42,0.22);text-align:center;color:#0f172a;animation:dkLaunchFade .28s cubic-bezier(0.22,1,0.36,1) both;}';
       document.head.appendChild(st);
     }
 
@@ -553,59 +543,41 @@
     ov.id = 'dk-panel-launch-overlay';
     ov.innerHTML =
       '<div class="dk-launch-card">' +
-        '<img src="logo.png" alt="DiyetKalfa" style="height:56px;width:auto;object-fit:contain;margin:0 auto 12px;display:block;filter:drop-shadow(0 8px 18px rgba(6,78,59,0.14));">' +
-        '<div style="display:inline-block;background:rgba(236,253,245,0.9);color:#065f46;border:1px solid rgba(5,150,105,0.22);font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px;letter-spacing:0.04em;margin-bottom:14px;">' + badgeLabel + '</div>' +
-        '<div style="position:relative;width:78px;height:78px;margin:0 auto 12px;">' +
-          '<svg width="78" height="78" viewBox="0 0 88 88">' +
-            '<circle cx="44" cy="44" r="36" fill="none" stroke="rgba(15,23,42,0.08)" stroke-width="5"/>' +
-            '<circle id="dk-launch-arc" cx="44" cy="44" r="36" fill="none" stroke="#059669" stroke-width="5" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="190" transform="rotate(-90 44 44)" style="transition:stroke-dashoffset .55s cubic-bezier(0.22,1,0.36,1);"/>' +
+        '<img src="logo.png" alt="DiyetKalfa" style="height:36px;width:auto;object-fit:contain;margin:0 auto 20px;display:block;">' +
+        '<div style="width:44px;height:44px;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;">' +
+          '<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">' +
+            '<circle cx="22" cy="22" r="19" fill="none" stroke="#e2e8f0" stroke-width="2"/>' +
+            '<circle id="dk-launch-ring" cx="22" cy="22" r="19" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-dasharray="119.38" stroke-dashoffset="119.38" transform="rotate(-90 22 22)" style="transition:stroke-dashoffset 1.05s cubic-bezier(0.22,1,0.36,1);"/>' +
+            '<polyline id="dk-launch-check" points="15 22.5 20 27 29.5 17" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0;transition:opacity 0.25s ease;"/>' +
           '</svg>' +
-          '<div id="dk-launch-center" style="position:absolute;inset:14px;border-radius:50%;background:rgba(240,253,244,0.9);display:flex;align-items:center;justify-content:center;">' +
-            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' +
-          '</div>' +
         '</div>' +
-        '<h2 style="font-size:21px;font-weight:900;color:#0f172a !important;margin:0 0 4px;">Yönetim Paneline Bağlanılıyor</h2>' +
-        '<div style="font-size:13.5px;font-weight:700;color:#065f46 !important;margin-bottom:4px;">' + esc(welcomeLine) + '</div>' +
-        '<div style="font-size:12px;font-weight:700;color:#475569 !important;margin-bottom:12px;">' + esc(tierName) + ' • ' + esc(cycleText) + '</div>' +
-        '<div style="width:100%;height:4px;background:rgba(15,23,42,0.08);border-radius:999px;overflow:hidden;margin-bottom:14px;">' +
-          '<div id="dk-launch-progress" style="width:22%;height:100%;background:#059669;border-radius:999px;transition:width .55s cubic-bezier(0.22,1,0.36,1);"></div>' +
-        '</div>' +
-        '<div style="display:flex;flex-direction:column;gap:8px;text-align:left;background:rgba(248,250,252,0.85);border:1px solid rgba(226,232,240,0.9);border-radius:14px;padding:12px 14px;">' +
-          '<div class="dk-launch-step active" id="dk-ls-1"><span class="dk-launch-dot"></span><span>' + (isPaid ? 'Ödeme ve kurumsal lisans anahtarınız doğrulandı' : 'Hesap bilgileriniz ve lisans erişiminiz doğrulandı') + '</span></div>' +
-          '<div class="dk-launch-step" id="dk-ls-2"><span class="dk-launch-dot"></span><span>DSÖ 2024 beslenme planı, 13.440+ besin ve kasa modülleri açılıyor</span></div>' +
-          '<div class="dk-launch-step" id="dk-ls-3"><span class="dk-launch-dot"></span><span>Yerel çalışma alanı hazırlanıyor</span></div>' +
+        '<h2 style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:21px;font-weight:800;color:#0f172a;margin:0 0 8px;letter-spacing:-0.02em;">Yönetim Paneline Bağlanılıyor</h2>' +
+        '<p style="font-family:\'Inter\',sans-serif;font-size:14px;color:#475569;margin:0 0 18px;line-height:1.5;">Çalışma alanınız ve yerel veri kasanız hazırlanıyor...</p>' +
+        '<div style="display:inline-block;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 14px;font-size:12.5px;font-weight:600;color:#065f46;margin-bottom:24px;">' + esc(stripText) + '</div>' +
+        '<div style="width:100%;height:3px;background:#e2e8f0;border-radius:999px;overflow:hidden;">' +
+          '<div id="dk-launch-progress" style="width:0%;height:100%;background:linear-gradient(90deg,#059669,#34d399);border-radius:999px;transition:width 1.1s cubic-bezier(0.22,1,0.36,1);"></div>' +
         '</div>' +
       '</div>';
 
     document.body.appendChild(ov);
 
-    setTimeout(function() {
-      var s1 = document.getElementById('dk-ls-1');
-      var s2 = document.getElementById('dk-ls-2');
-      var bar = document.getElementById('dk-launch-progress');
-      var arc = document.getElementById('dk-launch-arc');
-      if (s1) { s1.classList.remove('active'); s1.classList.add('done'); }
-      if (s2) s2.classList.add('active');
-      if (bar) bar.style.width = '64%';
-      if (arc) arc.setAttribute('stroke-dashoffset', '82');
-    }, 450);
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() {
+        var bar = document.getElementById('dk-launch-progress');
+        var ring = document.getElementById('dk-launch-ring');
+        if (bar) bar.style.width = '100%';
+        if (ring) ring.setAttribute('stroke-dashoffset', '0');
+      });
+    });
 
     setTimeout(function() {
-      var s2 = document.getElementById('dk-ls-2');
-      var s3 = document.getElementById('dk-ls-3');
-      var bar = document.getElementById('dk-launch-progress');
-      var arc = document.getElementById('dk-launch-arc');
-      var ctr = document.getElementById('dk-launch-center');
-      if (s2) { s2.classList.remove('active'); s2.classList.add('done'); }
-      if (s3) s3.classList.add('done');
-      if (bar) bar.style.width = '100%';
-      if (arc) arc.setAttribute('stroke-dashoffset', '0');
-      if (ctr) ctr.innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
-    }, 1100);
+      var chk = document.getElementById('dk-launch-check');
+      if (chk) chk.style.opacity = '1';
+    }, 680);
 
     setTimeout(function() {
       window.location.href = targetUrl;
-    }, 1750);
+    }, 1150);
   }
 
   function triggerSeventhDayExpiration() {
