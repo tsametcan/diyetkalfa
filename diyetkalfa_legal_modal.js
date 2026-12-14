@@ -705,12 +705,31 @@
     st.textContent =
       'header.app-header.dk-top-architecture { position: sticky !important; top: 12px !important; z-index: 1000 !important; max-width: 1280px !important; width: calc(100% - 28px) !important; margin: 12px auto 0 !important; border-radius: 18px !important; background: rgba(255,255,255,0.92) !important; backdrop-filter: blur(16px) !important; -webkit-backdrop-filter: blur(16px) !important; border: 1px solid rgba(15,23,42,0.08) !important; box-shadow: 0 10px 30px -14px rgba(15,23,42,0.12) !important; }\n' +
       'header.app-header.dk-top-architecture .dk-main-command-header { width: 100% !important; }\n' +
-      'header.app-header.dk-top-architecture .dk-command-inner { max-width: 1280px !important; margin: 0 auto !important; padding: 10px 22px !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 18px !important; flex-wrap: nowrap !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-command-inner { position: relative !important; max-width: 1280px !important; margin: 0 auto !important; padding: 10px 22px !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 18px !important; flex-wrap: nowrap !important; }\n' +
       'header.app-header.dk-top-architecture .dk-brand-pod { display: inline-flex !important; align-items: center !important; flex-shrink: 0 !important; text-decoration: none !important; }\n' +
       'header.app-header.dk-top-architecture .dk-embossed-logo { height: 40px !important; width: auto !important; object-fit: contain !important; display: block !important; }\n' +
       'header.app-header.dk-top-architecture .dk-segmented-nav { display: flex !important; align-items: center !important; gap: 26px !important; background: transparent !important; border: none !important; padding: 0 !important; box-shadow: none !important; flex-wrap: nowrap !important; }\n' +
-      'header.app-header.dk-top-architecture .dk-nav-pill, header.app-header.dk-top-architecture .dk-nav-pill.active, header.app-header.dk-top-architecture .dk-nav-pill[aria-current="page"], header.app-header.dk-top-architecture nav a, header.app-header.dk-top-architecture nav a.active, header.app-header.dk-top-architecture nav button { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #1e293b !important; white-space: nowrap !important; text-decoration: none !important; background: transparent !important; background-color: transparent !important; border: none !important; border-bottom: none !important; padding: 8px 4px !important; border-radius: 0 !important; display: inline-flex !important; align-items: center !important; gap: 5px !important; cursor: pointer !important; transition: color 0.2s ease !important; box-shadow: none !important; }\n' +
-      'header.app-header.dk-top-architecture .dk-nav-pill:hover, header.app-header.dk-top-architecture nav a:hover, header.app-header.dk-top-architecture nav button:hover { color: #065f46 !important; background: transparent !important; background-color: transparent !important; border: none !important; box-shadow: none !important; }\n' +
+      'header.app-header.dk-top-architecture .dropdown-solutions-container { position: static !important; display: inline-flex !important; align-items: center !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-segmented-nav > a.dk-nav-pill, header.app-header.dk-top-architecture .dk-segmented-nav > a.dk-nav-pill.active, header.app-header.dk-top-architecture .dk-segmented-nav > a.dk-nav-pill[aria-current="page"], header.app-header.dk-top-architecture #btn-toggle-solutions { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #1e293b !important; white-space: nowrap !important; text-decoration: none !important; background: transparent !important; background-color: transparent !important; border: none !important; border-bottom: none !important; padding: 8px 4px !important; border-radius: 0 !important; display: inline-flex !important; align-items: center !important; gap: 5px !important; cursor: pointer !important; transition: color 0.2s ease !important; box-shadow: none !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-segmented-nav > a.dk-nav-pill:hover, header.app-header.dk-top-architecture #btn-toggle-solutions:hover { color: #065f46 !important; background: transparent !important; background-color: transparent !important; border: none !important; box-shadow: none !important; }\n' +
+      'header.app-header.dk-top-architecture #solutions-dropdown-panel.dk-bento-mega-menu { position: absolute !important; top: calc(100% + 10px) !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; width: min(1140px, calc(100vw - 32px)) !important; max-width: 1140px !important; padding: 26px 28px !important; border-radius: 22px !important; box-sizing: border-box !important; background: #ffffff !important; border: 1px solid rgba(15, 23, 42, 0.09) !important; box-shadow: 0 32px 72px -18px rgba(15, 23, 42, 0.22) !important; z-index: 10050 !important; overflow: hidden !important; }\n' +
+      '#solutions-dropdown-panel a, #solutions-dropdown-panel span, #solutions-dropdown-panel p, #solutions-dropdown-panel div, #solutions-dropdown-panel h3 { white-space: normal !important; word-break: normal !important; overflow-wrap: break-word !important; }\n' +
+      '#solutions-dropdown-panel .dk-mega-split { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) 250px !important; gap: 22px !important; align-items: stretch !important; width: 100% !important; }\n' +
+      '#solutions-dropdown-panel .dk-mega-col { min-width: 0 !important; display: flex !important; flex-direction: column !important; }\n' +
+      '#solutions-dropdown-panel .dk-mega-cat-label { font-family: "Plus Jakarta Sans", sans-serif !important; font-size: 11px !important; font-weight: 800 !important; letter-spacing: 0.08em !important; text-transform: uppercase !important; color: #059669 !important; padding: 0 10px 10px !important; border-bottom: 1px solid #f1f5f9 !important; margin-bottom: 8px !important; }\n' +
+      '#solutions-dropdown-panel .dk-mega-cat-list { display: flex !important; flex-direction: column !important; gap: 4px !important; min-width: 0 !important; }\n' +
+      '#solutions-dropdown-panel .dk-mega-item { display: grid !important; grid-template-columns: 24px minmax(0, 1fr) !important; gap: 8px !important; align-items: start !important; padding: 9px 10px !important; border-radius: 12px !important; text-decoration: none !important; background: transparent !important; border: none !important; box-shadow: none !important; min-width: 0 !important; transition: background 0.18s ease !important; }\n' +
+      '#solutions-dropdown-panel .dk-mega-item:hover { background: #f0fdf4 !important; }\n' +
+      '#solutions-dropdown-panel .dk-mega-num { font-family: "Plus Jakarta Sans", sans-serif !important; font-size: 11.5px !important; font-weight: 700 !important; color: #059669 !important; line-height: 1.4 !important; font-variant-numeric: tabular-nums !important; }\n' +
+      '#solutions-dropdown-panel .dk-mega-copy { min-width: 0 !important; }\n' +
+      '#solutions-dropdown-panel .dk-mega-title { font-family: "Plus Jakarta Sans", sans-serif !important; font-size: 13.5px !important; font-weight: 700 !important; color: #0f172a !important; line-height: 1.3 !important; margin-bottom: 3px !important; }\n' +
+      '#solutions-dropdown-panel .dk-mega-item:hover .dk-mega-title { color: #065f46 !important; }\n' +
+      '#solutions-dropdown-panel .dk-mega-desc { font-family: "Inter", sans-serif !important; font-size: 12px !important; font-weight: 400 !important; color: #64748b !important; line-height: 1.42 !important; display: -webkit-box !important; -webkit-line-clamp: 2 !important; -webkit-box-orient: vertical !important; overflow: hidden !important; }\n' +
+      '#solutions-dropdown-panel .dk-mega-aside { min-width: 0 !important; background: radial-gradient(circle at 82% 18%, #0d5c46 0%, #05291f 62%, #02140f 100%) !important; color: #ffffff !important; border-radius: 18px !important; padding: 26px 22px !important; display: flex !important; flex-direction: column !important; justify-content: center !important; }\n' +
+      '#solutions-dropdown-panel .dk-mega-aside-tag { display: inline-block !important; font-family: "Plus Jakarta Sans", sans-serif !important; font-size: 10px !important; font-weight: 800 !important; letter-spacing: 0.1em !important; color: #6ee7b7 !important; background: rgba(16, 185, 129, 0.18) !important; border: 1px solid rgba(52, 211, 153, 0.35) !important; padding: 4px 10px !important; border-radius: 999px !important; margin-bottom: 12px !important; }\n' +
+      '#solutions-dropdown-panel .dk-mega-aside-title { font-family: "Plus Jakarta Sans", sans-serif !important; font-size: 18px !important; font-weight: 800 !important; color: #ffffff !important; line-height: 1.28 !important; margin: 0 0 10px !important; }\n' +
+      '#solutions-dropdown-panel .dk-mega-aside-desc { font-family: "Inter", sans-serif !important; font-size: 12.5px !important; color: rgba(255, 255, 255, 0.82) !important; line-height: 1.55 !important; margin: 0 !important; }\n' +
+      '@media (max-width: 1024px) { #solutions-dropdown-panel .dk-mega-split { grid-template-columns: 1fr !important; max-height: 75vh !important; overflow-y: auto !important; } }\n' +
       'header.app-header.dk-top-architecture #solutions-chevron { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 14px !important; height: 14px !important; transition: transform 0.22s ease !important; }\n' +
       'header.app-header.dk-top-architecture .dk-action-pod { display: inline-flex !important; align-items: center !important; gap: 10px !important; flex-shrink: 0 !important; white-space: nowrap !important; }\n' +
       'header.app-header.dk-top-architecture .dk-btn-sim, header.app-header.dk-top-architecture .dk-btn-sim.active { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; font-size: 15px !important; font-weight: 600 !important; color: #1e293b !important; text-decoration: none !important; padding: 8px 4px !important; border-radius: 0 !important; background: transparent !important; background-color: transparent !important; border: none !important; box-shadow: none !important; white-space: nowrap !important; transition: color 0.2s ease !important; }\n' +
@@ -839,22 +858,17 @@
       var items = list.map(function (m) {
         var delay = (idxGlobal++) * 16;
         return '<a href="cozumler.html?modul=' + m.slug + '" class="dk-mega-item" data-dk-slug="' + m.slug + '" style="transition-delay:' + delay + 'ms;" onclick="return window.dkHandleSolutionClick ? window.dkHandleSolutionClick(event, \'' + m.slug + '\') : true;">' +
-          '<div class="dk-mega-item-left">' +
-            '<span class="dk-mega-num">' + m.num + '</span>' +
-            '<div><div class="dk-mega-title">' + m.title + '</div><div class="dk-mega-desc">' + m.desc + '</div></div>' +
-          '</div>' +
-          '<span class="dk-mega-arrow" aria-hidden="true">→</span>' +
+          '<span class="dk-mega-num">' + m.num + '</span>' +
+          '<div class="dk-mega-copy"><div class="dk-mega-title">' + m.title + '</div><div class="dk-mega-desc">' + m.desc + '</div></div>' +
         '</a>';
       }).join('');
-      return '<div><div class="dk-mega-cat-label">' + catName + '</div><div class="dk-mega-cat-list">' + items + '</div></div>';
+      return '<div class="dk-mega-col"><div class="dk-mega-cat-label">' + catName + '</div><div class="dk-mega-cat-list">' + items + '</div></div>';
     }).join('');
 
     panel.innerHTML =
       '<div class="dk-mega-split">' +
-        '<div class="dk-mega-main">' +
-          '<div class="dk-mega-cats">' + catsHtml + '</div>' +
-        '</div>' +
-        '<aside class="dk-mega-aside" style="display:flex;flex-direction:column;justify-content:center;padding:32px 28px;">' +
+        catsHtml +
+        '<aside class="dk-mega-aside">' +
           '<div>' +
             '<span class="dk-mega-aside-tag">TEK LİSANS | TAM YETKİ</span>' +
             '<h3 class="dk-mega-aside-title">12 Modülün Tamamı Tek Panelde</h3>' +
