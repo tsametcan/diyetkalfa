@@ -1405,9 +1405,9 @@
     transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.32s ease;
   }
   .dk-ops-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(5, 150, 105, 0.38);
-    box-shadow: 0 22px 48px -16px rgba(6, 78, 59, 0.14);
+    transform: translateY(-6px);
+    border-color: rgba(5, 150, 105, 0.4);
+    box-shadow: 0 24px 52px -16px rgba(6, 78, 59, 0.16);
   }
   .dk-ops-top {
     display: flex;
@@ -1426,6 +1426,10 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+  }
+  .dk-ops-card:hover .dk-ops-icon {
+    transform: scale(1.06);
   }
   .dk-ops-num {
     font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
@@ -1581,15 +1585,287 @@
     text-decoration: underline;
   }
 
-  /* Yumuşak Scroll-Reveal (Zero-FOUC: asla opacity: 0 ile gizlemez) */
+  /* SÜRPRİZ SAHNE A: CANLI HOMA-IR & BİYOKİMYA KONSOLU */
+  .dk-homair-stage {
+    max-width: 1240px;
+    margin: 0 auto 64px;
+    background: radial-gradient(circle at 82% 18%, #0d5c46 0%, #05291f 62%, #02140f 100%);
+    border-radius: 28px;
+    padding: 48px 44px;
+    color: #ffffff;
+    box-shadow: 0 32px 72px -24px rgba(2, 20, 15, 0.45);
+    border: 1px solid rgba(52, 211, 153, 0.22);
+  }
+  .dk-homair-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.08fr;
+    gap: 32px;
+    margin-top: 28px;
+    align-items: stretch;
+  }
+  .dk-homair-box {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 22px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.32s ease;
+  }
+  .dk-lab-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+    outline: none;
+    margin: 12px 0 8px;
+    cursor: pointer;
+  }
+  .dk-lab-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid #059669;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+  }
+  .dk-homair-score-num {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    transition: color 0.32s ease, opacity 0.32s ease;
+  }
+  .dk-homair-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: all 0.32s ease;
+  }
+
+  /* SÜRPRİZ SAHNE B: BESİN DEĞİŞİM & PAZAR LİSTESİ STÜDYOSU */
+  .dk-exmkt-stage {
+    max-width: 1240px;
+    margin: 0 auto 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+    align-items: stretch;
+  }
+  .dk-exmkt-card {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 26px;
+    padding: 32px;
+    box-shadow: 0 18px 46px -22px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.32s ease;
+  }
+  .dk-exmkt-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(5, 150, 105, 0.4);
+    box-shadow: 0 26px 56px -20px rgba(6, 78, 59, 0.14);
+  }
+  .dk-exmkt-card:hover .dk-ops-icon {
+    transform: scale(1.06);
+  }
+  .dk-ex-tab-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 14px;
+  }
+  .dk-ex-pill {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .dk-ex-pill:hover {
+    border-color: #059669;
+    color: #059669;
+  }
+  .dk-ex-pill.is-active {
+    background: #059669;
+    border-color: #059669;
+    color: #ffffff;
+  }
+  .dk-ex-mult-btn {
+    padding: 6px 13px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+  .dk-ex-mult-btn.is-active {
+    background: #0f172a;
+    border-color: #0f172a;
+    color: #ffffff;
+  }
+  .dk-ex-list {
+    display: grid;
+    gap: 9px;
+    margin-top: 14px;
+    transition: opacity 0.32s ease;
+  }
+  .dk-ex-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #059669;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    color: #0f172a;
+    transition: all 0.25s ease;
+  }
+  .dk-mkt-aisles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+    transition: opacity 0.32s ease;
+  }
+  .dk-mkt-aisle {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .dk-mkt-aisle-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #059669;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .dk-mkt-check {
+    width: 100%;
+    text-align: left;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #0f172a;
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+  .dk-mkt-check:last-child { margin-bottom: 0; }
+  .dk-mkt-check:hover { border-color: rgba(5, 150, 105, 0.4); }
+  .dk-mkt-check.is-checked {
+    background: #ecfdf5;
+    border-color: rgba(5, 150, 105, 0.35);
+    color: #64748b;
+    text-decoration: line-through;
+  }
+  .dk-mkt-box {
+    width: 16px;
+    height: 16px;
+    border-radius: 5px;
+    border: 1.5px solid #cbd5e1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #ffffff;
+    transition: all 0.2s ease;
+  }
+  .dk-mkt-check.is-checked .dk-mkt-box {
+    background: #059669;
+    border-color: #059669;
+    color: #ffffff;
+  }
+
+  /* BÖLÜM C: ÇOK SAYFALI A4 PDF & KURUMSAL MARKA KİMLİĞİ KATMANI */
+  .dk-a4-arch-stage {
+    max-width: 1240px;
+    margin: 0 auto 64px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 28px;
+    padding: 44px 40px;
+    box-shadow: 0 20px 50px -24px rgba(15, 23, 42, 0.08);
+  }
+  .dk-a4-arch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 28px;
+  }
+  .dk-a4-arch-col {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 20px;
+    padding: 26px 24px;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.32s ease;
+  }
+  .dk-a4-arch-col:hover {
+    transform: translateY(-6px);
+    border-color: rgba(5, 150, 105, 0.4);
+    box-shadow: 0 22px 46px -18px rgba(6, 78, 59, 0.14);
+  }
+  .dk-a4-arch-col:hover .dk-ops-icon {
+    transform: scale(1.06);
+  }
+
+  /* Yumuşak Scroll-Reveal (Zero-FOUC: ilk açılışta asla opacity: 0 ile gizlemez) */
   .dk-reveal-ready {
-    opacity: 0.92;
-    transform: translateY(16px);
+    opacity: 0.94;
+    transform: translateY(18px);
   }
   .dk-reveal-in {
     opacity: 1 !important;
     transform: translateY(0) !important;
-    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (max-width: 1024px) {
+    .dk-homair-grid,
+    .dk-exmkt-stage,
+    .dk-a4-arch-grid { grid-template-columns: 1fr; }
+    .dk-homair-stage,
+    .dk-a4-arch-stage { padding: 32px 24px; }
+  }
+  @media (max-width: 640px) {
+    .dk-mkt-aisles { grid-template-columns: 1fr; }
+    .dk-exmkt-card { padding: 24px 20px; }
   }
 
   @media (max-width: 1024px) {
@@ -1941,6 +2217,177 @@
     </div>
   </section>
 
+  <!-- SÜRPRİZ SAHNE A: CANLI HOMA-IR & BİYOKİMYA DEĞERLENDİRME SİMÜLATÖRÜ -->
+  <section id="dk-homair-lab" class="dk-homair-stage dk-reveal-card" aria-labelledby="oz-homair-heading">
+    <div style="max-width:760px;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:0.14em;color:#6ee7b7;margin-bottom:10px;">ETKİLEŞİMLİ BİYOKİMYA KONSOLU</div>
+      <h2 id="oz-homair-heading" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-0.025em;margin:0 0 10px;line-height:1.2;">Canlı HOMA-IR &amp; Biyokimya Değerlendirme Simülatörü</h2>
+      <p style="font-size:15px;line-height:1.6;color:rgba(255,255,255,0.8);margin:0;">Açlık glukozu ve açlık insülini değerlerini kaydırarak HOMA-IR skorunun ve önerilen beslenme makro dağılımının saniyesinde nasıl hesaplandığını test edin.</p>
+    </div>
+
+    <div class="dk-homair-grid">
+      <!-- Sol Kontrol Alanı -->
+      <div class="dk-homair-box">
+        <div>
+          <div style="margin-bottom:26px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;">
+              <label for="dk-homair-glucose" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:rgba(255,255,255,0.9);">Açlık Glukozu</label>
+              <span id="dk-homair-glucose-val" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;color:#6ee7b7;font-variant-numeric:tabular-nums;">96 mg/dL</span>
+            </div>
+            <input type="range" id="dk-homair-glucose" class="dk-lab-slider" min="70" max="160" step="1" value="96" aria-label="Açlık glukozu mg/dL">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,0.6);">
+              <span>70 mg/dL</span>
+              <span>115 mg/dL</span>
+              <span>160 mg/dL</span>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;">
+              <label for="dk-homair-insulin" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:rgba(255,255,255,0.9);">Açlık İnsülini</label>
+              <span id="dk-homair-insulin-val" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;color:#6ee7b7;font-variant-numeric:tabular-nums;">11,5 µIU/mL</span>
+            </div>
+            <input type="range" id="dk-homair-insulin" class="dk-lab-slider" min="3" max="35" step="0.5" value="11.5" aria-label="Açlık insülini µIU/mL">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,0.6);">
+              <span>3 µIU/mL</span>
+              <span>19 µIU/mL</span>
+              <span>35 µIU/mL</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);font-size:12px;color:rgba(255,255,255,0.72);">
+          Formül: <strong style="color:#ffffff;">HOMA-IR = (Açlık Glukozu × Açlık İnsülini) / 405</strong>
+        </div>
+      </div>
+
+      <!-- Sağ Canlı Sonuç Telemetrisi -->
+      <div class="dk-homair-box">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+            <div>
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:#6ee7b7;text-transform:uppercase;margin-bottom:6px;">HESAPLANAN HOMA-IR SKORU</div>
+              <div id="dk-homair-score" class="dk-homair-score-num">2.73</div>
+            </div>
+            <span id="dk-homair-status" class="dk-homair-badge" style="background:rgba(251,191,36,0.18);border:1px solid rgba(251,191,36,0.45);color:#fde68a;">Sınırda / İnsülin Direnci Eğilimi</span>
+          </div>
+
+          <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:18px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;color:#6ee7b7;text-transform:uppercase;margin-bottom:8px;">ÖNERİLEN MAKRO DAĞILIM DENGESİ</div>
+            <div id="dk-homair-macros" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:#ffffff;margin-bottom:14px;transition:all 0.32s ease;">Karbonhidrat %40 | Protein %28 | Sağlıklı Yağ %32</div>
+            <div style="height:8px;border-radius:999px;overflow:hidden;display:flex;gap:4px;background:rgba(255,255,255,0.08);">
+              <span id="dk-homair-bar-c" style="width:40%;background:#10b981;transition:width 0.32s ease;"></span>
+              <span id="dk-homair-bar-p" style="width:28%;background:#34d399;transition:width 0.32s ease;"></span>
+              <span id="dk-homair-bar-f" style="width:32%;background:#a7f3d0;transition:width 0.32s ease;"></span>
+            </div>
+            <div id="dk-homair-note" style="font-size:12.5px;color:rgba(255,255,255,0.78);margin-top:12px;line-height:1.55;transition:all 0.32s ease;">Düşük glisemik indeksli kompleks karbonhidratlar, yüksek diyet lifi (&gt;30 g) ve dengeli protein eşleştirmesi önceliklendirilir.</div>
+          </div>
+        </div>
+
+        <p style="margin:18px 0 0;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12);font-size:11.5px;color:rgba(255,255,255,0.68);line-height:1.5;">
+          DSÖ 2024 ve TÜBER referans aralıklarıyla çalışan planlama karar desteğidir; tıbbi tanı yerine geçmez.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SÜRPRİZ SAHNE B: BESİN DEĞİŞİM CETVELİ & REYON BAZLI PAZAR LİSTESİ STÜDYOSU -->
+  <section id="dk-exchange-market-studio" class="dk-exmkt-stage" aria-label="Besin Değişim ve Pazar Listesi Simülatörü">
+    <!-- Sol Kart: Canlı Besin Değişim Dönüştürücü -->
+    <div class="dk-exmkt-card dk-reveal-card">
+      <div class="dk-ops-top">
+        <span class="dk-ops-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+        </span>
+        <span class="dk-ops-num">13.440+ TÜRKOMP UYUMLU</span>
+      </div>
+      <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;color:#0f172a;margin:14px 0 6px;">Canlı Besin Değişim Dönüştürücü</h3>
+      <p style="font-size:14px;color:#475569;margin:0;line-height:1.55;">Değişim grubunu ve porsiyon çarpanını seçin; kalori ve makro eşdeğeri bozulmadan birbirinin yerine geçebilen Türk mutfağı alternatiflerini anında görün.</p>
+
+      <div class="dk-ex-tab-row" role="tablist" aria-label="Değişim Grupları">
+        <button type="button" class="dk-ex-pill is-active" data-ex-grp="bread" onclick="dkOzSetExchGroup('bread', this)">Ekmek &amp; Tahıl</button>
+        <button type="button" class="dk-ex-pill" data-ex-grp="meat" onclick="dkOzSetExchGroup('meat', this)">Et &amp; Peynir</button>
+        <button type="button" class="dk-ex-pill" data-ex-grp="dairy" onclick="dkOzSetExchGroup('dairy', this)">Süt &amp; Yoğurt</button>
+        <button type="button" class="dk-ex-pill" data-ex-grp="fat" onclick="dkOzSetExchGroup('fat', this)">Sağlıklı Yağ</button>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 14px;background:#ecfdf5;border:1px solid rgba(5,150,105,0.2);border-radius:12px;">
+        <div id="dk-ex-summary" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:#065f46;font-variant-numeric:tabular-nums;">1 Değişim: 68 kcal | 15 g Karb | 2 g Prot</div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="dk-ex-mult-btn is-active" data-ex-mult="1" onclick="dkOzSetExchMult(1, this)">1x</button>
+          <button type="button" class="dk-ex-mult-btn" data-ex-mult="2" onclick="dkOzSetExchMult(2, this)">2x</button>
+          <button type="button" class="dk-ex-mult-btn" data-ex-mult="3" onclick="dkOzSetExchMult(3, this)">3x</button>
+        </div>
+      </div>
+
+      <div id="dk-ex-list" class="dk-ex-list"></div>
+    </div>
+
+    <!-- Sağ Kart: 7 Günlük Menüden Otomatik Reyon Bazlı Pazar Listesi -->
+    <div class="dk-exmkt-card dk-reveal-card">
+      <div class="dk-ops-top">
+        <span class="dk-ops-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </span>
+        <span id="dk-mkt-counter" class="dk-ops-num">0 / 12 İŞARETLENDİ</span>
+      </div>
+      <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;color:#0f172a;margin:14px 0 6px;">Otomatik Reyon Bazlı Pazar Listesi</h3>
+      <p style="font-size:14px;color:#475569;margin:0;line-height:1.55;">7 günlük program türünü seçin; malzemeler 4 reyona otomatik ayrılsın. Ürünlere tıklayarak danışan alışveriş takibini test edin.</p>
+
+      <div class="dk-ex-tab-row" role="tablist" aria-label="Program Seçimi">
+        <button type="button" class="dk-ex-pill is-active" data-mkt-plan="kilo" onclick="dkOzSetMarketPlan('kilo', this)">Kilo Verme Programı</button>
+        <button type="button" class="dk-ex-pill" data-mkt-plan="insulin" onclick="dkOzSetMarketPlan('insulin', this)">İnsülin Direnci Programı</button>
+        <button type="button" class="dk-ex-pill" data-mkt-plan="glulak" onclick="dkOzSetMarketPlan('glulak', this)">Glütensiz &amp; Laktozsuz Plan</button>
+      </div>
+
+      <div id="dk-mkt-aisles" class="dk-mkt-aisles"></div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM C: ÇOK SAYFALI A4 PDF & KURUMSAL MARKA KİMLİĞİ KATMANI -->
+  <section id="dk-a4-architecture" class="dk-a4-arch-stage dk-reveal-card" aria-labelledby="oz-a4-heading">
+    <div style="text-align:center;max-width:760px;margin:0 auto;">
+      <div class="dk-oz-eyebrow" style="margin-bottom:10px;">KURUMSAL BELGE MİMARİSİ</div>
+      <h2 id="oz-a4-heading" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(24px,2.8vw,34px);font-weight:800;color:#0f172a;margin:0 0 10px;">Çok Sayfalı A4 PDF &amp; Kurumsal Marka Kimliği Katmanı</h2>
+      <p style="font-size:15px;color:#475569;margin:0;line-height:1.6;">DiyetKalfa, 7 günün tamamını sayfa ortasından bölmeden merkezinizin kurumsal kimliğiyle baskıya ve dijital paylaşıma hazır A4 PDF olarak üretir.</p>
+    </div>
+
+    <div class="dk-a4-arch-grid">
+      <article class="dk-a4-arch-col">
+        <div class="dk-ops-top" style="margin-bottom:16px;">
+          <span class="dk-ops-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </span>
+          <span class="dk-ops-num">01</span>
+        </div>
+        <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17.5px;font-weight:800;color:#0f172a;margin:0 0 10px;">Kurumsal Antet &amp; Renk Uyumlu Başlık</h3>
+        <p style="font-family:'Inter',sans-serif;font-size:13.8px;line-height:1.62;color:#475569;margin:0;">Merkezin logosu, unvanı, iletişim bilgisi ve seçilen kurumsal tema renginin (Zümrüt, Safir, Mürdüm, Adaçayı) her A4 sayfasının üst bilgi alanına otomatik yerleşimi.</p>
+      </article>
+
+      <article class="dk-a4-arch-col">
+        <div class="dk-ops-top" style="margin-bottom:16px;">
+          <span class="dk-ops-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="13" y2="16"/></svg>
+          </span>
+          <span class="dk-ops-num">02</span>
+        </div>
+        <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17.5px;font-weight:800;color:#0f172a;margin:0 0 10px;">Akıllı Sayfa Kırılımı (break-inside: avoid)</h3>
+        <p style="font-family:'Inter',sans-serif;font-size:13.8px;line-height:1.62;color:#475569;margin:0;">7 günlük menü bloklarının, ara öğünlerin ve günlük makro özetlerinin yazıcı veya PDF çıktısında iki sayfa arasında yarım kesilmeden düzenli hizalanması.</p>
+      </article>
+
+      <article class="dk-a4-arch-col">
+        <div class="dk-ops-top" style="margin-bottom:16px;">
+          <span class="dk-ops-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34"/><polygon points="18 2 22 6 12 16 8 16 8 12 18 2"/></svg>
+          </span>
+          <span class="dk-ops-num">03</span>
+        </div>
+        <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17.5px;font-weight:800;color:#0f172a;margin:0 0 10px;">Alt İmza &amp; Bilimsel Referans Dipnotu</h3>
+        <p style="font-family:'Inter',sans-serif;font-size:13.8px;line-height:1.62;color:#475569;margin:0;">Uzman adı, mesleki unvanı ve kişiye özel protokol dipnotuyla tek tıkla PDF kaydetme veya doğrudan yazdırma.</p>
+      </article>
+    </div>
+  </section>
+
   <!-- BÖLÜM 4: GELENEKSEL YÖNTEM VS. DİYETKALFA KARŞILAŞTIRMASI -->
   <section class="dk-compare-stage" aria-labelledby="oz-cmp-heading">
     <div style="text-align:center;max-width:680px;margin:0 auto;">
@@ -2148,6 +2595,210 @@
     };
 
     renderActiveConsole(false);
+
+    // SÜRPRİZ SAHNE A: CANLI HOMA-IR SİMÜLATÖRÜ
+    function updateHomaIr() {
+      var gEl = document.getElementById('dk-homair-glucose');
+      var iEl = document.getElementById('dk-homair-insulin');
+      if (!gEl || !iEl) return;
+      var gluc = parseFloat(gEl.value) || 96;
+      var ins = parseFloat(iEl.value) || 11.5;
+      var score = (gluc * ins) / 405;
+
+      var gv = document.getElementById('dk-homair-glucose-val');
+      var iv = document.getElementById('dk-homair-insulin-val');
+      var sc = document.getElementById('dk-homair-score');
+      var st = document.getElementById('dk-homair-status');
+      var mc = document.getElementById('dk-homair-macros');
+      var nt = document.getElementById('dk-homair-note');
+      var bc = document.getElementById('dk-homair-bar-c');
+      var bp = document.getElementById('dk-homair-bar-p');
+      var bf = document.getElementById('dk-homair-bar-f');
+
+      if (gv) gv.textContent = Math.round(gluc) + ' mg/dL';
+      if (iv) iv.textContent = ins.toFixed(1).replace('.', ',') + ' µIU/mL';
+      if (sc) sc.textContent = score.toFixed(2);
+
+      var cfg;
+      if (score < 2.5) {
+        cfg = {
+          label: 'Normal Metabolik Duyarlılık',
+          bg: 'rgba(16,185,129,0.2)', brd: 'rgba(52,211,153,0.48)', col: '#6ee7b7',
+          macros: 'Karbonhidrat %48 | Protein %24 | Sağlıklı Yağ %28',
+          c: 48, p: 24, f: 28,
+          note: 'Dengeli kompleks karbonhidrat, yeterli lif (>25 g) ve sürdürülebilir Akdeniz tipi öğün dağılımı önerilir.'
+        };
+      } else if (score < 4.0) {
+        cfg = {
+          label: 'Sınırda / İnsülin Direnci Eğilimi',
+          bg: 'rgba(251,191,36,0.18)', brd: 'rgba(251,191,36,0.45)', col: '#fde68a',
+          macros: 'Karbonhidrat %40 | Protein %28 | Sağlıklı Yağ %32',
+          c: 40, p: 28, f: 32,
+          note: 'Düşük glisemik indeksli kompleks karbonhidratlar, yüksek diyet lifi (>30 g) ve dengeli protein eşleştirmesi önceliklendirilir.'
+        };
+      } else {
+        cfg = {
+          label: 'Yüksek İnsülin Direnci Riski',
+          bg: 'rgba(248,113,113,0.2)', brd: 'rgba(248,113,113,0.5)', col: '#fecaca',
+          macros: 'Karbonhidrat %35 | Protein %30 | Sağlıklı Yağ %35',
+          c: 35, p: 30, f: 35,
+          note: 'Öğünlerde glisemik yük sıkı biçimde sınırlandırılır; posa, kaliteli protein ve zeytinyağı-kuruyemiş dengesi artırılır.'
+        };
+      }
+
+      if (st) {
+        st.textContent = cfg.label;
+        st.style.background = cfg.bg;
+        st.style.border = '1px solid ' + cfg.brd;
+        st.style.color = cfg.col;
+      }
+      if (mc) mc.textContent = cfg.macros;
+      if (nt) nt.textContent = cfg.note;
+      if (bc) bc.style.width = cfg.c + '%';
+      if (bp) bp.style.width = cfg.p + '%';
+      if (bf) bf.style.width = cfg.f + '%';
+    }
+    var hg = document.getElementById('dk-homair-glucose');
+    var hi = document.getElementById('dk-homair-insulin');
+    if (hg) hg.addEventListener('input', updateHomaIr);
+    if (hi) hi.addEventListener('input', updateHomaIr);
+    updateHomaIr();
+
+    // SÜRPRİZ SAHNE B1: CANLI BESİN DEĞİŞİM DÖNÜŞTÜRÜCÜ
+    var exState = { grp: 'bread', mult: 1 };
+    var EXCH_DATA = {
+      bread: {
+        kcal: 68, macro: function(m) { return (15 * m) + ' g Karb | ' + (2 * m) + ' g Prot'; },
+        items: [
+          { unit: 1, label: 'İnce Dilim Tam Buğday Ekmeği', gram: 25 },
+          { unit: 3, label: 'Yemek Kaşığı Bulgur Pilavı', gram: 45 },
+          { unit: 1, label: 'Küçük Boy Haşlanmış Patates', gram: 90 },
+          { unit: 1, label: 'Kepçe Mercimek Çorbası', gram: 150 },
+          { unit: 3, label: 'Yemek Kaşığı Yulaf Ezmesi', gram: 25 }
+        ]
+      },
+      meat: {
+        kcal: 69, macro: function(m) { return (6 * m) + ' g Prot | ' + (5 * m) + ' g Yağ'; },
+        items: [
+          { unit: 1, label: 'Adet Haşlanmış Yumurta', gram: 50 },
+          { unit: 1, label: 'Dilim Az Tuzlu Beyaz Peynir', gram: 30 },
+          { unit: 1, label: 'Köfte Kadar Izgara Tavuk Göğsü', gram: 30 },
+          { unit: 2, label: 'Yemek Kaşığı Lor Peyniri', gram: 45 },
+          { unit: 1, label: 'Köfte Kadar Fırın Somon / Levrek', gram: 35 }
+        ]
+      },
+      dairy: {
+        kcal: 114, macro: function(m) { return (9 * m) + ' g Karb | ' + (6 * m) + ' g Prot | ' + (6 * m) + ' g Yağ'; },
+        items: [
+          { unit: 1, label: 'Su Bardağı Yarım Yağlı Süt', gram: 200 },
+          { unit: 4, label: 'Yemek Kaşığı Ev Yoğurdu', gram: 200 },
+          { unit: 1, label: 'Su Bardağı Sade Kefir', gram: 200 },
+          { unit: 1.5, label: 'Su Bardağı Ayran', gram: 300 }
+        ]
+      },
+      fat: {
+        kcal: 45, macro: function(m) { return (5 * m) + ' g Sağlıklı Yağ'; },
+        items: [
+          { unit: 1, label: 'Tatlı Kaşığı Sızma Zeytinyağı', gram: 5 },
+          { unit: 5, label: 'Adet Az Tuzlu Zeytin', gram: 20 },
+          { unit: 2, label: 'Adet Tam Ceviz İçi', gram: 8 },
+          { unit: 6, label: 'Adet Çiğ Badem / Fındık', gram: 8 },
+          { unit: 0.25, label: 'Orta Boy Avokado', gram: 35 }
+        ]
+      }
+    };
+
+    function renderExch() {
+      var d = EXCH_DATA[exState.grp] || EXCH_DATA.bread;
+      var m = exState.mult;
+      var sum = document.getElementById('dk-ex-summary');
+      var list = document.getElementById('dk-ex-list');
+      if (sum) sum.textContent = m + ' Değişim: ' + (d.kcal * m) + ' kcal | ' + d.macro(m);
+      if (list) {
+        list.innerHTML = d.items.map(function(it) {
+          var qty = it.unit * m;
+          var qtyStr = Number.isInteger(qty) ? String(qty) : qty.toFixed(2).replace(/0$/, '').replace('.', ',');
+          return '<div class="dk-ex-item"><span><strong>' + qtyStr + '</strong> ' + it.label + '</span><span style="font-size:12px;font-weight:700;color:#059669;white-space:nowrap;">' + (it.gram * m) + ' g</span></div>';
+        }).join('');
+      }
+    }
+    window.dkOzSetExchGroup = function(grp, btn) {
+      exState.grp = grp;
+      document.querySelectorAll('[data-ex-grp]').forEach(function(b) { b.classList.toggle('is-active', b === btn); });
+      renderExch();
+    };
+    window.dkOzSetExchMult = function(mult, btn) {
+      exState.mult = mult;
+      document.querySelectorAll('[data-ex-mult]').forEach(function(b) { b.classList.toggle('is-active', b === btn); });
+      renderExch();
+    };
+    renderExch();
+
+    // SÜRPRİZ SAHNE B2: REYON BAZLI PAZAR LİSTESİ
+    var mktPlan = 'kilo';
+    var mktChecked = {};
+    var MKT_DATA = {
+      kilo: [
+        { title: 'Sebze & Yeşillik', items: ['Roka & Maydanoz (2 Demet)', 'Kabak & Brokoli (1 kg)', 'Mevsim Salata & Limon'] },
+        { title: 'Protein & Yumurta', items: ['Gezen Tavuk Yumurtası (15 Adet)', 'Tavuk Göğsü (750 g)', 'Fırınlık Levrek (2 Adet)'] },
+        { title: 'Süt & Peynir Grubu', items: ['Az Tuzlu Lor Peyniri (300 g)', 'Ev Tipi Probiyotik Yoğurt (1 kg)', 'Sade Kefir (1 L)'] },
+        { title: 'Kuru Bakliyat & Yağ', items: ['Yeşil Mercimek (500 g)', 'Çiğ Badem & Ceviz (250 g)', 'Soğuk Sıkım Zeytinyağı'] }
+      ],
+      insulin: [
+        { title: 'Sebze & Yeşillik', items: ['Semizotu & Ispanak (1 kg)', 'Kuşkonmaz & Enginar', 'Salatalık & Köy Biberi'] },
+        { title: 'Protein & Yumurta', items: ['Organik Yumurta (15 Adet)', 'Izgara Hindi Bonfile (750 g)', 'Fırın Somon Fileto (600 g)'] },
+        { title: 'Süt & Peynir Grubu', items: ['Az Tuzlu Beyaz Peynir (400 g)', 'Süzme Yoğurt (750 g)', 'Sade Kefir (1 L)'] },
+        { title: 'Kuru Bakliyat & Yağ', items: ['Kinoa & Karabuğday (500 g)', 'Chia & Keten Tohumu', 'Tam Ceviz & Zeytinyağı'] }
+      ],
+      glulak: [
+        { title: 'Sebze & Yeşillik', items: ['Taze Ispanak & Roka', 'Fırınlık Tatlı Patates', 'Avokado (3 Adet) & Limon'] },
+        { title: 'Protein & Yumurta', items: ['Yumurta (15 Adet)', 'Izgara Somon & Levrek', 'Dana Bonfile / Kıyma (600 g)'] },
+        { title: 'Süt & Peynir Grubu', items: ['Laktozsuz Kefir (1 L)', 'Şekersiz Badem Sütü (1 L)', 'Laktozsuz Yoğurt (750 g)'] },
+        { title: 'Kuru Bakliyat & Yağ', items: ['Glütensiz Karabuğday (500 g)', 'Kırmızı Mercimek & Nohut', 'Zeytin & Sızma Zeytinyağı'] }
+      ]
+    };
+
+    function updateMktCounter() {
+      var allBtns = document.querySelectorAll('#dk-mkt-aisles .dk-mkt-check');
+      var checkedCount = document.querySelectorAll('#dk-mkt-aisles .dk-mkt-check.is-checked').length;
+      var cnt = document.getElementById('dk-mkt-counter');
+      if (cnt) cnt.textContent = checkedCount + ' / ' + allBtns.length + ' İŞARETLENDİ';
+    }
+
+    function renderMarket() {
+      var wrap = document.getElementById('dk-mkt-aisles');
+      if (!wrap) return;
+      var aisles = MKT_DATA[mktPlan] || MKT_DATA.kilo;
+      wrap.innerHTML = aisles.map(function(a, ai) {
+        return '<div class="dk-mkt-aisle">' +
+          '<div class="dk-mkt-aisle-title">' + a.title + '</div>' +
+          a.items.map(function(item, ii) {
+            var id = mktPlan + '_' + ai + '_' + ii;
+            var isCk = !!mktChecked[id];
+            return '<button type="button" class="dk-mkt-check' + (isCk ? ' is-checked' : '') + '" data-mkt-id="' + id + '" onclick="dkOzToggleMarketItem(\'' + id + '\', this)">' +
+              '<span class="dk-mkt-box" aria-hidden="true">' + (isCk ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : '') + '</span>' +
+              '<span>' + item + '</span></button>';
+          }).join('') +
+        '</div>';
+      }).join('');
+      updateMktCounter();
+    }
+    window.dkOzSetMarketPlan = function(plan, btn) {
+      mktPlan = plan;
+      document.querySelectorAll('[data-mkt-plan]').forEach(function(b) { b.classList.toggle('is-active', b === btn); });
+      renderMarket();
+    };
+    window.dkOzToggleMarketItem = function(id, btn) {
+      mktChecked[id] = !mktChecked[id];
+      var isCk = mktChecked[id];
+      if (btn) {
+        btn.classList.toggle('is-checked', isCk);
+        var box = btn.querySelector('.dk-mkt-box');
+        if (box) box.innerHTML = isCk ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : '';
+      }
+      updateMktCounter();
+    };
+    renderMarket();
 
     // Zero-FOUC Scroll Reveal (yalnızca ilk ekranda görünmeyen kartlara yumuşak giriş uygula)
     if ('IntersectionObserver' in window) {
