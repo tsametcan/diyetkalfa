@@ -3655,6 +3655,546 @@ body:not(.app-locked) .header-clinical-actions {
 <!-- ============================================================== -->
 <!-- BÖLÜM 3: DİYETKALFA NEYİ DEĞİŞTİRİR? (4 ADIMLI SEANS YOLCULUĞU)-->
 <!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- MERKEZ EKOSİSTEM & BAĞLANTILI MODÜL AĞI (HUB & SPOKE SAHNESİ)  -->
+<!-- ============================================================== -->
+<section id="dk-ecosystem-hub" aria-labelledby="dk-hub-heading" style="background: linear-gradient(180deg, #ffffff 0%, #f8fafc 52%, #ffffff 100%); border-bottom: 1px solid rgba(15, 23, 42, 0.06); padding: 84px 24px;">
+  <style>
+    .dk-hub-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .dk-hub-head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 48px;
+    }
+    .dk-hub-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ecfdf5;
+      border: 1px solid rgba(5, 150, 105, 0.24);
+      color: #065f46;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .dk-hub-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin: 0 0 12px;
+    }
+    .dk-hub-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: #475569;
+      margin: 0;
+    }
+    .dk-hub-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 268px minmax(0, 1fr);
+      gap: 28px;
+      align-items: center;
+    }
+    .dk-hub-svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+    .dk-hub-line-base {
+      fill: none;
+      stroke: rgba(5, 150, 105, 0.24);
+      stroke-width: 1.6;
+      transition: stroke 0.3s ease, stroke-width 0.3s ease, opacity 0.3s ease;
+    }
+    .dk-hub-line-pulse {
+      fill: none;
+      stroke: #10b981;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 8 22;
+      animation: dkHubFlow 2.8s linear infinite;
+      transition: opacity 0.3s ease, stroke-width 0.3s ease, stroke 0.3s ease;
+    }
+    @keyframes dkHubFlow {
+      from { stroke-dashoffset: 60; }
+      to { stroke-dashoffset: 0; }
+    }
+    .dk-hub-svg-layer.has-active .dk-hub-line-base {
+      opacity: 0.25;
+    }
+    .dk-hub-svg-layer.has-active .dk-hub-line-pulse {
+      opacity: 0.25;
+    }
+    .dk-hub-svg-layer.has-active .dk-hub-line-base.is-active {
+      stroke: #059669;
+      stroke-width: 2.8;
+      opacity: 1;
+    }
+    .dk-hub-svg-layer.has-active .dk-hub-line-pulse.is-active {
+      stroke: #34d399;
+      stroke-width: 3;
+      opacity: 1;
+    }
+
+    .dk-hub-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      z-index: 2;
+    }
+    .dk-hub-center-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 3;
+      padding: 12px 0;
+    }
+    .dk-hub-core-wrap {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dk-hub-orbit {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(5, 150, 105, 0.26);
+      pointer-events: none;
+      animation: corePulse 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .dk-hub-orbit-1 {
+      width: 186px;
+      height: 186px;
+    }
+    .dk-hub-orbit-2 {
+      width: 214px;
+      height: 214px;
+      border-color: rgba(5, 150, 105, 0.14);
+      animation-delay: 1.4s;
+    }
+    @keyframes corePulse {
+      0%, 100% { transform: scale(0.98); opacity: 0.65; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+    .dk-hub-core {
+      width: 156px;
+      height: 156px;
+      border-radius: 36px;
+      background: radial-gradient(circle at 30% 25%, #0d5c46 0%, #05291f 65%, #02140f 100%);
+      box-shadow: 0 28px 65px -15px rgba(6, 78, 59, 0.42);
+      border: 1px solid rgba(52, 211, 153, 0.34);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      position: relative;
+      z-index: 2;
+      color: #ffffff;
+    }
+    .dk-hub-core-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px;
+      margin-bottom: 9px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+    .dk-hub-core-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .dk-hub-core-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+    .dk-hub-core-active {
+      margin-top: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      color: #6ee7b7;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 3px 8px;
+      border-radius: 999px;
+      max-width: 132px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dk-hub-telemetry {
+      margin-top: 20px;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid rgba(5, 150, 105, 0.25);
+      border-radius: 16px;
+      padding: 13px 15px;
+      text-align: center;
+      box-shadow: 0 14px 32px -16px rgba(6, 78, 59, 0.16);
+      transition: all 0.3s ease;
+    }
+    .dk-hub-tel-lbl {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #059669;
+      margin-bottom: 4px;
+    }
+    .dk-hub-tel-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+
+    .dk-hub-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.08);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.3s ease, background 0.28s ease;
+    }
+    .dk-hub-card:hover,
+    .dk-hub-card.is-active {
+      transform: translateY(-5px);
+      border-color: rgba(5, 150, 105, 0.45);
+      box-shadow: 0 22px 48px -14px rgba(6, 78, 59, 0.16);
+      background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%);
+    }
+    .dk-hub-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid rgba(5, 150, 105, 0.22);
+      color: #059669;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.28s ease, background 0.28s ease, color 0.28s ease;
+    }
+    .dk-hub-card:hover .dk-hub-ico,
+    .dk-hub-card.is-active .dk-hub-ico {
+      background: #059669;
+      color: #ffffff;
+      transform: scale(1.05);
+    }
+    .dk-hub-card-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .dk-hub-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: #059669;
+      background: #ecfdf5;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .dk-hub-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .dk-hub-card p {
+      font-family: 'Inter', sans-serif;
+      font-size: 12.8px;
+      line-height: 1.5;
+      color: #475569;
+      margin: 0;
+    }
+    .dk-hub-mobile-stem {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .dk-hub-svg-layer { display: none; }
+      .dk-hub-stage {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .dk-hub-center-col {
+        order: -1;
+        max-width: 420px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .dk-hub-mobile-stem {
+        display: block;
+        width: 2px;
+        height: 28px;
+        margin: 0 auto 16px;
+        background: linear-gradient(180deg, #059669 0%, rgba(5, 150, 105, 0.2) 100%);
+      }
+      .dk-hub-col {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .dk-hub-col:last-child {
+        margin-bottom: 0;
+      }
+    }
+    @media (max-width: 640px) {
+      #dk-ecosystem-hub { padding: 56px 18px; }
+      .dk-hub-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+
+  <div class="dk-hub-wrap">
+    <div class="dk-hub-head">
+      <div class="dk-hub-badge">TEK MERKEZ | 12 ENTEGRE MODÜL</div>
+      <h2 id="dk-hub-heading" class="dk-hub-title">Tüm Beslenme Merkezi Süreçleriniz Tek Çekirdekte Birleşir</h2>
+      <p class="dk-hub-sub">Danışan ölçümünden 7 günlük Türk mutfağı planına, biyokimya analizinden marka antetli A4 PDF çıktısına kadar her adım birbiriyle senkronize çalışır.</p>
+    </div>
+
+    <div class="dk-hub-stage dk-home-reveal" id="dk-hub-stage">
+      <!-- Animasyonlu SVG Bağlantı Hatları Katmanı -->
+      <svg id="dk-hub-svg" class="dk-hub-svg-layer" aria-hidden="true"></svg>
+
+      <!-- Sol 4 Modül Kartı (01–04) -->
+      <div class="dk-hub-col">
+        <button type="button" class="dk-hub-card is-active" data-hub-id="0" data-hub-side="left" data-hub-short="Beslenme Planlayıcı" data-hub-tel="DSÖ 2024 &amp; TÜBER | 7 Günlük Türk Mutfağı Planı" onmouseenter="dkHubActivate(0)" onclick="dkHubActivate(0)">
+          <span class="dk-hub-ico" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <div>
+            <div class="dk-hub-card-top"><span class="dk-hub-num">01</span><h3>7 Günlük Beslenme Planlayıcı</h3></div>
+            <p>DSÖ 2024 ve TÜBER referanslarıyla ev mutfağına uygun 7 günlük kişisel menü planı.</p>
+          </div>
+        </button>
+
+        <button type="button" class="dk-hub-card" data-hub-id="1" data-hub-side="left" data-hub-short="Biyokimya &amp; HOMA-IR" data-hub-tel="Formül: (Glukoz × İnsülin) / 405 | Anlık Eşik Uyarısı" onmouseenter="dkHubActivate(1)" onclick="dkHubActivate(1)">
+          <span class="dk-hub-ico" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/></svg>
+          </span>
+          <div>
+            <div class="dk-hub-card-top"><span class="dk-hub-num">02</span><h3>Biyokimya &amp; HOMA-IR Takibi</h3></div>
+            <p>Açlık glukozu ve insülinden HOMA-IR hesaplama ve kan parametreleri referans analizi.</p>
+          </div>
+        </button>
+
+        <button type="button" class="dk-hub-card" data-hub-id="2" data-hub-side="left" data-hub-short="Türkomp 13.440+" data-hub-tel="13.440+ Besin | Alerjen Filtresi Aktif" onmouseenter="dkHubActivate(2)" onclick="dkHubActivate(2)">
+          <span class="dk-hub-ico" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <div>
+            <div class="dk-hub-card-top"><span class="dk-hub-num">03</span><h3>Türkomp 13.440+ &amp; Değişim Cetveli</h3></div>
+            <p>13.440+ besin verisi ve kalori/karbonhidrat eşdeğerli akıllı porsiyon değişimi.</p>
+          </div>
+        </button>
+
+        <button type="button" class="dk-hub-card" data-hub-id="3" data-hub-side="left" data-hub-short="Vücut Analizi BIA" data-hub-tel="Yağ, Kas &amp; Sıvı | Haftalık Karşılaştırmalı Grafik" onmouseenter="dkHubActivate(3)" onclick="dkHubActivate(3)">
+          <span class="dk-hub-ico" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </span>
+          <div>
+            <div class="dk-hub-card-top"><span class="dk-hub-num">04</span><h3>Vücut Analizi &amp; BIA Ölçümü</h3></div>
+            <p>Yağ yüzdesi, kas kütlesi, su oranı ve haftalık kilo değişim grafikleri.</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Orta Çekirdek Ünitesi & Canlı Telemetri Şeridi -->
+      <div class="dk-hub-center-col">
+        <div class="dk-hub-core-wrap">
+          <span class="dk-hub-orbit dk-hub-orbit-1" aria-hidden="true"></span>
+          <span class="dk-hub-orbit dk-hub-orbit-2" aria-hidden="true"></span>
+          <div id="dk-hub-core" class="dk-hub-core">
+            <div class="dk-hub-core-logo">
+              <img src="logo.png" alt="DiyetKalfa Çekirdek">
+            </div>
+            <div class="dk-hub-core-name">DiyetKalfa</div>
+            <span id="dk-hub-core-badge" class="dk-hub-core-active">Beslenme Planlayıcı</span>
+          </div>
+        </div>
+
+        <div class="dk-hub-telemetry" aria-live="polite">
+          <div class="dk-hub-tel-lbl">CANLI MODÜL ÇIKTISI</div>
+          <div id="dk-hub-telemetry" class="dk-hub-tel-val">DSÖ 2024 &amp; TÜBER | 7 Günlük Türk Mutfağı Planı</div>
+        </div>
+        <div class="dk-hub-mobile-stem" aria-hidden="true"></div>
+      </div>
+
+      <!-- Sağ 4 Modül Kartı (05–08) -->
+      <div class="dk-hub-col">
+        <button type="button" class="dk-hub-card" data-hub-id="4" data-hub-side="right" data-hub-short="Antetli A4 PDF" data-hub-tel="7 Gün Tek Dosya | Kurumsal Antet &amp; İmza" onmouseenter="dkHubActivate(4)" onclick="dkHubActivate(4)">
+          <span class="dk-hub-ico" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </span>
+          <div>
+            <div class="dk-hub-card-top"><span class="dk-hub-num">05</span><h3>Marka Antetli A4 PDF Çıktı</h3></div>
+            <p>Merkezin logosu ve kurumsal rengiyle sayfa bölünmesi olmadan baskıya hazır PDF.</p>
+          </div>
+        </button>
+
+        <button type="button" class="dk-hub-card" data-hub-id="5" data-hub-side="right" data-hub-short="Akıllı Pazar Listesi" data-hub-tel="4 Otomatik Reyon | Tek Tıkla WhatsApp Paylaşımı" onmouseenter="dkHubActivate(5)" onclick="dkHubActivate(5)">
+          <span class="dk-hub-ico" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </span>
+          <div>
+            <div class="dk-hub-card-top"><span class="dk-hub-num">06</span><h3>Akıllı Pazar Listesi</h3></div>
+            <p>7 günlük menü malzemelerini otomatik reyonlara ayıran hazır alışveriş listesi.</p>
+          </div>
+        </button>
+
+        <button type="button" class="dk-hub-card" data-hub-id="6" data-hub-side="right" data-hub-short="6698 KVKK Kasa" data-hub-tel="Cihaz İçi Yerel Kasa | Tek Tıkla JSON Yedekleme" onmouseenter="dkHubActivate(6)" onclick="dkHubActivate(6)">
+          <span class="dk-hub-ico" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </span>
+          <div>
+            <div class="dk-hub-card-top"><span class="dk-hub-num">07</span><h3>Danışan Kasası &amp; 6698 KVKK</h3></div>
+            <p>Harici buluta aktarılmadan cihaz içi yerel bellekte saklanan şifreli danışan arşivi.</p>
+          </div>
+        </button>
+
+        <button type="button" class="dk-hub-card" data-hub-id="7" data-hub-side="right" data-hub-short="Randevu &amp; Stüdyo" data-hub-tel="Seans Takvimi | Bio Link &amp; Tekrarsız Reels Stüdyosu" onmouseenter="dkHubActivate(7)" onclick="dkHubActivate(7)">
+          <span class="dk-hub-ico" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </span>
+          <div>
+            <div class="dk-hub-card-top"><span class="dk-hub-num">08</span><h3>Randevu, Tahsilat &amp; İçerik Stüdyosu</h3></div>
+            <p>Seans takvimi, kalan seans/ödeme takibi, kişisel Bio Link vitrini ve Reels senaryo stüdyosu.</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    var activeHubIdx = 0;
+
+    function drawHubLines() {
+      var stage = document.getElementById('dk-hub-stage');
+      var svg = document.getElementById('dk-hub-svg');
+      var core = document.getElementById('dk-hub-core');
+      if (!stage || !svg || !core) return;
+      if (window.innerWidth <= 1024) {
+        svg.innerHTML = '';
+        return;
+      }
+
+      var sRect = stage.getBoundingClientRect();
+      var cRect = core.getBoundingClientRect();
+      var cx = cRect.left - sRect.left + cRect.width / 2;
+      var cy = cRect.top - sRect.top + cRect.height / 2;
+
+      svg.setAttribute('viewBox', '0 0 ' + Math.max(1, sRect.width) + ' ' + Math.max(1, sRect.height));
+      var cards = stage.querySelectorAll('.dk-hub-card');
+      var out = [];
+
+      cards.forEach(function(card) {
+        var idx = parseInt(card.getAttribute('data-hub-id'), 10);
+        var side = card.getAttribute('data-hub-side');
+        var r = card.getBoundingClientRect();
+        var tx = (side === 'left') ? (r.right - sRect.left) : (r.left - sRect.left);
+        var ty = r.top - sRect.top + r.height / 2;
+        var sx = (side === 'left') ? (cx - cRect.width / 2) : (cx + cRect.width / 2);
+        var sy = cy;
+        var midX = (sx + tx) / 2;
+        var d = 'M ' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ' C ' + midX.toFixed(1) + ' ' + sy.toFixed(1) + ', ' + midX.toFixed(1) + ' ' + ty.toFixed(1) + ', ' + tx.toFixed(1) + ' ' + ty.toFixed(1);
+        var act = (idx === activeHubIdx) ? ' is-active' : '';
+        out.push('<path class="dk-hub-line-base' + act + '" data-hub-line="' + idx + '" d="' + d + '"/>');
+        out.push('<path class="dk-hub-line-pulse' + act + '" data-hub-pulse="' + idx + '" d="' + d + '"/>');
+      });
+
+      svg.innerHTML = out.join('');
+      svg.classList.add('has-active');
+    }
+
+    window.dkHubActivate = function(idx) {
+      activeHubIdx = idx;
+      var stage = document.getElementById('dk-hub-stage');
+      if (!stage) return;
+      var cards = stage.querySelectorAll('.dk-hub-card');
+      var activeCard = null;
+      cards.forEach(function(c) {
+        var isMatch = parseInt(c.getAttribute('data-hub-id'), 10) === idx;
+        c.classList.toggle('is-active', isMatch);
+        if (isMatch) activeCard = c;
+      });
+
+      var svg = document.getElementById('dk-hub-svg');
+      if (svg) {
+        svg.classList.add('has-active');
+        svg.querySelectorAll('[data-hub-line]').forEach(function(p) {
+          p.classList.toggle('is-active', parseInt(p.getAttribute('data-hub-line'), 10) === idx);
+        });
+        svg.querySelectorAll('[data-hub-pulse]').forEach(function(p) {
+          p.classList.toggle('is-active', parseInt(p.getAttribute('data-hub-pulse'), 10) === idx);
+        });
+      }
+
+      if (activeCard) {
+        var badgeEl = document.getElementById('dk-hub-core-badge');
+        var telEl = document.getElementById('dk-hub-telemetry');
+        if (badgeEl) badgeEl.textContent = activeCard.getAttribute('data-hub-short') || '';
+        if (telEl) telEl.textContent = activeCard.getAttribute('data-hub-tel') || '';
+      }
+    };
+
+    window.addEventListener('resize', drawHubLines);
+    window.addEventListener('load', drawHubLines);
+    setTimeout(drawHubLines, 120);
+  })();
+  </script>
+</section>
+
 <section id="dk-session-journey" class="dk-home-sec" aria-labelledby="dk-journey-heading">
   <div class="dk-home-sec-head">
     <div class="dk-home-kicker">DİYETKALFA NEYİ DEĞİŞTİRİR?</div>
