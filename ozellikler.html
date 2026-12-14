@@ -1512,15 +1512,84 @@
     gap: 10px;
   }
 
-  /* Yumuşak Scroll-Reveal (Zero-FOUC: varsayılan görünür, JS yalnızca ekran altındakilere uygular) */
+  /* 12 Modül Ansiklopedisi Filtre & Kart Ekleri */
+  .dk-enc-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .dk-enc-pill {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .dk-enc-pill:hover {
+    border-color: rgba(5, 150, 105, 0.45);
+    color: #059669;
+    transform: translateY(-1px);
+  }
+  .dk-enc-pill.is-active {
+    background: #059669;
+    border-color: #059669;
+    color: #ffffff;
+    box-shadow: 0 10px 24px -8px rgba(5, 150, 105, 0.42);
+  }
+  .dk-ops-card.is-hidden {
+    display: none;
+  }
+  .dk-enc-cat-tag {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #059669;
+    margin-bottom: 6px;
+  }
+  .dk-enc-desc {
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #475569;
+    margin: 0 0 14px;
+  }
+  .dk-enc-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .dk-enc-link {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #059669;
+    text-decoration: none;
+  }
+  .dk-enc-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Yumuşak Scroll-Reveal (Zero-FOUC: asla opacity: 0 ile gizlemez) */
   .dk-reveal-ready {
-    opacity: 0;
+    opacity: 0.92;
     transform: translateY(16px);
   }
   .dk-reveal-in {
     opacity: 1 !important;
     transform: translateY(0) !important;
-    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @media (max-width: 1024px) {
@@ -1626,103 +1695,248 @@
     </div>
   </section>
 
-  <!-- BÖLÜM 3: BESLENME MERKEZİ OPERASYON & YÖNETİM YETKİNLİKLERİ (6 DETAYLI KART) -->
-  <section class="dk-ops-section" aria-labelledby="oz-ops-heading">
-    <div style="text-align:center;max-width:720px;margin:0 auto;">
-      <div class="dk-oz-eyebrow" style="margin-bottom:10px;">MERKEZ OPERASYON &amp; YÖNETİM</div>
-      <h2 id="oz-ops-heading" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(24px,2.8vw,34px);font-weight:800;color:#0f172a;margin:0 0 10px;">Yönetim Panelinde Yer Alan 6 Operasyonel Yetkinlik</h2>
-      <p style="font-size:15px;color:#475569;margin:0;">DiyetKalfa çalışma alanında doğrudan kullanılan, ek eklenti gerektirmeyen temel yönetim araçları.</p>
+  <!-- BÖLÜM 3: 12 MODÜLLÜ DETAYLI PLATFORM ANSİKLOPEDİSİ -->
+  <section id="dk-module-encyclopedia" class="dk-ops-section" aria-labelledby="oz-ops-heading">
+    <div style="text-align:center;max-width:760px;margin:0 auto;">
+      <div class="dk-oz-eyebrow" style="margin-bottom:10px;">MODÜL ANSİKLOPEDİSİ</div>
+      <h2 id="oz-ops-heading" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(24px,2.8vw,34px);font-weight:800;color:#0f172a;margin:0 0 10px;">Yönetim Panelindeki Tüm 12 Entegre Modül</h2>
+      <p style="font-size:15px;color:#475569;margin:0;">Beslenme planlamadan biyokimya takibine, yerel veri kasasından kurumsal A4 PDF çıktısına kadar platformda yer alan her modülü kategoriye göre inceleyin.</p>
+
+      <div class="dk-enc-filters" role="tablist" aria-label="Modül Kategorileri">
+        <button type="button" class="dk-enc-pill is-active" data-cat="all" onclick="dkOzFilterModules('all', this)">Tümü (12)</button>
+        <button type="button" class="dk-enc-pill" data-cat="nutrition" onclick="dkOzFilterModules('nutrition', this)">Beslenme &amp; Bilimsel Analiz (4)</button>
+        <button type="button" class="dk-enc-pill" data-cat="operations" onclick="dkOzFilterModules('operations', this)">Danışan &amp; Merkez Operasyonu (4)</button>
+        <button type="button" class="dk-enc-pill" data-cat="growth" onclick="dkOzFilterModules('growth', this)">Kurumsal Çıktı &amp; Büyüme (4)</button>
+      </div>
     </div>
 
-    <div class="dk-ops-grid">
-      <article class="dk-ops-card dk-reveal-card">
+    <div class="dk-ops-grid" id="dk-enc-grid">
+      <!-- 01 -->
+      <article class="dk-ops-card dk-reveal-card" data-cat="nutrition">
         <div class="dk-ops-top">
           <span class="dk-ops-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 3v18"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           </span>
           <span class="dk-ops-num">01</span>
         </div>
-        <h3>Danışan Kasası &amp; Excel Uyumlu Akıllı Tablo</h3>
+        <div class="dk-enc-cat-tag">Beslenme &amp; Bilimsel Analiz</div>
+        <h3>7 Günlük Beslenme Planlayıcı</h3>
+        <p class="dk-enc-desc">Yaş, boy, kilo, PAL aktivite düzeyi ve beslenme hedefine göre otomatik kalori ve makro hesaplama; evde kolayca hazırlanabilen yerel Türk mutfağı tarifleri ve alerjen filtreleme.</p>
         <ul class="dk-ops-list">
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>İlk kilo, güncel kilo ve hedef kilo farkını otomatik hesaplama</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Excel/CSV toplu içe aktarma ve tek tıkla dışa aktarma</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Tek satırdan danışanı planlayıcıya yükleme ve seans oluşturma</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>DSÖ 2024 ve TÜBER referanslı otomatik enerji ve makro dağılımı</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Ulaşılabilir yerel Türk mutfağı öğün havuzu ile tekrarsız 7 gün</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Glütensiz, laktozsuz ve yumurtasız tek tık alerjen filtreleme</span></li>
         </ul>
+        <div class="dk-enc-foot"><a class="dk-enc-link" href="cozumler.html?modul=beslenme-planlayici">Çözüm Detayı →</a></div>
       </article>
 
-      <article class="dk-ops-card dk-reveal-card">
+      <!-- 02 -->
+      <article class="dk-ops-card dk-reveal-card" data-cat="nutrition">
+        <div class="dk-ops-top">
+          <span class="dk-ops-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          </span>
+          <span class="dk-ops-num">02</span>
+        </div>
+        <div class="dk-enc-cat-tag">Beslenme &amp; Bilimsel Analiz</div>
+        <h3>Akıllı Besin Değişim Cetveli</h3>
+        <p class="dk-enc-desc">Ekmek, et/peynir, süt, meyve ve yağ değişim gruplarında kalori ve karbonhidrat eşdeğerli porsiyon dönüşümü; danışan tercihine göre anlık alternatif besin değişimi.</p>
+        <ul class="dk-ops-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>6 temel besin grubunda eşdeğer gramaj ve porsiyon hesabı</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Günlük makro dengesini bozmadan tek tıkla öğün alternatifi</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Ev tipi pratik porsiyon ve el ölçüsü rehberiyle entegre görünüm</span></li>
+        </ul>
+        <div class="dk-enc-foot"><a class="dk-enc-link" href="cozumler.html?modul=besin-degisimi">Çözüm Detayı →</a></div>
+      </article>
+
+      <!-- 03 -->
+      <article class="dk-ops-card dk-reveal-card" data-cat="nutrition">
+        <div class="dk-ops-top">
+          <span class="dk-ops-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/></svg>
+          </span>
+          <span class="dk-ops-num">03</span>
+        </div>
+        <div class="dk-enc-cat-tag">Beslenme &amp; Bilimsel Analiz</div>
+        <h3>Biyokimya &amp; HOMA-IR Takibi</h3>
+        <p class="dk-enc-desc">Açlık glukozu ve açlık insülini değerlerinden HOMA-IR insülin direnci skorunu otomatik hesaplama; HbA1c, lipid profili ve kan parametrelerini referans aralıklarıyla karşılaştırma.</p>
+        <ul class="dk-ops-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Otomatik HOMA-IR hesaplama ve eşik değer bilgilendirmesi</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>HbA1c, LDL, HDL, trigliserid ve vitamin referans aralığı takibi</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>1219 sayılı Kanun uyumlu beslenme karar destek notları</span></li>
+        </ul>
+        <div class="dk-enc-foot"><a class="dk-enc-link" href="cozumler.html?modul=biyokimya">Çözüm Detayı →</a></div>
+      </article>
+
+      <!-- 04 -->
+      <article class="dk-ops-card dk-reveal-card" data-cat="nutrition">
         <div class="dk-ops-top">
           <span class="dk-ops-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </span>
-          <span class="dk-ops-num">02</span>
+          <span class="dk-ops-num">04</span>
         </div>
-        <h3>Akıllı Besin Değişim Cetveli &amp; Türkomp 13.440+</h3>
+        <div class="dk-enc-cat-tag">Beslenme &amp; Bilimsel Analiz</div>
+        <h3>Türkomp 13.440+ Besin Kütüphanesi</h3>
+        <p class="dk-enc-desc">Türkiye Ulusal Gıda Kompozisyon Veri Tabanı referanslı 13.440+ besinin makro/mikro değerleri, glisemik indeks, tuz, sodyum, diyet lifi ve potasyum analizi.</p>
         <ul class="dk-ops-list">
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Ekmek, et/peynir, süt, meyve ve yağ gruplarında porsiyon dönüşümü</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Kalori ve karbonhidrat eşdeğerini bozmadan anında besin arama</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Türkomp ve TÜBER kaynaklı 13.440+ besin kaydına tek ekrandan erişim</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Anlık arama ve gıda grubuna göre hızlı filtreleme</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>100 g ve porsiyon bazlı enerji, lif, sodyum ve potasyum verisi</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Tek tıkla aktif 7 günlük beslenme planına besin ekleme</span></li>
         </ul>
+        <div class="dk-enc-foot"><a class="dk-enc-link" href="cozumler.html?modul=turkomp">Çözüm Detayı →</a></div>
       </article>
 
-      <article class="dk-ops-card dk-reveal-card">
+      <!-- 05 -->
+      <article class="dk-ops-card dk-reveal-card" data-cat="operations">
         <div class="dk-ops-top">
           <span class="dk-ops-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           </span>
-          <span class="dk-ops-num">03</span>
+          <span class="dk-ops-num">05</span>
         </div>
-        <h3>Cam Matara Hidrasyon &amp; Mikro Besin Takibi</h3>
+        <div class="dk-enc-cat-tag">Danışan &amp; Merkez Operasyonu</div>
+        <h3>Vücut Kompozisyonu &amp; BIA Analizi</h3>
+        <p class="dk-enc-desc">Yağ yüzdesi, kas kütlesi, vücut su oranı, bel/kalça oranı ve haftalık kilo değişim grafiklerini tek danışan kartında izleme.</p>
         <ul class="dk-ops-list">
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Danışan kilosuna göre otomatik hesaplanan günlük su hedefi (ml)</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>+250 ml, +500 ml ve +1.000 ml hızlı su ekleme ve cam matara takibi</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>DSÖ 2024 günlük tuz, lif, potasyum ve rafine şeker eşik kontrolü</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Yağ, iskelet kası, sıvı ve visseral yağ ölçümlerinin karşılaştırması</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Bel, kalça ve çevre ölçümleriyle otomatik BKİ ve oran hesabı</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Haftalık ilerleme trendlerini görsel grafiklerle raporlama</span></li>
         </ul>
+        <div class="dk-enc-foot"><a class="dk-enc-link" href="cozumler.html?modul=vucut-analizi">Çözüm Detayı →</a></div>
       </article>
 
-      <article class="dk-ops-card dk-reveal-card">
+      <!-- 06 -->
+      <article class="dk-ops-card dk-reveal-card" data-cat="operations">
+        <div class="dk-ops-top">
+          <span class="dk-ops-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+          </span>
+          <span class="dk-ops-num">06</span>
+        </div>
+        <div class="dk-enc-cat-tag">Danışan &amp; Merkez Operasyonu</div>
+        <h3>Dijital Anamnez &amp; Danışan Formu</h3>
+        <p class="dk-enc-desc">Kronik hastalık öyküsü, besin alerjileri, ilaç kullanımı, uyku ve su tüketim alışkanlıklarını standart dijital formda kayıt altına alma.</p>
+        <ul class="dk-ops-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Tek tıkla seçilebilir modern hap kartlarla kronik durum işaretleme</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Alerjen, intolerans ve ilaç notlarının danışan kartına bağlanması</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Kilo bazlı günlük su hedefi ve cam matara hidrasyon takibi</span></li>
+        </ul>
+        <div class="dk-enc-foot"><a class="dk-enc-link" href="cozumler.html?modul=dijital-anamnez">Çözüm Detayı →</a></div>
+      </article>
+
+      <!-- 07 -->
+      <article class="dk-ops-card dk-reveal-card" data-cat="operations">
+        <div class="dk-ops-top">
+          <span class="dk-ops-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 3v18"/></svg>
+          </span>
+          <span class="dk-ops-num">07</span>
+        </div>
+        <div class="dk-enc-cat-tag">Danışan &amp; Merkez Operasyonu</div>
+        <h3>Danışan Kasası &amp; Yerel Arşiv</h3>
+        <p class="dk-enc-desc">Excel ve CSV tablolarıyla uyumlu akıllı danışan çizelgesi; ilk kilo, güncel kilo ve hedef kilo farkı hesaplama; 6698 KVKK uyumlu cihaz içi yerel veri saklama.</p>
+        <ul class="dk-ops-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Excel/CSV toplu içe aktarma ve tek tıkla dışa aktarma</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>İlk kilo, güncel kilo ve hedef farkının otomatik hesaplanması</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>6698 KVKK uyumlu cihaz içi yerel bellek ve JSON tam yedek</span></li>
+        </ul>
+        <div class="dk-enc-foot"><a class="dk-enc-link" href="cozumler.html?modul=danisan-kasasi">Çözüm Detayı →</a></div>
+      </article>
+
+      <!-- 08 -->
+      <article class="dk-ops-card dk-reveal-card" data-cat="operations">
+        <div class="dk-ops-top">
+          <span class="dk-ops-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
+          <span class="dk-ops-num">08</span>
+        </div>
+        <div class="dk-enc-cat-tag">Danışan &amp; Merkez Operasyonu</div>
+        <h3>Randevu &amp; WhatsApp/SMS Hatırlatıcı</h3>
+        <p class="dk-enc-desc">Her uzmana özel izole seans takvimi, çalışma saati seçimi ve tek tıkla kopyalanabilen kurumsal WhatsApp/SMS randevu bilgilendirme taslağı.</p>
+        <ul class="dk-ops-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Hesaba özel izole randevu defteri ve saat dilimi yönetimi</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Tek tıkla kopyalanan kurumsal WhatsApp ve SMS hatırlatma metni</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Yüz yüze ve online seans kayıtlarını aynı takvimde izleme</span></li>
+        </ul>
+        <div class="dk-enc-foot"><a class="dk-enc-link" href="cozumler.html?modul=randevu-hatirlatici">Çözüm Detayı →</a></div>
+      </article>
+
+      <!-- 09 -->
+      <article class="dk-ops-card dk-reveal-card" data-cat="growth">
+        <div class="dk-ops-top">
+          <span class="dk-ops-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          </span>
+          <span class="dk-ops-num">09</span>
+        </div>
+        <div class="dk-enc-cat-tag">Kurumsal Çıktı &amp; Büyüme</div>
+        <h3>Kurumsal Antetli A4 PDF Çıktı</h3>
+        <p class="dk-enc-desc">Merkezinizin logosu, unvanı, iletişim bilgileri ve seçtiğiniz kurumsal tema rengiyle (Zümrüt, Safir, Mürdüm, Adaçayı) 7 günün tamamını sayfa bölünmesi olmadan A4 PDF olarak üretme.</p>
+        <ul class="dk-ops-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>4 kurumsal tema rengiyle tam senkronize White-Label antet</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>7 günlük programın tamamını sayfa kayması olmadan yazdırma</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Uzman imzası, adres ve bilgilendirme dipnotu desteği</span></li>
+        </ul>
+        <div class="dk-enc-foot"><a class="dk-enc-link" href="cozumler.html?modul=kurumsal-pdf">Çözüm Detayı →</a></div>
+      </article>
+
+      <!-- 10 -->
+      <article class="dk-ops-card dk-reveal-card" data-cat="growth">
+        <div class="dk-ops-top">
+          <span class="dk-ops-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </span>
+          <span class="dk-ops-num">10</span>
+        </div>
+        <div class="dk-enc-cat-tag">Kurumsal Çıktı &amp; Büyüme</div>
+        <h3>Akıllı Pazar &amp; Alışveriş Listesi</h3>
+        <p class="dk-enc-desc">Oluşturulan 7 günlük beslenme programındaki tüm malzemeleri otomatik olarak sebze-meyve, protein, süt ürünleri ve kuru bakliyat reyonlarına ayırarak danışana hazır alışveriş listesi sunma.</p>
+        <ul class="dk-ops-list">
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Tekrar eden malzemeleri birleştiren akıllı reyon sınıflandırması</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Manav, protein, süt-peynir ve bakliyat başlıklarında düzenli akış</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>WhatsApp ile tek tıkla kopyalanabilir veya yazdırılabilir liste</span></li>
+        </ul>
+        <div class="dk-enc-foot"><a class="dk-enc-link" href="cozumler.html?modul=pazar-listesi">Çözüm Detayı →</a></div>
+      </article>
+
+      <!-- 11 -->
+      <article class="dk-ops-card dk-reveal-card" data-cat="growth">
         <div class="dk-ops-top">
           <span class="dk-ops-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
           </span>
-          <span class="dk-ops-num">04</span>
+          <span class="dk-ops-num">11</span>
         </div>
-        <h3>Seans Paketi &amp; Bakiye Takip Sistemi</h3>
+        <div class="dk-enc-cat-tag">Kurumsal Çıktı &amp; Büyüme</div>
+        <h3>Seans Paketi &amp; Tahsilat Yönetimi</h3>
+        <p class="dk-enc-desc">Danışanlara tanımlanan seans paketlerinden kalan görüşme sayısını, ödeme durumunu ve merkez gelir özetini karmaşık muhasebe programlarına gerek kalmadan takip etme.</p>
         <ul class="dk-ops-list">
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Tanımlanan danışmanlık paketlerinden kalan seans sayısını izleme</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Tahsilat tamamlandı, kısmi ödeme ve bekleyen bakiye kontrolü</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Merkez gelir özetini sade finans kartlarıyla anlık takip etme</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Paket bazlı toplam ve kalan görüşme hakkı takibi</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Ödendi, kısmi tahsilat ve bekleyen bakiye durum kontrolü</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Aylık merkez tahsilat özetini sade finans kartlarıyla görme</span></li>
         </ul>
+        <div class="dk-enc-foot"><a class="dk-enc-link" href="cozumler.html?modul=tahsilat-paket">Çözüm Detayı →</a></div>
       </article>
 
-      <article class="dk-ops-card dk-reveal-card">
-        <div class="dk-ops-top">
-          <span class="dk-ops-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          </span>
-          <span class="dk-ops-num">05</span>
-        </div>
-        <h3>Kişisel Randevu Vitrini (Bio Link)</h3>
-        <ul class="dk-ops-list">
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Uzmanlık alanları, adres ve iletişim kanallarını tek bağlantıda toplama</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Seçilen merkez marka rengi ve logosuyla uyumlu mobil vitrin sayfası</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Sosyal medya profilleri için tek tıkla paylaşılabilir kurumsal link</span></li>
-        </ul>
-      </article>
-
-      <article class="dk-ops-card dk-reveal-card">
+      <!-- 12 -->
+      <article class="dk-ops-card dk-reveal-card" data-cat="growth">
         <div class="dk-ops-top">
           <span class="dk-ops-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           </span>
-          <span class="dk-ops-num">06</span>
+          <span class="dk-ops-num">12</span>
         </div>
-        <h3>İçerik &amp; Reels Senaryo Planlama Stüdyosu</h3>
+        <div class="dk-enc-cat-tag">Kurumsal Çıktı &amp; Büyüme</div>
+        <h3>Bio Link Vitrini &amp; Reels İçerik Stüdyosu</h3>
+        <p class="dk-enc-desc">Danışanların uzmanlık alanlarınızı ve randevu kanallarınızı görebileceği kişisel dijital vitrin bağlantısı ile beslenme uzmanlarına özel kanca, sahne planı ve fit tarif kurguları üreten tekrarsız içerik stüdyosu.</p>
         <ul class="dk-ops-list">
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Beslenme uzmanlarına özel kanca, çekim sahnesi ve konuşma metni</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Son 50 üretim geçmişiyle sıfır tekrarlı 7 günlük içerik takvimi</span></li>
-          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Özel konu girişine göre anında tarif, açıklama ve hashtag kopyalama</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Marka renginizle uyumlu paylaşılabilir dijital Bio Link vitrini</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Kanca, çekim sahnesi ve fit tarif kurguları üreten Reels stüdyosu</span></li>
+          <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>Son 50 üretim hafızasıyla tekrarsız 7 günlük içerik takvimi</span></li>
         </ul>
+        <div class="dk-enc-foot"><a class="dk-enc-link" href="cozumler.html?modul=reels-studyosu">Çözüm Detayı →</a></div>
       </article>
     </div>
   </section>
@@ -1915,6 +2129,23 @@
     window.dkOzRunBackupSim = function() { state.backupDone = true; renderActiveConsole(false); };
     window.dkOzSetPdfColor = function(hex, name) { state.pdfColor = hex; state.pdfColorName = name; renderActiveConsole(false); };
     window.dkOzToggleAlg = function(key) { state.allergens[key] = !state.allergens[key]; renderActiveConsole(false); };
+
+    window.dkOzFilterModules = function(cat, btn) {
+      document.querySelectorAll('.dk-enc-pill').forEach(function(p) {
+        p.classList.toggle('is-active', p === btn);
+      });
+      var cards = document.querySelectorAll('#dk-enc-grid .dk-ops-card');
+      cards.forEach(function(card) {
+        var match = (cat === 'all' || card.getAttribute('data-cat') === cat);
+        if (match) {
+          card.classList.remove('is-hidden');
+          card.classList.remove('dk-reveal-ready');
+          card.classList.add('dk-reveal-in');
+        } else {
+          card.classList.add('is-hidden');
+        }
+      });
+    };
 
     renderActiveConsole(false);
 
