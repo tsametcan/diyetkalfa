@@ -5440,6 +5440,337 @@ body:not(.app-locked) .header-clinical-actions {
 })();
 </script>
 
+<!-- ============================================================== -->
+<!-- ETKİLEŞİMLİ ÇALIŞMA MODELİNE GÖRE PAKET REHBERİ STÜDYOSU       -->
+<!-- ============================================================== -->
+<section id="paket-rehberi" style="max-width:1240px;margin:0 auto 72px;padding:0 24px;scroll-margin-top:104px;" aria-labelledby="dk-pr-heading">
+  <style>
+    .dk-pr-head {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 36px;
+    }
+    .dk-pr-kicker {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #059669;
+      background: #ecfdf5;
+      border: 1px solid rgba(5, 150, 105, 0.22);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .dk-pr-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+    .dk-pr-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .dk-pr-tab {
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid rgba(15, 23, 42, 0.09);
+      border-radius: 18px;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .dk-pr-tab:hover {
+      transform: translateY(-2px);
+      border-color: rgba(5, 150, 105, 0.45);
+      box-shadow: 0 14px 30px -14px rgba(6, 78, 59, 0.16);
+    }
+    .dk-pr-tab.is-active {
+      border-color: #059669;
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+      box-shadow: 0 18px 34px -14px rgba(6, 78, 59, 0.22);
+    }
+    .dk-pr-tab[data-pr-slug="kurumsal"].is-active {
+      border-color: #d97706;
+      box-shadow: 0 18px 36px -14px rgba(5, 150, 105, 0.26);
+    }
+    .dk-pr-rec-pill {
+      display: inline-block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: #ffffff;
+      background: linear-gradient(135deg, #059669 0%, #b45309 100%);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .dk-pr-console {
+      background: radial-gradient(circle at 82% 18%, #0d5c46 0%, #05291f 62%, #02140f 100%);
+      border-radius: 26px;
+      padding: 36px;
+      color: #ffffff;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      box-shadow: 0 32px 72px -20px rgba(2, 20, 15, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .dk-pr-stage {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dk-pr-stage.is-switching {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .dk-pr-list {
+      list-style: none;
+      margin: 0 0 22px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dk-pr-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.8px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .dk-pr-bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .dk-pr-bar-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981 0%, #fbbf24 100%);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dk-pr-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      margin-top: 20px;
+      box-shadow: 0 12px 28px -8px rgba(16, 185, 129, 0.45);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .dk-pr-cta:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    @media (max-width: 960px) {
+      .dk-pr-grid { grid-template-columns: 1fr; }
+      .dk-pr-console { padding: 26px 20px; }
+    }
+  </style>
+
+  <div class="dk-pr-head">
+    <div class="dk-pr-kicker">ÇALIŞMA MODELİNİZE UYGUN SEÇİM</div>
+    <h2 id="dk-pr-heading" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(26px,3.2vw,36px);font-weight:800;color:#0f172a;letter-spacing:-0.03em;margin:0 0 10px;line-height:1.15;">Hangi Paket Günlük Pratiğinizde Size Nasıl Kazandırır?</h2>
+    <p style="font-size:15px;color:#475569;line-height:1.65;margin:0;">Bireysel danışmanlıktan çoklu uzman yönetimine kadar her çalışma düzeni için paketlerin sunduğu somut avantajları inceleyin.</p>
+  </div>
+
+  <div class="dk-pr-grid">
+    <div class="dk-pr-tabs" role="tablist" aria-label="Çalışma Modeline Göre Paketler">
+      <button type="button" class="dk-pr-tab" data-pr-slug="ucretsiz" onclick="dkSelectPaketGuide('ucretsiz')">
+        <div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:#0f172a;">Kalfa Ücretsiz</div>
+          <div style="font-size:12.5px;color:#475569;margin-top:2px;">Ömür Boyu Ücretsiz | 3 Danışan | 3 Temel Modül</div>
+        </div>
+        <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:#059669;white-space:nowrap;">₺0</strong>
+      </button>
+
+      <button type="button" class="dk-pr-tab" data-pr-slug="baslangic" onclick="dkSelectPaketGuide('baslangic')">
+        <div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:#0f172a;">Kalfa Başlangıç</div>
+          <div style="font-size:12.5px;color:#475569;margin-top:2px;">Sınırsız Danışan | 6 Çekirdek Modül</div>
+        </div>
+        <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:#059669;white-space:nowrap;">₺1.290 / Ay</strong>
+      </button>
+
+      <button type="button" class="dk-pr-tab" data-pr-slug="profesyonel" onclick="dkSelectPaketGuide('profesyonel')">
+        <div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:#0f172a;">Kalfa Profesyonel</div>
+          <div style="font-size:12.5px;color:#475569;margin-top:2px;">Sınırsız Danışan | 9 Gelişmiş Modül</div>
+        </div>
+        <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:#059669;white-space:nowrap;">₺2.190 / Ay</strong>
+      </button>
+
+      <button type="button" class="dk-pr-tab is-active" data-pr-slug="kurumsal" onclick="dkSelectPaketGuide('kurumsal')">
+        <div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:#0f172a;">
+            <span>Kalfa Kurumsal</span><span class="dk-pr-rec-pill">ÖNERİLEN | TAM PAKET</span>
+          </div>
+          <div style="font-size:12.5px;color:#475569;margin-top:2px;">Sınırsız Danışan | 12 Tam Modül</div>
+        </div>
+        <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:#059669;white-space:nowrap;">₺3.490 / Ay</strong>
+      </button>
+    </div>
+
+    <div class="dk-pr-console">
+      <div id="dk-pr-stage" class="dk-pr-stage">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <span id="dk-pr-profile-badge" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.08em;color:#fde68a;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.45);padding:4px 11px;border-radius:999px;text-transform:uppercase;">KİMLER ALMALI? | TAM MERKEZ YÖNETİMİ</span>
+          <span id="dk-pr-price-pill" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;color:#6ee7b7;">₺3.490 / Ay</span>
+        </div>
+
+        <h3 id="dk-pr-title" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;margin:0 0 10px;color:#ffffff;">Kalfa Kurumsal — 12 Modülün Tamamına Sınırsız Erişim</h3>
+        <p id="dk-pr-ideal" style="font-size:14px;line-height:1.65;color:rgba(255,255,255,0.82);margin:0 0 18px;">Tüm kliniğini tek merkezden yönetmek isteyen beslenme merkezleri, çoklu uzman kadroları ve danışan kazanımından tahsilata kadar tam kontrol arayan profesyoneller.</p>
+
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.1em;color:#6ee7b7;text-transform:uppercase;margin-bottom:10px;">GÜNLÜK İŞİNİZE KATKISI</div>
+        <ul id="dk-pr-list" class="dk-pr-list"></ul>
+
+        <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:14px 16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;">
+            <span style="color:rgba(255,255,255,0.78);">Açık Platform Modülü Kapsamı</span>
+            <strong id="dk-pr-mod-ratio" style="color:#6ee7b7;font-variant-numeric:tabular-nums;">12 / 12 Tam Erişim</strong>
+          </div>
+          <div class="dk-pr-bar-track"><div id="dk-pr-bar-fill" class="dk-pr-bar-fill" style="width:100%;"></div></div>
+        </div>
+
+        <a id="dk-pr-cta" href="kayit.html?paket=kurumsal" class="dk-pr-cta">Kalfa Kurumsal Paketiyle Başla &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    var PR_DATA = {
+      ucretsiz: {
+        badge: 'KİMLER ALMALI? | DENEYİMLEME & BİREYSEL BAŞLANGIÇ',
+        price: '₺0 | Ömür Boyu Ücretsiz',
+        title: 'Kalfa Ücretsiz — Sıfır Riskle Yerel Panel Deneyimi',
+        ideal: 'Sistemi kendi cihazında sıfır riskle deneyimlemek isteyen yeni mezun diyetisyenler ve kısıtlı danışanla bireysel takip yapan uzmanlar.',
+        points: [
+          'En fazla 3 aktif danışan için 7 günlük menü oluşturma ve temel danışan kasası',
+          'Standart Türkomp 13.440+ besin arama ile hızlı kalori ve makro kontrolü',
+          'Kart bilgisi gerekmeden standart DiyetKalfa antetli A4 çıktı alma'
+        ],
+        ratio: '3 / 12 Temel Erişim',
+        pct: 25,
+        ctaText: 'Kalfa Ücretsiz ile Hemen Başla →',
+        ctaHref: 'kayit.html?paket=ucretsiz'
+      },
+      baslangic: {
+        badge: 'KİMLER ALMALI? | YOĞUN MENÜ & PLANLAMA ODAĞI',
+        price: '₺1.290 / Ay | Sınırsız Danışan',
+        title: 'Kalfa Başlangıç — Sınırsız Danışan & 6 Çekirdek Modül',
+        ideal: 'Online veya ofisinde yoğun beslenme listesi hazırlayan, en büyük zamanını menü yazımı ve alışveriş listesi düzenlemeye harcayan bireysel diyetisyenler.',
+        points: [
+          'Sınırsız danışan kaydı, 7 günlük Türk mutfağı planlayıcı ve alerjen filtreleri',
+          'Türkomp 13.440+ besin değişim cetveli, cam matara hidrasyon ve dijital anamnez',
+          'Reyon bazlı akıllı pazar listesi ve kendi logonuzla antetli çok sayfalı A4 PDF'
+        ],
+        ratio: '6 / 12 Çekirdek Erişim',
+        pct: 50,
+        ctaText: 'Kalfa Başlangıç Paketini Seç →',
+        ctaHref: 'kayit.html?paket=baslangic'
+      },
+      profesyonel: {
+        badge: 'KİMLER ALMALI? | İLERİ ANALİZ & RANDEVU TRAFİĞİ',
+        price: '₺2.190 / Ay | Sınırsız Danışan',
+        title: 'Kalfa Profesyonel — Sınırsız Danışan & 9 Gelişmiş Modül',
+        ideal: 'İnsülin direnci, metabolik sendrom ve vücut kompozisyonu değişimini bilimsel verilerle takip eden, düzenli randevu trafiği olan uzmanlar.',
+        points: [
+          'Başlangıç paketindeki 6 çekirdek beslenme aracının tamamı sınırsız danışanla açık',
+          'Biyokimya & HOMA-IR değerlendirme konsolu ve BIA yağ-kas-su gelişim grafikleri',
+          'Randevu takvimi, WhatsApp/SMS hatırlatma taslağı ve Excel/CSV toplu veri aktarımı'
+        ],
+        ratio: '9 / 12 Gelişmiş Erişim',
+        pct: 75,
+        ctaText: 'Kalfa Profesyonel Paketini Seç →',
+        ctaHref: 'kayit.html?paket=profesyonel'
+      },
+      kurumsal: {
+        badge: 'ÖNERİLEN | TAM MERKEZ & ÇOKLU UZMAN YÖNETİMİ',
+        price: '₺3.490 / Ay | Sınırsız Danışan',
+        title: 'Kalfa Kurumsal — 12 Modülün Tamamına Sınırsız Erişim',
+        ideal: 'Tüm kliniğini tek merkezden yönetmek isteyen beslenme merkezleri, çoklu uzman kadroları ve danışan kazanımından tahsilata kadar tam kontrol arayan profesyoneller.',
+        points: [
+          'Sistemdeki 12 modülün tamamına ve sınırsız danışan arşivine kısıtlamasız erişim',
+          'Seans paketi, kalan bakiye ve merkez gelir-tahsilat yönetimi ile tam finansal kontrol',
+          'Kişisel dijital randevu vitrini (Bio Link), tekrarsız Reels stüdyosu ve 7/24 öncelikli destek'
+        ],
+        ratio: '12 / 12 Tam Erişim',
+        pct: 100,
+        ctaText: 'Kalfa Kurumsal Paketiyle Başla →',
+        ctaHref: 'kayit.html?paket=kurumsal'
+      }
+    };
+
+    function applyGuide(slug) {
+      var d = PR_DATA[slug] || PR_DATA.kurumsal;
+      var setTxt = function(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('dk-pr-profile-badge', d.badge);
+      setTxt('dk-pr-price-pill', d.price);
+      setTxt('dk-pr-title', d.title);
+      setTxt('dk-pr-ideal', d.ideal);
+      setTxt('dk-pr-mod-ratio', d.ratio);
+      var fill = document.getElementById('dk-pr-bar-fill');
+      if (fill) fill.style.width = d.pct + '%';
+      var list = document.getElementById('dk-pr-list');
+      if (list) {
+        list.innerHTML = d.points.map(function(pt) {
+          return '<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg><span>' + pt + '</span></li>';
+        }).join('');
+      }
+      var cta = document.getElementById('dk-pr-cta');
+      if (cta) { cta.textContent = d.ctaText; cta.href = d.ctaHref; }
+    }
+
+    window.dkSelectPaketGuide = function(slug) {
+      document.querySelectorAll('#paket-rehberi .dk-pr-tab').forEach(function(b) {
+        b.classList.toggle('is-active', b.getAttribute('data-pr-slug') === slug);
+      });
+      var stage = document.getElementById('dk-pr-stage');
+      if (stage) {
+        stage.classList.add('is-switching');
+        setTimeout(function() {
+          applyGuide(slug);
+          stage.classList.remove('is-switching');
+        }, 160);
+      } else {
+        applyGuide(slug);
+      }
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function() { applyGuide('kurumsal'); });
+    } else {
+      applyGuide('kurumsal');
+    }
+  })();
+  </script>
+</section>
+
     <footer id="section-contact" class="dk-light-footer">
   <div class="dk-lf-inner">
     <div class="dk-lf-grid">
