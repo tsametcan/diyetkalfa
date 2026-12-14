@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <style id="dk-zero-flash">html, body { background-color: #f8fafc !important; color: #0f172a; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; } @view-transition { navigation: auto; }</style>
+  <style id="dk-zero-flash">html, body { background-color: #f8fafc !important; color: #0f172a; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; } @view-transition { navigation: auto; } header.app-header .dk-nav-pill, header.app-header .dk-nav-pill.active, header.app-header .dk-nav-pill[aria-current="page"], header.app-header nav a, header.app-header nav a.active, header.app-header .dk-btn-sim { background: transparent !important; border: none !important; box-shadow: none !important; color: #1e293b !important; } header a:focus, nav a:focus, header button:focus, nav button:focus { outline: none !important; box-shadow: none !important; background-color: transparent !important; }</style>
   <meta charset="UTF-8">
   <script src="diyetkalfa_notify.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
@@ -2389,6 +2389,400 @@
     </div>
   </section>
 
+  <!-- ====================================================================== -->
+  <!-- GÖRSEL ŞÖLEN A: CANLI SVG VÜCUT ANALİZİ & BIA GELİŞİM HALKALARI        -->
+  <!-- ====================================================================== -->
+  <style>
+    .dk-vf-section {
+      max-width: 1240px;
+      margin: 0 auto 56px;
+      padding: 0 24px;
+    }
+    .dk-vf-card-dark {
+      background: radial-gradient(circle at 82% 18%, #0d5c46 0%, #05291f 62%, #02140f 100%);
+      border-radius: 28px;
+      padding: 44px 40px;
+      color: #ffffff;
+      border: 1px solid rgba(16, 185, 129, 0.24);
+      box-shadow: 0 30px 70px -22px rgba(2, 20, 15, 0.42);
+    }
+    .dk-vf-card-light {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-radius: 28px;
+      padding: 44px 40px;
+      color: #0f172a;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 24px 60px -24px rgba(15, 23, 42, 0.1);
+    }
+    .dk-vf-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 36px;
+      align-items: center;
+    }
+    .dk-vf-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .dk-vf-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.84);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dk-vf-pill:hover {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #ffffff;
+    }
+    .dk-vf-pill.is-active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.26) 0%, rgba(5, 150, 105, 0.16) 100%);
+      border-color: #34d399;
+      color: #ffffff;
+      box-shadow: 0 12px 28px -10px rgba(16, 185, 129, 0.45);
+    }
+    .dk-bia-ring-prog {
+      transition: stroke-dashoffset 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dk-bia-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .dk-bia-mcard {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .dk-plate-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 24px;
+    }
+    .dk-plate-tab {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dk-plate-tab:hover {
+      border-color: #059669;
+      color: #065f46;
+    }
+    .dk-plate-tab.is-active {
+      background: linear-gradient(135deg, #065f46 0%, #022c22 100%);
+      border-color: #065f46;
+      color: #ffffff;
+      box-shadow: 0 10px 24px -8px rgba(6, 78, 59, 0.4);
+    }
+    .dk-plate-arc {
+      transition: stroke-dasharray 0.75s cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: 140px 140px;
+    }
+    .dk-plate-food-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .dk-plate-food-row:hover {
+      transform: translateX(3px);
+      border-color: rgba(5, 150, 105, 0.4);
+    }
+    @media (max-width: 920px) {
+      .dk-vf-grid { grid-template-columns: 1fr; }
+      .dk-vf-card-dark, .dk-vf-card-light { padding: 28px 20px; }
+    }
+    @media (max-width: 560px) {
+      .dk-bia-metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <section id="dk-oz-bia-studio" class="dk-vf-section" aria-labelledby="dk-bia-studio-heading">
+    <div class="dk-vf-card-dark">
+      <div class="dk-vf-grid">
+        <div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.12em;color:#6ee7b7;text-transform:uppercase;margin-bottom:10px;">VÜCUT KOMPOZİSYONU STÜDYOSU</div>
+          <h2 id="dk-bia-studio-heading" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.15;letter-spacing:-0.03em;margin:0 0 12px;color:#ffffff;">Canlı SVG Vücut Analizi &amp; BIA Gelişim Halkaları</h2>
+          <p style="font-size:14.5px;line-height:1.65;color:rgba(255,255,255,0.78);margin:0;">Haftalık ölçüm senaryolarından birini seçin; kas kütlesi, vücut su oranı, yağ dengesi ve kilo değişim yayının danışan panelinde nasıl canlandığını izleyin.</p>
+
+          <div class="dk-vf-pills" role="tablist" aria-label="BIA Haftalık İlerleme Senaryoları">
+            <button type="button" class="dk-vf-pill is-active" data-bia-idx="0" onclick="dkSelectBiaScenario(0)">
+              <span>1. Hafta Başlangıç</span>
+              <span style="font-size:12px;color:#6ee7b7;font-variant-numeric:tabular-nums;">78,4 kg</span>
+            </button>
+            <button type="button" class="dk-vf-pill" data-bia-idx="1" onclick="dkSelectBiaScenario(1)">
+              <span>4. Hafta İlerleme</span>
+              <span style="font-size:12px;color:#6ee7b7;font-variant-numeric:tabular-nums;">74,6 kg (-3,8 kg)</span>
+            </button>
+            <button type="button" class="dk-vf-pill" data-bia-idx="2" onclick="dkSelectBiaScenario(2)">
+              <span>8. Hafta Hedef Denge</span>
+              <span style="font-size:12px;color:#6ee7b7;font-variant-numeric:tabular-nums;">70,8 kg (-7,6 kg)</span>
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="position:relative;width:270px;height:270px;max-width:100%;">
+            <svg viewBox="0 0 260 260" width="270" height="270" style="width:100%;height:auto;overflow:visible;" aria-label="3 Katmanlı BIA Gelişim Halkaları">
+              <defs>
+                <filter id="dkBiaGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <!-- Dış Halka: Kas Kütlesi (r=108, C=678.58) -->
+              <circle cx="130" cy="130" r="108" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="14"/>
+              <circle id="dk-bia-ring-muscle" class="dk-bia-ring-prog" cx="130" cy="130" r="108" fill="none" stroke="#10b981" stroke-width="14" stroke-linecap="round" stroke-dasharray="678.58" stroke-dashoffset="257.86" transform="rotate(-90 130 130)" filter="url(#dkBiaGlow)"/>
+              <!-- Orta Halka: Vücut Su Oranı (r=86, C=540.35) -->
+              <circle cx="130" cy="130" r="86" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="14"/>
+              <circle id="dk-bia-ring-water" class="dk-bia-ring-prog" cx="130" cy="130" r="86" fill="none" stroke="#06b6d4" stroke-width="14" stroke-linecap="round" stroke-dasharray="540.35" stroke-dashoffset="226.95" transform="rotate(-90 130 130)" filter="url(#dkBiaGlow)"/>
+              <!-- İç Halka: Yağ Yüzdesi Dengesi (r=64, C=402.12) -->
+              <circle cx="130" cy="130" r="64" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="14"/>
+              <circle id="dk-bia-ring-fat" class="dk-bia-ring-prog" cx="130" cy="130" r="64" fill="none" stroke="#f59e0b" stroke-width="14" stroke-linecap="round" stroke-dasharray="402.12" stroke-dashoffset="104.55" transform="rotate(-90 130 130)" filter="url(#dkBiaGlow)"/>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;">
+              <span id="dk-bia-center-label" style="font-size:10px;font-weight:800;letter-spacing:0.1em;color:#6ee7b7;text-transform:uppercase;">1. HAFTA</span>
+              <span id="dk-bia-center-weight" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;color:#ffffff;font-variant-numeric:tabular-nums;line-height:1.1;margin:3px 0;">78,4 kg</span>
+              <span id="dk-bia-center-delta" style="font-size:11px;font-weight:600;color:rgba(255,255,255,0.75);">Başlangıç Ölçümü</span>
+            </div>
+          </div>
+
+          <!-- Kilo Değişim İlerleme Yayı -->
+          <div style="width:100%;max-width:340px;margin-top:8px;text-align:center;">
+            <svg viewBox="0 0 280 78" width="280" height="78" style="width:100%;max-width:280px;height:auto;" aria-label="Kilo Değişim İlerleme Yayı">
+              <path d="M 24 66 A 116 116 0 0 1 256 66" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10" stroke-linecap="round"/>
+              <path id="dk-bia-weight-arc" class="dk-bia-ring-prog" d="M 24 66 A 116 116 0 0 1 256 66" fill="none" stroke="#34d399" stroke-width="10" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="298.8"/>
+              <text x="140" y="56" text-anchor="middle" fill="#6ee7b7" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" id="dk-bia-arc-label">HEDEF İLERLEME: %18</text>
+            </svg>
+          </div>
+
+          <div class="dk-bia-metrics" style="width:100%;">
+            <div class="dk-bia-mcard">
+              <div style="font-size:10.5px;font-weight:700;color:#6ee7b7;">KAS KÜTLESİ</div>
+              <div id="dk-bia-val-muscle" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;color:#ffffff;font-variant-numeric:tabular-nums;margin-top:2px;">46,2 kg</div>
+            </div>
+            <div class="dk-bia-mcard">
+              <div style="font-size:10.5px;font-weight:700;color:#67e8f9;">VÜCUT SUYU</div>
+              <div id="dk-bia-val-water" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;color:#ffffff;font-variant-numeric:tabular-nums;margin-top:2px;">%52,4</div>
+            </div>
+            <div class="dk-bia-mcard">
+              <div style="font-size:10.5px;font-weight:700;color:#fcd34d;">YAĞ DENGESİ</div>
+              <div id="dk-bia-val-fat" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;color:#ffffff;font-variant-numeric:tabular-nums;margin-top:2px;">%31,8</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- GÖRSEL ŞÖLEN B: CANLI SVG SAĞLIKLI TABAK & MAKRO DAĞILIM STÜDYOSU      -->
+  <!-- ====================================================================== -->
+  <section id="dk-oz-plate-studio" class="dk-vf-section" aria-labelledby="dk-plate-studio-heading">
+    <div class="dk-vf-card-light">
+      <div style="max-width:740px;">
+        <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.12em;color:#059669;text-transform:uppercase;margin-bottom:8px;">TÜRK MUTFAĞI PORSİYON DENGESİ</div>
+        <h2 id="dk-plate-studio-heading" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.15;letter-spacing:-0.03em;margin:0 0 10px;color:#0f172a;">Canlı SVG Sağlıklı Tabak &amp; Makro Dağılım Stüdyosu</h2>
+        <p style="font-size:14.5px;line-height:1.65;color:#475569;margin:0;">Öğün seçin; tabak dilimlerinin ve yerel Türk mutfağı porsiyon gramajlarının makro hedeflere göre canlı dengelenişini görün.</p>
+      </div>
+
+      <div class="dk-plate-tabs" role="tablist" aria-label="Öğün Tabağı Seçimi">
+        <button type="button" class="dk-plate-tab is-active" data-plate-idx="0" onclick="dkSelectPlateMeal(0)">Kahvaltı Tabağı (420 kcal)</button>
+        <button type="button" class="dk-plate-tab" data-plate-idx="1" onclick="dkSelectPlateMeal(1)">Öğle Dengeli Tabak (540 kcal)</button>
+        <button type="button" class="dk-plate-tab" data-plate-idx="2" onclick="dkSelectPlateMeal(2)">Akşam Hafif Tabak (480 kcal)</button>
+      </div>
+
+      <div class="dk-vf-grid">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div style="position:relative;width:290px;height:290px;max-width:100%;">
+            <svg viewBox="0 0 280 280" width="290" height="290" style="width:100%;height:auto;" aria-label="Üstten Görünümlü Porselen Sağlıklı Tabak Modeli">
+              <defs>
+                <radialGradient id="dkPorcelainGrad" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="78%" stop-color="#f8fafc"/>
+                  <stop offset="100%" stop-color="#e2e8f0"/>
+                </radialGradient>
+              </defs>
+              <!-- Porselen dış kenar ve gölge -->
+              <circle cx="140" cy="144" r="126" fill="rgba(15,23,42,0.06)"/>
+              <circle cx="140" cy="140" r="124" fill="url(#dkPorcelainGrad)" stroke="#cbd5e1" stroke-width="2"/>
+              <circle cx="140" cy="140" r="102" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+              <!-- 4 Dinamik Tabak Dilimi (r=68, stroke-width=44, C=427.26) -->
+              <circle id="dk-plate-veg" class="dk-plate-arc" cx="140" cy="140" r="68" fill="none" stroke="#10b981" stroke-width="44" stroke-dasharray="153.8 427.26" stroke-dashoffset="0" transform="rotate(-90 140 140)"/>
+              <circle id="dk-plate-pro" class="dk-plate-arc" cx="140" cy="140" r="68" fill="none" stroke="#047857" stroke-width="44" stroke-dasharray="128.2 427.26" stroke-dashoffset="-153.8" transform="rotate(-90 140 140)"/>
+              <circle id="dk-plate-carb" class="dk-plate-arc" cx="140" cy="140" r="68" fill="none" stroke="#f59e0b" stroke-width="44" stroke-dasharray="85.4 427.26" stroke-dashoffset="-282.0" transform="rotate(-90 140 140)"/>
+              <circle id="dk-plate-fat" class="dk-plate-arc" cx="140" cy="140" r="68" fill="none" stroke="#0284c7" stroke-width="44" stroke-dasharray="59.8 427.26" stroke-dashoffset="-367.4" transform="rotate(-90 140 140)"/>
+              <!-- Merkez Porselen Göbek -->
+              <circle cx="140" cy="140" r="44" fill="#ffffff" stroke="#f1f5f9" stroke-width="2"/>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;">
+              <span id="dk-plate-kcal" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums;line-height:1;">420</span>
+              <span style="font-size:10.5px;font-weight:700;color:#059669;margin-top:2px;">kcal</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px;margin-top:12px;font-size:12px;font-weight:700;color:#334155;">
+            <span style="display:inline-flex;align-items:center;gap:6px;"><i style="width:10px;height:10px;border-radius:3px;background:#10b981;display:inline-block;"></i><span id="dk-leg-veg">Sebze &amp; Lif %36</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;"><i style="width:10px;height:10px;border-radius:3px;background:#047857;display:inline-block;"></i><span id="dk-leg-pro">Protein %30</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;"><i style="width:10px;height:10px;border-radius:3px;background:#f59e0b;display:inline-block;"></i><span id="dk-leg-carb">Karbonhidrat %20</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;"><i style="width:10px;height:10px;border-radius:3px;background:#0284c7;display:inline-block;"></i><span id="dk-leg-fat">Sağlıklı Yağ %14</span></span>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+            <h3 id="dk-plate-meal-title" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;color:#0f172a;margin:0;">Kahvaltı Tabağı (420 kcal)</h3>
+            <span style="font-size:11.5px;font-weight:700;color:#065f46;background:#ecfdf5;border:1px solid rgba(5,150,105,0.22);padding:4px 10px;border-radius:999px;">TÜBER &amp; Türkomp</span>
+          </div>
+          <div id="dk-plate-food-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  (function() {
+    var BIA_DATA = [
+      { label: '1. HAFTA', weight: '78,4 kg', delta: 'Başlangıç Ölçümü', muscle: '46,2 kg', musclePct: 62, water: '%52,4', waterPct: 58, fat: '%31,8', fatPct: 74, arcPct: 18 },
+      { label: '4. HAFTA', weight: '74,6 kg', delta: '-3,8 kg Yağ Ağırlıklı', muscle: '47,1 kg', musclePct: 74, water: '%56,2', waterPct: 74, fat: '%27,4', fatPct: 56, arcPct: 58 },
+      { label: '8. HAFTA', weight: '70,8 kg', delta: '-7,6 kg Hedef Denge', muscle: '48,4 kg', musclePct: 88, water: '%60,5', waterPct: 88, fat: '%22,6', fatPct: 38, arcPct: 96 }
+    ];
+    window.dkSelectBiaScenario = function(idx) {
+      var d = BIA_DATA[idx] || BIA_DATA[0];
+      document.querySelectorAll('#dk-oz-bia-studio .dk-vf-pill').forEach(function(p) {
+        p.classList.toggle('is-active', parseInt(p.getAttribute('data-bia-idx'), 10) === idx);
+      });
+      var setRing = function(id, c, pct) {
+        var el = document.getElementById(id);
+        if (el) el.style.strokeDashoffset = (c * (1 - pct / 100)).toFixed(2);
+      };
+      setRing('dk-bia-ring-muscle', 678.58, d.musclePct);
+      setRing('dk-bia-ring-water', 540.35, d.waterPct);
+      setRing('dk-bia-ring-fat', 402.12, d.fatPct);
+      setRing('dk-bia-weight-arc', 364.4, d.arcPct);
+      var setTxt = function(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('dk-bia-center-label', d.label);
+      setTxt('dk-bia-center-weight', d.weight);
+      setTxt('dk-bia-center-delta', d.delta);
+      setTxt('dk-bia-arc-label', 'HEDEF İLERLEME: %' + d.arcPct);
+      setTxt('dk-bia-val-muscle', d.muscle);
+      setTxt('dk-bia-val-water', d.water);
+      setTxt('dk-bia-val-fat', d.fat);
+    };
+
+    var PLATE_DATA = [
+      {
+        title: 'Kahvaltı Tabağı (420 kcal)', kcal: '420',
+        veg: 36, pro: 30, carb: 20, fat: 14,
+        items: [
+          { group: 'Sebze & Diyet Lifi', color: '#10b981', food: 'Bol Roka, Maydanoz, Çeri Domates & Salatalık', gram: '140 g' },
+          { group: 'Kaliteli Protein', color: '#047857', food: '2 Haşlanmış Yumurta + 45 g Yarım Yağlı Lor', gram: '145 g' },
+          { group: 'Kompleks Karbonhidrat', color: '#f59e0b', food: '2 İnce Dilim Tam Buğday / Ekşi Maya Ekmek', gram: '50 g' },
+          { group: 'Sağlıklı Yağ', color: '#0284c7', food: '5 Adet Az Tuzlu Zeytin + 2 Tam Ceviz İçi', gram: '22 g' }
+        ]
+      },
+      {
+        title: 'Öğle Dengeli Tabak (540 kcal)', kcal: '540',
+        veg: 40, pro: 30, carb: 20, fat: 10,
+        items: [
+          { group: 'Sebze & Diyet Lifi', color: '#10b981', food: 'Zeytinyağlı Mevsim Salatası & Buharda Brokoli', gram: '180 g' },
+          { group: 'Kaliteli Protein', color: '#047857', food: 'Izgara Tavuk Göğsü + 1 Kase Ev Yoğurdu', gram: '190 g' },
+          { group: 'Kompleks Karbonhidrat', color: '#f59e0b', food: '4 Yemek Kaşığı Şehriyesiz Bulgur Pilavı', gram: '80 g' },
+          { group: 'Sağlıklı Yağ', color: '#0284c7', food: '1 Tatlı Kaşığı Soğuk Sıkım Sızma Zeytinyağı', gram: '10 g' }
+        ]
+      },
+      {
+        title: 'Akşam Hafif Tabak (480 kcal)', kcal: '480',
+        veg: 44, pro: 32, carb: 14, fat: 10,
+        items: [
+          { group: 'Sebze & Diyet Lifi', color: '#10b981', food: 'Fırınlanmış Kabak, Kapya Biber & Yeşil Salata', gram: '210 g' },
+          { group: 'Kaliteli Protein', color: '#047857', food: 'Fırında Defne Yapraklı Levrek Fileto', gram: '170 g' },
+          { group: 'Kompleks Karbonhidrat', color: '#f59e0b', food: '1 Kepçe Süzme Kırmızı Mercimek Çorbası', gram: '150 ml' },
+          { group: 'Sağlıklı Yağ', color: '#0284c7', food: 'Limon Soslu 1 Tatlı Kaşığı Zeytinyağı', gram: '8 g' }
+        ]
+      }
+    ];
+
+    window.dkSelectPlateMeal = function(idx) {
+      var m = PLATE_DATA[idx] || PLATE_DATA[0];
+      document.querySelectorAll('#dk-oz-plate-studio .dk-plate-tab').forEach(function(b) {
+        b.classList.toggle('is-active', parseInt(b.getAttribute('data-plate-idx'), 10) === idx);
+      });
+      var C = 427.26;
+      var l1 = C * (m.veg / 100);
+      var l2 = C * (m.pro / 100);
+      var l3 = C * (m.carb / 100);
+      var l4 = C * (m.fat / 100);
+      var setArc = function(id, len, off) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.setAttribute('stroke-dasharray', len.toFixed(1) + ' ' + C);
+        el.setAttribute('stroke-dashoffset', (-off).toFixed(1));
+      };
+      setArc('dk-plate-veg', l1, 0);
+      setArc('dk-plate-pro', l2, l1);
+      setArc('dk-plate-carb', l3, l1 + l2);
+      setArc('dk-plate-fat', l4, l1 + l2 + l3);
+
+      var setTxt = function(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('dk-plate-kcal', m.kcal);
+      setTxt('dk-plate-meal-title', m.title);
+      setTxt('dk-leg-veg', 'Sebze & Lif %' + m.veg);
+      setTxt('dk-leg-pro', 'Protein %' + m.pro);
+      setTxt('dk-leg-carb', 'Karbonhidrat %' + m.carb);
+      setTxt('dk-leg-fat', 'Sağlıklı Yağ %' + m.fat);
+
+      var list = document.getElementById('dk-plate-food-list');
+      if (list) {
+        list.innerHTML = m.items.map(function(it) {
+          return '<div class="dk-plate-food-row" style="border-left:4px solid ' + it.color + ';">' +
+            '<div>' +
+              '<div style="font-size:11px;font-weight:800;color:' + it.color + ';text-transform:uppercase;letter-spacing:0.05em;">' + it.group + '</div>' +
+              '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:14px;font-weight:700;color:#0f172a;margin-top:2px;">' + it.food + '</div>' +
+            '</div>' +
+            '<span style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:13px;font-weight:800;color:#0f172a;background:#f1f5f9;padding:5px 11px;border-radius:9px;white-space:nowrap;font-variant-numeric:tabular-nums;">' + it.gram + '</span>' +
+          '</div>';
+        }).join('');
+      }
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function() { dkSelectBiaScenario(0); dkSelectPlateMeal(0); });
+    } else {
+      dkSelectBiaScenario(0);
+      dkSelectPlateMeal(0);
+    }
+  })();
+  </script>
+
   <!-- BÖLÜM 4: GELENEKSEL YÖNTEM VS. DİYETKALFA KARŞILAŞTIRMASI -->
   <section class="dk-compare-stage" aria-labelledby="oz-cmp-heading">
     <div style="text-align:center;max-width:680px;margin:0 auto;">
@@ -3430,7 +3824,7 @@ function handleModalLogin(e) {
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }
 </script>
-  <script src="diyetkalfa_legal_modal.js?v=20261214c"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261214d"></script>
   <script src="diyetkalfa_luxury_showcase.js"></script>
 
 <!-- DK-OZELLIKLER-SCROLL-REVEAL-START -->

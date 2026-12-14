@@ -709,12 +709,14 @@
       'header.app-header.dk-top-architecture .dk-brand-pod { display: inline-flex !important; align-items: center !important; flex-shrink: 0 !important; text-decoration: none !important; }\n' +
       'header.app-header.dk-top-architecture .dk-embossed-logo { height: 40px !important; width: auto !important; object-fit: contain !important; display: block !important; }\n' +
       'header.app-header.dk-top-architecture .dk-segmented-nav { display: flex !important; align-items: center !important; gap: 26px !important; background: transparent !important; border: none !important; padding: 0 !important; box-shadow: none !important; flex-wrap: nowrap !important; }\n' +
-      'header.app-header.dk-top-architecture .dk-nav-pill { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #1e293b !important; white-space: nowrap !important; text-decoration: none !important; background: transparent !important; border: none !important; padding: 6px 2px !important; border-radius: 8px !important; display: inline-flex !important; align-items: center !important; gap: 5px !important; cursor: pointer !important; transition: color 0.2s ease !important; box-shadow: none !important; }\n' +
-      'header.app-header.dk-top-architecture .dk-nav-pill:hover, header.app-header.dk-top-architecture .dk-nav-pill.active { color: #065f46 !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-nav-pill, header.app-header.dk-top-architecture .dk-nav-pill.active, header.app-header.dk-top-architecture .dk-nav-pill[aria-current="page"], header.app-header.dk-top-architecture nav a, header.app-header.dk-top-architecture nav a.active, header.app-header.dk-top-architecture nav button { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #1e293b !important; white-space: nowrap !important; text-decoration: none !important; background: transparent !important; background-color: transparent !important; border: none !important; border-bottom: none !important; padding: 8px 4px !important; border-radius: 0 !important; display: inline-flex !important; align-items: center !important; gap: 5px !important; cursor: pointer !important; transition: color 0.2s ease !important; box-shadow: none !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-nav-pill:hover, header.app-header.dk-top-architecture nav a:hover, header.app-header.dk-top-architecture nav button:hover { color: #065f46 !important; background: transparent !important; background-color: transparent !important; border: none !important; box-shadow: none !important; }\n' +
       'header.app-header.dk-top-architecture #solutions-chevron { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 14px !important; height: 14px !important; transition: transform 0.22s ease !important; }\n' +
       'header.app-header.dk-top-architecture .dk-action-pod { display: inline-flex !important; align-items: center !important; gap: 10px !important; flex-shrink: 0 !important; white-space: nowrap !important; }\n' +
-      'header.app-header.dk-top-architecture .dk-btn-sim { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; font-size: 14.5px !important; font-weight: 600 !important; color: #1e293b !important; text-decoration: none !important; padding: 7px 12px !important; border-radius: 10px !important; white-space: nowrap !important; transition: color 0.2s ease, background 0.2s ease !important; }\n' +
-      'header.app-header.dk-top-architecture .dk-btn-sim:hover { color: #065f46 !important; background: #ecfdf5 !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-btn-sim, header.app-header.dk-top-architecture .dk-btn-sim.active { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; font-size: 15px !important; font-weight: 600 !important; color: #1e293b !important; text-decoration: none !important; padding: 8px 4px !important; border-radius: 0 !important; background: transparent !important; background-color: transparent !important; border: none !important; box-shadow: none !important; white-space: nowrap !important; transition: color 0.2s ease !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-btn-sim:hover { color: #065f46 !important; background: transparent !important; background-color: transparent !important; }\n' +
+      'header a:focus, nav a:focus, header button:focus, nav button:focus, header a:focus-visible, nav a:focus-visible, header button:focus-visible, nav button:focus-visible { outline: none !important; box-shadow: none !important; background-color: transparent !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-btn-start:focus, header.app-header.dk-top-architecture .dk-btn-panel-return:focus { background: linear-gradient(135deg, #059669 0%, #047857 100%) !important; }\n' +
       'header.app-header.dk-top-architecture .dk-action-divider { width: 1px !important; height: 18px !important; background: #e2e8f0 !important; display: inline-block !important; }\n' +
       'header.app-header.dk-top-architecture .dk-btn-login { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; font-size: 14.5px !important; font-weight: 600 !important; color: #0f172a !important; background: #ffffff !important; border: 1px solid #cbd5e1 !important; padding: 8px 15px !important; border-radius: 10px !important; text-decoration: none !important; white-space: nowrap !important; transition: all 0.2s ease !important; }\n' +
       'header.app-header.dk-top-architecture .dk-btn-login:hover { border-color: #059669 !important; color: #065f46 !important; background: #f0fdf4 !important; }\n' +
@@ -726,7 +728,7 @@
       '@media (max-width: 1120px) {\n' +
       '  header.app-header.dk-top-architecture { width: calc(100% - 20px) !important; top: 8px !important; margin: 8px auto 0 !important; border-radius: 14px !important; }\n' +
       '  header.app-header.dk-top-architecture .dk-command-inner { padding: 9px 14px !important; }\n' +
-      '  header.app-header.dk-top-architecture .dk-segmented-nav, header.app-header.dk-top-architecture .dk-btn-sim, header.app-header.dk-top-architecture .dk-action-divider, header.app-header.dk-top-architecture .dk-btn-login, header.app-header.dk-top-architecture .dk-btn-start { display: none !important; }\n' +
+      '  header.app-header.dk-top-architecture .dk-segmented-nav, header.app-header.dk-top-architecture .dk-btn-sim, header.app-header.dk-top-architecture .dk-action-divider, header.app-header.dk-top-architecture .dk-btn-login, header.app-header.dk-top-architecture .dk-btn-start, header.app-header.dk-top-architecture .dk-btn-panel-return { display: none !important; }\n' +
       '  header.app-header.dk-top-architecture .dk-mobile-actions { display: inline-flex !important; }\n' +
       '  header.app-header.dk-top-architecture .dk-embossed-logo { height: 34px !important; }\n' +
       '}\n' +
@@ -862,17 +864,48 @@
       '</div>';
   }
 
-  /* Bespoke Mobile Header Actions & Frosted Drawer */
+  function hasActivePanelSession() {
+    try {
+      var rawSess = localStorage.getItem('dk_user_session');
+      var status = localStorage.getItem('dk_license_status');
+      if (!rawSess || status !== 'active') return false;
+      var sess = JSON.parse(rawSess);
+      if (!sess || (!sess.email && !sess.name && !sess.licenseKey)) return false;
+      var exp = localStorage.getItem('dk_license_expires_at') || localStorage.getItem('dk_license_expiry') || sess.expiresAt;
+      if (exp && new Date(exp).getTime() <= Date.now()) return false;
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* Bespoke Mobile Header Actions & Frosted Drawer + Session-Aware Panele Dön */
   function initMobileNavDrawer() {
     upgradeSolutionsMegaMenu();
     var hdr = document.querySelector('header.app-header.dk-top-architecture');
     if (!hdr) return;
+    var isLoggedIn = hasActivePanelSession();
     var actionPod = hdr.querySelector('.dk-action-pod');
+    if (actionPod && isLoggedIn) {
+      var loginBtn = actionPod.querySelector('.dk-btn-login');
+      var startBtn = actionPod.querySelector('.dk-btn-start');
+      if (loginBtn) loginBtn.style.display = 'none';
+      if (startBtn) startBtn.style.display = 'none';
+      if (!actionPod.querySelector('.dk-btn-panel-return')) {
+        var retBtn = document.createElement('a');
+        retBtn.href = 'panel.html';
+        retBtn.className = 'dk-btn-start dk-btn-panel-return';
+        retBtn.innerHTML = '<span>Panele Dön</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+        actionPod.appendChild(retBtn);
+      }
+    }
     if (actionPod && !hdr.querySelector('.dk-mobile-actions')) {
       var mobActions = document.createElement('div');
       mobActions.className = 'dk-mobile-actions';
       mobActions.innerHTML =
-        '<a href="giris.html" class="dk-mobile-cta">Giriş Yap</a>' +
+        (isLoggedIn
+          ? '<a href="panel.html" class="dk-mobile-cta" style="background:#059669 !important;color:#ffffff !important;border-color:#059669 !important;">Panele Dön →</a>'
+          : '<a href="giris.html" class="dk-mobile-cta">Giriş Yap</a>') +
         '<button type="button" id="dk-mobile-menu-toggle" class="dk-mobile-menu-btn" aria-label="Menüyü Aç" aria-expanded="false">' +
           '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>' +
         '</button>';
@@ -915,7 +948,9 @@
         '</nav>' +
       '</div>' +
       '<div class="dk-mobile-drawer-footer">' +
-        '<a href="kayit.html" class="dk-mobile-footer-primary">Ücretsiz Başla →</a>' +
+        (isLoggedIn
+          ? '<a href="panel.html" class="dk-mobile-footer-primary">Panele Dön →</a>'
+          : '<a href="kayit.html?paket=ucretsiz" class="dk-mobile-footer-primary">Ücretsiz Başla →</a>') +
         '<a href="demo.html" class="dk-mobile-footer-sec" style="width:100%;">Canlı Demo</a>' +
       '</div>';
 

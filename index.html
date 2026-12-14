@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <style id="dk-zero-flash">html, body { background-color: #f8fafc !important; color: #0f172a; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; } @view-transition { navigation: auto; }</style>
+  <style id="dk-zero-flash">html, body { background-color: #f8fafc !important; color: #0f172a; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; } @view-transition { navigation: auto; } header.app-header .dk-nav-pill, header.app-header .dk-nav-pill.active, header.app-header .dk-nav-pill[aria-current="page"], header.app-header nav a, header.app-header nav a.active, header.app-header .dk-btn-sim { background: transparent !important; border: none !important; box-shadow: none !important; color: #1e293b !important; } header a:focus, nav a:focus, header button:focus, nav button:focus { outline: none !important; box-shadow: none !important; background-color: transparent !important; }</style>
   <link rel="icon" type="image/png" href="logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2846,15 +2846,41 @@ body:not(.app-locked) .header-clinical-actions {
       </div>
     </div>
 
-    <!-- Sağ Kolon: 4 Saniyede Bir Değişen Tam Opak 8 Ekranlı Lüks Stüdyo TV -->
+    <!-- Sağ Kolon: 4 Saniyede Bir Değişen Tam Opak 8 Ekranlı Amiral Gemisi Stüdyo TV -->
     <div id="dk-studio-tv-wrap" style="max-width: 560px; width: 100%; margin: 0 auto; position: relative;">
       <style>
+        #dk-studio-tv-wrap {
+          perspective: 1400px;
+        }
+        #dk-studio-tv-wrap::before {
+          content: "";
+          position: absolute;
+          inset: -22px -26px -14px;
+          background: radial-gradient(ellipse at 50% 45%, rgba(16, 185, 129, 0.22) 0%, rgba(236, 253, 245, 0.55) 45%, transparent 74%);
+          filter: blur(22px);
+          z-index: 0;
+          pointer-events: none;
+        }
+        .dk-tv-3d-rig {
+          position: relative;
+          z-index: 1;
+          transform: rotateY(-2.5deg);
+          transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+          transform-style: preserve-3d;
+        }
+        #dk-studio-tv-wrap:hover .dk-tv-3d-rig {
+          transform: rotateY(0deg);
+        }
         .dk-tv-bezel {
-          background: linear-gradient(145deg, #06281e 0%, #02140f 100%);
+          background: linear-gradient(145deg, #1a3a30 0%, #06281e 18%, #02140f 100%);
           padding: 12px 12px 16px;
           border-radius: 26px;
-          border: 1px solid rgba(16, 185, 129, 0.28);
-          box-shadow: 0 36px 80px -18px rgba(2, 20, 15, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+          border: 1.5px solid rgba(203, 213, 225, 0.32);
+          box-shadow:
+            0 36px 80px -18px rgba(2, 20, 15, 0.5),
+            0 0 0 1px rgba(52, 211, 153, 0.28),
+            inset 0 1px 1px rgba(255, 255, 255, 0.22),
+            inset 0 -1px 2px rgba(0, 0, 0, 0.55);
           position: relative;
         }
         .dk-tv-topbar {
@@ -2909,6 +2935,17 @@ body:not(.app-locked) .header-clinical-actions {
           position: relative;
           height: 344px;
           box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+        }
+        .dk-tv-screen::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 26%, transparent 48%);
+          pointer-events: none;
+          z-index: 8;
+        }
+        @media (max-width: 980px) {
+          .dk-tv-3d-rig { transform: none; }
         }
         .dk-tv-progress-track {
           position: absolute;
@@ -3094,7 +3131,8 @@ body:not(.app-locked) .header-clinical-actions {
         }
       </style>
 
-      <!-- Obsidyen-Zümrüt Monitör Kasası -->
+      <!-- Obsidyen-Zümrüt Monitör Kasası (3D Rig) -->
+      <div class="dk-tv-3d-rig">
       <div class="dk-tv-bezel" id="dk-studio-tv-bezel">
         <div class="dk-tv-topbar">
           <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,0.72);">DiyetKalfa Studio OS</span>
@@ -3320,6 +3358,7 @@ body:not(.app-locked) .header-clinical-actions {
       <div class="dk-tv-stand" aria-hidden="true">
         <div class="dk-tv-neck"></div>
         <div class="dk-tv-base"></div>
+      </div>
       </div>
 
       <script>
@@ -4803,6 +4842,258 @@ body:not(.app-locked) .header-clinical-actions {
 <!-- ============================================================== -->
 <!-- BÖLÜM 5: BİLİMSEL REFERANSLAR, YEREL KASA & HIZLI SSS          -->
 <!-- ============================================================== -->
+<!-- ============================================================== -->
+<!-- CANLI A4 PDF & KURUMSAL MARKA MÜHÜRLEME STÜDYOSU               -->
+<!-- ============================================================== -->
+<section id="dk-home-a4-studio" class="dk-home-sec" aria-labelledby="dk-a4-studio-heading" style="padding-top:24px;padding-bottom:24px;">
+  <style>
+    .dk-a4s-card {
+      max-width: 1220px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 28px;
+      padding: 44px 40px;
+      box-shadow: 0 24px 60px -22px rgba(15, 23, 42, 0.1);
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 38px;
+      align-items: center;
+    }
+    .dk-a4s-swatches {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 22px 0 20px;
+    }
+    .dk-a4s-swatch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dk-a4s-swatch:hover {
+      transform: translateY(-1px);
+      border-color: #94a3b8;
+    }
+    .dk-a4s-swatch.is-active {
+      border-color: var(--a4-accent, #059669);
+      background: var(--a4-soft, #ecfdf5);
+      box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.22);
+    }
+    .dk-a4s-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4);
+    }
+    .dk-a4s-refresh-btn {
+      width: 100%;
+      height: 48px;
+      border-radius: 13px;
+      border: none;
+      background: var(--a4-accent, #059669);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 12px 26px -8px rgba(5, 150, 105, 0.42);
+      transition: transform 0.2s ease, filter 0.2s ease, background 0.3s ease;
+    }
+    .dk-a4s-refresh-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+    .dk-a4s-paper {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #fcfdfd 100%);
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 26px 24px 22px;
+      box-shadow: 0 26px 60px -18px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+      overflow: hidden;
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    @keyframes pdfScanBeam {
+      0% { top: -18%; opacity: 0; }
+      12% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { top: 108%; opacity: 0; }
+    }
+    .dk-a4s-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 54px;
+      top: -20%;
+      background: linear-gradient(180deg, transparent 0%, rgba(16, 185, 129, 0.24) 55%, var(--a4-accent, #059669) 96%, transparent 100%);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 6;
+    }
+    .dk-a4s-paper.is-scanning .dk-a4s-beam {
+      animation: pdfScanBeam 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .dk-a4s-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--a4-soft, #ecfdf5);
+      color: var(--a4-accent, #059669);
+      border: 1px solid var(--a4-accent, #059669);
+      transition: all 0.3s ease;
+    }
+    @media (max-width: 920px) {
+      .dk-a4s-card { grid-template-columns: 1fr; padding: 28px 20px; }
+    }
+  </style>
+
+  <div class="dk-a4s-card" id="dk-a4s-root" style="--a4-accent:#059669;--a4-soft:#ecfdf5;">
+    <div>
+      <div class="dk-home-kicker" style="margin-bottom:8px;">CANLI KURUMSAL MARKA STÜDYOSU</div>
+      <h2 id="dk-a4-studio-heading" class="dk-home-h2" style="text-align:left;margin-bottom:10px;">Canlı A4 PDF &amp; Kurumsal Renk Stüdyosu</h2>
+      <p style="font-size:14.5px;line-height:1.65;color:#475569;margin:0;">Merkezinizin kurumsal rengini seçin ve 7 günlük beslenme programının kendi antetinizle nasıl tek tıkla baskıya hazır A4 PDF'e dönüştüğünü canlı test edin.</p>
+
+      <div class="dk-a4s-swatches" role="radiogroup" aria-label="Kurumsal Tema Rengi">
+        <button type="button" class="dk-a4s-swatch is-active" data-a4-theme="zumrut" onclick="dkSetA4StudioTheme('zumrut')">
+          <span class="dk-a4s-dot" style="background:#059669;"></span><span>Zümrüt</span>
+        </button>
+        <button type="button" class="dk-a4s-swatch" data-a4-theme="safir" onclick="dkSetA4StudioTheme('safir')">
+          <span class="dk-a4s-dot" style="background:#1d4ed8;"></span><span>Safir</span>
+        </button>
+        <button type="button" class="dk-a4s-swatch" data-a4-theme="murdum" onclick="dkSetA4StudioTheme('murdum')">
+          <span class="dk-a4s-dot" style="background:#7e22ce;"></span><span>Mürdüm</span>
+        </button>
+        <button type="button" class="dk-a4s-swatch" data-a4-theme="adacayi" onclick="dkSetA4StudioTheme('adacayi')">
+          <span class="dk-a4s-dot" style="background:#4d7c0f;"></span><span>Adaçayı</span>
+        </button>
+      </div>
+
+      <button type="button" id="dk-a4s-refresh-btn" class="dk-a4s-refresh-btn" onclick="dkTriggerA4Scan()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>A4 PDF Önizlemesini Yenile</span>
+      </button>
+    </div>
+
+    <div class="dk-a4s-paper" id="dk-a4s-paper">
+      <div class="dk-a4s-beam" aria-hidden="true"></div>
+      <div>
+        <div id="dk-a4s-top-band" style="height:6px;border-radius:999px;background:var(--a4-accent);margin-bottom:16px;transition:background 0.3s ease;"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1.5px solid var(--a4-accent);margin-bottom:14px;transition:border-color 0.3s ease;">
+          <div style="display:flex;align-items:center;gap:11px;">
+            <span style="width:40px;height:40px;border-radius:11px;background:var(--a4-accent);color:#ffffff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;transition:background 0.3s ease;">BM</span>
+            <div>
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;color:#0f172a;">Beslenme Danışmanlık Merkeziniz</div>
+              <div style="font-size:11.5px;font-weight:700;color:var(--a4-accent);transition:color 0.3s ease;">7 Günlük Kişiselleştirilmiş Beslenme Programı</div>
+            </div>
+          </div>
+          <span style="font-size:11px;font-weight:700;background:var(--a4-soft);color:var(--a4-accent);padding:4px 10px;border-radius:8px;white-space:nowrap;">1.680 kcal | A4</span>
+        </div>
+
+        <table style="width:100%;border-collapse:collapse;font-size:12px;color:#334155;">
+          <thead>
+            <tr style="background:var(--a4-soft);color:var(--a4-accent);">
+              <th style="text-align:left;padding:8px 10px;border-radius:8px 0 0 8px;">Öğün</th>
+              <th style="text-align:left;padding:8px 10px;">Türk Mutfağı Plan İçeriği</th>
+              <th style="text-align:right;padding:8px 10px;border-radius:0 8px 8px 0;">Enerji</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #f1f5f9;">
+              <td style="padding:9px 10px;font-weight:700;color:#0f172a;">Kahvaltı</td>
+              <td style="padding:9px 10px;">2 Haşlanmış Yumurta, 50g Lor, Roka, 2 Dilim Tam Buğday</td>
+              <td style="padding:9px 10px;text-align:right;font-weight:700;color:var(--a4-accent);">420 kcal</td>
+            </tr>
+            <tr style="border-bottom:1px solid #f1f5f9;">
+              <td style="padding:9px 10px;font-weight:700;color:#0f172a;">Öğle</td>
+              <td style="padding:9px 10px;">Izgara Tavuk Göğsü, 4 YK Bulgur Pilavı, Cacık</td>
+              <td style="padding:9px 10px;text-align:right;font-weight:700;color:var(--a4-accent);">540 kcal</td>
+            </tr>
+            <tr style="border-bottom:1px solid #f1f5f9;">
+              <td style="padding:9px 10px;font-weight:700;color:#0f172a;">Ara Öğün</td>
+              <td style="padding:9px 10px;">1 Su Bardağı Kefir + 2 Tam Ceviz İçi</td>
+              <td style="padding:9px 10px;text-align:right;font-weight:700;color:var(--a4-accent);">240 kcal</td>
+            </tr>
+            <tr>
+              <td style="padding:9px 10px;font-weight:700;color:#0f172a;">Akşam</td>
+              <td style="padding:9px 10px;">Fırında Levrek, Zeytinyağlı Kabak &amp; Mevsim Salata</td>
+              <td style="padding:9px 10px;text-align:right;font-weight:700;color:var(--a4-accent);">480 kcal</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:14px;margin-top:14px;border-top:1px dashed var(--a4-accent);">
+        <div style="font-size:11px;color:#64748b;">
+          <strong style="color:#0f172a;">Uzman İmza &amp; Mühür:</strong> DSÖ 2024 &amp; TÜBER Referanslı
+        </div>
+        <span id="dk-a4s-seal" class="dk-a4s-seal">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span id="dk-a4s-seal-text">Baskıya Hazır A4 PDF Oluşturuldu</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    var A4_THEMES = {
+      zumrut: { accent: '#059669', soft: '#ecfdf5' },
+      safir: { accent: '#1d4ed8', soft: '#eff6ff' },
+      murdum: { accent: '#7e22ce', soft: '#faf5ff' },
+      adacayi: { accent: '#4d7c0f', soft: '#f7fee7' }
+    };
+    window.dkSetA4StudioTheme = function(key) {
+      var t = A4_THEMES[key] || A4_THEMES.zumrut;
+      var root = document.getElementById('dk-a4s-root');
+      if (root) {
+        root.style.setProperty('--a4-accent', t.accent);
+        root.style.setProperty('--a4-soft', t.soft);
+      }
+      document.querySelectorAll('#dk-a4s-root .dk-a4s-swatch').forEach(function(b) {
+        b.classList.toggle('is-active', b.getAttribute('data-a4-theme') === key);
+      });
+    };
+    window.dkTriggerA4Scan = function() {
+      var paper = document.getElementById('dk-a4s-paper');
+      var sealTxt = document.getElementById('dk-a4s-seal-text');
+      if (!paper) return;
+      paper.classList.remove('is-scanning');
+      void paper.offsetWidth;
+      paper.classList.add('is-scanning');
+      if (sealTxt) sealTxt.textContent = 'A4 PDF Mühürleniyor...';
+      setTimeout(function() {
+        paper.classList.remove('is-scanning');
+        if (sealTxt) sealTxt.textContent = 'Baskıya Hazır A4 PDF Oluşturuldu';
+      }, 1050);
+    };
+  })();
+  </script>
+</section>
+
 <section id="dk-science-faq" class="dk-home-sec" aria-labelledby="dk-science-heading">
   <div class="dk-home-sec-head">
     <div class="dk-home-kicker">BİLİMSEL ALTYAPI &amp; VERİ GÜVENLİĞİ</div>
@@ -11978,7 +12269,7 @@ function handleModalLogin(e) {
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }
 </script>
-  <script src="diyetkalfa_legal_modal.js?v=20261214c"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261214d"></script>
   <script src="diyetkalfa_luxury_showcase.js"></script>
 
 <!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-START -->
