@@ -2356,8 +2356,7 @@ body:not(.app-locked) .header-clinical-actions {
   <link rel="prefetch" href="giris.html">
   <link rel="prefetch" href="kayit.html">
   <link rel="prefetch" href="sss.html">
-  <link rel="prefetch" href="iletisim.html">
-  <link rel="prefetch" href="cozumler.html">
+  <link rel="prefetch" href="iletisim.html">  <link rel="prefetch" href="cozumler.html">
 </head>
 <body class="app-locked">
 
@@ -2587,7 +2586,6 @@ body:not(.app-locked) .header-clinical-actions {
 </style>
 
 <header class="app-header dk-top-architecture">
-  <style id="dk-zero-flash">html, body { background-color: #f8fafc !important; color: #0f172a; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; } @view-transition { navigation: auto; }</style>
   <div class="dk-main-command-header">
     <div class="dk-command-inner">
             <!-- Orijinal Yüksek Çözünürlüklü Şeffaf DiyetKalfa Logosu -->
@@ -2958,7 +2956,7 @@ body:not(.app-locked) .header-clinical-actions {
           margin-bottom: 12px;
           border-bottom: 1px solid #f1f5f9;
         }
-        .dk-tv-slide-tag {
+        .dk-tv-slide-tag { white-space: nowrap; flex-shrink: 0; 
           font-family: 'Plus Jakarta Sans', sans-serif;
           font-size: 10.5px;
           font-weight: 800;
@@ -8819,8 +8817,7 @@ body:not(.app-locked) .header-clinical-actions {
       
       const printWindow = window.open('', '_blank');
       if (printWindow && dayData) {
-        var html = '<!DOCTYPE html><html><head>
-  <style id="dk-zero-flash">html, body { background-color: #f8fafc !important; color: #0f172a; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; } @view-transition { navigation: auto; }</style><meta charset="UTF-8"><title>DiyetKalfa - Günlük Beslenme Planı</title>' +
+        var html = '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>DiyetKalfa - Günlük Beslenme Planı</title>' +
           '<style>' +
           'body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 24px; color: #0f172a; line-height: 1.45; font-size: 11pt; }' +
           '.header { border-bottom: 2px solid #059669; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-start; }' +
@@ -8833,8 +8830,7 @@ body:not(.app-locked) .header-clinical-actions {
           '.directive-box { background: #f4f7fb; border-left: 4px solid #059669; padding: 10px 14px; border-radius: 4px; margin: 14px 0; font-size: 10pt; }' +
           '.who-pill { display: inline-block; background: #ecfdf5; color: #059669; font-size: 9pt; font-weight: 800; padding: 3px 8px; border-radius: 4px; border: 1px solid #059669; margin-right: 6px; }' +
           '.footer { margin-top: 24px; border-top: 2px solid #059669; padding-top: 10px; font-size: 9.5pt; text-align: center; color: #475569; }' +
-          '</style>  <link rel="prefetch" href="cozumler.html">
-</head><body>' +
+          '</style></head><body>' +
           '<div class="header"><div><div class="brand">' + p.clinicName + '</div><div style="font-weight: 800; color: #059669;">' + p.dietitianName + ' | ' + p.title + '</div></div><div style="text-align: right;"><span class="badge">' + activeDay + '. Gün (' + dayData.dayName + ') Beslenme Planı</span></div></div>' +
           '<div class="info-box"><b>Danışan Adı:</b> ' + name + ' | <b>Hedef:</b> ' + targetCal + ' | <b>Günlük Su:</b> ' + water + '<br/><div style="margin-top: 5px;"><span class="who-pill">✓ DSÖ Standardı: Tuz &lt;2g</span><span class="who-pill">✓ Rafine Şeker %0</span><span class="who-pill">✓ Yüksek Lif &gt;25g</span></div></div>' +
           (directive ? '<div class="directive-box"><b style="color: #059669;">📋 DİYETİSYENİN ÖZEL Beslenme Merkezi TALİMATI:</b><br/><div style="margin-top: 4px;">' + directive.replace(/\n/g, '<br/>') + '</div></div>' : '') +

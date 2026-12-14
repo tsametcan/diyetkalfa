@@ -2673,8 +2673,7 @@ a.dk-brand-pod, .dk-brand-pod {
   filter: drop-shadow(0 3px 6px rgba(6, 78, 59, 0.16)) drop-shadow(0 1px 2px rgba(180, 130, 20, 0.28)) !important;
 }
 
-</style>
-  <link rel="prefetch" href="cozumler.html">
+</style>  <link rel="prefetch" href="cozumler.html">
 </head>
 <body class="app-unlocked" style="background: #f4f7fb;">
 
@@ -2849,7 +2848,6 @@ a.dk-brand-pod, .dk-brand-pod {
   <!-- SAĞ ANA ÇALIŞMA ALANI -->
   <div class="dk-panel-workspace">
     <header class="dk-workspace-topbar">
-  <style id="dk-zero-flash">html, body { background-color: #f8fafc !important; color: #0f172a; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; } @view-transition { navigation: auto; }</style>
       <div class="dk-wt-left">
         <button type="button" id="dk-mobile-sidebar-btn" class="dk-wt-mobile-btn" onclick="dkTogglePanelSidebar(true)" aria-label="Modüller Menüsünü Aç">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -7234,8 +7232,7 @@ a.dk-brand-pod, .dk-brand-pod {
         }).join('');
         cardsHtml += `<div class="box"><h3>${dkEscapeHtml(cat.title)} (${entries.length} Ürün)</h3><ul>${rows}</ul></div>`;
       });
-      win.document.write(`<!DOCTYPE html><html lang="tr"><head>
-  <style id="dk-zero-flash">html, body { background-color: #f8fafc !important; color: #0f172a; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; } @view-transition { navigation: auto; }</style><meta charset="UTF-8"><title>${dkEscapeHtml(clientName)} - Haftalık Alışveriş Listesi</title>
+      win.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><title>${dkEscapeHtml(clientName)} - Haftalık Alışveriş Listesi</title>
         <style>
           body { font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: #0f172a; max-width: 820px; margin: 0 auto; padding: 28px; }
           .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #059669; padding-bottom: 14px; margin-bottom: 18px; }
@@ -7253,8 +7250,7 @@ a.dk-brand-pod, .dk-brand-pod {
           .foot { margin-top: 22px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 11px; color: #64748b; display: flex; justify-content: space-between; }
           @media print {
       #dk-a4-pdf-preview-modal { display: none !important; } body { padding: 14px; } }
-        </style>  <link rel="prefetch" href="cozumler.html">
-</head><body>
+        </style></head><body>
         <div class="top">
           <div><div class="brand">${dkEscapeHtml(p.clinicName || 'DiyetKalfa Merkezi')}</div><div style="font-size:12px;color:#475569;">${dkEscapeHtml(p.dietitianName || '')} • ${dkEscapeHtml(p.title || '')}</div></div>
           <div class="meta">Tarih: ${new Date().toLocaleDateString('tr-TR')}<br>${dkEscapeHtml(p.instagram || '')}</div>
@@ -11356,9 +11352,7 @@ a.dk-brand-pod, .dk-brand-pod {
         .map(t => `<span style="background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;">${dkEscapeHtml(t)}</span>`).join('');
       const cleanPhone = (cfg.phone || '').replace(/\D/g, '');
       const waHref = cleanPhone.length >= 10 ? ('https://wa.me/' + (cleanPhone.startsWith('90') ? cleanPhone : '90' + cleanPhone.replace(/^0+/, ''))) : 'https://wa.me/';
-      const html = `<!DOCTYPE html><html lang="tr"><head>
-  <style id="dk-zero-flash">html, body { background-color: #f8fafc !important; color: #0f172a; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; } @view-transition { navigation: auto; }</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${dkEscapeHtml(cfg.name)} | Bio Link</title>  <link rel="prefetch" href="cozumler.html">
-</head><body style="margin:0;font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,#f0fdf4,#f8fafc);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;"><main style="max-width:420px;width:100%;background:#fff;border:1px solid #d1fae5;border-radius:26px;padding:32px 24px;text-align:center;box-shadow:0 20px 50px rgba(6,95,70,0.1);"><h1 style="margin:0 0 6px;font-size:24px;color:#0f172a;">${dkEscapeHtml(cfg.name)}</h1><div style="color:#047857;font-weight:700;font-size:14px;margin-bottom:12px;">${dkEscapeHtml(cfg.title)}</div><p style="color:#475569;font-size:14px;line-height:1.55;margin:0 0 18px;">${dkEscapeHtml(cfg.about)}</p><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:22px;">${tagsHtml}</div><a href="${waHref}" target="_blank" style="display:block;background:#065f46;color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:14px;margin-bottom:10px;">WhatsApp ile Randevu &amp; Bilgi Al</a><div style="font-size:12px;color:#64748b;margin-top:16px;">${dkEscapeHtml(cfg.insta)}</div></main></body></html>`;
+      const html = `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${dkEscapeHtml(cfg.name)} | Bio Link</title></head><body style="margin:0;font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,#f0fdf4,#f8fafc);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;"><main style="max-width:420px;width:100%;background:#fff;border:1px solid #d1fae5;border-radius:26px;padding:32px 24px;text-align:center;box-shadow:0 20px 50px rgba(6,95,70,0.1);"><h1 style="margin:0 0 6px;font-size:24px;color:#0f172a;">${dkEscapeHtml(cfg.name)}</h1><div style="color:#047857;font-weight:700;font-size:14px;margin-bottom:12px;">${dkEscapeHtml(cfg.title)}</div><p style="color:#475569;font-size:14px;line-height:1.55;margin:0 0 18px;">${dkEscapeHtml(cfg.about)}</p><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:22px;">${tagsHtml}</div><a href="${waHref}" target="_blank" style="display:block;background:#065f46;color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:14px;margin-bottom:10px;">WhatsApp ile Randevu &amp; Bilgi Al</a><div style="font-size:12px;color:#64748b;margin-top:16px;">${dkEscapeHtml(cfg.insta)}</div></main></body></html>`;
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
