@@ -2846,7 +2846,7 @@ body:not(.app-locked) .header-clinical-actions {
       </div>
     </div>
 
-    <!-- Sağ Kolon: 3 Saniyede Bir Değişen Lüks Stüdyo Ekranı (TV) -->
+    <!-- Sağ Kolon: 4 Saniyede Bir Değişen Tam Opak 8 Ekranlı Lüks Stüdyo TV -->
     <div id="dk-studio-tv-wrap" style="max-width: 560px; width: 100%; margin: 0 auto; position: relative;">
       <style>
         .dk-tv-bezel {
@@ -2907,7 +2907,7 @@ body:not(.app-locked) .header-clinical-actions {
           border-radius: 17px;
           overflow: hidden;
           position: relative;
-          min-height: 332px;
+          height: 344px;
           box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
         }
         .dk-tv-progress-track {
@@ -2916,8 +2916,8 @@ body:not(.app-locked) .header-clinical-actions {
           left: 0;
           right: 0;
           height: 2.5px;
-          background: rgba(5, 150, 105, 0.12);
-          z-index: 6;
+          background: rgba(5, 150, 105, 0.14);
+          z-index: 10;
           overflow: hidden;
         }
         .dk-tv-progress-bar {
@@ -2927,25 +2927,70 @@ body:not(.app-locked) .header-clinical-actions {
         }
         .dk-tv-slides {
           position: relative;
-          min-height: 332px;
+          width: 100%;
+          height: 100%;
         }
         .dk-tv-slide {
           position: absolute;
           inset: 0;
           padding: 20px 20px 18px;
+          background: #ffffff;
           opacity: 0;
-          transform: translateY(10px) scale(0.985);
+          visibility: hidden;
           pointer-events: none;
-          transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+          z-index: 1;
+          transform: translateY(8px);
+          transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.42s;
           display: flex;
           flex-direction: column;
           justify-content: space-between;
         }
+        .dk-tv-slide.dk-tv-msg-dark {
+          background: radial-gradient(circle at 80% 20%, #0d5c46 0%, #05291f 62%, #02140f 100%);
+          color: #ffffff;
+          justify-content: center;
+          padding: 28px 26px;
+        }
+        .dk-tv-slide.dk-tv-msg-pearl {
+          background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%);
+          color: #0f172a;
+          justify-content: center;
+          padding: 28px 26px;
+        }
         .dk-tv-slide.is-active {
-          position: relative;
           opacity: 1;
-          transform: translateY(0) scale(1);
+          visibility: visible;
           pointer-events: auto;
+          z-index: 2;
+          transform: translateY(0);
+          transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+        }
+        .dk-tv-kchunk {
+          display: inline-block;
+          opacity: 0;
+          transform: translateY(8px);
+          transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .dk-tv-slide.is-active .dk-tv-kchunk {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        .dk-tv-msg-kicker {
+          font-family: 'Plus Jakarta Sans', sans-serif;
+          font-size: 10.5px;
+          font-weight: 800;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          margin-bottom: 14px;
+          display: inline-block;
+        }
+        .dk-tv-msg-quote {
+          font-family: 'Plus Jakarta Sans', sans-serif;
+          font-size: clamp(17.5px, 2.2vw, 21px);
+          font-weight: 700;
+          line-height: 1.48;
+          letter-spacing: -0.02em;
+          margin: 0;
         }
         .dk-tv-slide-head {
           display: flex;
@@ -2956,7 +3001,9 @@ body:not(.app-locked) .header-clinical-actions {
           margin-bottom: 12px;
           border-bottom: 1px solid #f1f5f9;
         }
-        .dk-tv-slide-tag { white-space: nowrap; flex-shrink: 0; 
+        .dk-tv-slide-tag {
+          white-space: nowrap;
+          flex-shrink: 0;
           font-family: 'Plus Jakarta Sans', sans-serif;
           font-size: 10.5px;
           font-weight: 800;
@@ -2970,36 +3017,31 @@ body:not(.app-locked) .header-clinical-actions {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 10px;
+          gap: 12px;
           padding: 12px 6px 0;
         }
-        .dk-tv-channels {
+        .dk-tv-bars {
           display: flex;
           align-items: center;
           gap: 6px;
         }
-        .dk-tv-ch-btn {
-          height: 26px;
-          padding: 0 10px;
+        .dk-tv-bar-btn {
+          width: 18px;
+          height: 5px;
+          padding: 0;
           border-radius: 999px;
-          border: 1px solid rgba(255, 255, 255, 0.14);
-          background: rgba(255, 255, 255, 0.06);
-          color: rgba(255, 255, 255, 0.72);
-          font-family: 'Plus Jakarta Sans', sans-serif;
-          font-size: 11px;
-          font-weight: 700;
+          border: none;
+          background: rgba(255, 255, 255, 0.22);
           cursor: pointer;
-          transition: all 0.25s ease;
+          transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
         }
-        .dk-tv-ch-btn:hover {
-          border-color: rgba(52, 211, 153, 0.5);
-          color: #ffffff;
+        .dk-tv-bar-btn:hover {
+          background: rgba(110, 231, 183, 0.65);
         }
-        .dk-tv-ch-btn.is-active {
-          background: #059669;
-          border-color: #34d399;
-          color: #ffffff;
-          box-shadow: 0 4px 12px rgba(5, 150, 105, 0.45);
+        .dk-tv-bar-btn.is-active {
+          width: 34px;
+          background: #10b981;
+          box-shadow: 0 0 10px rgba(16, 185, 129, 0.55);
         }
         .dk-tv-arrows {
           display: flex;
@@ -3045,6 +3087,11 @@ body:not(.app-locked) .header-clinical-actions {
           box-shadow: 0 10px 22px rgba(2, 20, 15, 0.35);
           border-top: 1px solid rgba(110, 231, 183, 0.28);
         }
+        @media (max-width: 520px) {
+          .dk-tv-screen { height: 374px; }
+          .dk-tv-bar-btn { width: 12px; }
+          .dk-tv-bar-btn.is-active { width: 24px; }
+        }
       </style>
 
       <!-- Obsidyen-Zümrüt Monitör Kasası -->
@@ -3061,12 +3108,12 @@ body:not(.app-locked) .header-clinical-actions {
           </div>
 
           <div class="dk-tv-slides">
-            <!-- SLAYT 01 / 05: 7 Günlük Türk Mutfağı Beslenme Planlayıcı -->
+            <!-- SAHNE 1: 7 Günlük Türk Mutfağı Beslenme Planlayıcı -->
             <div class="dk-tv-slide is-active" data-tv-slide="0">
               <div>
                 <div class="dk-tv-slide-head">
                   <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:800;color:#0f172a;">7 Günlük Türk Mutfağı Planlayıcı</span>
-                  <span class="dk-tv-slide-tag">01 / 05 | 1.680 kcal</span>
+                  <span class="dk-tv-slide-tag">1.680 kcal</span>
                 </div>
                 <div style="height:6px;border-radius:999px;overflow:hidden;display:flex;gap:3px;margin-bottom:7px;">
                   <span style="flex:40;background:#059669;"></span>
@@ -3092,12 +3139,25 @@ body:not(.app-locked) .header-clinical-actions {
               </div>
             </div>
 
-            <!-- SLAYT 02 / 05: Biyokimya & HOMA-IR Değerlendirme Konsolu -->
-            <div class="dk-tv-slide" data-tv-slide="1">
+            <!-- SAHNE 2: Samimi Mesaj (Koyu Zümrüt Sahne) -->
+            <div class="dk-tv-slide dk-tv-msg-dark" data-tv-slide="1">
+              <span class="dk-tv-msg-kicker dk-tv-kchunk" style="color:#6ee7b7;transition-delay:0ms;">MESAİ SONRASI ÖZGÜRLÜK</span>
+              <p class="dk-tv-msg-quote">
+                <span class="dk-tv-kchunk" style="transition-delay:110ms;">Akşam seanslarınız bittikten sonra</span>
+                <span class="dk-tv-kchunk" style="transition-delay:220ms;">saatlerce Word ve Excel tablolarıyla</span>
+                <span class="dk-tv-kchunk" style="transition-delay:330ms;color:#6ee7b7;">uğraşmayın.</span>
+                <span class="dk-tv-kchunk" style="transition-delay:440ms;">DiyetKalfa, danışanınızın listesini ve</span>
+                <span class="dk-tv-kchunk" style="transition-delay:550ms;">alışveriş planını</span>
+                <span class="dk-tv-kchunk" style="transition-delay:660ms;color:#34d399;">saniyeler içinde hazırlar.</span>
+              </p>
+            </div>
+
+            <!-- SAHNE 3: Biyokimya & HOMA-IR Değerlendirme Konsolu -->
+            <div class="dk-tv-slide" data-tv-slide="2">
               <div>
                 <div class="dk-tv-slide-head">
                   <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:800;color:#0f172a;">Biyokimya &amp; HOMA-IR Konsolu</span>
-                  <span class="dk-tv-slide-tag">02 / 05 | REFERANS</span>
+                  <span class="dk-tv-slide-tag">REFERANS</span>
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
                   <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;">
@@ -3120,12 +3180,12 @@ body:not(.app-locked) .header-clinical-actions {
               <div style="font-size:11px;color:#64748b;margin-top:10px;">Formül: (94 × 11,2) / 405 | Beslenme planlama karar desteğidir.</div>
             </div>
 
-            <!-- SLAYT 03 / 05: Türkomp 13.440+ & Akıllı Besin Değişim Cetveli -->
-            <div class="dk-tv-slide" data-tv-slide="2">
+            <!-- SAHNE 4: Türkomp 13.440+ & Akıllı Besin Değişim Cetveli -->
+            <div class="dk-tv-slide" data-tv-slide="3">
               <div>
                 <div class="dk-tv-slide-head">
                   <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:800;color:#0f172a;">Türkomp 13.440+ &amp; Değişim Cetveli</span>
-                  <span class="dk-tv-slide-tag">03 / 05 | EŞDEĞERLİK</span>
+                  <span class="dk-tv-slide-tag">EŞDEĞERLİK</span>
                 </div>
                 <div style="background:#ecfdf5;border:1px solid rgba(5,150,105,0.22);border-radius:11px;padding:10px 13px;font-size:12px;font-weight:700;color:#065f46;margin-bottom:10px;">
                   1 Ekmek Değişimi: 68 kcal | 15 g Karbonhidrat | 2 g Protein
@@ -3145,12 +3205,25 @@ body:not(.app-locked) .header-clinical-actions {
               <div style="font-size:11px;color:#64748b;margin-top:10px;">Kalori ve makro dengesini bozmadan anlık porsiyon dönüşümü.</div>
             </div>
 
-            <!-- SLAYT 04 / 05: Cam Matara Hidrasyon & Reyon Bazlı Pazar Listesi -->
-            <div class="dk-tv-slide" data-tv-slide="3">
+            <!-- SAHNE 5: Samimi Mesaj (İnci Sahne) -->
+            <div class="dk-tv-slide dk-tv-msg-pearl" data-tv-slide="4">
+              <span class="dk-tv-msg-kicker dk-tv-kchunk" style="color:#059669;transition-delay:0ms;">SÜRDÜRÜLEBİLİR EV MUTFAĞI</span>
+              <p class="dk-tv-msg-quote" style="color:#0f172a;">
+                <span class="dk-tv-kchunk" style="transition-delay:110ms;">Karmaşık kalori tabloları yerine</span>
+                <span class="dk-tv-kchunk" style="transition-delay:220ms;">danışanınızın evinde pişen</span>
+                <span class="dk-tv-kchunk" style="transition-delay:330ms;color:#059669;">tencere yemekleriyle</span>
+                <span class="dk-tv-kchunk" style="transition-delay:440ms;">sürdürülebilir listeler oluşturun;</span>
+                <span class="dk-tv-kchunk" style="transition-delay:550ms;">uyum oranını ilk haftadan</span>
+                <span class="dk-tv-kchunk" style="transition-delay:660ms;color:#047857;">yükseltin.</span>
+              </p>
+            </div>
+
+            <!-- SAHNE 6: Cam Matara Hidrasyon & Reyon Bazlı Pazar Listesi -->
+            <div class="dk-tv-slide" data-tv-slide="5">
               <div>
                 <div class="dk-tv-slide-head">
                   <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:800;color:#0f172a;">Cam Matara &amp; Reyon Pazar Listesi</span>
-                  <span class="dk-tv-slide-tag">04 / 05 | %75 SU</span>
+                  <span class="dk-tv-slide-tag">%75 SU</span>
                 </div>
                 <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:12px;align-items:center;">
                   <div style="background:linear-gradient(145deg,#062c21 0%,#031711 100%);border-radius:14px;padding:12px;text-align:center;color:#ffffff;">
@@ -3178,12 +3251,24 @@ body:not(.app-locked) .header-clinical-actions {
               <div style="font-size:11px;color:#64748b;margin-top:10px;">7 günlük menüden tek tıkla 4 reyonlu alışveriş listesi.</div>
             </div>
 
-            <!-- SLAYT 05 / 05: Marka Antetli A4 PDF Çıktı & Danışan Kasası -->
-            <div class="dk-tv-slide" data-tv-slide="4">
+            <!-- SAHNE 7: Samimi Mesaj (Koyu Zümrüt Sahne) -->
+            <div class="dk-tv-slide dk-tv-msg-dark" data-tv-slide="6">
+              <span class="dk-tv-msg-kicker dk-tv-kchunk" style="color:#6ee7b7;transition-delay:0ms;">6698 SAYILI KVKK GÜVENCESİ</span>
+              <p class="dk-tv-msg-quote">
+                <span class="dk-tv-kchunk" style="transition-delay:110ms;">Danışan kayıtlarınız harici sunuculara</span>
+                <span class="dk-tv-kchunk" style="transition-delay:220ms;color:#6ee7b7;">gönderilmez;</span>
+                <span class="dk-tv-kchunk" style="transition-delay:330ms;">6698 sayılı KVKK uyumlu</span>
+                <span class="dk-tv-kchunk" style="transition-delay:440ms;">yerel kasanızda yalnızca</span>
+                <span class="dk-tv-kchunk" style="transition-delay:550ms;color:#34d399;">sizin cihazınızda güvenle saklanır.</span>
+              </p>
+            </div>
+
+            <!-- SAHNE 8: Marka Antetli A4 PDF Çıktı & Randevu Hatırlatma -->
+            <div class="dk-tv-slide" data-tv-slide="7">
               <div>
                 <div class="dk-tv-slide-head">
                   <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:800;color:#0f172a;">Marka Antetli A4 PDF &amp; Kasa</span>
-                  <span class="dk-tv-slide-tag">05 / 05 | A4 PDF</span>
+                  <span class="dk-tv-slide-tag">A4 PDF</span>
                 </div>
                 <div style="border:1.5px solid #e2e8f0;border-top:3px solid #059669;border-radius:12px;padding:12px 14px;background:#ffffff;margin-bottom:10px;">
                   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -3208,14 +3293,17 @@ body:not(.app-locked) .header-clinical-actions {
           </div>
         </div>
 
-        <!-- Alt Kanal Kumandası -->
+        <!-- Numarasız Minimalist Alt Çizgi Göstergeler & İnce Oklar -->
         <div class="dk-tv-controls">
-          <div class="dk-tv-channels" role="tablist" aria-label="Platform Sahne Kanalları">
-            <button type="button" class="dk-tv-ch-btn is-active" data-tv-ch="0" onclick="dkTvGoTo(0)">01</button>
-            <button type="button" class="dk-tv-ch-btn" data-tv-ch="1" onclick="dkTvGoTo(1)">02</button>
-            <button type="button" class="dk-tv-ch-btn" data-tv-ch="2" onclick="dkTvGoTo(2)">03</button>
-            <button type="button" class="dk-tv-ch-btn" data-tv-ch="3" onclick="dkTvGoTo(3)">04</button>
-            <button type="button" class="dk-tv-ch-btn" data-tv-ch="4" onclick="dkTvGoTo(4)">05</button>
+          <div class="dk-tv-bars" role="tablist" aria-label="Platform Sahne Göstergeleri">
+            <button type="button" class="dk-tv-bar-btn is-active" data-tv-ch="0" onclick="dkTvGoTo(0)" aria-label="Sahne 1"></button>
+            <button type="button" class="dk-tv-bar-btn" data-tv-ch="1" onclick="dkTvGoTo(1)" aria-label="Sahne 2"></button>
+            <button type="button" class="dk-tv-bar-btn" data-tv-ch="2" onclick="dkTvGoTo(2)" aria-label="Sahne 3"></button>
+            <button type="button" class="dk-tv-bar-btn" data-tv-ch="3" onclick="dkTvGoTo(3)" aria-label="Sahne 4"></button>
+            <button type="button" class="dk-tv-bar-btn" data-tv-ch="4" onclick="dkTvGoTo(4)" aria-label="Sahne 5"></button>
+            <button type="button" class="dk-tv-bar-btn" data-tv-ch="5" onclick="dkTvGoTo(5)" aria-label="Sahne 6"></button>
+            <button type="button" class="dk-tv-bar-btn" data-tv-ch="6" onclick="dkTvGoTo(6)" aria-label="Sahne 7"></button>
+            <button type="button" class="dk-tv-bar-btn" data-tv-ch="7" onclick="dkTvGoTo(7)" aria-label="Sahne 8"></button>
           </div>
           <div class="dk-tv-arrows">
             <button type="button" id="dk-tv-prev" class="dk-tv-arrow-btn" onclick="dkTvStep(-1)" aria-label="Önceki Sahne">
@@ -3237,8 +3325,8 @@ body:not(.app-locked) .header-clinical-actions {
       <script>
       (function() {
         var idx = 0;
-        var total = 5;
-        var duration = 3000;
+        var total = 8;
+        var duration = 4000;
         var paused = false;
         var elapsed = 0;
         var lastTick = Date.now();
@@ -3250,7 +3338,7 @@ body:not(.app-locked) .header-clinical-actions {
           document.querySelectorAll('#dk-studio-tv-wrap .dk-tv-slide').forEach(function(s) {
             s.classList.toggle('is-active', parseInt(s.getAttribute('data-tv-slide'), 10) === idx);
           });
-          document.querySelectorAll('#dk-studio-tv-wrap .dk-tv-ch-btn').forEach(function(b) {
+          document.querySelectorAll('#dk-studio-tv-wrap .dk-tv-bar-btn').forEach(function(b) {
             b.classList.toggle('is-active', parseInt(b.getAttribute('data-tv-ch'), 10) === idx);
           });
           var bar = document.getElementById('dk-tv-progress-bar');
@@ -11890,7 +11978,7 @@ function handleModalLogin(e) {
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }
 </script>
-  <script src="diyetkalfa_legal_modal.js?v=20261214b"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261214c"></script>
   <script src="diyetkalfa_luxury_showcase.js"></script>
 
 <!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-START -->

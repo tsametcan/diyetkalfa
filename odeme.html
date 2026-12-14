@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <style id="dk-zero-flash">html, body { background-color: #f8fafc !important; color: #0f172a; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; } @view-transition { navigation: auto; }</style>
+  <meta charset="UTF-8">
+  <script src="diyetkalfa_notify.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Güvenli Lisans Ödeme | DiyetKalfa</title>
+  <meta name="description" content="DiyetKalfa 256-Bit SSL şifreli güvenli lisans ödeme ve anında çalışma alanı aktivasyonu.">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(5, 150, 105, 0.08) 0%, transparent 65%), #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    .dk-pay-shell {
+      max-width: 1080px;
+      margin: 36px auto 64px;
+      padding: 0 20px;
+    }
+    .dk-pay-head {
+      margin-bottom: 26px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .dk-pay-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #059669;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .dk-pay-head h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+    .dk-pay-head p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #475569;
+    }
+    .dk-pay-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      color: #334155;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .dk-pay-back:hover {
+      border-color: #059669;
+      color: #065f46;
+    }
+    .dk-pay-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .dk-pay-card {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 20px 50px -20px rgba(15, 23, 42, 0.08);
+    }
+    .dk-pay-sec-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dk-pay-group {
+      margin-bottom: 14px;
+    }
+    .dk-pay-label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .dk-pay-inp {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 11px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .dk-pay-inp:focus {
+      background: #ffffff;
+      border-color: #059669;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+    .dk-pay-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .dk-card-input-wrap {
+      position: relative;
+    }
+    .dk-card-brand-pill {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 7px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid rgba(5, 150, 105, 0.24);
+    }
+    .dk-inv-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f1f5f9;
+      padding: 5px;
+      border-radius: 13px;
+      margin-bottom: 14px;
+    }
+    .dk-inv-btn {
+      height: 38px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dk-inv-btn.is-active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+    .dk-pay-trust-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .dk-pay-trust-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: #f0fdf4;
+      border: 1px solid rgba(5, 150, 105, 0.2);
+      font-size: 12px;
+      font-weight: 700;
+      color: #065f46;
+    }
+    .dk-pay-submit {
+      width: 100%;
+      height: 52px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 12px 28px -8px rgba(5, 150, 105, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dk-pay-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px -8px rgba(5, 150, 105, 0.55);
+    }
+    .dk-pay-free-alt {
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dk-pay-free-alt:hover {
+      border-color: #059669;
+      color: #065f46;
+      background: #ecfdf5;
+    }
+    .dk-pay-summary {
+      position: sticky;
+      top: 102px;
+    }
+    .dk-sum-head {
+      background: linear-gradient(145deg, #06281e 0%, #02140f 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .dk-sum-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13.5px;
+      color: #475569;
+    }
+    .dk-sum-row strong {
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .dk-sum-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 14px;
+      margin-top: 4px;
+    }
+    .dk-sum-per-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .dk-sum-per-btn {
+      height: 34px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dk-sum-per-btn.is-active {
+      background: #065f46;
+      color: #ffffff;
+    }
+    @media (max-width: 900px) {
+      .dk-pay-grid { grid-template-columns: 1fr; }
+      .dk-pay-summary { position: static; }
+      .dk-pay-card { padding: 22px 18px; }
+    }
+    @media (max-width: 560px) {
+      .dk-pay-row-2, .dk-pay-trust-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="prefetch" href="cozumler.html">
+</head>
+<body>
+  <header class="app-header dk-top-architecture">
+    <div class="dk-main-command-header">
+      <div class="dk-command-inner">
+        <a href="index.html" class="dk-brand-pod" title="DiyetKalfa Beslenme Merkezi Karar Destek Sistemi">
+          <img src="logo.png" alt="DiyetKalfa" class="dk-embossed-logo">
+        </a>
+        <nav class="header-nav header-nav-links dk-segmented-nav">
+          <a href="index.html" class="dk-nav-pill">Ana Sayfa</a>
+          <a href="ozellikler.html" class="dk-nav-pill">Özellikler</a>
+          <div class="dropdown-solutions-container" style="position: relative; display: inline-block;">
+            <button type="button" id="btn-toggle-solutions" onclick="toggleSolutionsMenu(event)" class="dk-nav-pill">
+              <span>Çözümler</span>
+              <span id="solutions-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </button>
+            <div id="solutions-dropdown-panel" class="solutions-dropdown-box dk-bento-mega-menu"></div>
+          </div>
+          <a href="fiyatlar.html" class="dk-nav-pill">Fiyatlar</a>
+          <a href="sss.html" class="dk-nav-pill">SSS</a>
+          <a href="iletisim.html" class="dk-nav-pill">İletişim</a>
+        </nav>
+        <div class="header-actions dk-action-pod">
+          <a href="demo.html" class="dk-btn-sim">Canlı Demo</a>
+          <span class="dk-action-divider" aria-hidden="true"></span>
+          <a href="giris.html" class="dk-btn-login">Giriş Yap</a>
+          <a href="kayit.html?paket=ucretsiz" class="dk-btn-start"><span>Ücretsiz Başla</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="dk-pay-shell">
+    <div class="dk-pay-head">
+      <div>
+        <div class="dk-pay-eyebrow">256-BİT SSL GÜVENLİ ÖDEME STÜDYOSU</div>
+        <h1>Lisans Ödemesini Tamamlayın</h1>
+        <p>Ödeme onayı sonrası seçtiğiniz Kalfa paketi ve sınırsız danışan yetkiniz anında çalışma alanınıza tanımlanır.</p>
+      </div>
+      <a href="kayit.html" id="dk-pay-back-link" class="dk-pay-back">← Paket Seçimine Dön</a>
+    </div>
+
+    <div class="dk-pay-grid">
+      <!-- SOL SÜTUN: KART VE FATURA BİLGİLERİ -->
+      <section class="dk-pay-card" aria-label="Ödeme ve Fatura Formu">
+        <form id="dk-checkout-form" onsubmit="handleCheckoutSubmit(event)">
+          <h2 class="dk-pay-sec-title">
+            <span>1. Kart Bilgileri (3D Secure)</span>
+            <span style="font-size:11px;font-weight:700;color:#059669;">VISA | MASTERCARD | TROY</span>
+          </h2>
+
+          <div class="dk-pay-group">
+            <label class="dk-pay-label" for="pay-holder">Kart Üzerindeki Ad Soyad *</label>
+            <input type="text" id="pay-holder" class="dk-pay-inp" required placeholder="Adınız Soyadınız">
+          </div>
+
+          <div class="dk-pay-group">
+            <label class="dk-pay-label" for="pay-number">Kart Numarası *</label>
+            <div class="dk-card-input-wrap">
+              <input type="text" id="pay-number" class="dk-pay-inp" required maxlength="19" inputmode="numeric" placeholder="0000 0000 0000 0000" oninput="formatPayCardNumber(this)" style="padding-right: 104px; font-variant-numeric: tabular-nums;">
+              <span id="pay-card-brand" class="dk-card-brand-pill">KART</span>
+            </div>
+          </div>
+
+          <div class="dk-pay-row-2">
+            <div class="dk-pay-group">
+              <label class="dk-pay-label" for="pay-exp">Son Kullanma Tarihi (AA/YY) *</label>
+              <input type="text" id="pay-exp" class="dk-pay-inp" required maxlength="5" inputmode="numeric" placeholder="08/29" oninput="formatPayExp(this)">
+            </div>
+            <div class="dk-pay-group">
+              <label class="dk-pay-label" for="pay-cvc">Güvenlik Kodu (CVC / CVV) *</label>
+              <input type="password" id="pay-cvc" class="dk-pay-inp" required maxlength="4" inputmode="numeric" placeholder="***">
+            </div>
+          </div>
+
+          <div style="border-top: 1px solid #f1f5f9; margin: 20px 0 18px; padding-top: 18px;">
+            <h2 class="dk-pay-sec-title">
+              <span>2. Kurumsal e-Fatura / Vergi Bilgisi</span>
+              <span style="font-size:11px;font-weight:600;color:#64748b;">e-Arşiv &amp; e-Fatura</span>
+            </h2>
+            <div class="dk-inv-toggle" role="tablist" aria-label="Fatura Tipi">
+              <button type="button" id="inv-btn-bireysel" class="dk-inv-btn is-active" onclick="setInvoiceType('bireysel')">Bireysel / Şahıs</button>
+              <button type="button" id="inv-btn-sirket" class="dk-inv-btn" onclick="setInvoiceType('sirket')">Şirket / Merkez</button>
+            </div>
+            <input type="hidden" id="pay-invoice-type" value="bireysel">
+
+            <div id="inv-fields-bireysel">
+              <div class="dk-pay-row-2">
+                <div class="dk-pay-group">
+                  <label class="dk-pay-label" for="inv-tckn">T.C. Kimlik No (Opsiyonel)</label>
+                  <input type="text" id="inv-tckn" class="dk-pay-inp" maxlength="11" inputmode="numeric" placeholder="11 haneli numara">
+                </div>
+                <div class="dk-pay-group">
+                  <label class="dk-pay-label" for="inv-city">İl / İlçe *</label>
+                  <input type="text" id="inv-city" class="dk-pay-inp" required placeholder="Örn. İstanbul / Kadıköy">
+                </div>
+              </div>
+            </div>
+
+            <div id="inv-fields-sirket" style="display: none;">
+              <div class="dk-pay-group">
+                <label class="dk-pay-label" for="inv-company">Firma / Merkez Ünvanı</label>
+                <input type="text" id="inv-company" class="dk-pay-inp" placeholder="Resmi şirket veya merkez ünvanı">
+              </div>
+              <div class="dk-pay-row-2">
+                <div class="dk-pay-group">
+                  <label class="dk-pay-label" for="inv-tax-office">Vergi Dairesi</label>
+                  <input type="text" id="inv-tax-office" class="dk-pay-inp" placeholder="Örn. Kadıköy V.D.">
+                </div>
+                <div class="dk-pay-group">
+                  <label class="dk-pay-label" for="inv-tax-no">Vergi Numarası</label>
+                  <input type="text" id="inv-tax-no" class="dk-pay-inp" maxlength="11" inputmode="numeric" placeholder="10 haneli vergi no">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dk-pay-trust-strip">
+            <div class="dk-pay-trust-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>256-Bit SSL Şifreli Ödeme</span>
+            </div>
+            <div class="dk-pay-trust-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              <span>14 Gün Koşulsuz İade Güvencesi</span>
+            </div>
+          </div>
+
+          <label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:16px;font-size:12.5px;color:#475569;line-height:1.5;cursor:pointer;">
+            <input type="checkbox" id="pay-contract-check" required style="margin-top:3px;width:16px;height:16px;accent-color:#059669;flex-shrink:0;">
+            <span><a href="javascript:void(0)" onclick="openLegalModal('distance')" style="color:#047857;font-weight:700;text-decoration:underline;">Mesafeli Satış Sözleşmesi</a> ve <a href="javascript:void(0)" onclick="openLegalModal('refund')" style="color:#047857;font-weight:700;text-decoration:underline;">14 Gün Koşulsuz İade Koşulları</a>'nı okudum, onaylıyorum. *</span>
+          </label>
+
+          <div id="pay-inline-err" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:10px 14px;border-radius:10px;font-size:12.5px;font-weight:700;margin-bottom:12px;"></div>
+
+          <button type="submit" id="btn-complete-payment" class="dk-pay-submit">Ödemeyi Tamamla ve Lisansı Başlat &rarr;</button>
+          <button type="button" onclick="continueWithFreePlan()" class="dk-pay-free-alt">Şimdilik 3 danışanlık ücretsiz planla devam et</button>
+        </form>
+      </section>
+
+      <!-- SAĞ SÜTUN: SİPARİŞ VE LİSANS ÖZETİ -->
+      <aside class="dk-pay-card dk-pay-summary" aria-label="Sipariş ve Lisans Özeti">
+        <div class="dk-sum-head">
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:0.1em;color:#6ee7b7;text-transform:uppercase;margin-bottom:6px;">SEÇİLİ LİSANS PAKETİ</div>
+          <div id="sum-plan-name" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;line-height:1.2;margin-bottom:8px;">Kalfa Profesyonel</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:11px;font-weight:700;background:rgba(16,185,129,0.2);border:1px solid rgba(110,231,183,0.35);color:#6ee7b7;padding:3px 10px;border-radius:999px;">Sınırsız Danışan</span>
+            <span id="sum-mod-badge" style="font-size:11px;font-weight:700;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);color:#ffffff;padding:3px 10px;border-radius:999px;">9 Gelişmiş Modül</span>
+          </div>
+        </div>
+
+        <div class="dk-sum-per-bar" role="tablist" aria-label="Dönem Değiştir">
+          <button type="button" id="sum-per-aylik" class="dk-sum-per-btn is-active" onclick="setCheckoutPeriod('aylik')">Aylık</button>
+          <button type="button" id="sum-per-6-aylik" class="dk-sum-per-btn" onclick="setCheckoutPeriod('6-aylik')">6 Aylık (%15)</button>
+          <button type="button" id="sum-per-yillik" class="dk-sum-per-btn" onclick="setCheckoutPeriod('yillik')">Yıllık (%25)</button>
+        </div>
+
+        <div class="dk-sum-row">
+          <span>Danışan Kapasitesi</span>
+          <strong style="color:#059669;">Sınırsız Aktif Danışan</strong>
+        </div>
+        <div class="dk-sum-row">
+          <span>Açık Panel Kapsamı</span>
+          <strong id="sum-mod-text">9 Gelişmiş Modül</strong>
+        </div>
+        <div class="dk-sum-row">
+          <span>Abonelik Dönemi</span>
+          <strong id="sum-period-label">Aylık</strong>
+        </div>
+        <div class="dk-sum-row">
+          <span>Aylık Karşılık</span>
+          <strong id="sum-monthly-eq">₺2.190 / Ay</strong>
+        </div>
+        <div class="dk-sum-row" style="border-bottom:none;">
+          <span>KDV (%20)</span>
+          <strong>Dahil (Resmi e-Fatura)</strong>
+        </div>
+
+        <div class="dk-sum-total">
+          <div>
+            <div style="font-size:12px;font-weight:700;color:#64748b;">Ödenecek Toplam</div>
+            <div style="font-size:11px;color:#059669;font-weight:600;">KDV Dahil Tek Ödeme</div>
+          </div>
+          <div id="sum-total-price" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums;">₺2.190</div>
+        </div>
+
+        <div style="margin-top:16px;padding:12px 14px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;font-size:12px;color:#475569;line-height:1.5;">
+          <strong style="color:#0f172a;">Anında Aktivasyon:</strong> Ödemeniz onaylandığında lisans anahtarınız otomatik olarak hesabınıza işlenir ve panel tüm seçili modüllerle açılır.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="section-contact" class="dk-light-footer no-cta-stage">
+    <div class="dk-lf-inner">
+      <div class="dk-lf-legal-box">
+        <strong>Yasal Uyarı &amp; Tıbbi Sorumluluk Reddi:</strong> DiyetKalfa, yalnızca yetkili beslenme uzmanlarının planlama süreçlerini kolaylaştıran bir karar destek yazılımıdır; tıbbi tanı veya tedavi amacı taşımaz.
+      </div>
+      <div class="dk-lf-bottom"><span>© 2026 DiyetKalfa Yazılım ve Teknoloji Hizmetleri | Türkiye</span></div>
+    </div>
+  </footer>
+
+  <script src="diyetkalfa_license_db.js?v=20261213x"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261214c"></script>
+  <script>
+    var DK_CHECKOUT_CATALOG = {
+      baslangic: {
+        name: 'Kalfa Başlangıç',
+        modules: '6 Çekirdek Modül',
+        prices: {
+          aylik: { total: '₺1.290', eq: '₺1.290 / Ay', label: 'Aylık', days: 30, code: '01M' },
+          '6-aylik': { total: '₺6.570', eq: 'Aylık ₺1.095', label: '6 Aylık (%15 Avantaj)', days: 180, code: '06M' },
+          yillik: { total: '₺11.610', eq: 'Aylık ₺968', label: 'Yıllık (%25 Avantaj)', days: 365, code: '12M' }
+        },
+        shortCode: 'BAS'
+      },
+      profesyonel: {
+        name: 'Kalfa Profesyonel',
+        modules: '9 Gelişmiş Modül',
+        prices: {
+          aylik: { total: '₺2.190', eq: '₺2.190 / Ay', label: 'Aylık', days: 30, code: '01M' },
+          '6-aylik': { total: '₺11.160', eq: 'Aylık ₺1.860', label: '6 Aylık (%15 Avantaj)', days: 180, code: '06M' },
+          yillik: { total: '₺19.710', eq: 'Aylık ₺1.643', label: 'Yıllık (%25 Avantaj)', days: 365, code: '12M' }
+        },
+        shortCode: 'PRO'
+      },
+      kurumsal: {
+        name: 'Kalfa Kurumsal',
+        modules: '12 Tam Modül',
+        prices: {
+          aylik: { total: '₺3.490', eq: '₺3.490 / Ay', label: 'Aylık', days: 30, code: '01M' },
+          '6-aylik': { total: '₺17.790', eq: 'Aylık ₺2.965', label: '6 Aylık (%15 Avantaj)', days: 180, code: '06M' },
+          yillik: { total: '₺31.410', eq: 'Aylık ₺2.618', label: 'Yıllık (%25 Avantaj)', days: 365, code: '12M' }
+        },
+        shortCode: 'KRM'
+      }
+    };
+
+    var dkCoState = { paket: 'profesyonel', donem: 'aylik' };
+
+    function renderCheckoutSummary() {
+      var pkg = DK_CHECKOUT_CATALOG[dkCoState.paket] || DK_CHECKOUT_CATALOG.profesyonel;
+      var pr = pkg.prices[dkCoState.donem] || pkg.prices.aylik;
+
+      var setTxt = function(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('sum-plan-name', pkg.name);
+      setTxt('sum-mod-badge', pkg.modules);
+      setTxt('sum-mod-text', pkg.modules);
+      setTxt('sum-period-label', pr.label);
+      setTxt('sum-monthly-eq', pr.eq);
+      setTxt('sum-total-price', pr.total);
+
+      ['aylik', '6-aylik', 'yillik'].forEach(function(p) {
+        var btn = document.getElementById('sum-per-' + p);
+        if (btn) btn.classList.toggle('is-active', p === dkCoState.donem);
+      });
+      var back = document.getElementById('dk-pay-back-link');
+      if (back) back.href = 'kayit.html?paket=' + encodeURIComponent(dkCoState.paket) + '&donem=' + encodeURIComponent(dkCoState.donem);
+    }
+
+    function setCheckoutPeriod(per) {
+      dkCoState.donem = (per === '6-aylik' || per === 'yillik') ? per : 'aylik';
+      renderCheckoutSummary();
+    }
+
+    function setInvoiceType(type) {
+      var isCorp = (type === 'sirket');
+      var hid = document.getElementById('pay-invoice-type');
+      if (hid) hid.value = isCorp ? 'sirket' : 'bireysel';
+      document.getElementById('inv-btn-bireysel').classList.toggle('is-active', !isCorp);
+      document.getElementById('inv-btn-sirket').classList.toggle('is-active', isCorp);
+      document.getElementById('inv-fields-bireysel').style.display = isCorp ? 'none' : 'block';
+      document.getElementById('inv-fields-sirket').style.display = isCorp ? 'block' : 'none';
+      var cityInp = document.getElementById('inv-city');
+      if (cityInp) cityInp.required = !isCorp;
+    }
+
+    function formatPayCardNumber(inp) {
+      var digits = (inp.value || '').replace(/\D/g, '').slice(0, 16);
+      inp.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+      var pill = document.getElementById('pay-card-brand');
+      if (!pill) return;
+      if (digits.startsWith('4')) pill.textContent = 'VISA';
+      else if (/^(5[1-5]|2[2-7])/.test(digits)) pill.textContent = 'MASTERCARD';
+      else if (/^(9792|65)/.test(digits)) pill.textContent = 'TROY';
+      else pill.textContent = 'KART';
+    }
+
+    function formatPayExp(inp) {
+      var d = (inp.value || '').replace(/\D/g, '').slice(0, 4);
+      if (d.length >= 3) inp.value = d.slice(0, 2) + '/' + d.slice(2);
+      else inp.value = d;
+    }
+
+    function handleCheckoutSubmit(e) {
+      if (e) e.preventDefault();
+      var err = document.getElementById('pay-inline-err');
+      var showErr = function(m) { if (err) { err.textContent = m; err.style.display = 'block'; } };
+      if (err) err.style.display = 'none';
+
+      var holder = (document.getElementById('pay-holder').value || '').trim();
+      var num = (document.getElementById('pay-number').value || '').replace(/\D/g, '');
+      var exp = (document.getElementById('pay-exp').value || '').trim();
+      var cvc = (document.getElementById('pay-cvc').value || '').replace(/\D/g, '');
+
+      if (holder.length < 3) { showErr('Lütfen kart üzerindeki ad soyad bilgisini giriniz.'); return; }
+      if (num.length < 16) { showErr('Lütfen 16 haneli geçerli kart numarası giriniz.'); return; }
+      if (!/^\d{2}\/\d{2}$/.test(exp)) { showErr('Son kullanma tarihini AA/YY formatında giriniz.'); return; }
+      if (cvc.length < 3) { showErr('Lütfen 3 veya 4 haneli CVC/CVV kodunu giriniz.'); return; }
+
+      var pkg = DK_CHECKOUT_CATALOG[dkCoState.paket] || DK_CHECKOUT_CATALOG.profesyonel;
+      var pr = pkg.prices[dkCoState.donem] || pkg.prices.aylik;
+      var expIso = new Date(Date.now() + pr.days * 86400000).toISOString();
+
+      try {
+        var sess = JSON.parse(localStorage.getItem('dk_user_session') || '{}');
+        sess.name = sess.name || holder;
+        sess.plan = pkg.name;
+        sess.planSlug = dkCoState.paket;
+        sess.expiresAt = expIso;
+        sess.paid = true;
+        localStorage.setItem('dk_user_session', JSON.stringify(sess));
+        localStorage.setItem('dk_license_status', 'active');
+        localStorage.setItem('dk_license_plan', pkg.name);
+        localStorage.setItem('dk_license_plan_slug', dkCoState.paket);
+        localStorage.setItem('dk_license_days', String(pr.days));
+        localStorage.setItem('dk_license_expiry', expIso);
+        localStorage.setItem('dk_license_expires_at', expIso);
+      } catch (ex) {}
+
+      if (typeof dkNotify === 'function') dkNotify('Ödeme onaylandı, ' + pkg.name + ' lisansınız aktif edildi.', 'success');
+      window.location.href = 'panel.html?entry=paid&plan=' + encodeURIComponent(dkCoState.paket);
+    }
+
+    function continueWithFreePlan() {
+      try {
+        var expIso = '2099-12-31T23:59:59.000Z';
+        var sess = JSON.parse(localStorage.getItem('dk_user_session') || '{}');
+        sess.plan = 'Kalfa Ücretsiz';
+        sess.planSlug = 'ucretsiz';
+        sess.expiresAt = expIso;
+        localStorage.setItem('dk_user_session', JSON.stringify(sess));
+        localStorage.setItem('dk_license_status', 'active');
+        localStorage.setItem('dk_license_plan', 'Kalfa Ücretsiz');
+        localStorage.setItem('dk_license_plan_slug', 'ucretsiz');
+        localStorage.setItem('dk_license_expiry', expIso);
+        localStorage.setItem('dk_license_expires_at', expIso);
+      } catch (ex) {}
+      window.location.href = 'panel.html?entry=register&plan=ucretsiz';
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      try {
+        var q = new URLSearchParams(window.location.search);
+        var pending = JSON.parse(localStorage.getItem('dk_pending_checkout') || '{}') || {};
+        var pSlug = (q.get('paket') || pending.planSlug || 'profesyonel').toLowerCase();
+        var per = (q.get('donem') || pending.period || 'aylik').toLowerCase();
+        if (per === '1-yillik') per = 'yillik';
+        if (!DK_CHECKOUT_CATALOG[pSlug]) pSlug = 'profesyonel';
+        dkCoState.paket = pSlug;
+        dkCoState.donem = (per === '6-aylik' || per === 'yillik') ? per : 'aylik';
+        if (pending.name) {
+          var hInp = document.getElementById('pay-holder');
+          if (hInp && !hInp.value) hInp.value = pending.name;
+        }
+        if (pending.clinic) {
+          var cInp = document.getElementById('inv-company');
+          if (cInp && !cInp.value) cInp.value = pending.clinic;
+        }
+      } catch (e) {}
+      renderCheckoutSummary();
+    });
+  </script>
+</body>
+</html>

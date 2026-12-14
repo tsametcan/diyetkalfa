@@ -5141,14 +5141,14 @@ a.dk-brand-pod, .dk-brand-pod {
   }
 
   /* ========================================================================== */
-  /* GERÇEK PAKET KAPASİTE & MODÜL KISITLAMA MOTORU (3 / 50 / 150 / SINIRSIZ)   */
+  /* GERÇEK PAKET KAPASİTE & MODÜL KISITLAMA MOTORU (3 / 6 / 9 / 12 MODÜL)      */
   /* ========================================================================== */
   window.DKPlanGuard = (function() {
     var PLANS = {
       ucretsiz: {
         slug: 'ucretsiz',
         name: 'Kalfa Ücretsiz',
-        badge: 'Kalfa Ücretsiz (3 Danışan)',
+        badge: 'Kalfa Ücretsiz (3 Danışan | 3 Modül)',
         maxClients: 3,
         lockedModules: ['lab-homa', 'inbody-bia', 'anamnez-form', 'pazar-listesi', 'randevu-takvimi', 'seans-tahsilat', 'bio-link', 'reels-studyo'],
         lockBrand: true,
@@ -5157,25 +5157,25 @@ a.dk-brand-pod, .dk-brand-pod {
       baslangic: {
         slug: 'baslangic',
         name: 'Kalfa Başlangıç',
-        badge: 'Kalfa Başlangıç (50 Danışan)',
-        maxClients: 50,
-        lockedModules: ['lab-homa', 'inbody-bia', 'seans-tahsilat', 'bio-link', 'reels-studyo'],
+        badge: 'Kalfa Başlangıç (Sınırsız | 6 Modül)',
+        maxClients: Infinity,
+        lockedModules: ['lab-homa', 'inbody-bia', 'randevu-takvimi', 'seans-tahsilat', 'bio-link', 'reels-studyo'],
         lockBrand: false,
         lockExcelBulk: true
       },
       profesyonel: {
         slug: 'profesyonel',
         name: 'Kalfa Profesyonel',
-        badge: 'Kalfa Profesyonel (150 Danışan)',
-        maxClients: 150,
-        lockedModules: [],
+        badge: 'Kalfa Profesyonel (Sınırsız | 9 Modül)',
+        maxClients: Infinity,
+        lockedModules: ['seans-tahsilat', 'bio-link', 'reels-studyo'],
         lockBrand: false,
         lockExcelBulk: false
       },
       kurumsal: {
         slug: 'kurumsal',
         name: 'Kalfa Kurumsal',
-        badge: 'Kalfa Kurumsal (Sınırsız)',
+        badge: 'Kalfa Kurumsal (Sınırsız | 12 Tam Modül)',
         maxClients: Infinity,
         lockedModules: [],
         lockBrand: false,
@@ -5188,10 +5188,10 @@ a.dk-brand-pod, .dk-brand-pod {
       'inbody-bia': { desc: 'Yağ yüzdesi, kas kütlesi, su oranı ve haftalık vücut kompozisyonu gelişim grafikleri.', req: 'Kalfa Profesyonel' },
       'anamnez-form': { desc: 'Kronik öykü, alerjen kısıtlamaları ve uyku-su alışkanlıklarını kayıt altına alan dijital form.', req: 'Kalfa Başlangıç' },
       'pazar-listesi': { desc: '7 günlük beslenme planından otomatik 4 reyonlu alışveriş listesi üretme ve paylaşma.', req: 'Kalfa Başlangıç' },
-      'randevu-takvimi': { desc: 'Uzmana özel izole seans takvimi ve tek tıkla WhatsApp/SMS randevu hatırlatma taslağı.', req: 'Kalfa Başlangıç' },
-      'seans-tahsilat': { desc: 'Danışan seans paketleri, kalan görüşme sayacı, tahsilat ve merkez gelir takibi.', req: 'Kalfa Profesyonel' },
-      'bio-link': { desc: 'Uzmanlık alanlarınızı ve randevu kanallarınızı sunan kişisel kurumsal vitrin bağlantısı.', req: 'Kalfa Profesyonel' },
-      'reels-studyo': { desc: 'Beslenme uzmanlarına özel tekrarsız kanca, çekim sahnesi ve fit tarif kurguları.', req: 'Kalfa Profesyonel' }
+      'randevu-takvimi': { desc: 'Uzmana özel izole seans takvimi ve tek tıkla WhatsApp/SMS randevu hatırlatma taslağı.', req: 'Kalfa Profesyonel' },
+      'seans-tahsilat': { desc: 'Danışan seans paketleri, kalan görüşme sayacı, tahsilat ve merkez gelir takibi.', req: 'Kalfa Kurumsal' },
+      'bio-link': { desc: 'Uzmanlık alanlarınızı ve randevu kanallarınızı sunan kişisel kurumsal vitrin bağlantısı.', req: 'Kalfa Kurumsal' },
+      'reels-studyo': { desc: 'Beslenme uzmanlarına özel tekrarsız kanca, çekim sahnesi ve fit tarif kurguları.', req: 'Kalfa Kurumsal' }
     };
 
     function isDemoFreeExplore() {
@@ -5262,12 +5262,12 @@ a.dk-brand-pod, .dk-brand-pod {
       if (reason === 'capacity') {
         if (kicker) kicker.textContent = 'AKTİF DANIŞAN KAPASİTESİ DOLDU';
         if (title) title.textContent = p.name + ' Danışan Limitine Ulaştınız';
-        if (desc) desc.textContent = 'Mevcut paketinizde en fazla ' + data.limit + ' aktif danışan kaydı tutulabilir. Daha fazla danışan eklemek için 50, 150 veya sınırsız danışan kapasiteli üst paketlere anında geçebilirsiniz.';
+        if (desc) desc.textContent = 'Kalfa Ücretsiz paketinde en fazla ' + data.limit + ' aktif danışan kaydı tutulabilir. Sınırsız danışan kapasitesi ve gelişmiş modüller için ücretli Kalfa paketlerine anında geçebilirsiniz.';
         if (meta) meta.textContent = 'Mevcut Kullanım: ' + data.current + ' / ' + data.limit + ' Aktif Danışan';
       } else if (reason === 'excel') {
         if (kicker) kicker.textContent = 'ÜST PAKET ÖZELLİĞİ';
         if (title) title.textContent = 'Excel / CSV Toplu Veri Aktarımı';
-        if (desc) desc.textContent = 'Toplu Excel/CSV danışan yükleme ve dışa aktarım özelliği Kalfa Profesyonel (150 Danışan) ve Kalfa Kurumsal (Sınırsız) paketlerinde açıktır.';
+        if (desc) desc.textContent = 'Toplu Excel/CSV danışan yükleme ve dışa aktarım özelliği Kalfa Profesyonel (9 Modül) ve Kalfa Kurumsal (12 Tam Modül) paketlerinde sınırsız danışanla açıktır.';
         if (meta) meta.textContent = 'Mevcut Paketiniz: ' + p.badge;
       } else {
         var info = MOD_INFO[data.sbId] || { desc: 'Bu modül üst lisans paketlerinde yer almaktadır.', req: 'Kalfa Profesyonel' };
@@ -14416,23 +14416,23 @@ window.addEventListener('DOMContentLoaded', function() {
         </label>
 
         <label style="border: 2px solid #cbd5e1; border-radius: 12px; padding: 12px; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; background: #f8fafc;">
-          <input type="radio" name="gate_plan_choice" value="Temel Paket" style="margin-top: 3px; accent-color: #065f46;">
+          <input type="radio" name="gate_plan_choice" value="Kalfa Başlangıç" style="margin-top: 3px; accent-color: #065f46;">
           <div>
-            <div style="font-weight: 900; font-size: 13.5px; color: #0f172a;">Standart Paket — ₺2.280/ay</div>
-            <div style="font-size: 11.5px; color: #64748b; margin-top: 2px;">50 Danışan • +HOMA-IR Lab, +Randevu &amp; SMS, +Pazar Listesi</div>
+            <div style="font-weight: 900; font-size: 13.5px; color: #0f172a;">Kalfa Başlangıç — ₺1.290/ay</div>
+            <div style="font-size: 11.5px; color: #64748b; margin-top: 2px;">Sınırsız Danışan | 6 Çekirdek Modül (Planlayıcı, Türkomp, Pazar, Anamnez, A4 PDF)</div>
           </div>
         </label>
 
         <label style="border: 1.5px solid var(--dk-primary); border-radius: 12px; padding: 12px; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; background: var(--dk-primary-soft);">
-          <input type="radio" name="gate_plan_choice" value="Profesyonel Paket" checked style="margin-top: 3px;">
+          <input type="radio" name="gate_plan_choice" value="Kalfa Profesyonel" checked style="margin-top: 3px;">
           <div>
-            <div style="font-weight: 700; font-size: 13.5px; color: var(--dk-primary-dark);">Profesyonel Paket — ₺2.930/ay</div>
-            <div style="font-size: 11.5px; color: var(--dk-primary-dark); margin-top: 2px;">Sınırsız + Danışan Kasası &amp; Tahsilat + Reels AI + Bio Link</div>
+            <div style="font-weight: 700; font-size: 13.5px; color: var(--dk-primary-dark);">Kalfa Profesyonel — ₺2.190/ay</div>
+            <div style="font-size: 11.5px; color: var(--dk-primary-dark); margin-top: 2px;">Sınırsız Danışan | 9 Gelişmiş Modül (+HOMA-IR, BIA Grafikleri, Randevu &amp; Excel)</div>
           </div>
         </label>
 
         <label style="border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 12px; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; background: #ffffff;">
-          <input type="radio" name="gate_plan_choice" value="Sınırsız Paket" style="margin-top: 3px;">
+          <input type="radio" name="gate_plan_choice" value="Kalfa Kurumsal" style="margin-top: 3px;">
           <div>
             <div style="font-weight: 700; font-size: 13.5px; color: #0f172a;">Kurumsal Paket — ₺4.850/ay</div>
             <div style="font-size: 11.5px; color: #64748b; margin-top: 2px;">Çoklu Diyetisyen Merkezi + 1.000 Başlıklı SMS + VIP Danışman</div>
@@ -14842,7 +14842,7 @@ window.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <script src="diyetkalfa_luxury_ui.js"></script>
-  <script src="diyetkalfa_legal_modal.js?v=20261214b"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261214c"></script>
   <script src="diyetkalfa_foods_12k.js"></script>
   <script src="diyetkalfa_clinical_suite.js?v=20261213x"></script>
 <style id="dk-panel-production-overhaul">

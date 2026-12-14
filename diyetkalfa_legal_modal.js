@@ -14,10 +14,9 @@
     taxInfo: 'e-Fatura Mükellefi (destek@diyetkalfa.com)',
     website: 'https://tsametcan.github.io/diyetkalfa/',
     effectiveYear: '2026',
-    trialDays: 7,
     refundDays: 14,
     bankRefundWindow: '3–14 iş günü',
-    pricingSummaryHtml: 'Başlangıç (Aylık <strong>₺1.570</strong> / Yıllık <strong>₺15.700</strong>), Standart (Aylık <strong>₺2.280</strong> / Yıllık <strong>₺22.800</strong>), Profesyonel (Aylık <strong>₺2.930</strong> / Yıllık <strong>₺29.300</strong>), Kurumsal (Aylık <strong>₺4.850</strong> / Yıllık <strong>₺47.400</strong>) — tüm fiyatlar %20 KDV dahil olup yıllık alımlarda 2 ay ücretsiz avantajı uygulanır.'
+    pricingSummaryHtml: 'Kalfa Ücretsiz (<strong>₺0</strong> — 3 danışan, 3 temel modül, ömür boyu ücretsiz), Kalfa Başlangıç (Aylık <strong>₺1.290</strong> / 6 Aylık <strong>₺6.570</strong> / Yıllık <strong>₺11.610</strong> — Sınırsız danışan, 6 modül), Kalfa Profesyonel (Aylık <strong>₺2.190</strong> / 6 Aylık <strong>₺11.160</strong> / Yıllık <strong>₺19.710</strong> — Sınırsız danışan, 9 modül), Kalfa Kurumsal (Aylık <strong>₺3.490</strong> / 6 Aylık <strong>₺17.790</strong> / Yıllık <strong>₺31.410</strong> — Sınırsız danışan, 12 tam modül) — tüm fiyatlara %20 KDV dahildir.'
   };
 
   var LEGAL_DOCS = {
@@ -42,7 +41,7 @@
 
         <h4>3. İşleme Amaçları ve Hukuki Sebepleri (KVKK m.5 &amp; m.6)</h4>
         <ul>
-          <li><strong>Sözleşmenin Kurulması ve İfası (m.5/2-c):</strong> ${LEGAL_COMPANY_INFO.trialDays} günlük ücretsiz deneme hesabı oluşturma, lisans aktivasyonu, beslenme planlayıcı ve randevu/tahsilat kaydı modüllerinin çalıştırılması.</li>
+          <li><strong>Sözleşmenin Kurulması ve İfası (m.5/2-c):</strong> Ömür boyu ücretsiz Kalfa Ücretsiz hesabı oluşturma, lisans aktivasyonu, beslenme planlayıcı ve randevu/tahsilat kaydı modüllerinin çalıştırılması.</li>
           <li><strong>Hukuki Yükümlülüklerin Yerine Getirilmesi (m.5/2-ç):</strong> Elektronik ticaret, faturalandırma ve 5651 sayılı kanun kapsamındaki yasal kayıtların muhafazası.</li>
           <li><strong>Açık Rıza (KVKK m.5/1):</strong> Tercih/analitik çerezlerinin kullanımı ve iletişim formları üzerinden destek/geri dönüş yapılması.</li>
         </ul>
@@ -143,9 +142,9 @@
         <h4>1. Hizmet Kapsamı ve Mesleki Yetki</h4>
         <p>${LEGAL_COMPANY_INFO.brandName} (${LEGAL_COMPANY_INFO.companyName}), beslenme ve diyetetik çalışma alanı kapsamında diyetisyenlerin ve beslenme danışmanlık merkezlerinin beslenme planı hazırlama, biyokimya verisi değerlendirme, randevu ve tahsilat kaydı takibi süreçlerini hızlandırmak üzere geliştirilmiş profesyonel karar destek yazılımıdır. Tıbbi tanı ve tedavi sorumluluğu yetkili sağlık profesyoneline aittir.</p>
 
-        <h4>2. ${LEGAL_COMPANY_INFO.trialDays} Günlük Ücretsiz Deneme &amp; Lisans Kuralları</h4>
+        <h4>2. Ömür Boyu Ücretsiz Plan &amp; Lisans Kuralları</h4>
         <ul>
-          <li>Kayıt aşamasında kredi kartı bilgisi zorunlu değildir; seçilen paket ${LEGAL_COMPANY_INFO.trialDays} gün boyunca ücretsiz aktif edilir.</li>
+          <li>Kalfa Ücretsiz planında kredi kartı bilgisi istenmez; 3 aktif danışana ve 3 temel modüle kadar ömür boyu ücretsiz kullanılır.</li>
           <li>Lisans hakları satın alan diyetisyen/danışmanlık merkezine münhasırdır; tekli kullanıcı paketleri yetkisiz üçüncü kişilere devredilemez.</li>
           <li>Plan fiyatları (${LEGAL_COMPANY_INFO.pricingSummaryHtml}) ödeme ekranında şeffaf biçimde %20 KDV dahil toplam tutar olarak gösterilir.</li>
         </ul>
@@ -188,8 +187,8 @@
       badge: 'Şeffaf Abonelik Güvencesi',
       subtitle: '6502 Sayılı Kanun ve DiyetKalfa Memnuniyet Garantisi Kapsamında İptal ve İade Şartları',
       body: `
-        <h4>1. ${LEGAL_COMPANY_INFO.trialDays} Günlük Ücretsiz Deneme Süresi İptali (0 TL Risk)</h4>
-        <p>${LEGAL_COMPANY_INFO.trialDays} günlük ücretsiz deneme sürecinde kredi kartı bilgisi alınmaz; dilediğiniz an tek tıkla oturumu kapatabilir veya üyeliğinizi sonlandırabilirsiniz. Süre sonunda otomatik kart çekimi yapılmaz.</p>
+        <h4>1. Kalfa Ücretsiz Plan İptali (0 TL Risk)</h4>
+        <p>Kalfa Ücretsiz planında kredi kartı bilgisi alınmaz; dilediğiniz an tek tıkla oturumu kapatabilir veya üyeliğinizi sonlandırabilirsiniz. Otomatik kart çekimi yapılmaz.</p>
 
         <h4>2. Ücretli Paketlerde (Aylık &amp; Yıllık) ${LEGAL_COMPANY_INFO.refundDays} Gün %100 İade Hakkı</h4>
         <p><strong>Geçerli Paketler:</strong> ${LEGAL_COMPANY_INFO.pricingSummaryHtml}</p>
@@ -696,6 +695,82 @@
     document.addEventListener('DOMContentLoaded', injectCookieBannerIfNeeded);
   } else {
     injectCookieBannerIfNeeded();
+  }
+
+  /* Unified 15px Luxury Navbar Typography, Layout (1280px, <=1120px Drawer) & Mega-Menu Handler */
+  function injectUnifiedNavbarStyles() {
+    if (document.getElementById('dk-unified-navbar-v5')) return;
+    var st = document.createElement('style');
+    st.id = 'dk-unified-navbar-v5';
+    st.textContent =
+      'header.app-header.dk-top-architecture { position: sticky !important; top: 12px !important; z-index: 1000 !important; max-width: 1280px !important; width: calc(100% - 28px) !important; margin: 12px auto 0 !important; border-radius: 18px !important; background: rgba(255,255,255,0.92) !important; backdrop-filter: blur(16px) !important; -webkit-backdrop-filter: blur(16px) !important; border: 1px solid rgba(15,23,42,0.08) !important; box-shadow: 0 10px 30px -14px rgba(15,23,42,0.12) !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-main-command-header { width: 100% !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-command-inner { max-width: 1280px !important; margin: 0 auto !important; padding: 10px 22px !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 18px !important; flex-wrap: nowrap !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-brand-pod { display: inline-flex !important; align-items: center !important; flex-shrink: 0 !important; text-decoration: none !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-embossed-logo { height: 40px !important; width: auto !important; object-fit: contain !important; display: block !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-segmented-nav { display: flex !important; align-items: center !important; gap: 26px !important; background: transparent !important; border: none !important; padding: 0 !important; box-shadow: none !important; flex-wrap: nowrap !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-nav-pill { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #1e293b !important; white-space: nowrap !important; text-decoration: none !important; background: transparent !important; border: none !important; padding: 6px 2px !important; border-radius: 8px !important; display: inline-flex !important; align-items: center !important; gap: 5px !important; cursor: pointer !important; transition: color 0.2s ease !important; box-shadow: none !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-nav-pill:hover, header.app-header.dk-top-architecture .dk-nav-pill.active { color: #065f46 !important; }\n' +
+      'header.app-header.dk-top-architecture #solutions-chevron { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 14px !important; height: 14px !important; transition: transform 0.22s ease !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-action-pod { display: inline-flex !important; align-items: center !important; gap: 10px !important; flex-shrink: 0 !important; white-space: nowrap !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-btn-sim { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; font-size: 14.5px !important; font-weight: 600 !important; color: #1e293b !important; text-decoration: none !important; padding: 7px 12px !important; border-radius: 10px !important; white-space: nowrap !important; transition: color 0.2s ease, background 0.2s ease !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-btn-sim:hover { color: #065f46 !important; background: #ecfdf5 !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-action-divider { width: 1px !important; height: 18px !important; background: #e2e8f0 !important; display: inline-block !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-btn-login { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; font-size: 14.5px !important; font-weight: 600 !important; color: #0f172a !important; background: #ffffff !important; border: 1px solid #cbd5e1 !important; padding: 8px 15px !important; border-radius: 10px !important; text-decoration: none !important; white-space: nowrap !important; transition: all 0.2s ease !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-btn-login:hover { border-color: #059669 !important; color: #065f46 !important; background: #f0fdf4 !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-btn-start { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; font-size: 14.5px !important; font-weight: 700 !important; color: #ffffff !important; background: linear-gradient(135deg, #059669 0%, #047857 100%) !important; border: none !important; padding: 9px 17px !important; border-radius: 10px !important; text-decoration: none !important; display: inline-flex !important; align-items: center !important; gap: 6px !important; white-space: nowrap !important; box-shadow: 0 6px 16px -4px rgba(5,150,105,0.4) !important; transition: transform 0.2s ease, box-shadow 0.2s ease !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-btn-start:hover { transform: translateY(-1px) !important; box-shadow: 0 10px 22px -4px rgba(5,150,105,0.5) !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-mobile-actions { display: none !important; align-items: center !important; gap: 8px !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-mobile-cta { font-family: "Plus Jakarta Sans", sans-serif !important; font-size: 13px !important; font-weight: 700 !important; color: #065f46 !important; background: #ecfdf5 !important; border: 1px solid rgba(5,150,105,0.25) !important; padding: 7px 13px !important; border-radius: 9px !important; text-decoration: none !important; white-space: nowrap !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-mobile-menu-btn { width: 38px !important; height: 38px !important; border-radius: 10px !important; border: 1px solid #e2e8f0 !important; background: #ffffff !important; color: #0f172a !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; cursor: pointer !important; }\n' +
+      '@media (max-width: 1120px) {\n' +
+      '  header.app-header.dk-top-architecture { width: calc(100% - 20px) !important; top: 8px !important; margin: 8px auto 0 !important; border-radius: 14px !important; }\n' +
+      '  header.app-header.dk-top-architecture .dk-command-inner { padding: 9px 14px !important; }\n' +
+      '  header.app-header.dk-top-architecture .dk-segmented-nav, header.app-header.dk-top-architecture .dk-btn-sim, header.app-header.dk-top-architecture .dk-action-divider, header.app-header.dk-top-architecture .dk-btn-login, header.app-header.dk-top-architecture .dk-btn-start { display: none !important; }\n' +
+      '  header.app-header.dk-top-architecture .dk-mobile-actions { display: inline-flex !important; }\n' +
+      '  header.app-header.dk-top-architecture .dk-embossed-logo { height: 34px !important; }\n' +
+      '}\n' +
+      '.dk-light-footer { background: #ffffff; border-top: 1px solid #e2e8f0; padding: 36px 24px 28px; color: #475569; margin-top: 48px; }\n' +
+      '.dk-lf-inner { max-width: 1200px; margin: 0 auto; }\n' +
+      '.dk-lf-legal-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; font-size: 12px; line-height: 1.55; color: #475569; margin-bottom: 16px; }\n' +
+      '.dk-lf-bottom { font-size: 12px; color: #64748b; text-align: center; }\n' +
+      '.dk-mobile-drawer { position: fixed; inset: 0; z-index: 10020; background: rgba(255,255,255,0.98); backdrop-filter: blur(18px); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; opacity: 0; pointer-events: none; transform: translateY(-10px); transition: opacity 0.25s ease, transform 0.25s ease; overflow-y: auto; }\n' +
+      '.dk-mobile-drawer.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); }\n' +
+      '.dk-mobile-drawer-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0; margin-bottom: 12px; }\n' +
+      '.dk-mobile-drawer-close { width: 38px; height: 38px; border-radius: 10px; border: 1px solid #e2e8f0; background: #f8fafc; color: #0f172a; font-size: 22px; cursor: pointer; }\n' +
+      '.dk-mobile-drawer-list { display: flex; flex-direction: column; gap: 6px; }\n' +
+      '.dk-mobile-nav-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 12px; font-family: "Plus Jakarta Sans", sans-serif; font-size: 15px; font-weight: 600; color: #1e293b; text-decoration: none; background: transparent; border: none; width: 100%; cursor: pointer; text-align: left; }\n' +
+      '.dk-mobile-nav-item.active, .dk-mobile-nav-item:hover { background: #ecfdf5; color: #065f46; }\n' +
+      '.dk-mobile-solutions-sub { display: none; flex-direction: column; gap: 4px; padding: 4px 0 8px 12px; }\n' +
+      '.dk-mobile-solutions-sub.is-open { display: flex; }\n' +
+      '.dk-mobile-sol-link { font-size: 13.5px; font-weight: 600; color: #334155; text-decoration: none; padding: 7px 10px; border-radius: 8px; }\n' +
+      '.dk-mobile-drawer-footer { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid #e2e8f0; margin-top: 16px; }\n' +
+      '.dk-mobile-footer-primary { display: block; text-align: center; padding: 13px; border-radius: 12px; background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; font-family: "Plus Jakarta Sans", sans-serif; font-size: 14.5px; font-weight: 700; text-decoration: none; }\n' +
+      '.dk-mobile-footer-sec { display: block; text-align: center; padding: 12px; border-radius: 12px; border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a; font-family: "Plus Jakarta Sans", sans-serif; font-size: 14px; font-weight: 700; text-decoration: none; }\n';
+    document.head.appendChild(st);
+  }
+  injectUnifiedNavbarStyles();
+
+  if (typeof window.toggleSolutionsMenu !== 'function') {
+    window.toggleSolutionsMenu = function (e) {
+      if (e) e.stopPropagation();
+      var panel = document.getElementById('solutions-dropdown-panel');
+      var chev = document.getElementById('solutions-chevron');
+      if (!panel) return;
+      var open = panel.classList.toggle('dk-mega-open');
+      panel.style.display = open ? 'block' : '';
+      if (chev) chev.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+    };
+    document.addEventListener('click', function (ev) {
+      var panel = document.getElementById('solutions-dropdown-panel');
+      var wrap = document.querySelector('.dropdown-solutions-container');
+      if (panel && wrap && !wrap.contains(ev.target)) {
+        panel.classList.remove('dk-mega-open');
+        panel.style.display = '';
+        var chev = document.getElementById('solutions-chevron');
+        if (chev) chev.style.transform = 'rotate(0deg)';
+      }
+    });
   }
 
   function syncArchitecturalHeaderScroll() {
