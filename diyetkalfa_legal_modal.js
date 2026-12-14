@@ -716,17 +716,17 @@
 
   var DK_MEGA_MODULES_12 = [
     { cat: 'Beslenme & Bilimsel Analiz', num: '01', slug: 'beslenme-planlayici', title: '7 Günlük Beslenme Planlayıcı', desc: 'DSÖ 2024 & TÜBER referanslı otomatik makro motoru' },
-    { cat: 'Beslenme & Bilimsel Analiz', num: '02', slug: 'besin-degisimi', title: 'Akıllı Besin Değişim Cetveli', desc: 'Kalori ve karbonhidrat eşdeğerli porsiyon dönüşümü' },
-    { cat: 'Beslenme & Bilimsel Analiz', num: '03', slug: 'biyokimya', title: 'Biyokimya & HOMA-IR Takibi', desc: 'Kan parametreleri ve insülin direnci referans aralığı' },
-    { cat: 'Beslenme & Bilimsel Analiz', num: '04', slug: 'turkomp', title: 'Türkomp 13.440+ Besin Kütüphanesi', desc: 'Glisemik indeks ve mikro/makro besin veritabanı' },
-    { cat: 'Danışan & Merkez Operasyonu', num: '05', slug: 'vucut-analizi', title: 'Vücut Kompozisyonu & BIA Analizi', desc: 'Yağ, kas, su oranı ve haftalık gelişim grafikleri' },
-    { cat: 'Danışan & Merkez Operasyonu', num: '06', slug: 'anamnez', title: 'Dijital Anamnez & Danışan Formu', desc: 'Hastalık öyküsü, alerjen ve alışkanlık kaydı' },
+    { cat: 'Beslenme & Bilimsel Analiz', num: '02', slug: 'besin-degisim', title: 'Akıllı Besin Değişim Cetveli', desc: 'Kalori ve karbonhidrat eşdeğerli porsiyon dönüşümü' },
+    { cat: 'Beslenme & Bilimsel Analiz', num: '03', slug: 'biyokimya-homair', title: 'Biyokimya & HOMA-IR Takibi', desc: 'Kan parametreleri ve insülin direnci referans aralığı' },
+    { cat: 'Beslenme & Bilimsel Analiz', num: '04', slug: 'turkomp-kutuphanesi', title: 'Türkomp 13.440+ Besin Kütüphanesi', desc: 'Glisemik indeks ve mikro/makro besin veritabanı' },
+    { cat: 'Danışan & Merkez Operasyonu', num: '05', slug: 'vucut-analizi-bia', title: 'Vücut Kompozisyonu & BIA Analizi', desc: 'Yağ, kas, su oranı ve haftalık gelişim grafikleri' },
+    { cat: 'Danışan & Merkez Operasyonu', num: '06', slug: 'dijital-anamnez', title: 'Dijital Anamnez & Danışan Formu', desc: 'Hastalık öyküsü, alerjen ve alışkanlık kaydı' },
     { cat: 'Danışan & Merkez Operasyonu', num: '07', slug: 'danisan-kasasi', title: 'Danışan Kasası & Yerel Arşiv', desc: 'KVKK uyumlu cihaz içi şifreli danışan dosyaları' },
-    { cat: 'Danışan & Merkez Operasyonu', num: '08', slug: 'randevu-takvimi', title: 'Randevu & WhatsApp Hatırlatıcı', desc: 'Seans takvimi ve otomatik danışan bilgilendirme' },
-    { cat: 'Kurumsal Çıktı & Büyüme', num: '09', slug: 'kurumsal-pdf', title: 'Kurumsal Antetli A4 PDF Çıktı', desc: 'Kendi logonuzla tek tıkla yazdırılabilir plan' },
-    { cat: 'Kurumsal Çıktı & Büyüme', num: '10', slug: 'pazar-listesi', title: 'Akıllı Pazar & Alışveriş Listesi', desc: '7 günlük menüden otomatik kategorize alışveriş listesi' },
-    { cat: 'Kurumsal Çıktı & Büyüme', num: '11', slug: 'tahsilat-paket', title: 'Seans Paketi & Tahsilat Yönetimi', desc: 'Kalan seans, paket yenileme ve gelir takibi' },
-    { cat: 'Kurumsal Çıktı & Büyüme', num: '12', slug: 'bio-link-studyo', title: 'Bio Link & Sosyal Medya Stüdyosu', desc: 'Kişisel randevu vitrini ve içerik kurguları' }
+    { cat: 'Danışan & Merkez Operasyonu', num: '08', slug: 'randevu-hatirlatici', title: 'Randevu & WhatsApp Hatırlatıcı', desc: 'Seans takvimi ve otomatik danışan bilgilendirme' },
+    { cat: 'Kurumsal Çıktı & Büyüme', num: '09', slug: 'antetli-a4-pdf', title: 'Kurumsal Antetli A4 PDF Çıktı', desc: 'Kendi logonuzla tek tıkla yazdırılabilir plan' },
+    { cat: 'Kurumsal Çıktı & Büyüme', num: '10', slug: 'akilli-pazar-listesi', title: 'Akıllı Pazar & Alışveriş Listesi', desc: '7 günlük menüden otomatik kategorize alışveriş listesi' },
+    { cat: 'Kurumsal Çıktı & Büyüme', num: '11', slug: 'seans-tahsilat', title: 'Seans Paketi & Tahsilat Yönetimi', desc: 'Kalan seans, paket yenileme ve gelir takibi' },
+    { cat: 'Kurumsal Çıktı & Büyüme', num: '12', slug: 'biolink-reels-studyosu', title: 'Bio Link & Sosyal Medya Stüdyosu', desc: 'Kişisel randevu vitrini ve içerik kurguları' }
   ];
 
   function handleSolutionLinkClick(e, slug) {

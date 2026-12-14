@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+  <style id="dk-zero-flash">html, body { background-color: #f8fafc !important; color: #0f172a; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; } @view-transition { navigation: auto; }</style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Çözümler &amp; Modül Detayı | DiyetKalfa</title>
@@ -336,10 +337,12 @@
   <link rel="prefetch" href="kayit.html">
   <link rel="prefetch" href="sss.html">
   <link rel="prefetch" href="iletisim.html">
+  <link rel="prefetch" href="cozumler.html">
 </head>
 <body>
 
 <header class="app-header dk-top-architecture">
+  <style id="dk-zero-flash">html, body { background-color: #f8fafc !important; color: #0f172a; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; } @view-transition { navigation: auto; }</style>
   <div class="dk-main-command-header">
     <div class="dk-command-inner">
       <a href="index.html" class="dk-brand-pod" title="DiyetKalfa Beslenme Merkezi &amp; Diyetisyen Platformu">
@@ -499,10 +502,21 @@
 
   var DK_SOL_ALIASES = {
     'diyet-planlayici': 'beslenme-planlayici',
+    'besin-degisim': 'besin-degisimi',
+    'biyokimya-homair': 'biyokimya',
     'homa-ir': 'biyokimya',
+    'turkomp-kutuphanesi': 'turkomp',
+    'vucut-analizi-bia': 'vucut-analizi',
+    'dijital-anamnez': 'anamnez',
     'danisan': 'danisan-kasasi',
+    'randevu-hatirlatici': 'randevu-takvimi',
     'randevu': 'randevu-takvimi',
-    'reels-studyo': 'bio-link-studyo'
+    'antetli-a4-pdf': 'kurumsal-pdf',
+    'akilli-pazar-listesi': 'pazar-listesi',
+    'seans-tahsilat': 'tahsilat-paket',
+    'biolink-reels-studyosu': 'bio-link-studyo',
+    'reels-studyo': 'bio-link-studyo',
+    'reels-studyosu': 'bio-link-studyo'
   };
 
   /* İnteraktif Durum Nesnesi */
@@ -1296,11 +1310,12 @@
     }
 
     if (!skipHistory && window.history) {
-      var targetUrl = '?modul=' + encodeURIComponent(key);
+      var urlSlug = (rawKey && (DK_SOL_MODULES[rawKey] || DK_SOL_ALIASES[rawKey])) ? rawKey : key;
+      var targetUrl = '?modul=' + encodeURIComponent(urlSlug);
       if (usePush && window.history.pushState) {
-        window.history.pushState({ modul: key }, '', targetUrl);
+        window.history.pushState({ modul: urlSlug }, '', targetUrl);
       } else if (window.history.replaceState) {
-        window.history.replaceState({ modul: key }, '', targetUrl);
+        window.history.replaceState({ modul: urlSlug }, '', targetUrl);
       }
     }
   }
@@ -1319,6 +1334,6 @@
   })();
 </script>
 <script src="diyetkalfa_luxury_ui.js?v=20261213x"></script>
-<script src="diyetkalfa_legal_modal.js?v=20261213x"></script>
+<script src="diyetkalfa_legal_modal.js?v=20261214b"></script>
 </body>
 </html>
