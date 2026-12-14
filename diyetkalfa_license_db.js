@@ -306,7 +306,7 @@
       tierCode: cfg.code,
       cycleMonths: 0,
       cycleDays: 7,
-      paidAmount: '₺0 (7 Gün Ücretsiz Deneme)',
+      paidAmount: '₺0 (3 Danışana Kadar Ömür Boyu Ücretsiz)',
       startDate: now.toISOString(),
       expiryDate: expiry.toISOString(),
       licenseKey: key,

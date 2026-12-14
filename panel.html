@@ -74,19 +74,36 @@
     (function dkPanelRouteGuard() {
       try {
         var qInit = new URLSearchParams(window.location.search);
-        if (qInit.get('entry') === 'demo' && !localStorage.getItem('dk_user_session')) {
-          var demoExp = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+        var urlPlanParam = (qInit.get('plan') || qInit.get('paket') || '').toLowerCase();
+        var validSlugs = ['ucretsiz', 'baslangic', 'profesyonel', 'kurumsal'];
+        var planNamesMap = {
+          ucretsiz: 'Kalfa Ücretsiz',
+          baslangic: 'Kalfa Başlangıç',
+          profesyonel: 'Kalfa Profesyonel',
+          kurumsal: 'Kalfa Kurumsal'
+        };
+        if (validSlugs.indexOf(urlPlanParam) >= 0) {
+          localStorage.setItem('dk_license_plan_slug', urlPlanParam);
+          localStorage.setItem('dk_license_plan', planNamesMap[urlPlanParam]);
+        }
+        if ((qInit.get('entry') === 'demo' || qInit.get('entry') === 'register') && !localStorage.getItem('dk_user_session')) {
+          var isDemoMode = qInit.get('entry') === 'demo';
+          var initSlug = isDemoMode ? 'kurumsal' : (validSlugs.indexOf(urlPlanParam) >= 0 ? urlPlanParam : 'ucretsiz');
+          var demoExp = initSlug === 'ucretsiz' ? '2099-12-31T23:59:59.000Z' : new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
           localStorage.setItem('dk_user_session', JSON.stringify({
-            userId: 'demo_guest',
-            name: 'Misafir Diyetisyen',
+            userId: isDemoMode ? 'demo_guest' : 'dk_user_' + Date.now(),
+            name: isDemoMode ? 'Misafir Diyetisyen' : 'Uzman Diyetisyen',
             title: 'Diyetisyen',
-            email: 'demo@diyetkalfa.com',
+            email: isDemoMode ? 'demo@diyetkalfa.com' : 'uzman@diyetkalfa.com',
             clinic: 'DiyetKalfa Beslenme Merkezi',
-            plan: 'Kalfa Profesyonel',
-            role: 'demo',
+            plan: planNamesMap[initSlug],
+            planSlug: initSlug,
+            role: isDemoMode ? 'demo' : 'member',
             expiresAt: demoExp
           }));
           localStorage.setItem('dk_license_status', 'active');
+          localStorage.setItem('dk_license_plan_slug', initSlug);
+          localStorage.setItem('dk_license_plan', planNamesMap[initSlug]);
           localStorage.setItem('dk_license_expires_at', demoExp);
         }
         var rawSession = localStorage.getItem('dk_user_session');
@@ -410,7 +427,7 @@ body.app-locked .header-landing-actions {
   display: inline-flex !important;
 }
 
-/* AÇILMIŞ DURUM: Satın alma veya 7 günlük ücretsiz deneme sonrası */
+/* AÇILMIŞ DURUM: Satın alma veya 3 danışana kadar ömür boyu ücretsiz plan sonrası */
 body:not(.app-locked) .header-clinical-actions {
   display: inline-flex !important;
 }
@@ -5100,6 +5117,11 @@ a.dk-brand-pod, .dk-brand-pod {
     }
   }
   function dkSwitchSidebar(tabMode, sbId, titleText, scrollTargetId) {
+    if (window.DKPlanGuard && window.DKPlanGuard.isModuleLocked(sbId)) {
+      window.DKPlanGuard.openUpgradeModal('module', { sbId: sbId, title: titleText });
+      dkTogglePanelSidebar(false);
+      return;
+    }
     document.querySelectorAll('#dk-panel-sidebar .dk-sb-btn[data-sb-id]').forEach(function(b) {
       b.classList.toggle('is-active', b.getAttribute('data-sb-id') === sbId);
     });
@@ -5116,6 +5138,181 @@ a.dk-brand-pod, .dk-brand-pod {
       }, 160);
     }
   }
+
+  /* ========================================================================== */
+  /* GERÇEK PAKET KAPASİTE & MODÜL KISITLAMA MOTORU (3 / 50 / 150 / SINIRSIZ)   */
+  /* ========================================================================== */
+  window.DKPlanGuard = (function() {
+    var PLANS = {
+      ucretsiz: {
+        slug: 'ucretsiz',
+        name: 'Kalfa Ücretsiz',
+        badge: 'Kalfa Ücretsiz (3 Danışan)',
+        maxClients: 3,
+        lockedModules: ['lab-homa', 'inbody-bia', 'anamnez-form', 'pazar-listesi', 'randevu-takvimi', 'seans-tahsilat', 'bio-link', 'reels-studyo'],
+        lockBrand: true,
+        lockExcelBulk: true
+      },
+      baslangic: {
+        slug: 'baslangic',
+        name: 'Kalfa Başlangıç',
+        badge: 'Kalfa Başlangıç (50 Danışan)',
+        maxClients: 50,
+        lockedModules: ['lab-homa', 'inbody-bia', 'seans-tahsilat', 'bio-link', 'reels-studyo'],
+        lockBrand: false,
+        lockExcelBulk: true
+      },
+      profesyonel: {
+        slug: 'profesyonel',
+        name: 'Kalfa Profesyonel',
+        badge: 'Kalfa Profesyonel (150 Danışan)',
+        maxClients: 150,
+        lockedModules: [],
+        lockBrand: false,
+        lockExcelBulk: false
+      },
+      kurumsal: {
+        slug: 'kurumsal',
+        name: 'Kalfa Kurumsal',
+        badge: 'Kalfa Kurumsal (Sınırsız)',
+        maxClients: Infinity,
+        lockedModules: [],
+        lockBrand: false,
+        lockExcelBulk: false
+      }
+    };
+
+    var MOD_INFO = {
+      'lab-homa': { desc: 'Açlık glukozu ve insülinden otomatik HOMA-IR hesaplama ve kan parametreleri referans analizi.', req: 'Kalfa Profesyonel' },
+      'inbody-bia': { desc: 'Yağ yüzdesi, kas kütlesi, su oranı ve haftalık vücut kompozisyonu gelişim grafikleri.', req: 'Kalfa Profesyonel' },
+      'anamnez-form': { desc: 'Kronik öykü, alerjen kısıtlamaları ve uyku-su alışkanlıklarını kayıt altına alan dijital form.', req: 'Kalfa Başlangıç' },
+      'pazar-listesi': { desc: '7 günlük beslenme planından otomatik 4 reyonlu alışveriş listesi üretme ve paylaşma.', req: 'Kalfa Başlangıç' },
+      'randevu-takvimi': { desc: 'Uzmana özel izole seans takvimi ve tek tıkla WhatsApp/SMS randevu hatırlatma taslağı.', req: 'Kalfa Başlangıç' },
+      'seans-tahsilat': { desc: 'Danışan seans paketleri, kalan görüşme sayacı, tahsilat ve merkez gelir takibi.', req: 'Kalfa Profesyonel' },
+      'bio-link': { desc: 'Uzmanlık alanlarınızı ve randevu kanallarınızı sunan kişisel kurumsal vitrin bağlantısı.', req: 'Kalfa Profesyonel' },
+      'reels-studyo': { desc: 'Beslenme uzmanlarına özel tekrarsız kanca, çekim sahnesi ve fit tarif kurguları.', req: 'Kalfa Profesyonel' }
+    };
+
+    function isDemoFreeExplore() {
+      try {
+        var q = new URLSearchParams(window.location.search);
+        if (q.get('entry') === 'demo' && !q.get('plan')) return true;
+      } catch (e) {}
+      return false;
+    }
+
+    function resolveSlug() {
+      if (isDemoFreeExplore()) return 'kurumsal';
+      try {
+        var q = new URLSearchParams(window.location.search);
+        var qp = (q.get('plan') || q.get('paket') || '').toLowerCase();
+        if (PLANS[qp]) return qp;
+        var stSlug = (localStorage.getItem('dk_license_plan_slug') || '').toLowerCase();
+        if (PLANS[stSlug]) return stSlug;
+        var rawPlan = (localStorage.getItem('dk_license_plan') || '').toLowerCase();
+        if (rawPlan.indexOf('ücretsiz') >= 0 || rawPlan.indexOf('ucretsiz') >= 0) return 'ucretsiz';
+        if (rawPlan.indexOf('başlangıç') >= 0 || rawPlan.indexOf('baslangic') >= 0) return 'baslangic';
+        if (rawPlan.indexOf('profesyonel') >= 0) return 'profesyonel';
+        if (rawPlan.indexOf('kurumsal') >= 0) return 'kurumsal';
+      } catch (e) {}
+      return 'kurumsal';
+    }
+
+    function getPlan() {
+      return PLANS[resolveSlug()] || PLANS.kurumsal;
+    }
+
+    function isModuleLocked(sbId) {
+      if (isDemoFreeExplore()) return false;
+      var p = getPlan();
+      return p.lockedModules.indexOf(sbId) >= 0;
+    }
+
+    function checkClientLimit(currentCount, addingCount) {
+      if (isDemoFreeExplore()) return true;
+      var p = getPlan();
+      var nextTotal = (currentCount || 0) + (addingCount || 1);
+      if (nextTotal > p.maxClients) {
+        openUpgradeModal('capacity', { current: currentCount, limit: p.maxClients, planName: p.name });
+        return false;
+      }
+      return true;
+    }
+
+    function checkExcelBulkAllowed() {
+      if (isDemoFreeExplore()) return true;
+      var p = getPlan();
+      if (p.lockExcelBulk) {
+        openUpgradeModal('excel', { planName: p.name });
+        return false;
+      }
+      return true;
+    }
+
+    function openUpgradeModal(reason, data) {
+      var ov = document.getElementById('dk-plan-limit-modal');
+      if (!ov) return;
+      var p = getPlan();
+      var kicker = document.getElementById('dk-plm-kicker');
+      var title = document.getElementById('dk-plm-title');
+      var desc = document.getElementById('dk-plm-desc');
+      var meta = document.getElementById('dk-plm-meta');
+
+      if (reason === 'capacity') {
+        if (kicker) kicker.textContent = 'AKTİF DANIŞAN KAPASİTESİ DOLDU';
+        if (title) title.textContent = p.name + ' Danışan Limitine Ulaştınız';
+        if (desc) desc.textContent = 'Mevcut paketinizde en fazla ' + data.limit + ' aktif danışan kaydı tutulabilir. Daha fazla danışan eklemek için 50, 150 veya sınırsız danışan kapasiteli üst paketlere anında geçebilirsiniz.';
+        if (meta) meta.textContent = 'Mevcut Kullanım: ' + data.current + ' / ' + data.limit + ' Aktif Danışan';
+      } else if (reason === 'excel') {
+        if (kicker) kicker.textContent = 'ÜST PAKET ÖZELLİĞİ';
+        if (title) title.textContent = 'Excel / CSV Toplu Veri Aktarımı';
+        if (desc) desc.textContent = 'Toplu Excel/CSV danışan yükleme ve dışa aktarım özelliği Kalfa Profesyonel (150 Danışan) ve Kalfa Kurumsal (Sınırsız) paketlerinde açıktır.';
+        if (meta) meta.textContent = 'Mevcut Paketiniz: ' + p.badge;
+      } else {
+        var info = MOD_INFO[data.sbId] || { desc: 'Bu modül üst lisans paketlerinde yer almaktadır.', req: 'Kalfa Profesyonel' };
+        if (kicker) kicker.textContent = info.req.toUpperCase() + ' VE ÜZERİ MODÜL';
+        if (title) title.textContent = (data.title || 'Kilitli Modül') + ' İçin Paketinizi Yükseltin';
+        if (desc) desc.textContent = info.desc + ' Bu modülü çalışma alanınızda açmak için ' + info.req + ' veya üstü bir pakete geçebilirsiniz.';
+        if (meta) meta.textContent = 'Mevcut Paketiniz: ' + p.badge;
+      }
+
+      ov.style.display = 'flex';
+    }
+
+    function closeUpgradeModal() {
+      var ov = document.getElementById('dk-plan-limit-modal');
+      if (ov) ov.style.display = 'none';
+    }
+
+    function syncSidebarUI() {
+      var p = getPlan();
+      var lt = document.getElementById('dk-sidebar-license-tier');
+      if (lt) lt.textContent = p.badge;
+      var lockSvg = '<svg class="dk-sb-lock-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;opacity:0.65;flex-shrink:0;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+      document.querySelectorAll('#dk-panel-sidebar .dk-sb-btn[data-sb-id]').forEach(function(btn) {
+        var existingLock = btn.querySelector('.dk-sb-lock-ico');
+        if (existingLock) existingLock.remove();
+        var sbId = btn.getAttribute('data-sb-id');
+        if (isModuleLocked(sbId)) {
+          btn.style.opacity = '0.72';
+          btn.insertAdjacentHTML('beforeend', lockSvg);
+        } else {
+          btn.style.opacity = '1';
+        }
+      });
+    }
+
+    return {
+      getPlan: getPlan,
+      isModuleLocked: isModuleLocked,
+      checkClientLimit: checkClientLimit,
+      checkExcelBulkAllowed: checkExcelBulkAllowed,
+      openUpgradeModal: openUpgradeModal,
+      closeUpgradeModal: closeUpgradeModal,
+      syncSidebarUI: syncSidebarUI
+    };
+  })();
+
   function dkShareWorkspaceWhatsApp() {
     var btn = document.querySelector('[onclick*="sharePlanWhatsApp"], [onclick*="WhatsApp"]');
     if (typeof sharePlanWhatsApp === 'function') { sharePlanWhatsApp(); return; }
@@ -5127,9 +5324,7 @@ a.dk-brand-pod, .dk-brand-pod {
       var brand = localStorage.getItem('dk_clinic_name') || localStorage.getItem('clinicName');
       var cn = document.getElementById('dk-sidebar-center-name');
       if (cn && brand) cn.textContent = brand;
-      var plan = localStorage.getItem('dk_license_plan');
-      var lt = document.getElementById('dk-sidebar-license-tier');
-      if (lt && plan) lt.textContent = plan;
+      if (window.DKPlanGuard) window.DKPlanGuard.syncSidebarUI();
       var cNameEl = document.getElementById('client-name-input') || document.getElementById('clientName');
       var pill = document.getElementById('dk-active-client-badge');
       if (pill && cNameEl) {
@@ -5142,6 +5337,25 @@ a.dk-brand-pod, .dk-brand-pod {
     } catch (e) {}
   });
 </script>
+
+<!-- PAKET KAPASİTE & MODÜL YÜKSELTME MODALI (ZÜMRÜT & İNCİ) -->
+<div id="dk-plan-limit-modal" onclick="if(event.target===this && window.DKPlanGuard)window.DKPlanGuard.closeUpgradeModal()" style="display:none;position:fixed;inset:0;z-index:10080;background:rgba(15,23,42,0.58);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px;">
+  <div style="width:480px;max-width:95vw;background:#ffffff;border:1px solid rgba(15,23,42,0.09);border-radius:24px;padding:30px 28px;box-shadow:0 32px 72px -18px rgba(15,23,42,0.28);text-align:left;font-family:'Inter',sans-serif;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+      <span id="dk-plm-kicker" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.08em;color:#059669;background:#ecfdf5;border:1px solid rgba(5,150,105,0.22);padding:5px 11px;border-radius:999px;">PAKET YÜKSELTME</span>
+      <button type="button" onclick="window.DKPlanGuard && window.DKPlanGuard.closeUpgradeModal()" aria-label="Kapat" style="width:32px;height:32px;border-radius:9px;border:1px solid #e2e8f0;background:#f8fafc;color:#475569;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <h3 id="dk-plm-title" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;color:#0f172a;margin:0 0 10px;line-height:1.25;"></h3>
+    <p id="dk-plm-desc" style="font-size:14px;line-height:1.6;color:#475569;margin:0 0 16px;"></p>
+    <div id="dk-plm-meta" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:11px 14px;font-size:12.5px;font-weight:700;color:#0f172a;margin-bottom:20px;"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <a href="fiyatlar.html" style="flex:1;min-width:170px;background:#059669;color:#ffffff;text-decoration:none;height:44px;border-radius:12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">Paketi Yükselt →</a>
+      <button type="button" onclick="window.DKPlanGuard && window.DKPlanGuard.closeUpgradeModal()" style="height:44px;padding:0 18px;border-radius:12px;border:1px solid #cbd5e1;background:#ffffff;color:#334155;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;">Kapat</button>
+    </div>
+  </div>
+</div>
 
     <!-- MODAL 1: KLİNİK & MARKA KİŞİSELLEŞTİRME (WHITE-LABEL)       -->
   <!-- ============================================================ -->
@@ -5335,7 +5549,7 @@ a.dk-brand-pod, .dk-brand-pod {
     <!-- Modal Başlık Alanı -->
     <div style="text-align: center; margin-bottom: 24px;">
       <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(14, 165, 233, 0.12); color: #065f46; font-size: 11.5px; font-weight: 800; padding: 4px 14px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;">
-        <span></span> 7 Gün Kredi Kartsız Ücretsiz Deneyin
+        <span></span> 3 Danışana Kadar Ömür Boyu Ücretsiz Başlayın
       </div>
       <h2 style="font-size: 24px; font-weight: 900; color: #0f172a; margin-bottom: 6px; letter-spacing: -0.02em;">
         DiyetKalfa Platformuna Hoş Geldiniz!
@@ -6148,19 +6362,36 @@ a.dk-brand-pod, .dk-brand-pod {
     (function enforceClinicalLicense() {
       try {
         var qInit = new URLSearchParams(window.location.search);
-        if (qInit.get('entry') === 'demo' && !localStorage.getItem('dk_user_session')) {
-          var demoExp = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+        var urlPlanParam = (qInit.get('plan') || qInit.get('paket') || '').toLowerCase();
+        var validSlugs = ['ucretsiz', 'baslangic', 'profesyonel', 'kurumsal'];
+        var planNamesMap = {
+          ucretsiz: 'Kalfa Ücretsiz',
+          baslangic: 'Kalfa Başlangıç',
+          profesyonel: 'Kalfa Profesyonel',
+          kurumsal: 'Kalfa Kurumsal'
+        };
+        if (validSlugs.indexOf(urlPlanParam) >= 0) {
+          localStorage.setItem('dk_license_plan_slug', urlPlanParam);
+          localStorage.setItem('dk_license_plan', planNamesMap[urlPlanParam]);
+        }
+        if ((qInit.get('entry') === 'demo' || qInit.get('entry') === 'register') && !localStorage.getItem('dk_user_session')) {
+          var isDemoMode = qInit.get('entry') === 'demo';
+          var initSlug = isDemoMode ? 'kurumsal' : (validSlugs.indexOf(urlPlanParam) >= 0 ? urlPlanParam : 'ucretsiz');
+          var demoExp = initSlug === 'ucretsiz' ? '2099-12-31T23:59:59.000Z' : new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
           localStorage.setItem('dk_user_session', JSON.stringify({
-            userId: 'demo_guest',
-            name: 'Misafir Diyetisyen',
+            userId: isDemoMode ? 'demo_guest' : 'dk_user_' + Date.now(),
+            name: isDemoMode ? 'Misafir Diyetisyen' : 'Uzman Diyetisyen',
             title: 'Diyetisyen',
-            email: 'demo@diyetkalfa.com',
+            email: isDemoMode ? 'demo@diyetkalfa.com' : 'uzman@diyetkalfa.com',
             clinic: 'DiyetKalfa Beslenme Merkezi',
-            plan: 'Kalfa Profesyonel',
-            role: 'demo',
+            plan: planNamesMap[initSlug],
+            planSlug: initSlug,
+            role: isDemoMode ? 'demo' : 'member',
             expiresAt: demoExp
           }));
           localStorage.setItem('dk_license_status', 'active');
+          localStorage.setItem('dk_license_plan_slug', initSlug);
+          localStorage.setItem('dk_license_plan', planNamesMap[initSlug]);
           localStorage.setItem('dk_license_expires_at', demoExp);
         }
         var rawSession = localStorage.getItem('dk_user_session');
@@ -6460,6 +6691,13 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
     function openClinicModal() {
+      if (window.DKPlanGuard && window.DKPlanGuard.getPlan().lockBrand) {
+        window.DKPlanGuard.openUpgradeModal('module', {
+          sbId: 'brand-studio',
+          title: 'Özel Kurumsal Logo & Renk Teması'
+        });
+        return;
+      }
       var modal = document.getElementById('modal-clinic-settings');
       if (modal) {
         modal.style.display = 'flex';
@@ -9722,6 +9960,9 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
     function addNewExcelRow() {
+      if (window.DKPlanGuard && !window.DKPlanGuard.checkClientLimit(excelClientsList.length, 1)) {
+        return;
+      }
       const newClient = {
         id: "exc_" + Date.now(),
         name: "Yeni Danışan",
@@ -9829,6 +10070,10 @@ a.dk-brand-pod, .dk-brand-pod {
     }
 
     function handleExcelFileUpload(evt) {
+      if (window.DKPlanGuard && !window.DKPlanGuard.checkExcelBulkAllowed()) {
+        if (evt && evt.target) evt.target.value = '';
+        return;
+      }
       const file = evt.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -12600,25 +12845,25 @@ var PRICING_MATRIX = {
     starter: { monthly: '499', billed: 'Aylık taahhütsüz fatura: ₺499 /ay' },
     pro: { monthly: '899', billed: 'Aylık taahhütsüz fatura: ₺899 /ay' },
     enterprise: { monthly: '1.799', billed: 'Aylık taahhütsüz fatura: ₺1.799 /ay' },
-    subtext: 'Aylık periyot: İstediğiniz an iptal edilebilir, taahhütsüz esnek plan + 7 Gün Ücretsiz Deneme!'
+    subtext: 'Aylık periyot: İstediğiniz an iptal edilebilir, taahhütsüz esnek plan + 3 Danışana Kadar Ömür Boyu Ücretsiz!'
   },
   '3': {
     starter: { monthly: '425', billed: '3 Aylık tek fatura: ₺1.275 (%15 İndirim)' },
     pro: { monthly: '765', billed: '3 Aylık tek fatura: ₺2.295 (%15 İndirim)' },
     enterprise: { monthly: '1.529', billed: '3 Aylık tek fatura: ₺4.587 (%15 İndirim)' },
-    subtext: '3 Aylık periyot: %15 indirimli dönemlik avantaj + 7 Gün Ücretsiz Deneme!'
+    subtext: '3 Aylık periyot: %15 indirimli dönemlik avantaj + 3 Danışana Kadar Ömür Boyu Ücretsiz!'
   },
   '6': {
     starter: { monthly: '375', billed: '6 Aylık tek fatura: ₺2.250 (%25 İndirim)' },
     pro: { monthly: '675', billed: '6 Aylık tek fatura: ₺4.050 (%25 İndirim)' },
     enterprise: { monthly: '1.349', billed: '6 Aylık tek fatura: ₺8.094 (%25 İndirim)' },
-    subtext: '6 Aylık periyot: %25 indirimli klinik büyüme paketi + 7 Gün Ücretsiz Deneme!'
+    subtext: '6 Aylık periyot: %25 indirimli klinik büyüme paketi + 3 Danışana Kadar Ömür Boyu Ücretsiz!'
   },
   '12': {
     starter: { monthly: '299', billed: 'Yıllık tek fatura: ₺3.588 /yıl (%40 Tasarruf)' },
     pro: { monthly: '539', billed: 'Yıllık tek fatura: ₺6.468 /yıl (%40 Tasarruf )' },
     enterprise: { monthly: '1.079', billed: 'Yıllık tek fatura: ₺12.948 /yıl (%40 Tasarruf)' },
-    subtext: 'Yıllık ödemede 12 ay boyunca ayda sadece ₺299\'dan başlayan fiyatlar + 7 Gün Ücretsiz Deneme!'
+    subtext: 'Yıllık ödemede 12 ay boyunca ayda sadece ₺299\'dan başlayan fiyatlar + 3 Danışana Kadar Ömür Boyu Ücretsiz!'
   }
 };
 
@@ -12678,18 +12923,18 @@ function orderPlanWhatsApp(planName) {
   }
 
   var msg = "Merhaba DiyetKalfa Lisans Ekibi,\n\n" +
-            "Satın Almak ve 7 Günlük Ücretsiz Denememi Başlatmak İstiyorum:\n" +
+            "Satın Almak ve 3 Danışana Kadar Ömür Boyu Ücretsiz Başlangıçmi Başlatmak İstiyorum:\n" +
             "• Paket: " + planName + "\n" +
             "• Ödeme Döngüsü: " + cycleStr + "\n" +
             "• Klinik / Diyetisyen: " + dietitianName + "\n\n" +
-            "Lütfen 7 günlük kartsız deneme lisansımı ve aktivasyon detaylarını iletir misiniz? Teşekkürler!";
+            "Lütfen 3 danışana kadar ömür boyu ücretsiz lisansımı ve aktivasyon detaylarını iletir misiniz? Teşekkürler!";
 
   var encodedMsg = encodeURIComponent(msg);
   // Türkiye geneli kurumsal lisans aktivasyon hattı veya WhatsApp Web
   var waUrl = "mailto:destek@diyetkalfa.com?subject=DiyetKalfa%20Lisans&body=" + encodedMsg;
   
   // Kullanıcıya bildirim modalı veya direkt yönlendirme
-  dkConfirm("DiyetKalfa " + planName + " (" + cycleStr + ") için 7 günlük ücretsiz deneme talebiniz e-posta destek hattına iletilecek. Devam edilsin mi?", { okText: 'Devam Et' }).then(function(ok) {
+  dkConfirm("DiyetKalfa " + planName + " (" + cycleStr + ") için 3 danışana kadar ömür boyu ücretsiz plan talebiniz e-posta destek hattına iletilecek. Devam edilsin mi?", { okText: 'Devam Et' }).then(function(ok) {
     if (ok) window.location.href = waUrl;
   });
 }
@@ -12810,7 +13055,7 @@ function unlockApplication(planName, isTrial) {
   // Bilgilendirme
   var planStr = planName ? planName : 'Pro Klinik AI';
   var msg = isTrial ? 
-    "7 Günlük Ücretsiz Deneme Lisansınız Aktif Edildi!\n\nDiyetKalfa " + planStr + " sürümünün tüm özellikleri (Diyet Planlayıcı, Tahlil Lab, Besinler, CRM) tam yetkiyle açıldı." :
+    "3 Danışana Kadar Ömür Boyu Ücretsiz Başlangıç Lisansınız Aktif Edildi!\n\nDiyetKalfa " + planStr + " sürümünün tüm özellikleri (Diyet Planlayıcı, Tahlil Lab, Besinler, CRM) tam yetkiyle açıldı." :
     "Giriş Başarılı!\n\nHoş geldiniz. DiyetKalfa Yönetim Paneli açıldı.";
   
   setTimeout(function() {
@@ -12971,19 +13216,19 @@ var DIYETKALFA_PRICING_MATRIX = {
     starter: { monthly: '1.150', originalTotal: '1.150 TL', billedTotal: '1.150 TL', discount: '', note: 'Aylık taahhütsüz esnek plan' },
     pro: { monthly: '2.100', originalTotal: '2.100 TL', billedTotal: '2.100 TL', discount: '', note: 'Aylık taahhütsüz klinik plan' },
     enterprise: { monthly: '4.200', originalTotal: '4.200 TL', billedTotal: '4.200 TL', discount: '', note: 'Aylık taahhütsüz kurumsal plan' },
-    subtext: 'Aylık periyot: İstediğiniz an iptal edilebilir, taahhütsüz esnek plan + 7 Gün Ücretsiz Deneme!'
+    subtext: 'Aylık periyot: İstediğiniz an iptal edilebilir, taahhütsüz esnek plan + 3 Danışana Kadar Ömür Boyu Ücretsiz!'
   },
   '3': {
     starter: { monthly: '1.030', originalTotal: '3.500 TL', billedTotal: '3.100 TL', discount: '%11 İNDİRİM', note: '3 Aylık tek fatura: 3.100 TL' },
     pro: { monthly: '1.865', originalTotal: '6.250 TL', billedTotal: '5.600 TL', discount: '%10 İNDİRİM', note: '3 Aylık tek fatura: 5.600 TL' },
     enterprise: { monthly: '3.750', originalTotal: '12.500 TL', billedTotal: '11.250 TL', discount: '%10 İNDİRİM', note: '3 Aylık tek fatura: 11.250 TL' },
-    subtext: '3 Aylık periyot: Dönemsel peşin indirim avantajı + 7 Gün Ücretsiz Deneme!'
+    subtext: '3 Aylık periyot: Dönemsel peşin indirim avantajı + 3 Danışana Kadar Ömür Boyu Ücretsiz!'
   },
   '6': {
     starter: { monthly: '965', originalTotal: '7.000 TL', billedTotal: '5.800 TL', discount: '%17 İNDİRİM', note: '6 Aylık tek fatura: 5.800 TL' },
     pro: { monthly: '1.765', originalTotal: '12.500 TL', billedTotal: '10.600 TL', discount: '%15 İNDİRİM', note: '6 Aylık tek fatura: 10.600 TL' },
     enterprise: { monthly: '3.540', originalTotal: '25.000 TL', billedTotal: '21.250 TL', discount: '%15 İNDİRİM', note: '6 Aylık tek fatura: 21.250 TL' },
-    subtext: '6 Aylık periyot: %15-17 avantajlı klinik büyüme paketi + 7 Gün Ücretsiz Deneme!'
+    subtext: '6 Aylık periyot: %15-17 avantajlı klinik büyüme paketi + 3 Danışana Kadar Ömür Boyu Ücretsiz!'
   },
   '12': {
     starter: { monthly: '800', originalTotal: '14.000 TL', billedTotal: '9.600 TL', discount: '%31 KAMPANYA', note: 'Normalde 14.000 TL yerine Yıllık: 9.600 TL /yıl' },
@@ -13067,7 +13312,7 @@ function orderPlanWhatsApp(planName) {
   }
 
   var msg = "Merhaba DiyetKalfa Lisans & Satış Ekibi,\n\n" +
-            "Satın Almak ve 7 Günlük Ücretsiz Denememi Başlatmak İstiyorum:\n" +
+            "Satın Almak ve 3 Danışana Kadar Ömür Boyu Ücretsiz Başlangıçmi Başlatmak İstiyorum:\n" +
             "• Platform: DiyetKalfa\n" +
             "• Paket: " + planName + "\n" +
             "• Ödeme Döngüsü: " + cycleStr + "\n" +
@@ -14151,7 +14396,7 @@ window.addEventListener('DOMContentLoaded', function() {
         Otomatik Para Çekim & Lisans Ödeme Talebi
       </h2>
       <p style="font-size: 13.5px; color: #475569; margin: 0; line-height: 1.55;">
-        7 günlük ücretsiz kullanım süreniz tamamlanmıştır. Beslenme Merkezi Panelinizi kullanmaya devam edebilmek için lütfen aşağıdaki paketlerden birini seçerek <strong>ödeme çekim talebini onaylayın</strong>. Ödeme onaylanmadığı takdirde sistem erişiminiz kapatılarak oturumdan çıkarılacaksınız.
+        ücretsiz plan kullanım süreniz tamamlanmıştır. Beslenme Merkezi Panelinizi kullanmaya devam edebilmek için lütfen aşağıdaki paketlerden birini seçerek <strong>ödeme çekim talebini onaylayın</strong>. Ödeme onaylanmadığı takdirde sistem erişiminiz kapatılarak oturumdan çıkarılacaksınız.
       </p>
     </div>
 
@@ -14353,9 +14598,9 @@ function applyPackagePermissionsToPanel() {
 
   if (titleEl) {
     if (daysLeft <= 0 && !lic.isPaid) {
-      titleEl.innerHTML = '⛔ <span style="color:#fca5a5;">7 Günlük Ücretsiz Deneme Süreniz Doldu!</span> • Devam Etmek İçin Ödeme Onayı Bekleniyor';
+      titleEl.innerHTML = '⛔ <span style="color:#fca5a5;">3 Danışana Kadar Ömür Boyu Ücretsiz Başlangıç Süreniz Doldu!</span> • Devam Etmek İçin Ödeme Onayı Bekleniyor';
     } else if (lic.isTrial) {
-      titleEl.innerHTML = '🎁 7 Günlük Ücretsiz Deneme Aktif (' + daysLeft + ' Gün Kaldı) • ' + openCount + '/10 Modül Açık • ' + capText;
+      titleEl.innerHTML = '🎁 3 Danışana Kadar Ömür Boyu Ücretsiz Başlangıç Aktif (' + daysLeft + ' Gün Kaldı) • ' + openCount + '/10 Modül Açık • ' + capText;
     } else {
       titleEl.innerHTML = 'Ödemesi Onaylanmış Lisans (' + cfg.monthlyPrice + '/ay) • ' + openCount + '/10 Modül Açık • ' + capText;
     }

@@ -376,7 +376,7 @@ function swapSingleSolMeal(slotIndex) {
 }
 
 // ============================================================================
-// KLİNİĞİMDE BAŞLAT (0 TL) -> KAYIT OLMA & 7 GÜNLÜK DENEME YÖNLENDİRİCİSİ
+// KLİNİĞİMDE BAŞLAT (0 TL) -> KAYIT OLMA & ÖMÜR BOYU ÜRETSİZ YÖNLENDİRİCİSİ
 // ============================================================================
 var SOLUTION_TO_PANEL_TAB = {
   'diet_program': 'diet',

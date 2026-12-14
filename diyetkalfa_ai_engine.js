@@ -139,7 +139,7 @@
           w + ' kg Danışan İçin Kişiselleştirilmiş Klinik Hesaplama',
           steps,
           'Takip sorusu sorabilirsiniz: "Bu danışana örnek akşam öğünü ver" veya "Glukoz 108 insülin 15 HOMA-IR hesapla".',
-          typeof switchAppTab === 'function' ? actionBtn('Diyet Planlayıcıda Uygula →', "switchAppTab('diet');toggleAiChat();", true) : actionBtn('7 Gün Ücretsiz Başla →', 'kayit.html', false)
+          typeof switchAppTab === 'function' ? actionBtn('Diyet Planlayıcıda Uygula →', "switchAppTab('diet');toggleAiChat();", true) : actionBtn('Ücretsiz Başla →', 'kayit.html', false)
         );
       }
     }
@@ -312,7 +312,7 @@
             '<strong>Kurumsal Paket (Çoklu Şube):</strong> Aylık <strong>₺4.850</strong> • Yıllık <strong>₺47.400</strong> (2 Ay Ücretsiz).'
           ],
           'Fiyatlar sayfasında seçtiğiniz paket ve dönem (Aylık veya Yıllık - 2 ay ücretsiz avantajlı) satın alma ekranında anında kuruşu kuruşuna hesaplanır; ödeme onaylandığı an klinik paneliniz otomatik açılır.',
-          actionBtn('Paketleri İncele & Satın Al →', 'fiyatlar.html', false) + actionBtn('7 Gün Ücretsiz Başla →', 'kayit.html', false)
+          actionBtn('Paketleri İncele & Satın Al →', 'fiyatlar.html', false) + actionBtn('Ücretsiz Başla →', 'kayit.html', false)
         );
       }
     },
@@ -321,7 +321,7 @@
       keys: ['ucretsiz', 'deneme', 'kayit', 'nasil baslarim', 'kredi karti', '7 gun', 'hesap ac'],
       answer: function() {
         return stepList(
-          '7 Gün Kartsız Ücretsiz Deneme Nasıl Başlatılır?',
+          '3 Danışana Kadar Ömür Boyu Ücretsiz Plan Nasıl Başlatılır?',
           [
             '<strong>Ücretsiz Başla</strong> sayfasına gidin ve adınız, e-posta adresiniz, klinik adınız ile şifrenizi girin.',
             'Kredi kartı bilgisi kesinlikle istenmez; form onaylandığı an 7 günlük ücretsiz lisansınız tanımlanır.',
@@ -344,8 +344,8 @@
             'Şifrenizi unuttuysanız <strong>destek@diyetkalfa.com</strong> adresine kayıtlı e-postanızdan yazın veya yeni deneme hesabınızı anında oluşturun.',
             'Çalışmanızı bitirdiğinizde sağ üstteki <strong>Çıkış Yap</strong> butonuyla verilerinizi yedekleyerek oturumu güvenle kapatın.'
           ],
-          'Henüz hesabınız yoksa 30 saniyede 7 günlük ücretsiz deneme başlatabilirsiniz.',
-          actionBtn('Giriş Sayfasına Git →', 'giris.html', false) + actionBtn('7 Gün Ücretsiz Başla →', 'kayit.html', false)
+          'Henüz hesabınız yoksa 30 saniyede 3 danışana kadar ömür boyu ücretsiz plan başlatabilirsiniz.',
+          actionBtn('Giriş Sayfasına Git →', 'giris.html', false) + actionBtn('Ücretsiz Başla →', 'kayit.html', false)
         );
       }
     },
@@ -392,8 +392,8 @@
             '<strong>Finans &amp; Yönetim:</strong> Danışan Kasası &amp; CRM, Adisyon &amp; Seans Paketi Kasası, Excel Danışan Çizelgesi, Randevu Takvimi &amp; Gerçek SMS.',
             '<strong>Marka &amp; Büyüme:</strong> White-Label Kendi Logonuzla PDF Plan, Kişisel Bio Link Vitrini, Viral Reels İçerik Stüdyosu ve 7/24 Akıllı Klinik Asistanı.'
           ],
-          'Tüm modülleri kredi kartı gerekmeden 7 gün ücretsiz test edebilirsiniz.',
-          actionBtn('Tüm Özellikleri Gör →', 'ozellikler.html', false) + actionBtn('7 Gün Ücretsiz Başla →', 'kayit.html', false)
+          'Tüm modülleri kredi kartı gerekmeden ömür boyu ücretsiz test edebilirsiniz.',
+          actionBtn('Tüm Özellikleri Gör →', 'ozellikler.html', false) + actionBtn('Ücretsiz Başla →', 'kayit.html', false)
         );
       }
     },

@@ -15,7 +15,7 @@
   };
 
   var DURATIONS = {
-    '07D': { code: '07D', label: '7 Gün Deneme', days: 7,   isTrial: true },
+    '07D': { code: '07D', label: 'Ömür Boyu Ücretsiz', days: 7,   isTrial: true },
     '01M': { code: '01M', label: '1 Ay',         days: 30,  isTrial: false },
     '06M': { code: '06M', label: '6 Ay',         days: 180, isTrial: false },
     '12M': { code: '12M', label: '12 Ay',        days: 365, isTrial: false }

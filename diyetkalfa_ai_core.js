@@ -24,7 +24,7 @@ function getAiResponse(rawQuery) {
       '</div>' +
       '<div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">' +
         '<a href="kayit.html" target="_blank" class="ai-link-btn" style="background: #163b2c; color: #fff; font-weight: bold;">🚀 7 Günlük Ücretsiz Kliniğinde Başlat →</a>' +
-        '<a href="kayit.html" target="_blank" rel="noopener noreferrer" class="ai-link-btn" style="background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0;">✨ 7 Gün Ücretsiz Başla</a>' +
+        '<a href="kayit.html" target="_blank" rel="noopener noreferrer" class="ai-link-btn" style="background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0;">✨ Ücretsiz Başla</a>' +
       '</div>';
   }
 
@@ -110,13 +110,13 @@ function getAiResponse(rawQuery) {
 
   // 7. 7 GÜN ÜCRETSİZ DENEME & BAŞLAMA
   if (qNorm.includes('deneme') || qNorm.includes('ucretsiz') || qNorm.includes('7 gun') || qNorm.includes('bedava') || qNorm.includes('test') || qNorm.includes('kartsiz')) {
-    return '<div><strong>✨ 7 Gün Kartsız Ücretsiz Deneme:</strong></div>' +
+    return '<div><strong>✨ 3 Danışana Kadar Ömür Boyu Ücretsiz Plan:</strong></div>' +
       '<div style="margin-top: 6px; color: #475569; line-height: 1.5;">' +
         'DiyetKalfa\'yı <strong>hiçbir kredi kartı veya banka bilgisi vermeden</strong> 7 gün boyunca tam yetkiyle deneyebilirsiniz.<br>' +
         'Diyet Planlayıcı, HOMA-IR Laboratuvar Analizi, Randevu Takvimi, Otomatik SMS ve Excel Danışan Çizelgesi anında açılır. Süre bitiminde siz onay vermedikçe hiçbir ücret çekilmez.' +
       '</div>' +
       '<div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">' +
-        '<a href="kayit.html" target="_blank" rel="noopener noreferrer" class="ai-link-btn" style="background: #059669; color: #fff; font-weight: bold;">🚀 7 Günlük Denemeyi Başlat →</a>' +
+        '<a href="kayit.html" target="_blank" rel="noopener noreferrer" class="ai-link-btn" style="background: #059669; color: #fff; font-weight: bold;">🚀 Ömür Boyu Ücretsiz Planyi Başlat →</a>' +
         '<a href="kayit.html" target="_blank" class="ai-link-btn" style="background: #163b2c; color: #fff;">⚡ Ücretsiz Kliniğinde Başlat</a>' +
       '</div>';
   }
@@ -130,7 +130,7 @@ function getAiResponse(rawQuery) {
         '2. <strong>Birebir Uzman Sunumu:</strong> 7/24 Canlı Destek Masası WhatsApp hattımızdan 15 dakikalık rehberli canlı ekran turu talep edebilirsiniz.' +
       '</div>' +
       '<div style="margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;">' +
-        '<a href="kayit.html" target="_blank" class="ai-link-btn" style="background: #163b2c; color: #fff; font-weight: bold;">🚀 7 Gün Ücretsiz Başlat →</a>' +
+        '<a href="kayit.html" target="_blank" class="ai-link-btn" style="background: #163b2c; color: #fff; font-weight: bold;">🚀 Ücretsiz Başlat →</a>' +
         '<a href="javascript:void(0)" onclick="toggleAiChat(); return false;" class="ai-link-btn" style="background: #25d366; color: #fff;">💬 7/24 Canlı Destek Masası WhatsApp Sunumu</a>' +
       '</div>';
   }

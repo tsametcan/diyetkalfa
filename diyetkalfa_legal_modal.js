@@ -840,7 +840,7 @@
         '</nav>' +
       '</div>' +
       '<div class="dk-mobile-drawer-footer">' +
-        '<a href="kayit.html" class="dk-mobile-footer-primary">7 Gün Ücretsiz Başla →</a>' +
+        '<a href="kayit.html" class="dk-mobile-footer-primary">Ücretsiz Başla →</a>' +
         '<a href="demo.html" class="dk-mobile-footer-sec" style="width:100%;">Canlı Demo</a>' +
       '</div>';
 

@@ -406,7 +406,7 @@ body.app-locked .header-landing-actions {
   display: inline-flex !important;
 }
 
-/* AÇILMIŞ DURUM: Satın alma veya 7 günlük ücretsiz deneme sonrası */
+/* AÇILMIŞ DURUM: Satın alma veya 3 danışana kadar ömür boyu ücretsiz plan sonrası */
 body:not(.app-locked) .header-clinical-actions {
   display: inline-flex !important;
 }
@@ -2666,7 +2666,7 @@ body:not(.app-locked) .header-clinical-actions {
         <a href="demo.html" class="dk-btn-sim">Canlı Demo</a>
         <span class="dk-action-divider" aria-hidden="true"></span>
         <a href="giris.html" class="dk-btn-login">Giriş Yap</a>
-        <a href="kayit.html" class="dk-btn-start"><span>Ücretsiz Başla</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        <a href="kayit.html?paket=ucretsiz" class="dk-btn-start"><span>Ücretsiz Başla</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
       </div>
     </div>
   </div>
@@ -2681,7 +2681,7 @@ body:not(.app-locked) .header-clinical-actions {
       <button class="saas-tab-btn active" id="btn-tab-landing" onclick="switchAppTab('landing')">
         <span>💎</span>
         <span>Giriş & Satın Al</span>
-        <span class="badge-pill" style="background:#f1f5f9; color:#059669;">7 Gün Ücretsiz</span>
+        <span class="badge-pill" style="background:#f1f5f9; color:#059669;">Ömür Boyu Ücretsiz</span>
       </button>
       <button class="saas-tab-btn" id="btn-tab-diet" onclick="switchAppTab('diet')">
         <span>🥗</span>
@@ -2838,7 +2838,7 @@ body:not(.app-locked) .header-clinical-actions {
       </p>
 
       <div style="margin-top: 30px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
-        <a href="kayit.html" class="dk-hero-cta-primary" style="height: 52px; padding: 0 28px; border-radius: 14px; background: #059669; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; box-shadow: 0 14px 30px -8px rgba(5, 150, 105, 0.45); display: inline-flex; align-items: center; gap: 9px; text-decoration: none; transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);">
+        <a href="kayit.html?paket=ucretsiz" class="dk-hero-cta-primary" style="height: 52px; padding: 0 28px; border-radius: 14px; background: #059669; color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; box-shadow: 0 14px 30px -8px rgba(5, 150, 105, 0.45); display: inline-flex; align-items: center; gap: 9px; text-decoration: none; transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);">
           <span>Çalışma Alanını Başlat</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
@@ -4782,13 +4782,13 @@ body:not(.app-locked) .header-clinical-actions {
         <div class="ai-msg-bubble ai-msg-bot">
           <div>Merhaba! <strong>DiyetKalfa Akıllı Asistan</strong> ile tüm işlemlerinizi anında halledebilirsiniz.</div>
           <div style="margin-top: 6px; color: #475569;">
-            Platformumuz, 12 aylık kampanyalı paketlerimiz, kartsız 7 günlük deneme veya DSÖ standartlarımız hakkında dilediğinizi sorabilirsiniz.
+            Platformumuz, 12 aylık kampanyalı paketlerimiz, kartsız ömür boyu ücretsiz plan veya DSÖ standartlarımız hakkında dilediğinizi sorabilirsiniz.
           </div>
         </div>
         <!-- Hızlı Soru Çipleri -->
         <div id="ai-quick-chips" style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px;">
           <button type="button" onclick="triggerQuickPrompt('Paketler ve fiyatlar ne kadar?')" class="ai-chip-btn">Paketler ve Fiyatlar Ne Kadar?</button>
-          <button type="button" onclick="triggerQuickPrompt('7 gün ücretsiz nasıl deneyebilirim?')" class="ai-chip-btn">7 Gün Ücretsiz Nasıl Başlarım?</button>
+          <button type="button" onclick="triggerQuickPrompt('ömür boyu ücretsiz nasıl deneyebilirim?')" class="ai-chip-btn">Ömür Boyu Ücretsiz Nasıl Başlarım?</button>
           <button type="button" onclick="triggerQuickPrompt('DSÖ 2024 ve HOMA-IR tahlil motoru nasıl çalışır?')" class="ai-chip-btn">HOMA-IR & Tahlil Analizi Nasıl Çalışır?</button>
           <button type="button" onclick="triggerQuickPrompt('Türkomp besin veritabanı içeriği nedir?')" class="ai-chip-btn">13.440+ Besin Veritabanı ve Baklagiller</button>
           <button type="button" onclick="triggerQuickPrompt('Beslenme Merkezi paneline nasıl giriş yaparım?')" class="ai-chip-btn">Beslenme Merkezi Paneline Nasıl Giriş Yaparım?</button>
@@ -6177,7 +6177,7 @@ body:not(.app-locked) .header-clinical-actions {
     <!-- Modal Başlık Alanı -->
     <div style="text-align: center; margin-bottom: 24px;">
       <div style="display: inline-flex; align-items: center; gap: 6px; background: rgba(14, 165, 233, 0.12); color: #059669; font-size: 11.5px; font-weight: 800; padding: 4px 14px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;">
-        <span>🎉</span> 7 Gün Kredi Kartsız Ücretsiz Deneyin
+        <span>🎉</span> 3 Danışana Kadar Ömür Boyu Ücretsiz Başlayın
       </div>
       <h2 style="font-size: 24px; font-weight: 900; color: #0f172a; margin-bottom: 6px; letter-spacing: -0.02em;">
         DiyetKalfa Platformuna Hoş Geldiniz!
@@ -6258,7 +6258,7 @@ body:not(.app-locked) .header-clinical-actions {
           <p style="font-size: 11px; color: var(--text-muted);">Beslenme Merkezi Beslenme & Diyet Danışmanlığı İşletim Sistemi</p>
               <div style="margin-top: 15px; text-align: center;">
         <button type="button" onclick="closeLicenseModal(); switchAppTab('pricing');" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #fff; border: none; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;">
-          <span>📦 Tüm Fiyatlandırma Paketlerini & 7 Gün Ücretsiz Denemeyi Gör</span>
+          <span>📦 Tüm Fiyatlandırma Paketlerini & 3 Danışana Kadar Ömür Boyu Ücretsizyi Gör</span>
           <span>→</span>
         </button>
       </div>
@@ -9996,25 +9996,25 @@ var PRICING_MATRIX = {
     starter: { monthly: '499', billed: 'Aylık taahhütsüz fatura: ₺499 /ay' },
     pro: { monthly: '899', billed: 'Aylık taahhütsüz fatura: ₺899 /ay' },
     enterprise: { monthly: '1.799', billed: 'Aylık taahhütsüz fatura: ₺1.799 /ay' },
-    subtext: 'Aylık periyot: İstediğiniz an iptal edilebilir, taahhütsüz esnek plan + 7 Gün Ücretsiz Deneme!'
+    subtext: 'Aylık periyot: İstediğiniz an iptal edilebilir, taahhütsüz esnek plan + 3 Danışana Kadar Ömür Boyu Ücretsiz!'
   },
   '3': {
     starter: { monthly: '425', billed: '3 Aylık tek fatura: ₺1.275 (%15 İndirim)' },
     pro: { monthly: '765', billed: '3 Aylık tek fatura: ₺2.295 (%15 İndirim)' },
     enterprise: { monthly: '1.529', billed: '3 Aylık tek fatura: ₺4.587 (%15 İndirim)' },
-    subtext: '3 Aylık periyot: %15 indirimli dönemlik avantaj + 7 Gün Ücretsiz Deneme!'
+    subtext: '3 Aylık periyot: %15 indirimli dönemlik avantaj + 3 Danışana Kadar Ömür Boyu Ücretsiz!'
   },
   '6': {
     starter: { monthly: '375', billed: '6 Aylık tek fatura: ₺2.250 (%25 İndirim)' },
     pro: { monthly: '675', billed: '6 Aylık tek fatura: ₺4.050 (%25 İndirim)' },
     enterprise: { monthly: '1.349', billed: '6 Aylık tek fatura: ₺8.094 (%25 İndirim)' },
-    subtext: '6 Aylık periyot: %25 indirimli Beslenme Merkezi büyüme paketi + 7 Gün Ücretsiz Deneme!'
+    subtext: '6 Aylık periyot: %25 indirimli Beslenme Merkezi büyüme paketi + 3 Danışana Kadar Ömür Boyu Ücretsiz!'
   },
   '12': {
     starter: { monthly: '299', billed: 'Yıllık tek fatura: ₺3.588 /yıl (%40 Tasarruf)' },
     pro: { monthly: '539', billed: 'Yıllık tek fatura: ₺6.468 /yıl (%40 Tasarruf 🔥)' },
     enterprise: { monthly: '1.079', billed: 'Yıllık tek fatura: ₺12.948 /yıl (%40 Tasarruf)' },
-    subtext: 'Yıllık ödemede 12 ay boyunca ayda sadece ₺299\'dan başlayan fiyatlar + 7 Gün Ücretsiz Deneme!'
+    subtext: 'Yıllık ödemede 12 ay boyunca ayda sadece ₺299\'dan başlayan fiyatlar + 3 Danışana Kadar Ömür Boyu Ücretsiz!'
   }
 };
 
@@ -10074,18 +10074,18 @@ function orderPlanWhatsApp(planName) {
   }
 
   var msg = "Merhaba DiyetKalfa Lisans Ekibi,\n\n" +
-            "💎 Satın Almak ve 7 Günlük Ücretsiz Denememi Başlatmak İstiyorum:\n" +
+            "💎 Satın Almak ve 3 Danışana Kadar Ömür Boyu Ücretsiz Başlangıçmi Başlatmak İstiyorum:\n" +
             "• Paket: " + planName + "\n" +
             "• Ödeme Döngüsü: " + cycleStr + "\n" +
             "• Beslenme Merkezi / Diyetisyen: " + dietitianName + "\n\n" +
-            "Lütfen 7 günlük kartsız deneme lisansımı ve aktivasyon detaylarını iletir misiniz? Teşekkürler!";
+            "Lütfen 3 danışana kadar ömür boyu ücretsiz lisansımı ve aktivasyon detaylarını iletir misiniz? Teşekkürler!";
 
   var encodedMsg = encodeURIComponent(msg);
   // Türkiye geneli kurumsal lisans aktivasyon hattı veya WhatsApp Web
   var waUrl = "mailto:destek@diyetkalfa.com?subject=DiyetKalfa%20Lisans&body=" + encodedMsg;
   
   // Kullanıcıya bildirim modalı veya direkt yönlendirme
-  dkConfirm("DiyetKalfa " + planName + " (" + cycleStr + ") için 7 günlük ücretsiz deneme talebiniz e-posta destek hattına iletilecek. Devam edilsin mi?", { okText: 'Devam Et' }).then(function(ok) { if (ok) window.location.href = waUrl; });
+  dkConfirm("DiyetKalfa " + planName + " (" + cycleStr + ") için 3 danışana kadar ömür boyu ücretsiz plan talebiniz e-posta destek hattına iletilecek. Devam edilsin mi?", { okText: 'Devam Et' }).then(function(ok) { if (ok) window.location.href = waUrl; });
 }
 
 
@@ -10220,7 +10220,7 @@ function unlockApplication(planName, isTrial) {
   // Bilgilendirme
   var planStr = planName ? planName : 'Pro Beslenme Merkezi AI';
   var msg = isTrial ? 
-    "🎉 7 Günlük Ücretsiz Deneme Lisansınız Aktif Edildi!\n\nDiyetKalfa " + planStr + " sürümünün tüm özellikleri (Diyet Planlayıcı, Tahlil Lab, Besinler, CRM) tam yetkiyle açıldı." :
+    "🎉 3 Danışana Kadar Ömür Boyu Ücretsiz Başlangıç Lisansınız Aktif Edildi!\n\nDiyetKalfa " + planStr + " sürümünün tüm özellikleri (Diyet Planlayıcı, Tahlil Lab, Besinler, CRM) tam yetkiyle açıldı." :
     "✅ Giriş Başarılı!\n\nHoş geldiniz. DiyetKalfa Beslenme Merkezi Paneli açıldı.";
   
   setTimeout(function() {
@@ -10239,7 +10239,7 @@ function lockApplication() {
 
   document.body.classList.add('app-locked');
   switchAppTab('landing');
-  dkNotify('🔒 Uygulama Kilitlendi.\n\nTekrar giriş yapabilir veya 7 günlük ücretsiz denemenizi başlatabilirsiniz.');
+  dkNotify('🔒 Uygulama Kilitlendi.\n\nTekrar giriş yapabilir veya 3 danışana kadar ömür boyu ücretsiz plannizi başlatabilirsiniz.');
 }
 
 // Sayfa ilk yüklendiğinde her zaman ana sayfa (landing) görünümünü garantile
@@ -10274,19 +10274,19 @@ var DIYETKALFA_PRICING_MATRIX = {
     starter: { monthly: '1.150', originalTotal: '1.150 TL', billedTotal: '1.150 TL', discount: '', note: 'Aylık taahhütsüz esnek plan' },
     pro: { monthly: '2.100', originalTotal: '2.100 TL', billedTotal: '2.100 TL', discount: '', note: 'Aylık taahhütsüz Beslenme Merkezi plan' },
     enterprise: { monthly: '4.200', originalTotal: '4.200 TL', billedTotal: '4.200 TL', discount: '', note: 'Aylık taahhütsüz kurumsal plan' },
-    subtext: 'Aylık periyot: İstediğiniz an iptal edilebilir, taahhütsüz esnek plan + 7 Gün Ücretsiz Deneme!'
+    subtext: 'Aylık periyot: İstediğiniz an iptal edilebilir, taahhütsüz esnek plan + 3 Danışana Kadar Ömür Boyu Ücretsiz!'
   },
   '3': {
     starter: { monthly: '1.030', originalTotal: '3.500 TL', billedTotal: '3.100 TL', discount: '%11 İNDİRİM', note: '3 Aylık tek fatura: 3.100 TL' },
     pro: { monthly: '1.865', originalTotal: '6.250 TL', billedTotal: '5.600 TL', discount: '%10 İNDİRİM', note: '3 Aylık tek fatura: 5.600 TL' },
     enterprise: { monthly: '3.750', originalTotal: '12.500 TL', billedTotal: '11.250 TL', discount: '%10 İNDİRİM', note: '3 Aylık tek fatura: 11.250 TL' },
-    subtext: '3 Aylık periyot: Dönemsel peşin indirim avantajı + 7 Gün Ücretsiz Deneme!'
+    subtext: '3 Aylık periyot: Dönemsel peşin indirim avantajı + 3 Danışana Kadar Ömür Boyu Ücretsiz!'
   },
   '6': {
     starter: { monthly: '965', originalTotal: '7.000 TL', billedTotal: '5.800 TL', discount: '%17 İNDİRİM', note: '6 Aylık tek fatura: 5.800 TL' },
     pro: { monthly: '1.765', originalTotal: '12.500 TL', billedTotal: '10.600 TL', discount: '%15 İNDİRİM', note: '6 Aylık tek fatura: 10.600 TL' },
     enterprise: { monthly: '3.540', originalTotal: '25.000 TL', billedTotal: '21.250 TL', discount: '%15 İNDİRİM', note: '6 Aylık tek fatura: 21.250 TL' },
-    subtext: '6 Aylık periyot: %15-17 avantajlı Beslenme Merkezi büyüme paketi + 7 Gün Ücretsiz Deneme!'
+    subtext: '6 Aylık periyot: %15-17 avantajlı Beslenme Merkezi büyüme paketi + 3 Danışana Kadar Ömür Boyu Ücretsiz!'
   },
   '12': {
     starter: { monthly: '800', originalTotal: '14.000 TL', billedTotal: '9.600 TL', discount: '%31 KAMPANYA', note: 'Normalde 14.000 TL yerine Yıllık: 9.600 TL /yıl' },
@@ -10370,7 +10370,7 @@ function orderPlanWhatsApp(planName) {
   }
 
   var msg = "Merhaba DiyetKalfa Lisans & Satış Ekibi,\n\n" +
-            "💎 Satın Almak ve 7 Günlük Ücretsiz Denememi Başlatmak İstiyorum:\n" +
+            "💎 Satın Almak ve 3 Danışana Kadar Ömür Boyu Ücretsiz Başlangıçmi Başlatmak İstiyorum:\n" +
             "• Platform: DiyetKalfa\n" +
             "• Paket: " + planName + "\n" +
             "• Ödeme Döngüsü: " + cycleStr + "\n" +
@@ -10829,7 +10829,7 @@ function closeDirectCheckout() {
       <span style="font-size: 12px;">→</span>
     </a>
     <a href="kayit.html" style="flex: 1.3; background: #059669; color: #ffffff; border: none; padding: 11px 16px; border-radius: 999px; font-weight: 800; font-size: 13px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28);">
-      <span>7 Gün Ücretsiz Başla →</span>
+      <span>Ücretsiz Başla →</span>
     </a>
   </div>
 
@@ -10869,7 +10869,7 @@ function closeDirectCheckout() {
               <select id="cb-subject" style="width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 14px; outline: none; font-family: inherit; background: #ffffff;">
                 <option value="Paketler & Lisanslama">Paketler & Lisans Satın Alma</option>
                 <option value="Demo Tanıtımı">Canlı Beslenme Merkezi Demo Tanıtımı</option>
-                <option value="7 Günlük Ücretsiz Deneme">7 Günlük Deneme Aktivasyonu</option>
+                <option value="3 Danışana Kadar Ömür Boyu Ücretsiz Başlangıç">Ömür Boyu Ücretsiz Plan Aktivasyonu</option>
                 <option value="Teknik Destek">7/24 Teknik Destek & Kurulum</option>
               </select>
             </div>
@@ -10973,7 +10973,7 @@ function closeDirectCheckout() {
             <div style="font-weight: 800; font-size: 13.5px; color: #d4af37; display: flex; align-items: center; gap: 6px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>Beklemeden Canlı Deneyin</span></div>
             <div style="font-size: 11.5px; color: #ecfdf5; margin-top: 2px;">Kurulum veya şifre gerekmeden Beslenme Merkezi demo panelini anında açın.</div>
           </div>
-          <a href="kayit.html" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; font-weight: 900; font-size: 12px; padding: 8px 14px; border-radius: 8px; text-decoration: none; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.28);">7 Gün Ücretsiz Başlat</a>
+          <a href="kayit.html" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; font-weight: 900; font-size: 12px; padding: 8px 14px; border-radius: 8px; text-decoration: none; white-space: nowrap; flex-shrink: 0; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.28);">Ücretsiz Başlat</a>
         </div>
 
         <p style="font-size: 13px; color: #475569; margin-bottom: 16px; line-height: 1.45;">
@@ -11429,7 +11429,7 @@ function closeDirectCheckout() {
     <!-- Alt Çubuk: Lisans Başlatma & Aksiyon Butonları -->
     <div class="dk-modal-footer" style="padding: 16px 26px; border-top: 1.5px solid #e2e8f0; background: #f8fafc; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
       <div style="font-size: 12px; color: #475569; display: flex; align-items: center; gap: 6px;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> <span>7 gün ücretsiz deneyin. Kredi kartı gerekmez.</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg> <span>3 danışana kadar ücretsiz başlayin. Kredi kartı gerekmez.</span>
       </div>
       <div style="display: flex; gap: 10px;">
         <button type="button" onclick="startClinicTrialOrRegister('Profesyonel Paket');" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);">
@@ -11499,7 +11499,7 @@ function closeDirectCheckout() {
     <!-- Kayıt / Lisans Bilgisi -->
     <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid #e2e8f0; text-align: center; font-size: 12.5px; color: #475569;">
       Beslenme Merkezi lisansınız henüz yok mu? <br>
-      <a href="kayit.html" style="color: #059669; font-weight: 800; text-decoration: underline;">7 Gün Ücretsiz Deneyin</a> veya <a href="fiyatlar.html" style="color: #059669; font-weight: 800; text-decoration: underline;">Paketleri İnceleyin</a>
+      <a href="kayit.html" style="color: #059669; font-weight: 800; text-decoration: underline;">3 Danışana Kadar Ücretsiz Başlayin</a> veya <a href="fiyatlar.html" style="color: #059669; font-weight: 800; text-decoration: underline;">Paketleri İnceleyin</a>
     </div>
 
   </div>
