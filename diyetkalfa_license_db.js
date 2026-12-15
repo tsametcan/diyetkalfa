@@ -550,7 +550,7 @@
     ov.innerHTML =
       '<div class="dk-studio-launch-card">' +
         '<div style="width:68px;height:68px;margin:0 auto 20px;border-radius:20px;background:rgba(16,185,129,0.14);border:1px solid rgba(110,231,183,0.35);display:flex;align-items:center;justify-content:center;animation:dkStudioHalo 1.8s ease-in-out infinite;">' +
-          '<img src="logo-emblem.png?v=202612" alt="DiyetKalfa" style="height:38px;width:auto;display:block;">' +
+          '<img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:38px;width:auto;display:block;">' +
         '</div>' +
         '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:21px;font-weight:800;color:#ffffff !important;letter-spacing:-0.025em;margin-bottom:6px;">DiyetKalfa Studio OS</div>' +
         '<div style="font-family:\'Inter\',sans-serif;font-size:13.5px;font-weight:600;color:#6ee7b7 !important;margin-bottom:24px;">Klinik Çalışma Alanınız Hazırlanıyor...</div>' +

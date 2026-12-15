@@ -441,7 +441,7 @@
       '<div class="dk-kalfa-head">' +
         '<div>' +
           '<div class="dk-kalfa-head-title">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>' +
+            '<img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:22px;width:auto;display:block;">' +
             '<span>Kalfa</span>' +
             '<span class="dk-kalfa-dot" aria-hidden="true"></span>' +
           '</div>' +

@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
   <style id="dk-zero-flash">html, body { background-color: #f8fafc !important; color: #0f172a; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; } @view-transition { navigation: auto; } header.app-header .dk-segmented-nav > a, header.app-header .dk-segmented-nav > a.active, header.app-header #btn-toggle-solutions, header.app-header .dk-btn-sim { background: transparent !important; border: none !important; box-shadow: none !important; color: #1e293b !important; } header a:focus, nav a:focus, header button:focus, nav button:focus { outline: none !important; box-shadow: none !important; background-color: transparent !important; } .dk-brand-lockup-link { display: inline-flex !important; align-items: center !important; gap: 10px !important; text-decoration: none !important; } .dk-brand-lockup-text { display: inline-flex !important; align-items: baseline !important; font-family: "Plus Jakarta Sans", Inter, sans-serif !important; font-size: 20px !important; font-weight: 800 !important; letter-spacing: -0.03em !important; line-height: 1 !important; } .dk-brand-lockup-diyet { color: #0f172a !important; } .dk-brand-lockup-kalfa { color: #059669 !important; } header.app-header .dk-embossed-logo { height: 34px !important; width: auto !important; } footer.dk-light-footer .dk-brand-lockup-diyet { color: #ffffff !important; } footer.dk-light-footer .dk-brand-lockup-kalfa { color: #34d399 !important; }</style>
-  <link rel="icon" type="image/png" href="logo-emblem.png?v=202612">
+  <link rel="icon" type="image/png" href="logo-emblem.png?v=20261215">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -39,12 +39,12 @@
   <meta property="og:description" content="Saniyeler içinde DSÖ 2024 ve TÜBER bilimsel kılavuzları bazlı beslenme planları hazırlayın; HOMA-IR, Türkomp 13.440+ besin, randevu, SMS ve tahsilat süreçlerini tek panelde yönetin.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tsametcan.github.io/diyetkalfa/">
-  <meta property="og:image" content="https://tsametcan.github.io/diyetkalfa/logo.png?v=202612">
+  <meta property="og:image" content="https://tsametcan.github.io/diyetkalfa/logo-emblem.png?v=20261215">
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DiyetKalfa - Yeni Nesil Diyetisyen Yazılımı &amp; Danışan Yönetim Platformu">
   <meta name="twitter:description" content="DSÖ 2024 ve TÜBER bilimsel kılavuzları bazlı beslenme planlama, Kaynak: Türkomp Ulusal Gıda Kompozisyon Veri Tabanı 13.440+ besin cetveli ve eksiksiz danışan yönetim platformu.">
-  <meta name="twitter:image" content="https://tsametcan.github.io/diyetkalfa/logo.png?v=202612">
+  <meta name="twitter:image" content="https://tsametcan.github.io/diyetkalfa/logo-emblem.png?v=20261215">
   <link rel="canonical" href="https://tsametcan.github.io/diyetkalfa/">
   <style>
     /* ============================================================ */
@@ -2590,7 +2590,7 @@ body:not(.app-locked) .header-clinical-actions {
     <div class="dk-command-inner">
             <!-- Orijinal Yüksek Çözünürlüklü Şeffaf DiyetKalfa Logosu -->
       <a href="index.html" class="dk-brand-pod dk-brand-lockup-link" title="DiyetKalfa Beslenme Merkezi Karar Destek Sistemi">
-                <img src="logo-emblem.png?v=202612" alt="DiyetKalfa" class="dk-embossed-logo dk-logo-processed"><span class="dk-brand-lockup-text"><span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span></span>
+                <img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" class="dk-embossed-logo dk-logo-processed"><span class="dk-brand-lockup-text"><span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span></span>
       </a>
 
       <!-- Center Segmented Pill Navigation Dock (3D Embossed Vector Icons) -->
@@ -4539,7 +4539,7 @@ body:not(.app-locked) .header-clinical-actions {
           <span class="dk-hub-orbit dk-hub-orbit-2" aria-hidden="true"></span>
           <div id="dk-hub-core" class="dk-hub-core">
             <div class="dk-hub-core-logo">
-              <img src="logo.png?v=202612" alt="DiyetKalfa Çekirdek">
+              <img src="logo-emblem.png?v=20261215" alt="DiyetKalfa Çekirdek" style="width:36px;height:36px;object-fit:contain;">
             </div>
             <div class="dk-hub-core-name">DiyetKalfa</div>
             <span id="dk-hub-core-badge" class="dk-hub-core-active">Beslenme Planlayıcı</span>
@@ -5472,14 +5472,17 @@ body:not(.app-locked) .header-clinical-actions {
     .dk-pr-tabs {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      justify-content: space-between;
+      height: 100%;
+      gap: 14px;
     }
     .dk-pr-tab {
+      flex: 1;
       text-align: left;
       background: #ffffff;
       border: 1.5px solid rgba(15, 23, 42, 0.09);
       border-radius: 18px;
-      padding: 18px 20px;
+      padding: 20px 22px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -5775,7 +5778,7 @@ body:not(.app-locked) .header-clinical-actions {
   <div class="dk-lf-inner">
     <div class="dk-lf-grid">
       <div>
-        <a href="index.html" style="display:inline-flex;align-items:center;"><img src="logo.png?v=202612" alt="DiyetKalfa" style="height:40px;width:auto;"></a>
+        <a href="index.html" style="display:inline-flex;align-items:center;"><img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:40px;width:auto;"></a>
         <p class="dk-lf-brand-desc">Beslenme uzmanları ve danışmanlık merkezleri için DSÖ 2024 ve TÜBER bilimsel kılavuzları ile Türkomp verileri baz alınarak geliştirilmiş yeni nesil beslenme planlama ve merkez yönetim platformu.</p>
         <div class="dk-lf-badges">
           <span class="dk-lf-badge">KVKK Uyumlu Altyapı</span>
@@ -12537,8 +12540,8 @@ function handleModalLogin(e) {
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }
 </script>
-  <script src="diyetkalfa_legal_modal.js?v=20261215i"></script>
-<script src="dk-kalfa-assistant.js?v=20261215i"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261215k"></script>
+<script src="dk-kalfa-assistant.js?v=20261215k"></script>
   <script src="diyetkalfa_luxury_showcase.js"></script>
 
 <!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-START -->

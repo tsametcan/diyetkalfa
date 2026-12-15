@@ -61,7 +61,8 @@
     });
     setTimeout(function() { document.documentElement.classList.remove('dk-booting'); }, 600);
   </script>
-  <link rel="icon" type="image/png" href="logo-emblem.png?v=202612">
+  <link rel="icon" type="image/png" href="logo-emblem.png?v=20261215">
+  <script src="dk-turkish-meal-engine.js?v=20261215"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -180,12 +181,12 @@
   <meta property="og:description" content="Beslenme merkezinizin 7 günlük planlama, biyokimya değerlendirme, pazar listesi ve danışan takip paneli.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tsametcan.github.io/diyetkalfa/panel.html">
-  <meta property="og:image" content="https://tsametcan.github.io/diyetkalfa/logo.png?v=202612">
+  <meta property="og:image" content="https://tsametcan.github.io/diyetkalfa/logo-emblem.png?v=20261215">
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DiyetKalfa - Diyetisyen Çalışma Alanı">
   <meta name="twitter:description" content="Diyetisyen ve beslenme merkezleri için bütünleşik çalışma paneli.">
-  <meta name="twitter:image" content="https://tsametcan.github.io/diyetkalfa/logo.png?v=202612">
+  <meta name="twitter:image" content="https://tsametcan.github.io/diyetkalfa/logo-emblem.png?v=20261215">
   <link rel="canonical" href="https://tsametcan.github.io/diyetkalfa/panel.html">
   <style>
     /* ============================================================ */
@@ -2789,7 +2790,7 @@ a.dk-brand-pod, .dk-brand-pod {
     <div>
       <div class="dk-sb-brand" style="padding: 18px 16px 14px;">
         <a href="panel.html" class="dk-brand-lockup-link" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;margin-bottom:6px;" title="DiyetKalfa Beslenme Merkezi Yönetim Paneli">
-          <img src="logo-emblem.png?v=202612" alt="DiyetKalfa" class="dk-logo-processed" style="height:28px;width:auto;">
+          <img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" class="dk-logo-processed" style="height:28px;width:auto;">
           <span class="dk-brand-lockup-text" style="font-size:18px;"><span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span></span>
         </a>
         <div id="dk-sidebar-center-name" class="dk-sb-center-name" style="font-size:12.5px;font-weight:700;color:#0f172a;line-height:1.3;">Klinik Çalışma Alanı</div>
@@ -4636,7 +4637,7 @@ a.dk-brand-pod, .dk-brand-pod {
 
               <div style="text-align: center; margin-bottom: 14px;">
                 <div style="width: 66px; height: 66px; border-radius: 20px; background: #ffffff; border: 1.5px solid var(--dk-primary-border); margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(15,23,42,0.08);">
-                  <img src="logo.png?v=202612" alt="Merkez Logosu" style="height: 44px; width: auto; object-fit: contain;">
+                  <img src="logo-emblem.png?v=20261215" alt="Merkez Logosu" style="height: 44px; width: auto; object-fit: contain;">
                 </div>
                 <h3 id="bio-prev-name" style="font-size: 18px; font-weight: 700; color: #0f172a; margin: 0 0 3px 0;">Uzman Diyetisyen</h3>
                 <div id="bio-prev-title" style="font-size: 12px; font-weight: 700; color: var(--dk-primary-dark); margin-bottom: 8px;">Sağlıklı Yaşam &amp; Beslenme Merkezi</div>
@@ -5473,7 +5474,7 @@ a.dk-brand-pod, .dk-brand-pod {
       var desc = document.getElementById('dk-plm-desc');
       var meta = document.getElementById('dk-plm-meta');
       var prev = document.getElementById('dk-plm-preview');
-      var openModCount = 12 - (p.lockedModules ? p.lockedModules.length : 0);
+      var openModCount = typeof p.openModules === 'number' ? p.openModules : (12 - (p.lockedModules ? p.lockedModules.length : 0));
 
       var targetPkg = 'profesyonel';
       if (reason === 'capacity') {
@@ -5631,7 +5632,7 @@ a.dk-brand-pod, .dk-brand-pod {
         sp.innerHTML =
           '<div style="max-width:400px;width:90%;padding:36px 32px;border-radius:26px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);text-align:center;">' +
             '<div style="width:68px;height:68px;margin:0 auto 20px;border-radius:20px;background:rgba(16,185,129,0.14);border:1px solid rgba(110,231,183,0.35);display:flex;align-items:center;justify-content:center;box-shadow:0 0 36px rgba(16,185,129,0.32);">' +
-              '<img src="logo-emblem.png?v=202612" alt="DiyetKalfa" style="height:38px;width:auto;display:block;">' +
+              '<img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:38px;width:auto;display:block;">' +
             '</div>' +
             '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:21px;font-weight:800;color:#ffffff !important;letter-spacing:-0.025em;margin-bottom:6px;">DiyetKalfa Studio OS</div>' +
             '<div style="font-family:\'Inter\',sans-serif;font-size:13.5px;font-weight:600;color:#6ee7b7 !important;margin-bottom:24px;">Klinik Çalışma Alanınız Hazırlanıyor...</div>' +
@@ -5711,10 +5712,10 @@ a.dk-brand-pod, .dk-brand-pod {
     <div style="background:radial-gradient(circle at 85% 20%, #0d5c46 0%, #04241b 60%, #02110d 100%);color:#ffffff;padding:26px 30px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
         <span id="dk-plm-kicker" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:0.09em;color:#fde68a;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.4);padding:5px 12px;border-radius:999px;">KALFA PROFESYONEL MODÜLÜ</span>
-        <button type="button" onclick="window.DKPlanGuard && window.DKPlanGuard.closeUpgradeModal()" aria-label="Kapat" style="width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.08);color:#ffffff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:16px;">&times;</button>
+        <button type="button" onclick="window.DKPlanGuard && window.DKPlanGuard.closeUpgradeModal()" aria-label="Kapat" style="width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.1);color:#ffffff !important;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:16px;line-height:1;">&times;</button>
       </div>
-      <h3 id="dk-plm-title" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#ffffff;margin:0 0 8px;line-height:1.25;letter-spacing:-0.02em;"></h3>
-      <p id="dk-plm-desc" style="font-size:13.5px;line-height:1.55;color:rgba(255,255,255,0.8);margin:0 0 16px;"></p>
+      <div id="dk-plm-title" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:700;color:#ffffff !important;margin:12px 0 8px;line-height:1.3;letter-spacing:-0.02em;"></div>
+      <p id="dk-plm-desc" style="font-size:13.5px;line-height:1.55;color:#cbd5e1 !important;margin:0 0 16px;"></p>
       <div id="dk-plm-preview" style="background:rgba(255,255,255,0.07);border:1px solid rgba(110,231,183,0.22);border-radius:14px;padding:12px 14px;"></div>
     </div>
 
@@ -9358,48 +9359,82 @@ a.dk-brand-pod, .dk-brand-pod {
       showToastNotification(`${day}. Gün Menüsü alerjen ve hedef kalori filtrelerine göre yenilendi!`);
     }
 
-    /* Tüm 7 günü baştan üret (7 Günü Yenile - ÖĞÜN KATEGORİLİ, ALERJEN FİLTRELİ & TEKRARSIZ) */
+    function getPanelBlockedAllergens() {
+      var list = [];
+      try {
+        var map = [
+          ['alg-gluten', 'gluten'], ['filter-gluten', 'gluten'],
+          ['alg-lactose', 'sut'], ['alg-sut', 'sut'], ['filter-lactose', 'sut'],
+          ['alg-egg', 'yumurta'], ['alg-yumurta', 'yumurta'],
+          ['alg-nut', 'kuruyemis'], ['alg-kuruyemis', 'kuruyemis'],
+          ['alg-fish', 'balik'], ['alg-balik', 'balik'],
+          ['alg-legume', 'baklagil'], ['alg-baklagil', 'baklagil']
+        ];
+        map.forEach(function(pair) {
+          var el = document.getElementById(pair[0]);
+          if (el && el.checked && list.indexOf(pair[1]) < 0) list.push(pair[1]);
+        });
+      } catch (e) {}
+      return list;
+    }
+
+    /* Tüm 7 günü baştan üret (180+ SIFIR TEKRARLI TÜRK MUTFAĞI MOTORU) */
     function regenerateAll7Days(isSilent) {
       if (!isSilent && window.DKPlanGuard && typeof window.DKPlanGuard.isFreePlan === 'function' && window.DKPlanGuard.isFreePlan()) {
         window.DKPlanGuard.openUpgradeModal('variation', {});
         return;
       }
-      const dayNames = {
-        1: "Pazartesi", 2: "Salı", 3: "Çarşamba", 4: "Perşembe",
-        5: "Cuma", 6: "Cumartesi", 7: "Pazar"
-      };
 
-      let prevLunchTitle = null;
-      let prevDinnerTitle = null;
-      let prevBreakfastTitle = null;
-
-      for (let d = 1; d <= 7; d++) {
-        const b = pickDifferentMeal(mealPools.breakfast, prevBreakfastTitle, 'breakfast');
-        const s1 = pickDifferentMeal(mealPools.snack1, null, 'snack1');
-        const l = pickDifferentMeal(mealPools.lunch, prevLunchTitle, 'lunch', [prevDinnerTitle]);
-        const s2 = pickDifferentMeal(mealPools.snack2, null, 'snack2');
-        const dn = pickDifferentMeal(mealPools.dinner, prevDinnerTitle, 'dinner', [l?.title, prevLunchTitle]);
-        const n = pickDifferentMeal(mealPools.night, null, 'night');
-        const dw = pickDifferentMeal(mealPools.detoxWater, null, 'detoxWater');
-        const hd = pickDifferentMeal(mealPools.healthyDessert, null, 'healthyDessert');
-
-        prevBreakfastTitle = b ? b.title : null;
-        prevLunchTitle = l ? l.title : null;
-        prevDinnerTitle = dn ? dn.title : null;
-
-        sevenDayPlanData[d] = {
-          dayName: dayNames[d],
-          detoxWater: { ...dw },
-          healthyDessert: { ...hd },
-          meals: scaleDayMealsToTarget([
-            { ...b, slot: 'breakfast', type: "KAHVALTI (08:30)", typeClass: "breakfast" },
-            { ...s1, slot: 'snack', type: "1. ARA / KUŞLUK (10:30)", typeClass: "snack" },
-            { ...l, slot: 'lunch', type: "ÖĞLE YEMEĞİ (13:00)", typeClass: "lunch" },
-            { ...s2, slot: 'snack', type: "2. ARA / İKİNDİ (16:30)", typeClass: "snack" },
-            { ...dn, slot: 'dinner', type: "AKŞAM YEMEĞİ (19:30)", typeClass: "dinner" },
-            { ...n, slot: 'snack', type: "3. ARA / GECE (21:30)", typeClass: "night" }
-          ])
+      if (window.DKTurkishMealEngine && typeof window.DKTurkishMealEngine.generateWeek === 'function') {
+        var calEl = document.getElementById('stat-target-cal');
+        var targetKcal = calEl ? (parseInt(String(calEl.innerText || '').replace(/[^\d]/g, ''), 10) || 1680) : 1680;
+        var blocked = getPanelBlockedAllergens();
+        var week = window.DKTurkishMealEngine.generateWeek({
+          targetKcal: targetKcal,
+          allergens: blocked,
+          includeNight: true
+        });
+        for (var i = 0; i < week.length; i++) {
+          var wd = week[i];
+          sevenDayPlanData[wd.dayNum] = {
+            dayName: wd.dayName,
+            detoxWater: wd.detoxWater,
+            healthyDessert: wd.healthyDessert,
+            meals: wd.meals
+          };
+        }
+      } else {
+        const dayNames = {
+          1: "Pazartesi", 2: "Salı", 3: "Çarşamba", 4: "Perşembe",
+          5: "Cuma", 6: "Cumartesi", 7: "Pazar"
         };
+        let prevLunchTitle = null, prevDinnerTitle = null, prevBreakfastTitle = null;
+        for (let d = 1; d <= 7; d++) {
+          const b = pickDifferentMeal(mealPools.breakfast, prevBreakfastTitle, 'breakfast');
+          const s1 = pickDifferentMeal(mealPools.snack1, null, 'snack1');
+          const l = pickDifferentMeal(mealPools.lunch, prevLunchTitle, 'lunch', [prevDinnerTitle]);
+          const s2 = pickDifferentMeal(mealPools.snack2, null, 'snack2');
+          const dn = pickDifferentMeal(mealPools.dinner, prevDinnerTitle, 'dinner', [l?.title, prevLunchTitle]);
+          const n = pickDifferentMeal(mealPools.night, null, 'night');
+          const dw = pickDifferentMeal(mealPools.detoxWater, null, 'detoxWater');
+          const hd = pickDifferentMeal(mealPools.healthyDessert, null, 'healthyDessert');
+          prevBreakfastTitle = b ? b.title : null;
+          prevLunchTitle = l ? l.title : null;
+          prevDinnerTitle = dn ? dn.title : null;
+          sevenDayPlanData[d] = {
+            dayName: dayNames[d],
+            detoxWater: { ...dw },
+            healthyDessert: { ...hd },
+            meals: scaleDayMealsToTarget([
+              { ...b, slot: 'breakfast', type: "KAHVALTI (08:30)", typeClass: "breakfast" },
+              { ...s1, slot: 'snack', type: "1. ARA / KUŞLUK (10:30)", typeClass: "snack" },
+              { ...l, slot: 'lunch', type: "ÖĞLE YEMEĞİ (13:00)", typeClass: "lunch" },
+              { ...s2, slot: 'snack', type: "2. ARA / İKİNDİ (16:30)", typeClass: "snack" },
+              { ...dn, slot: 'dinner', type: "AKŞAM YEMEĞİ (19:30)", typeClass: "dinner" },
+              { ...n, slot: 'snack', type: "3. ARA / GECE (21:30)", typeClass: "night" }
+            ])
+          };
+        }
       }
 
       const mc = document.getElementById('meals-container');
@@ -9410,11 +9445,11 @@ a.dk-brand-pod, .dk-brand-pod {
       }
       renderDayMeals();
       if (!isSilent) {
-        showToastNotification("Seçilen programa ve alerjen filtrelerine göre 7 günlük yeni menü oluşturuldu");
+        showToastNotification("180+ Türk mutfağı havuzundan sıfır tekrarlı yeni 7 günlük menü oluşturuldu");
       }
     }
 
-    /* Tek bir öğünü değiştir (Sonsuz & Tekrarsız) */
+    /* Tek bir öğünü değiştir (180+ Sıfır Tekrarlı Havuzdan) */
     function swapSingleMeal(idx) {
       const dayData = sevenDayPlanData[activeDay];
       if (!dayData || !dayData.meals[idx]) return;
@@ -9428,7 +9463,18 @@ a.dk-brand-pod, .dk-brand-pod {
       else if (idx === 4) poolKey = 'dinner';
       else if (idx === 5) poolKey = 'night';
 
-      const nextMeal = pickDifferentMeal(mealPools[poolKey], currentMeal.title, poolKey);
+      let nextMeal = null;
+      if (window.DKTurkishMealEngine && typeof window.DKTurkishMealEngine.swapSingleSlot === 'function') {
+        const weekTitles = [];
+        for (let wd = 1; wd <= 7; wd++) {
+          if (sevenDayPlanData[wd] && sevenDayPlanData[wd].meals) {
+            sevenDayPlanData[wd].meals.forEach(function(m) { if (m && m.title) weekTitles.push(m.title); });
+          }
+        }
+        nextMeal = window.DKTurkishMealEngine.swapSingleSlot(poolKey, weekTitles, getPanelBlockedAllergens(), currentMeal.kcal);
+      } else {
+        nextMeal = pickDifferentMeal(mealPools[poolKey], currentMeal.title, poolKey);
+      }
       if (!nextMeal) return;
 
       dayData.meals[idx] = {
@@ -9630,11 +9676,24 @@ a.dk-brand-pod, .dk-brand-pod {
         function renderDayMeals() {
       const clientName = document.getElementById('inp-name').value.trim();
       const clientHeading = clientName ? `Danışan: ${clientName}` : 'Kişiselleştirilmiş 7 Günlük Liste';
-      const targetCal = document.getElementById('stat-target-cal').innerText;
+      const targetCalEl = document.getElementById('stat-target-cal');
+      const targetCalRaw = targetCalEl ? targetCalEl.innerText.trim() : '1.680 kcal';
+      const targetCal = /kcal/i.test(targetCalRaw) ? targetCalRaw : (targetCalRaw + ' kcal');
       const dayData = sevenDayPlanData[activeDay];
 
       document.getElementById('active-day-heading').innerText = `${activeDay}. Gün (${dayData.dayName}) Beslenme Planı`;
-      document.getElementById('active-day-subheading').innerText = `${clientHeading} • ${targetCal} • 6 Öğün + Detoks + Tatlı`;
+      document.getElementById('active-day-subheading').innerText = `${clientHeading} • ${targetCal} • 5 Öğün + Detoks + Ara Öğün`;
+      if (!window.__dkCalSubObserver && targetCalEl && typeof MutationObserver !== 'undefined') {
+        window.__dkCalSubObserver = new MutationObserver(function() {
+          var subEl = document.getElementById('active-day-subheading');
+          var nm = (document.getElementById('inp-name') ? document.getElementById('inp-name').value.trim() : '');
+          var ch = nm ? ('Danışan: ' + nm) : 'Kişiselleştirilmiş 7 Günlük Liste';
+          var tc = (targetCalEl.innerText || '').trim();
+          if (tc && !/kcal/i.test(tc)) tc += ' kcal';
+          if (subEl && tc) subEl.innerText = ch + ' • ' + tc + ' • 5 Öğün + Detoks + Ara Öğün';
+        });
+        window.__dkCalSubObserver.observe(targetCalEl, { childList: true, characterData: true, subtree: true });
+      }
 
       const container = document.getElementById('meals-container');
       const stripCodes = (s) => String(s || '').replace(/\[Algoritmik[^\]]*\]/gi, '').trim();
@@ -13589,7 +13648,7 @@ function confirmAndTerminateSession() {
     setTimeout(function() {
       card.innerHTML =
         '<div style="text-align:center;">' +
-          '<img src="logo.png?v=202612" alt="DiyetKalfa" style="height:36px;width:auto;margin:0 auto 18px;display:block;">' +
+          '<img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:36px;width:auto;margin:0 auto 18px;display:block;">' +
           '<div style="width:44px;height:44px;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;">' +
             '<svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">' +
               '<circle cx="22" cy="22" r="19" fill="none" stroke="#e2e8f0" stroke-width="2"/>' +
@@ -15380,8 +15439,8 @@ window.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <script src="diyetkalfa_luxury_ui.js"></script>
-  <script src="diyetkalfa_legal_modal.js?v=20261215i"></script>
-<script src="dk-kalfa-assistant.js?v=20261215i"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261215k"></script>
+<script src="dk-kalfa-assistant.js?v=20261215k"></script>
   <script src="diyetkalfa_foods_12k.js"></script>
   <script src="diyetkalfa_clinical_suite.js?v=20261213x"></script>
 <style id="dk-panel-production-overhaul">

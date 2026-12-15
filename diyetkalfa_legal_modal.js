@@ -717,10 +717,10 @@
       'header.app-header.dk-top-architecture .dk-command-inner { position: relative !important; max-width: 1280px !important; margin: 0 auto !important; padding: 10px 22px !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 18px !important; flex-wrap: nowrap !important; }\n' +
       'header.app-header.dk-top-architecture .dk-brand-pod { display: inline-flex !important; align-items: center !important; gap: 10px !important; flex-shrink: 0 !important; text-decoration: none !important; background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; transition: transform 0.25s ease !important; }\n' +
       'header.app-header.dk-top-architecture .dk-brand-pod:hover { transform: scale(1.02) !important; }\n' +
-      'img[src*="logo.png"], .dk-embossed-logo { background: transparent !important; border: none !important; box-shadow: none !important; filter: none !important; object-fit: contain !important; transition: transform 0.25s ease !important; }\n' +
+      'img[src*="logo-emblem.png?v=20261215"], .dk-embossed-logo { background: transparent !important; border: none !important; box-shadow: none !important; filter: none !important; object-fit: contain !important; transition: transform 0.25s ease !important; }\n' +
       'header.app-header.dk-top-architecture .dk-embossed-logo, header.app-header.dk-top-architecture .dk-brand-pod img { height: 40px !important; max-height: 40px !important; width: auto !important; display: block !important; mix-blend-mode: multiply; }\n' +
-      '#dk-panel-sidebar img[src*="logo.png"], #dk-panel-sidebar img.dk-logo-processed { height: 38px !important; max-height: 38px !important; width: auto !important; mix-blend-mode: multiply; }\n' +
-      'footer.dk-light-footer img[src*="logo.png"], footer.dk-light-footer img.dk-logo-processed { height: 44px !important; max-height: 44px !important; width: auto !important; mix-blend-mode: multiply; }\n' +
+      '#dk-panel-sidebar img[src*="logo-emblem.png?v=20261215"], #dk-panel-sidebar img.dk-logo-processed { height: 38px !important; max-height: 38px !important; width: auto !important; mix-blend-mode: multiply; }\n' +
+      'footer.dk-light-footer img[src*="logo-emblem.png?v=20261215"], footer.dk-light-footer img.dk-logo-processed { height: 44px !important; max-height: 44px !important; width: auto !important; mix-blend-mode: multiply; }\n' +
       'img.dk-logo-processed { mix-blend-mode: normal !important; }\n' +
       '.dk-brand-lockup-link { display: inline-flex !important; align-items: center !important; gap: 10px !important; text-decoration: none !important; background: transparent !important; border: none !important; box-shadow: none !important; transition: transform 0.25s ease !important; }\n' +
       '.dk-brand-lockup-link:hover { transform: scale(1.02) !important; }\n' +
@@ -773,14 +773,14 @@
       '}\n' +
       'footer.dk-light-footer, footer#section-contact.dk-light-footer { background: radial-gradient(circle at 15% 10%, #063729 0%, #031c15 55%, #02110d 100%) !important; color: #e2e8f0 !important; border-top: 1px solid rgba(16, 185, 129, 0.16) !important; padding: 56px 24px 32px !important; margin-top: 64px !important; }\n' +
       '.dk-prefooter-wrap { max-width: 1240px; margin: 48px auto -28px; padding: 0 24px; position: relative; z-index: 4; }\n' +
-      '.dk-prefooter-card { background: linear-gradient(135deg, #063729 0%, #031c15 60%, #02110d 100%); border: 1px solid rgba(16, 185, 129, 0.22); border-radius: 24px; padding: 40px 44px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; box-shadow: 0 28px 64px -18px rgba(2, 17, 13, 0.45); }\n' +
-      '.dk-prefooter-eyebrow { font-family: "Plus Jakarta Sans", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #6ee7b7; text-transform: uppercase; margin-bottom: 8px; }\n' +
-      '.dk-prefooter-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; color: #ffffff; letter-spacing: -0.025em; margin: 0; line-height: 1.2; max-width: 620px; }\n' +
+      '.dk-prefooter-card { background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 55%, #ecfdf5 100%); border: 1.5px solid rgba(5, 150, 105, 0.28); border-radius: 24px; padding: 40px 44px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; box-shadow: 0 24px 56px -18px rgba(5, 150, 105, 0.16); color: #0f172a; }\n' +
+      '.dk-prefooter-eyebrow { font-family: "Plus Jakarta Sans", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #059669; text-transform: uppercase; margin-bottom: 8px; }\n' +
+      '.dk-prefooter-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; color: #0f172a; letter-spacing: -0.025em; margin: 0; line-height: 1.2; max-width: 620px; }\n' +
       '.dk-prefooter-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }\n' +
-      '.dk-prefooter-btn-pri { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #ffffff; font-family: "Plus Jakarta Sans", sans-serif; font-size: 14px; font-weight: 800; padding: 13px 22px; border-radius: 12px; text-decoration: none; white-space: nowrap; box-shadow: 0 12px 26px -8px rgba(16, 185, 129, 0.5); transition: transform 0.2s ease, filter 0.2s ease; }\n' +
+      '.dk-prefooter-btn-pri { background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; font-family: "Plus Jakarta Sans", sans-serif; font-size: 14px; font-weight: 800; padding: 13px 22px; border-radius: 12px; text-decoration: none; white-space: nowrap; box-shadow: 0 12px 26px -8px rgba(5, 150, 105, 0.42); transition: transform 0.2s ease, filter 0.2s ease; }\n' +
       '.dk-prefooter-btn-pri:hover { transform: translateY(-1px); filter: brightness(1.06); }\n' +
-      '.dk-prefooter-btn-sec { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22); color: #ffffff; font-family: "Plus Jakarta Sans", sans-serif; font-size: 14px; font-weight: 700; padding: 12px 20px; border-radius: 12px; text-decoration: none; white-space: nowrap; backdrop-filter: blur(8px); transition: background 0.2s ease; }\n' +
-      '.dk-prefooter-btn-sec:hover { background: rgba(255, 255, 255, 0.16); }\n' +
+      '.dk-prefooter-btn-sec { background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; font-family: "Plus Jakarta Sans", sans-serif; font-size: 14px; font-weight: 700; padding: 12px 20px; border-radius: 12px; text-decoration: none; white-space: nowrap; transition: background 0.2s ease, border-color 0.2s ease; }\n' +
+      '.dk-prefooter-btn-sec:hover { background: #f8fafc; border-color: #94a3b8; }\n' +
       '.dk-lf-inner { max-width: 1240px !important; margin: 0 auto !important; }\n' +
       '.dk-lf-grid { display: grid !important; grid-template-columns: 1.35fr 1fr 1fr 1fr !important; gap: 36px !important; margin-bottom: 32px !important; }\n' +
       '.dk-lf-col-title { font-family: "Plus Jakarta Sans", sans-serif !important; font-size: 11.5px !important; font-weight: 800 !important; letter-spacing: 0.1em !important; text-transform: uppercase !important; color: #6ee7b7 !important; margin-bottom: 14px !important; }\n' +
@@ -987,7 +987,7 @@
     drawer.innerHTML =
       '<div>' +
         '<div class="dk-mobile-drawer-top">' +
-          '<a href="index.html" style="display:inline-flex;align-items:center;"><img src="logo.png" alt="DiyetKalfa" style="height:34px;width:auto;"></a>' +
+          '<a href="index.html" style="display:inline-flex;align-items:center;"><img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:34px;width:auto;"></a>' +
           '<button type="button" id="dk-mobile-drawer-close" class="dk-mobile-drawer-close" aria-label="Menüyü Kapat">×</button>' +
         '</div>' +
         '<nav class="dk-mobile-drawer-list" aria-label="Mobil Menü">' +
@@ -1059,9 +1059,9 @@
     });
   }
 
-  /* Instant Zero-Flicker Brand Lockup (Static Transparent logo-emblem.png?v=202612 — No Delayed Canvas Swap) */
+  /* Instant Zero-Flicker Brand Lockup (Static Transparent logo-emblem.png?v=20261215 — No Delayed Canvas Swap) */
   function initLuxuryBrandLockup() {
-    var imgs = Array.prototype.slice.call(document.querySelectorAll('img[src*="logo.png"], img[src*="logo-emblem.png"]'));
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('img[src*="logo-emblem.png?v=20261215"], img[src*="logo-emblem.png?v=20261215"]'));
     if (!imgs.length) return;
     imgs.forEach(function (img) {
       if (img.dataset.dkLogoUpgraded === '1') return;
@@ -1073,8 +1073,8 @@
       var isDarkHeroLogo = Boolean(img.closest('.dk-giris-showcase, .dk-dark-stage, [style*="02140f"], [style*="06281e"]'));
 
       if ((inHeader || inFooter || inSidebar) && !isDarkHeroLogo && parent) {
-        if (img.getAttribute('src') !== 'logo-emblem.png?v=202612') {
-          img.src = 'logo-emblem.png?v=202612';
+        if (img.getAttribute('src') !== 'logo-emblem.png?v=20261215') {
+          img.src = 'logo-emblem.png?v=20261215';
         }
         img.classList.add('dk-logo-processed');
         parent.classList.add('dk-brand-lockup-link');
@@ -1084,8 +1084,8 @@
           span.innerHTML = '<span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span>';
           parent.appendChild(span);
         }
-      } else if (img.getAttribute('src') && img.getAttribute('src').indexOf('logo.png') >= 0 && img.getAttribute('src').indexOf('?v=202612') < 0) {
-        img.src = 'logo.png?v=202612';
+      } else if (img.getAttribute('src') && img.getAttribute('src').indexOf('logo-emblem.png?v=20261215') >= 0 && img.getAttribute('src').indexOf('?v=202612') < 0) {
+        img.src = 'logo-emblem.png?v=20261215';
         img.classList.add('dk-logo-processed');
       }
     });
@@ -1122,7 +1122,7 @@
       '<div class="dk-lf-inner">' +
         '<div class="dk-lf-grid">' +
           '<div>' +
-            '<a href="index.html" class="dk-brand-lockup-link"><img src="logo-emblem.png?v=202612" alt="DiyetKalfa" class="dk-logo-processed" style="height:36px;width:auto;"><span class="dk-brand-lockup-text"><span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span></span></a>' +
+            '<a href="index.html" class="dk-brand-lockup-link"><img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" class="dk-logo-processed" style="height:36px;width:auto;"><span class="dk-brand-lockup-text"><span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span></span></a>' +
             '<p class="dk-lf-brand-desc">Beslenme uzmanları ve danışmanlık merkezleri için DSÖ 2024 ve TÜBER bilimsel kılavuzları ile Türkomp verileri baz alınarak geliştirilmiş yeni nesil beslenme planlama ve merkez yönetim platformu.</p>' +
             '<div class="dk-lf-badges">' +
               '<span class="dk-lf-badge">6698 KVKK Yerel Kasa</span>' +

@@ -11,14 +11,14 @@
   <meta property="og:description" content="7 günlük beslenme planlama motorunu, Kaynak: Türkomp Ulusal Gıda Kompozisyon Veri Tabanı 13.440+ besin cetvelini ve HOMA-IR modülünü tarayıcınızdan anında deneyin.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://tsametcan.github.io/diyetkalfa/demo.html">
-  <meta property="og:image" content="https://tsametcan.github.io/diyetkalfa/logo.png?v=202612">
+  <meta property="og:image" content="https://tsametcan.github.io/diyetkalfa/logo-emblem.png?v=20261215">
   <meta property="og:locale" content="tr_TR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Canlı Demo &amp; Etkileşimli Deneyim | DiyetKalfa">
   <meta name="twitter:description" content="DiyetKalfa modüllerini ücretsiz ve kartsız canlı olarak deneyimleyin.">
-  <meta name="twitter:image" content="https://tsametcan.github.io/diyetkalfa/logo.png?v=202612">
+  <meta name="twitter:image" content="https://tsametcan.github.io/diyetkalfa/logo-emblem.png?v=20261215">
   <link rel="canonical" href="https://tsametcan.github.io/diyetkalfa/demo.html">
-  <link rel="icon" type="image/png" href="logo-emblem.png?v=202612">
+  <link rel="icon" type="image/png" href="logo-emblem.png?v=20261215">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -435,7 +435,7 @@
 <header class="app-header dk-top-architecture">
   <div class="dk-command-inner">
     <a href="index.html" class="dk-brand-pod dk-brand-lockup-link" title="DiyetKalfa Beslenme ve Danışan Yönetim Sistemi">
-      <img src="logo-emblem.png?v=202612" alt="DiyetKalfa" class="dk-embossed-logo dk-logo-processed"><span class="dk-brand-lockup-text"><span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span></span>
+      <img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" class="dk-embossed-logo dk-logo-processed"><span class="dk-brand-lockup-text"><span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span></span>
     </a>
 
     <nav class="header-nav header-nav-links dk-segmented-nav">
@@ -858,6 +858,7 @@
   </div>
 </div>
 
+<script src="dk-turkish-meal-engine.js?v=20261215"></script>
 <script>
   (function() {
     var DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
@@ -932,11 +933,38 @@
 
     var activeSc = 'insulin';
     var activeDay = 0;
+    var demoWeeksCache = {};
+
+    function parseKcalNum(str) {
+      var n = parseInt(String(str || '1550').replace(/[^\d]/g, ''), 10);
+      return isNaN(n) ? 1550 : n;
+    }
+
+    function ensureDemoWeek(scKey, forceFresh) {
+      if (!forceFresh && demoWeeksCache[scKey]) return demoWeeksCache[scKey];
+      var sc = SCENARIOS[scKey] || SCENARIOS.insulin;
+      if (window.DKTurkishMealEngine && typeof window.DKTurkishMealEngine.generateWeek === 'function') {
+        demoWeeksCache[scKey] = window.DKTurkishMealEngine.generateWeek({
+          targetKcal: parseKcalNum(sc.kcal),
+          allergens: [],
+          includeNight: false
+        });
+      }
+      return demoWeeksCache[scKey];
+    }
 
     function getDayMeals(scKey, dayIdx) {
+      var wk = ensureDemoWeek(scKey, false);
+      if (wk && wk[dayIdx] && wk[dayIdx].meals) return wk[dayIdx].meals;
       var sc = SCENARIOS[scKey];
       return sc.meals[dayIdx % sc.meals.length];
     }
+
+    window.dkDemoRefreshWeek = function() {
+      ensureDemoWeek(activeSc, true);
+      renderDemo();
+      if (typeof dkNotify === 'function') dkNotify('180+ Türk mutfağı havuzundan sıfır tekrarlı yeni 7 günlük menü oluşturuldu.', 'success');
+    };
 
     function renderDemo() {
       var sc = SCENARIOS[activeSc];
@@ -955,7 +983,7 @@
       var pills = document.getElementById('demo-day-pills');
       pills.innerHTML = DAYS.map(function(d, idx) {
         return '<button type="button" class="dk-demo-day-btn' + (idx === activeDay ? ' is-active' : '') + '" onclick="dkDemoSelectDay(' + idx + ')">' + (idx + 1) + '. Gün (' + d + ')</button>';
-      }).join('');
+      }).join('') + '<button type="button" class="dk-demo-day-btn" onclick="dkDemoRefreshWeek()" style="margin-left:auto;background:#ecfdf5;color:#065f46;border-color:rgba(5,150,105,0.35);font-weight:800;">↻ 7 Günlük Menüyü Yenile</button>';
 
       var list = document.getElementById('demo-meal-list');
       list.innerHTML = getDayMeals(activeSc, activeDay).map(function(m) {
@@ -971,6 +999,7 @@
       if (!SCENARIOS[key]) return;
       activeSc = key;
       activeDay = 0;
+      ensureDemoWeek(activeSc, true);
       renderDemo();
     };
 
@@ -1034,7 +1063,7 @@
   <div class="dk-lf-inner">
     <div class="dk-lf-grid">
       <div>
-        <a href="index.html" style="display:inline-flex;align-items:center;"><img src="logo.png?v=202612" alt="DiyetKalfa" style="height:40px;width:auto;"></a>
+        <a href="index.html" style="display:inline-flex;align-items:center;"><img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:40px;width:auto;"></a>
         <p class="dk-lf-brand-desc">Beslenme uzmanları ve danışmanlık merkezleri için DSÖ 2024 ve TÜBER bilimsel kılavuzları ile Türkomp verileri baz alınarak geliştirilmiş yeni nesil beslenme planlama ve merkez yönetim platformu.</p>
         <div class="dk-lf-badges">
           <span class="dk-lf-badge">KVKK Uyumlu Altyapı</span>
@@ -1105,8 +1134,8 @@
     <script src="diyetkalfa_license_db.js?v=20261215f"></script>
 <script src="diyetkalfa_luxury_ui.js"></script>
 <script src="diyetkalfa_solutions_engine.js"></script>
-<script src="diyetkalfa_legal_modal.js?v=20261215i"></script>
-<script src="dk-kalfa-assistant.js?v=20261215i"></script>
+<script src="diyetkalfa_legal_modal.js?v=20261215k"></script>
+<script src="dk-kalfa-assistant.js?v=20261215k"></script>
 <script>
 function openLoginModal() {
   window.location.href = 'giris.html';
