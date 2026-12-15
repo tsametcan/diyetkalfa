@@ -1583,24 +1583,35 @@ body {
               color: #6ee7b7;
               border-color: rgba(110, 231, 183, 0.35);
             }
+            @keyframes dkCardShimmer {
+              0% { transform: translateX(-120%) skewX(-18deg); }
+              100% { transform: translateX(240%) skewX(-18deg); }
+            }
+            @keyframes dkPriceSlideUp {
+              from { opacity: 0; transform: translateY(6px); }
+              to { opacity: 1; transform: translateY(0); }
+            }
             #package-card-grid.dk-pkg-grid {
               display: grid !important;
               grid-template-columns: repeat(2, 1fr) !important;
-              gap: 14px !important;
+              gap: 18px 14px !important;
+              padding-top: 8px;
             }
             #package-card-grid .dk-pkg-card {
               background: #ffffff !important;
               border: 1.5px solid rgba(15, 23, 42, 0.09) !important;
               border-radius: 18px !important;
-              padding: 18px !important;
+              padding: 20px 18px 16px !important;
               text-align: left !important;
               display: flex !important;
               flex-direction: column !important;
+              justify-content: space-between !important;
               align-items: stretch !important;
               gap: 10px !important;
               cursor: pointer !important;
               position: relative !important;
-              transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease, background 0.25s ease !important;
+              overflow: visible !important;
+              transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease, background 0.28s ease !important;
             }
             #package-card-grid .dk-pkg-card:hover {
               transform: translateY(-3px) !important;
@@ -1608,9 +1619,85 @@ body {
               box-shadow: 0 16px 34px -12px rgba(6, 78, 59, 0.16) !important;
             }
             #package-card-grid .dk-pkg-card.is-selected {
-              border: 1.5px solid #059669 !important;
+              border-color: transparent !important;
               background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%) !important;
-              box-shadow: 0 16px 34px -12px rgba(6, 78, 59, 0.18) !important;
+              box-shadow: 0 20px 44px -14px rgba(5, 150, 105, 0.24), 0 0 0 2px #059669 inset !important;
+              transform: translateY(-3px) !important;
+            }
+            #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"].is-selected {
+              background: radial-gradient(circle at 85% 15%, #0d5c46 0%, #05291f 65%, #02140f 100%) !important;
+              color: #ffffff !important;
+              box-shadow: 0 24px 50px -14px rgba(2, 20, 15, 0.45), 0 0 0 2px #d97706 inset !important;
+            }
+            #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"].is-selected .dk-pkg-card-name { color: #ffffff !important; }
+            #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"].is-selected .dk-pkg-card-price { color: #6ee7b7 !important; }
+            #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"].is-selected .dk-pkg-card-equiv { color: #fde68a !important; }
+            #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"].is-selected .dk-pkg-card-scope { color: rgba(255, 255, 255, 0.8) !important; }
+            #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"].is-selected .dk-pkg-cap { background: rgba(16, 185, 129, 0.2) !important; color: #6ee7b7 !important; border-color: rgba(110, 231, 183, 0.35) !important; }
+            #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"].is-selected .dk-pkg-capbar-meta { color: rgba(255, 255, 255, 0.82) !important; }
+            #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"].is-selected .dk-pkg-capbar-track { background: rgba(255, 255, 255, 0.14) !important; }
+            .dk-pkg-crown-badge {
+              position: absolute;
+              top: -11px;
+              left: 20px;
+              font-family: 'Plus Jakarta Sans', sans-serif;
+              font-size: 9.5px;
+              font-weight: 800;
+              letter-spacing: 0.07em;
+              color: #ffffff;
+              background: linear-gradient(135deg, #059669 0%, #b45309 100%);
+              padding: 3px 10px;
+              border-radius: 999px;
+              box-shadow: 0 6px 14px -4px rgba(180, 83, 9, 0.45);
+              z-index: 4;
+              white-space: nowrap;
+            }
+            .dk-pkg-shimmer-layer {
+              position: absolute;
+              inset: 0;
+              border-radius: 18px;
+              overflow: hidden;
+              pointer-events: none;
+            }
+            #package-card-grid .dk-pkg-card.is-selected .dk-pkg-shimmer-layer::after {
+              content: "";
+              position: absolute;
+              top: 0;
+              bottom: 0;
+              width: 42%;
+              background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+              animation: dkCardShimmer 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1;
+            }
+            .dk-pkg-capbar {
+              margin-top: 4px;
+              padding-top: 8px;
+              border-top: 1px solid rgba(15, 23, 42, 0.07);
+            }
+            #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"].is-selected .dk-pkg-capbar {
+              border-top-color: rgba(255, 255, 255, 0.14);
+            }
+            .dk-pkg-capbar-meta {
+              display: flex;
+              justify-content: space-between;
+              font-family: 'Plus Jakarta Sans', sans-serif;
+              font-size: 10.5px;
+              font-weight: 700;
+              color: #475569;
+              margin-bottom: 5px;
+            }
+            .dk-pkg-capbar-track {
+              height: 5px;
+              border-radius: 999px;
+              background: #e2e8f0;
+              overflow: hidden;
+            }
+            .dk-pkg-capbar-fill {
+              height: 100%;
+              border-radius: 999px;
+              background: linear-gradient(90deg, #059669 0%, #10b981 100%);
+            }
+            .dk-pkg-price-anim {
+              animation: dkPriceSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
             }
             .dk-pkg-top {
               display: flex;
@@ -1746,6 +1833,7 @@ body {
           <div id="package-card-grid" class="dk-pkg-grid" role="radiogroup" aria-labelledby="reg-package-label">
             <!-- 1. KALFA ÜCRETSİZ -->
             <button type="button" class="dk-pkg-card is-selected" role="radio" aria-checked="true" tabindex="0" data-plan-slug="ucretsiz" data-plan-name="Kalfa Ücretsiz" onclick="selectPackageCard('ucretsiz', true)">
+              <span class="dk-pkg-shimmer-layer" aria-hidden="true"></span>
               <div class="dk-pkg-top">
                 <span class="dk-pkg-ico" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
@@ -1761,10 +1849,15 @@ body {
                 <span class="dk-pkg-card-equiv" data-fixed="1">Ömür Boyu Ücretsiz</span>
               </div>
               <span class="dk-pkg-card-scope">3 kayıtlı danışan hakkı, 3 plan çıktısı kotası ve standart DiyetKalfa antetli A4 çıktı.</span>
+              <div class="dk-pkg-capbar">
+                <div class="dk-pkg-capbar-meta"><span>Modül Kapsamı</span><span>3/12 Temel</span></div>
+                <div class="dk-pkg-capbar-track"><div class="dk-pkg-capbar-fill" style="width:25%;"></div></div>
+              </div>
             </button>
 
             <!-- 2. KALFA BAŞLANGIÇ -->
             <button type="button" class="dk-pkg-card" role="radio" aria-checked="false" tabindex="-1" data-plan-slug="baslangic" data-plan-name="Kalfa Başlangıç" onclick="selectPackageCard('baslangic', true)">
+              <span class="dk-pkg-shimmer-layer" aria-hidden="true"></span>
               <div class="dk-pkg-top">
                 <span class="dk-pkg-ico" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
@@ -1776,14 +1869,19 @@ body {
               </div>
               <div>
                 <span class="dk-pkg-card-name">Kalfa Başlangıç</span>
-                <span class="dk-pkg-card-price" data-aylik="₺1.290 / Ay" data-6-aylik="₺6.570 / 6 Ay" data-yillik="₺11.610 / Yıl">₺1.290 / Ay</span>
-                <span class="dk-pkg-card-equiv" data-aylik-eq="Aylık faturalandırılır | KDV Dahil" data-6-aylik-eq="Aylık ₺1.095'e denk gelir" data-yillik-eq="Aylık ₺968'e denk gelir">Aylık faturalandırılır | KDV Dahil</span>
+                <span class="dk-pkg-card-price" data-aylik="₺1.250 / Ay" data-6-aylik="₺6.300 / 6 Ay" data-yillik="₺11.400 / Yıl">₺1.250 / Ay</span>
+                <span class="dk-pkg-card-equiv" data-aylik-eq="Aylık faturalandırılır | KDV Dahil" data-6-aylik-eq="Aylık ₺1.050'ye denk gelir | 6 aylık tek ödeme" data-yillik-eq="Aylık ₺950'ye denk gelir | Yıllık tek ödeme">Aylık faturalandırılır | KDV Dahil</span>
               </div>
               <span class="dk-pkg-card-scope">Sınırsız danışan, 7 günlük plan, Türkomp değişim, matara, anamnez, pazar listesi ve özel A4 PDF.</span>
+              <div class="dk-pkg-capbar">
+                <div class="dk-pkg-capbar-meta"><span>Modül Kapsamı</span><span>6/12 Çekirdek</span></div>
+                <div class="dk-pkg-capbar-track"><div class="dk-pkg-capbar-fill" style="width:50%;"></div></div>
+              </div>
             </button>
 
             <!-- 3. KALFA PROFESYONEL -->
             <button type="button" class="dk-pkg-card" role="radio" aria-checked="false" tabindex="-1" data-plan-slug="profesyonel" data-plan-name="Kalfa Profesyonel" onclick="selectPackageCard('profesyonel', true)">
+              <span class="dk-pkg-shimmer-layer" aria-hidden="true"></span>
               <div class="dk-pkg-top">
                 <span class="dk-pkg-ico" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
@@ -1795,30 +1893,39 @@ body {
               </div>
               <div>
                 <span class="dk-pkg-card-name">Kalfa Profesyonel</span>
-                <span class="dk-pkg-card-price" data-aylik="₺2.190 / Ay" data-6-aylik="₺11.160 / 6 Ay" data-yillik="₺19.710 / Yıl">₺2.190 / Ay</span>
-                <span class="dk-pkg-card-equiv" data-aylik-eq="Aylık faturalandırılır | KDV Dahil" data-6-aylik-eq="Aylık ₺1.860'a denk gelir" data-yillik-eq="Aylık ₺1.643'e denk gelir">Aylık faturalandırılır | KDV Dahil</span>
+                <span class="dk-pkg-card-price" data-aylik="₺2.200 / Ay" data-6-aylik="₺11.100 / 6 Ay" data-yillik="₺19.800 / Yıl">₺2.200 / Ay</span>
+                <span class="dk-pkg-card-equiv" data-aylik-eq="Aylık faturalandırılır | KDV Dahil" data-6-aylik-eq="Aylık ₺1.850'ye denk gelir | 6 aylık tek ödeme" data-yillik-eq="Aylık ₺1.650'ye denk gelir | Yıllık tek ödeme">Aylık faturalandırılır | KDV Dahil</span>
               </div>
               <span class="dk-pkg-card-scope">Sınırsız danışan + 6 Başlangıç modülü, Biyokimya/HOMA-IR, BIA grafikleri, Randevu ve Excel/CSV.</span>
+              <div class="dk-pkg-capbar">
+                <div class="dk-pkg-capbar-meta"><span>Modül Kapsamı</span><span>9/12 Gelişmiş</span></div>
+                <div class="dk-pkg-capbar-track"><div class="dk-pkg-capbar-fill" style="width:75%;"></div></div>
+              </div>
             </button>
 
-            <!-- 4. KALFA KURUMSAL (ÖNERİLEN | TAM PAKET) -->
-            <button type="button" class="dk-pkg-card" role="radio" aria-checked="false" tabindex="-1" data-plan-slug="kurumsal" data-plan-name="Kalfa Kurumsal" onclick="selectPackageCard('kurumsal', true)" style="border-color: rgba(217, 119, 6, 0.45) !important; box-shadow: 0 12px 28px -14px rgba(5, 150, 105, 0.22) !important;">
+            <!-- 4. KALFA KURUMSAL (YÜZER TAÇ ROZETLİ ÖNERİLEN | TAM PAKET) -->
+            <button type="button" class="dk-pkg-card" role="radio" aria-checked="false" tabindex="-1" data-plan-slug="kurumsal" data-plan-name="Kalfa Kurumsal" onclick="selectPackageCard('kurumsal', true)">
+              <span class="dk-pkg-crown-badge">ÖNERİLEN | TAM PAKET</span>
+              <span class="dk-pkg-shimmer-layer" aria-hidden="true"></span>
               <div class="dk-pkg-top">
                 <span class="dk-pkg-ico" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>
                 </span>
                 <div class="dk-pkg-right-meta">
-                  <span class="dk-pkg-rec" style="background:linear-gradient(135deg,#059669 0%,#b45309 100%);">ÖNERİLEN | TAM PAKET</span>
                   <span class="dk-pkg-cap">Sınırsız Danışan | 12 Tam Modül</span>
                   <span class="dk-pkg-chk" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
                 </div>
               </div>
               <div>
                 <span class="dk-pkg-card-name">Kalfa Kurumsal</span>
-                <span class="dk-pkg-card-price" data-aylik="₺3.490 / Ay" data-6-aylik="₺17.790 / 6 Ay" data-yillik="₺31.410 / Yıl">₺3.490 / Ay</span>
-                <span class="dk-pkg-card-equiv" data-aylik-eq="Aylık faturalandırılır | KDV Dahil" data-6-aylik-eq="Aylık ₺2.965'e denk gelir" data-yillik-eq="Aylık ₺2.618'e denk gelir">Aylık faturalandırılır | KDV Dahil</span>
+                <span class="dk-pkg-card-price" data-aylik="₺3.300 / Ay" data-6-aylik="₺16.800 / 6 Ay" data-yillik="₺30.000 / Yıl">₺3.300 / Ay</span>
+                <span class="dk-pkg-card-equiv" data-aylik-eq="Aylık faturalandırılır | KDV Dahil" data-6-aylik-eq="Aylık ₺2.800'e denk gelir | 6 aylık tek ödeme" data-yillik-eq="Aylık ₺2.500'e denk gelir | Yıllık tek ödeme">Aylık faturalandırılır | KDV Dahil</span>
               </div>
               <span class="dk-pkg-card-scope">Sınırsız danışan + 12 modülün tamamı: Seans/Tahsilat, Bio Link Vitrini, Reels Stüdyosu ve 7/24 destek.</span>
+              <div class="dk-pkg-capbar">
+                <div class="dk-pkg-capbar-meta"><span>Modül Kapsamı</span><span>12/12 Tam Yetki</span></div>
+                <div class="dk-pkg-capbar-track"><div class="dk-pkg-capbar-fill" style="width:100%;background:linear-gradient(90deg,#10b981 0%,#f59e0b 100%);"></div></div>
+              </div>
             </button>
           </div>
           <div id="reg-period-summary" style="margin-top:12px;font-size:12px;color:#065f46;font-weight:600;background:#ecfdf5;border:1px solid rgba(5,150,105,0.2);border-radius:10px;padding:9px 13px;">Ömür Boyu Ücretsiz — 3 Danışana Kadar | Kart Bilgisi Gerekmez</div>
@@ -2036,7 +2143,12 @@ body {
           document.querySelectorAll('#package-card-grid .dk-pkg-card-price').forEach(function(el) {
             if (el.getAttribute('data-fixed') === '1') return;
             var v = el.getAttribute('data-' + valid);
-            if (v) el.textContent = v;
+            if (v) {
+              el.textContent = v;
+              el.classList.remove('dk-pkg-price-anim');
+              void el.offsetWidth;
+              el.classList.add('dk-pkg-price-anim');
+            }
           });
           document.querySelectorAll('#package-card-grid .dk-pkg-card-equiv').forEach(function(el) {
             if (el.getAttribute('data-fixed') === '1') return;
@@ -2046,10 +2158,8 @@ body {
           if (typeof dkSyncKayitSummaryCard === 'function') dkSyncKayitSummaryCard();
         };
         setRegBillingPeriod(urlPeriod);
-        var storedPlan = '';
-        try { storedPlan = localStorage.getItem('diyetkalfa_selected_trial_plan') || ''; } catch(ex) {}
         if (typeof selectPackageCard === 'function') {
-          selectPackageCard(urlPlan || storedPlan || 'ucretsiz', false);
+          selectPackageCard(urlPlan || 'ucretsiz', false);
         }
         var pkgGrid = document.getElementById('package-card-grid');
         if (pkgGrid) {
@@ -2090,19 +2200,19 @@ body {
 
     var DK_REG_PRICES = {
       baslangic: {
-        aylik: { total: '₺1.290 / Ay', equiv: 'Aylık faturalandırılır | KDV Dahil' },
-        '6-aylik': { total: '₺6.570 / 6 Ay', equiv: 'Aylık ₺1.095\'e denk gelir | %15 Avantaj' },
-        yillik: { total: '₺11.610 / Yıl', equiv: 'Aylık ₺968\'e denk gelir | %25 Avantaj' }
+        aylik: { total: '₺1.250 / Ay', equiv: 'Aylık faturalandırılır | KDV Dahil' },
+        '6-aylik': { total: '₺6.300 / 6 Ay', equiv: 'Aylık ₺1.050\'e denk gelir | %15 Avantaj' },
+        yillik: { total: '₺11.400 / Yıl', equiv: 'Aylık ₺950\'e denk gelir | %25 Avantaj' }
       },
       profesyonel: {
-        aylik: { total: '₺2.190 / Ay', equiv: 'Aylık faturalandırılır | KDV Dahil' },
-        '6-aylik': { total: '₺11.160 / 6 Ay', equiv: 'Aylık ₺1.860\'a denk gelir | %15 Avantaj' },
-        yillik: { total: '₺19.710 / Yıl', equiv: 'Aylık ₺1.643\'e denk gelir | %25 Avantaj' }
+        aylik: { total: '₺2.200 / Ay', equiv: 'Aylık faturalandırılır | KDV Dahil' },
+        '6-aylik': { total: '₺11.100 / 6 Ay', equiv: 'Aylık ₺1.850\'a denk gelir | %15 Avantaj' },
+        yillik: { total: '₺19.800 / Yıl', equiv: 'Aylık ₺1.650\'e denk gelir | %25 Avantaj' }
       },
       kurumsal: {
-        aylik: { total: '₺3.490 / Ay', equiv: 'Aylık faturalandırılır | KDV Dahil' },
-        '6-aylik': { total: '₺17.790 / 6 Ay', equiv: 'Aylık ₺2.965\'e denk gelir | %15 Avantaj' },
-        yillik: { total: '₺31.410 / Yıl', equiv: 'Aylık ₺2.618\'e denk gelir | %25 Avantaj' }
+        aylik: { total: '₺3.300 / Ay', equiv: 'Aylık faturalandırılır | KDV Dahil' },
+        '6-aylik': { total: '₺16.800 / 6 Ay', equiv: 'Aylık ₺2.800\'e denk gelir | %15 Avantaj' },
+        yillik: { total: '₺30.000 / Yıl', equiv: 'Aylık ₺2.500\'e denk gelir | %25 Avantaj' }
       }
     };
 
@@ -2983,7 +3093,8 @@ function handleModalLogin(e) {
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }
 </script>
-  <script src="diyetkalfa_legal_modal.js?v=20261215c"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261215d"></script>
+<script src="dk-kalfa-assistant.js?v=20261215d"></script>
 
 <!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-START -->
 <style id="dk-vivid-harmony-css">

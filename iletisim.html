@@ -623,7 +623,7 @@ body {
 
 <style id="dk-iletisim-console-v2">
   .dk-support-main {
-    padding: 36px 20px 64px;
+    padding: 132px 20px 64px;
     background: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(5, 150, 105, 0.08) 0%, transparent 65%), #f8fafc;
   }
   .dk-support-wrap {
@@ -887,12 +887,12 @@ body {
 
       <article class="dk-sla-card">
         <div>
-          <div class="dk-sla-tag">02 | CANLI DİJİTAL DESTEK MASASI</div>
+          <div class="dk-sla-tag">02 | CANLI DİJİTAL REHBER</div>
           <h2 class="dk-sla-title">Anında Kullanım &amp; Kurulum Rehberi</h2>
-          <p class="dk-sla-desc">Dijital Destek Masamızla platform kullanımı ve teknik adımlar hakkında saniyeler içinde yanıt alın.</p>
+          <p class="dk-sla-desc">Kalfa dijital rehberiyle platform modülleri, lisanslar ve kurulum adımları hakkında saniyeler içinde yanıt alın.</p>
         </div>
-        <button type="button" class="dk-sla-action-btn" onclick="if(typeof toggleAiWidget==='function'){toggleAiWidget(true);}else if(typeof openAiAssistant==='function'){openAiAssistant();}">
-          <span>Destek Masasını Aç &rarr;</span>
+        <button type="button" class="dk-sla-action-btn" onclick="if(typeof openKalfa==='function'){openKalfa();}">
+          <span>Kalfa'ya Sor &rarr;</span>
         </button>
       </article>
 
@@ -902,10 +902,9 @@ body {
           <h2 class="dk-sla-title">Aynı İş Günü İçinde Geri Dönüş</h2>
           <p class="dk-sla-desc">Hafta içi 09:00 – 18:00 arası uzman ekip desteği; gönderilen tüm kurumsal formlara aynı iş günü dönüş sağlanır.</p>
         </div>
-        <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#065f46;background:#ecfdf5;border:1px solid rgba(5,150,105,0.22);padding:6px 12px;border-radius:10px;width:fit-content;">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-          <span>Hafta İçi 09:00 – 18:00 Aktif</span>
-        </span>
+        <a href="sss.html" class="dk-sla-action-btn" style="text-decoration:none;width:fit-content;">
+          <span>Sıkça Sorulan Soruları İncele &rarr;</span>
+        </a>
       </article>
     </section>
 
@@ -1194,7 +1193,8 @@ body {
 <script src="diyetkalfa_ai_engine.js"></script>
 <script src="diyetkalfa_luxury_ui.js"></script>
 <script src="diyetkalfa_solutions_engine.js"></script>
-<script src="diyetkalfa_legal_modal.js?v=20261215c"></script>
+<script src="diyetkalfa_legal_modal.js?v=20261215d"></script>
+<script src="dk-kalfa-assistant.js?v=20261215d"></script>
 
 <!-- 7/24 AI PLATFORM ASİSTANI FLOATING WIDGET -->
 <div style="position: fixed; bottom: 24px; right: 24px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; z-index: 999;">
