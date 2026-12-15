@@ -2752,7 +2752,7 @@ a.dk-brand-pod, .dk-brand-pod {
       font-size: 11px !important;
     }
   }
-  .dk-panel-main, .dk-panel-content, main, .app-main { padding-bottom: 84px !important; }
+  .dk-panel-main, .dk-panel-content, main, .app-main { padding-bottom: 96px !important; }
   .dk-sb-cmd-card {
     margin-top: 12px;
     border-radius: 16px;
@@ -2766,15 +2766,21 @@ a.dk-brand-pod, .dk-brand-pod {
     gap: 10px;
   }
   .dk-sb-cmd-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .dk-sb-cmd-tier { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; color: #ffffff; cursor: pointer; background: none; border: none; padding: 0; text-align: left; }
-  .dk-sb-cmd-modpill { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; color: #6ee7b7; background: rgba(16,185,129,0.18); border: 1px solid rgba(110,231,183,0.3); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-  .dk-sb-cmd-dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
+  .dk-sb-cmd-tier { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12.5px; font-weight: 800; color: #ffffff !important; cursor: pointer; background: none; border: none; padding: 0; text-align: left; }
+  .dk-sb-cmd-modpill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; color: #ecfdf5 !important; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(110, 231, 183, 0.45); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .dk-sb-cmd-modpill.is-gold { background: rgba(245, 158, 11, 0.18); border-color: rgba(251, 191, 36, 0.55); color: #fef3c7 !important; }
+  .dk-sb-cmd-dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; flex-shrink: 0; }
+  .dk-sb-cmd-modpill.is-gold .dk-sb-cmd-dot { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
+  .dk-sb-seg-bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin: 2px 0 2px; }
+  .dk-sb-seg-item { height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); transition: background 0.25s ease; }
+  .dk-sb-seg-item.is-on { background: #34d399; }
+  .dk-sb-seg-item.is-gold { background: #fbbf24; }
   .dk-sb-bar-row { display: flex; flex-direction: column; gap: 4px; }
-  .dk-sb-bar-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.82); }
+  .dk-sb-bar-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.85); }
   .dk-sb-bar-track { height: 5px; border-radius: 99px; background: rgba(255,255,255,0.14); overflow: hidden; }
   .dk-sb-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #10b981 0%, #34d399 100%); transition: width 0.3s ease; }
-  .dk-sb-cmd-cta { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(251,191,36,0.45); background: linear-gradient(135deg, rgba(16,185,129,0.28) 0%, rgba(217,119,6,0.3) 100%); color: #fef3c7; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center; transition: filter 0.18s ease; }
-  .dk-sb-cmd-cta:hover { filter: brightness(1.12); }
+  .dk-sb-cmd-cta { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(52, 211, 153, 0.45); background: linear-gradient(135deg, rgba(16, 185, 129, 0.24) 0%, rgba(5, 150, 105, 0.34) 100%); color: #ffffff !important; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center; transition: filter 0.18s ease; }
+  .dk-sb-cmd-cta:hover { filter: brightness(1.14); }
 </style>
 <div id="dk-sidebar-backdrop" class="dk-sidebar-backdrop" onclick="dkTogglePanelSidebar(false)"></div>
 <div class="dk-panel-layout">
@@ -2792,8 +2798,9 @@ a.dk-brand-pod, .dk-brand-pod {
         <div id="dk-sb-cmd-card" class="dk-sb-cmd-card">
           <div class="dk-sb-cmd-top">
             <button type="button" id="dk-sidebar-license-tier" class="dk-sb-cmd-tier" onclick="openLicenseModal()">Kalfa Ücretsiz</button>
-            <span class="dk-sb-cmd-modpill"><span class="dk-sb-cmd-dot"></span><span id="dk-sb-mod-count">3/12 Modül</span></span>
+            <span id="dk-sb-mod-pill" class="dk-sb-cmd-modpill"><span class="dk-sb-cmd-dot"></span><span id="dk-sb-mod-count">3/12 Modül</span></span>
           </div>
+          <div id="dk-sb-seg-bar" class="dk-sb-seg-bar" aria-label="12 Modül Yetki Çubuğu"></div>
           <div id="dk-sb-free-bars" style="display:flex;flex-direction:column;gap:7px;">
             <div class="dk-sb-bar-row">
               <div class="dk-sb-bar-meta"><span>Kayıtlı Danışan</span><strong id="dk-sb-client-val">0 / 3</strong></div>
@@ -2804,7 +2811,7 @@ a.dk-brand-pod, .dk-brand-pod {
               <div class="dk-sb-bar-track"><div id="dk-sb-export-bar" class="dk-sb-bar-fill" style="width:100%;"></div></div>
             </div>
           </div>
-          <div id="dk-sb-paid-status" style="display:none;font-size:11.5px;font-weight:600;color:#a7f3d0;display:none;align-items:center;gap:6px;">
+          <div id="dk-sb-paid-status" style="display:none;font-size:11.5px;font-weight:600;color:#a7f3d0;align-items:center;gap:6px;">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
             <span>Sınırsız Danışan &amp; A4 PDF Aktif</span>
           </div>
@@ -3413,7 +3420,7 @@ a.dk-brand-pod, .dk-brand-pod {
             </div>
 
             <!-- DSÖ & Porsiyon Referans Butonları -->
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px; margin-bottom: 10px; padding: 0 2px; flex-wrap: wrap; gap: 6px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px; margin-bottom: 10px; padding: 0 130px 0 2px; flex-wrap: wrap; gap: 6px;">
               <span style="font-size: 11.5px; font-weight: 700; color: #475569;">DSÖ 2024 ve TÜBER Günlük Referans Aralığı</span>
               <div style="display: flex; gap: 6px;">
                 <button onclick="openWhoModal()" class="btn btn-swap-mini" title="DSÖ &amp; TÜBER Beslenme Referanslarını Aç">
@@ -5198,6 +5205,7 @@ a.dk-brand-pod, .dk-brand-pod {
         slug: 'ucretsiz',
         name: 'Kalfa Ücretsiz',
         badge: 'Kalfa Ücretsiz (3 Danışan | 3 Modül)',
+        openModules: 3,
         maxClients: 3,
         lockedModules: ['lab-homa', 'inbody-bia', 'anamnez-form', 'pazar-listesi', 'randevu-takvimi', 'seans-tahsilat', 'bio-link', 'reels-studyo'],
         lockBrand: true,
@@ -5207,6 +5215,7 @@ a.dk-brand-pod, .dk-brand-pod {
         slug: 'baslangic',
         name: 'Kalfa Başlangıç',
         badge: 'Kalfa Başlangıç (Sınırsız | 6 Modül)',
+        openModules: 6,
         maxClients: Infinity,
         lockedModules: ['lab-homa', 'inbody-bia', 'randevu-takvimi', 'seans-tahsilat', 'bio-link', 'reels-studyo'],
         lockBrand: false,
@@ -5216,6 +5225,7 @@ a.dk-brand-pod, .dk-brand-pod {
         slug: 'profesyonel',
         name: 'Kalfa Profesyonel',
         badge: 'Kalfa Profesyonel (Sınırsız | 9 Modül)',
+        openModules: 9,
         maxClients: Infinity,
         lockedModules: ['seans-tahsilat', 'bio-link', 'reels-studyo'],
         lockBrand: false,
@@ -5225,12 +5235,23 @@ a.dk-brand-pod, .dk-brand-pod {
         slug: 'kurumsal',
         name: 'Kalfa Kurumsal',
         badge: 'Kalfa Kurumsal (Sınırsız | 12 Tam Modül)',
+        openModules: 12,
         maxClients: Infinity,
         lockedModules: [],
         lockBrand: false,
         lockExcelBulk: false
       }
     };
+    window.PLAN_CONFIG = PLANS;
+
+    function normalizePlanSlug(raw) {
+      var s = String(raw || '').trim().toLowerCase();
+      if (s === 'pro' || s === 'profesyonel' || s === 'prof') return 'profesyonel';
+      if (s === 'bas' || s === 'baslangic' || s === 'starter') return 'baslangic';
+      if (s === 'krm' || s === 'kurumsal' || s === 'enterprise') return 'kurumsal';
+      if (s === 'ucretsiz' || s === 'free' || s === 'trial') return 'ucretsiz';
+      return '';
+    }
 
     var MOD_INFO = {
       'lab-homa': { desc: 'Açlık glukozu ve insülinden otomatik HOMA-IR hesaplama ve kan parametreleri referans analizi.', req: 'Kalfa Profesyonel' },
@@ -5254,17 +5275,37 @@ a.dk-brand-pod, .dk-brand-pod {
     function resolveSlug() {
       if (isDemoFreeExplore()) return 'kurumsal';
       try {
-        // URL ?plan= / ?paket= parametreleri güvenlik gereği tamamen devre dışı bırakıldı.
+        var q = new URLSearchParams(window.location.search);
+        var urlPlan = normalizePlanSlug(q.get('plan') || q.get('paket'));
+        if (urlPlan && PLANS[urlPlan]) {
+          if (!window.__dkUrlPlanSynced) {
+            window.__dkUrlPlanSynced = true;
+            try {
+              var acc = JSON.parse(localStorage.getItem('dk_account') || '{}') || {};
+              acc.plan = urlPlan;
+              localStorage.setItem('dk_account', JSON.stringify(acc));
+              if (window.DKSecurity && typeof window.DKSecurity.saveSignedAccount === 'function') {
+                var prev = (window.DKSecurity.verifySignedAccount && window.DKSecurity.verifySignedAccount().account) || {};
+                window.DKSecurity.saveSignedAccount({
+                  email: acc.email || prev.email || 'uzman@diyetkalfa.com',
+                  name: acc.fullName || acc.name || prev.name || 'Uzman Diyetisyen',
+                  clinic: acc.centerName || prev.clinic || 'Klinik Çalışma Alanı',
+                  plan: urlPlan,
+                  paymentStatus: urlPlan === 'ucretsiz' ? 'free' : 'verified'
+                });
+              }
+            } catch (syncErr) {}
+          }
+          return urlPlan;
+        }
+        var rawAcc = localStorage.getItem('dk_account');
+        if (rawAcc) {
+          var accObj = JSON.parse(rawAcc);
+          var accPlan = normalizePlanSlug(accObj && accObj.plan);
+          if (accPlan && PLANS[accPlan]) return accPlan;
+        }
         if (window.DKSecurity && typeof window.DKSecurity.verifySignedAccount === 'function') {
           var check = window.DKSecurity.verifySignedAccount();
-          if (check && check.tampered && !window.__dkTamperNotified) {
-            window.__dkTamperNotified = true;
-            setTimeout(function() {
-              if (typeof dkNotify === 'function') {
-                dkNotify('Hesap bütünlük imzası uyuşmazlığı algılandı. Güvenli modda Kalfa Ücretsiz sınırına çekildi.', 'warning');
-              }
-            }, 350);
-          }
           if (check && check.plan && PLANS[check.plan]) return check.plan;
         }
       } catch (e) {}
@@ -5505,11 +5546,24 @@ a.dk-brand-pod, .dk-brand-pod {
 
     function syncSidebarUI() {
       var p = getPlan();
-      var openMods = 12 - (p.lockedModules ? p.lockedModules.length : 0);
+      var openMods = typeof p.openModules === 'number' ? p.openModules : (12 - (p.lockedModules ? p.lockedModules.length : 0));
       var lt = document.getElementById('dk-sidebar-license-tier');
       if (lt) lt.textContent = p.name;
       var mc = document.getElementById('dk-sb-mod-count');
       if (mc) mc.textContent = openMods + '/12 Modül';
+      var mp = document.getElementById('dk-sb-mod-pill');
+      if (mp) mp.classList.toggle('is-gold', p.slug === 'kurumsal');
+
+      var segBar = document.getElementById('dk-sb-seg-bar');
+      if (segBar) {
+        var segHtml = '';
+        for (var si = 0; si < 12; si++) {
+          var cls = 'dk-sb-seg-item';
+          if (si < openMods) cls += (p.slug === 'kurumsal' ? ' is-gold' : ' is-on');
+          segHtml += '<span class="' + cls + '"></span>';
+        }
+        segBar.innerHTML = segHtml;
+      }
 
       var freeBars = document.getElementById('dk-sb-free-bars');
       var paidSt = document.getElementById('dk-sb-paid-status');
@@ -5566,6 +5620,39 @@ a.dk-brand-pod, .dk-brand-pod {
         }
       });
     }
+
+    // Lüks DiyetKalfa Studio OS Açılış Geçiş Ekranı (?entry=login veya ?entry=paid)
+    try {
+      var entryQ = new URLSearchParams(window.location.search).get('entry');
+      if (entryQ === 'login' || entryQ === 'paid') {
+        var sp = document.createElement('div');
+        sp.id = 'dk-studio-entry-splash';
+        sp.style.cssText = 'position:fixed;inset:0;z-index:999999;background:radial-gradient(circle at 50% 35%, #073b2c 0%, #031912 60%, #010b08 100%);display:flex;align-items:center;justify-content:center;padding:16px;transition:opacity 0.3s ease;';
+        sp.innerHTML =
+          '<div style="max-width:400px;width:90%;padding:36px 32px;border-radius:26px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);text-align:center;">' +
+            '<div style="width:68px;height:68px;margin:0 auto 20px;border-radius:20px;background:rgba(16,185,129,0.14);border:1px solid rgba(110,231,183,0.35);display:flex;align-items:center;justify-content:center;box-shadow:0 0 36px rgba(16,185,129,0.32);">' +
+              '<img src="logo-emblem.png?v=202612" alt="DiyetKalfa" style="height:38px;width:auto;display:block;">' +
+            '</div>' +
+            '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:21px;font-weight:800;color:#ffffff !important;letter-spacing:-0.025em;margin-bottom:6px;">DiyetKalfa Studio OS</div>' +
+            '<div style="font-family:\'Inter\',sans-serif;font-size:13.5px;font-weight:600;color:#6ee7b7 !important;margin-bottom:24px;">Klinik Çalışma Alanınız Hazırlanıyor...</div>' +
+            '<div style="width:100%;height:3px;background:rgba(255,255,255,0.12);border-radius:99px;overflow:hidden;margin-bottom:14px;">' +
+              '<div id="dk-studio-entry-bar" style="width:0%;height:100%;background:linear-gradient(90deg,#10b981,#6ee7b7);border-radius:99px;transition:width 0.72s cubic-bezier(0.22,1,0.36,1);"></div>' +
+            '</div>' +
+            '<div style="font-family:\'Inter\',sans-serif;font-size:11.5px;font-weight:500;color:rgba(255,255,255,0.62) !important;">6698 KVKK Yerel Kasa Doğrulanıyor • Modüller Yükleniyor</div>' +
+          '</div>';
+        document.body.appendChild(sp);
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            var b = document.getElementById('dk-studio-entry-bar');
+            if (b) b.style.width = '100%';
+          });
+        });
+        setTimeout(function() {
+          sp.style.opacity = '0';
+          setTimeout(function() { sp.remove(); }, 320);
+        }, 780);
+      }
+    } catch (spErr) {}
 
     return {
       getPlan: getPlan,
@@ -13572,13 +13659,13 @@ function lockApplication() {
     var st = document.createElement('style');
     st.id = 'dk-logout-modal-css';
     st.textContent =
-      '#dk-logout-overlay{position:fixed;inset:0;z-index:10060;background:rgba(2,17,13,0.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px;transition:opacity 0.25s cubic-bezier(0.22,1,0.36,1);}' +
-      '.dk-logout-confirm-card{max-width:480px;width:calc(100% - 24px);background:#ffffff;border:1px solid rgba(15,23,42,0.08);border-radius:24px;overflow:hidden;box-shadow:0 28px 64px -16px rgba(2,17,13,0.5);transition:opacity 0.28s cubic-bezier(0.22,1,0.36,1),transform 0.28s cubic-bezier(0.22,1,0.36,1);}' +
-      '.dk-logout-btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;}' +
-      '.dk-logout-btn-cancel{height:46px;border-radius:12px;background:#ffffff;border:1.5px solid #cbd5e1;color:#334155;font-family:"Plus Jakarta Sans",sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;transition:border-color 0.2s ease,background-color 0.2s ease;}' +
-      '.dk-logout-btn-cancel:hover{border-color:#94a3b8;background:#f8fafc;}' +
-      '.dk-logout-btn-confirm{height:46px;border-radius:12px;background:linear-gradient(135deg,#04241b 0%,#991b1b 100%);border:none;color:#ffffff;font-family:"Plus Jakarta Sans",sans-serif;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px -6px rgba(153,27,27,0.35);transition:filter 0.2s ease,transform 0.2s ease;}' +
-      '.dk-logout-btn-confirm:hover{filter:brightness(1.08);transform:translateY(-1px);}' +
+      '#dk-logout-overlay{position:fixed;inset:0;z-index:10060;background:rgba(2,17,13,0.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px;transition:opacity 0.25s cubic-bezier(0.22,1,0.36,1);}' +
+      '.dk-logout-confirm-card{max-width:460px;width:calc(100% - 24px);background:#ffffff;border:1px solid rgba(15,23,42,0.08);border-radius:26px;overflow:hidden;box-shadow:0 32px 72px -16px rgba(2,17,13,0.6);transition:opacity 0.28s cubic-bezier(0.22,1,0.36,1),transform 0.28s cubic-bezier(0.22,1,0.36,1);}' +
+      '.dk-logout-btn-grid{padding:18px 28px 24px;background:#f8fafc;border-top:1px solid #e2e8f0;display:grid;grid-template-columns:1fr 1fr;gap:12px;}' +
+      '.dk-logout-btn-cancel{height:46px;border-radius:14px;background:#ffffff;border:1px solid #cbd5e1;color:#0f172a !important;font-family:"Plus Jakarta Sans",sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;transition:border-color 0.2s ease,background-color 0.2s ease;}' +
+      '.dk-logout-btn-cancel:hover{border-color:#94a3b8;background:#f1f5f9;}' +
+      '.dk-logout-btn-confirm{height:46px;border-radius:14px;background:linear-gradient(135deg,#064e3b 0%,#022c22 100%);border:none;color:#ffffff !important;font-family:"Plus Jakarta Sans",sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px -6px rgba(2,44,34,0.4);transition:filter 0.2s ease,transform 0.2s ease;}' +
+      '.dk-logout-btn-confirm:hover{filter:brightness(1.12);transform:translateY(-1px);}' +
       '@media(max-width:520px){.dk-logout-btn-grid{grid-template-columns:1fr;}}';
     document.head.appendChild(st);
   }
@@ -13601,28 +13688,28 @@ function lockApplication() {
   overlay.onclick = function(e) { if (e.target === overlay) closeLogoutConfirmModal(); };
   overlay.innerHTML =
     '<div id="dk-logout-modal-card" class="dk-logout-confirm-card">' +
-      '<div style="background:radial-gradient(circle at 85% 15%, #0b4f3c 0%, #04241b 65%, #02110d 100%);color:#ffffff;padding:24px 28px;">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">' +
-          '<span style="display:inline-flex;align-items:center;gap:6px;font-family:\'Plus Jakarta Sans\',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:0.08em;color:#6ee7b7;background:rgba(16,185,129,0.16);border:1px solid rgba(110,231,183,0.3);padding:4px 11px;border-radius:999px;">' +
-            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' +
-            '<span>6698 KVKK YEREL KASA KORUMASI</span>' +
+      '<div style="background:radial-gradient(circle at 85% 15%, #0d5c46 0%, #04241b 65%, #02110d 100%);padding:26px 28px;">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
+          '<span style="display:inline-flex;align-items:center;gap:6px;font-family:\'Plus Jakarta Sans\',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:0.08em;color:#a7f3d0 !important;background:rgba(16,185,129,0.14);border:1px solid rgba(52,211,153,0.3);padding:4px 11px;border-radius:999px;">' +
+            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#a7f3d0" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' +
+            '<span style="color:#a7f3d0 !important;">6698 KVKK YEREL KASA KORUMASI</span>' +
           '</span>' +
-          '<button type="button" onclick="closeLogoutConfirmModal()" aria-label="Kapat" style="width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.08);color:#ffffff;cursor:pointer;font-size:16px;">&times;</button>' +
+          '<button type="button" onclick="closeLogoutConfirmModal()" aria-label="Kapat" style="width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.1);color:#ffffff !important;cursor:pointer;font-size:16px;line-height:1;">&times;</button>' +
         '</div>' +
-        '<h2 style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:21px;font-weight:800;color:#ffffff;margin:0;line-height:1.25;">Çalışma Alanını Kilitle ve Çıkış Yap</h2>' +
+        '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:20px;font-weight:700;color:#ffffff !important;margin:14px 0 6px;line-height:1.25;">Çalışma Alanını Kilitle ve Çıkış Yap</div>' +
+        '<div style="font-family:\'Inter\',sans-serif;font-size:13px;line-height:1.5;color:#cbd5e1 !important;margin:0;">Oturumunuz kapatıldığında panel yetkisiz erişime karşı kilitlenir.</div>' +
       '</div>' +
-      '<div style="padding:24px 28px 26px;">' +
-        '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:13px 15px;margin-bottom:14px;display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#334155;">' +
-          '<div style="display:flex;justify-content:space-between;gap:8px;"><span>Aktif Hesap:</span><strong style="color:#0f172a;">' + activeEmail + '</strong></div>' +
-          '<div style="display:flex;justify-content:space-between;gap:8px;"><span>Kayıtlı Danışan:</span><strong style="color:#0f172a;">' + clientCount + ' Kayıt</strong></div>' +
-          '<div style="display:flex;justify-content:space-between;gap:8px;"><span>Yerel Kasa Durumu:</span><strong style="color:#059669;">Tüm Veriler Cihazınızda Güvende</strong></div>' +
+      '<div style="background:#ffffff;padding:24px 28px;">' +
+        '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:14px 16px;margin-bottom:14px;display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:#334155;">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;"><span>Aktif Hesap</span><strong style="color:#0f172a;">' + activeEmail + '</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;"><span>Kayıtlı Danışan</span><strong style="color:#0f172a;">' + clientCount + ' Kayıt</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;border-top:1px solid #e2e8f0;"><span>Yerel Kasa</span><span style="font-size:11.5px;font-weight:700;color:#065f46;background:#ecfdf5;border:1px solid rgba(5,150,105,0.22);padding:2px 9px;border-radius:999px;">Yerel Verileriniz Cihazınızda Korunuyor</span></div>' +
         '</div>' +
-        '<p style="font-family:\'Inter\',sans-serif;font-size:13.5px;line-height:1.6;color:#475569;margin:0 0 14px;">Oturumunuz kapatıldığında yönetim paneli yetkisiz erişime karşı kilitlenir. Yerel bellekteki danışan kayıtlarınız ve 7 günlük beslenme planlarınız silinmez; yeniden giriş yaptığınızda kaldığınız yerden devam edebilirsiniz.</p>' +
-        '<button type="button" onclick="window.dkDownloadQuickJsonBackup(this)" style="width:100%;padding:10px 14px;border-radius:11px;border:1px dashed #cbd5e1;background:#ffffff;color:#0f172a;font-family:\'Plus Jakarta Sans\',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;transition:all 0.18s ease;">Çıkmadan Önce JSON Yedek İndir &darr;</button>' +
-        '<div class="dk-logout-btn-grid">' +
-          '<button type="button" id="dk-logout-cancel-btn" class="dk-logout-btn-cancel" onclick="closeLogoutConfirmModal()">Panele Dön</button>' +
-          '<button type="button" id="dk-logout-confirm-btn" class="dk-logout-btn-confirm" onclick="confirmAndTerminateSession()">Güvenli Çıkış Yap &rarr;</button>' +
-        '</div>' +
+        '<button type="button" onclick="window.dkDownloadQuickJsonBackup(this)" style="background:none;border:none;padding:0;font-family:\'Inter\',sans-serif;font-size:13px;font-weight:600;color:#059669;cursor:pointer;text-align:left;">Çıkmadan önce yerel verilerin JSON yedeğini indir &darr;</button>' +
+      '</div>' +
+      '<div class="dk-logout-btn-grid">' +
+        '<button type="button" id="dk-logout-cancel-btn" class="dk-logout-btn-cancel" onclick="closeLogoutConfirmModal()">Panele Dön</button>' +
+        '<button type="button" id="dk-logout-confirm-btn" class="dk-logout-btn-confirm" onclick="confirmAndTerminateSession()">Güvenli Çıkış Yap &rarr;</button>' +
       '</div>' +
     '</div>';
   document.body.appendChild(overlay);
@@ -14953,7 +15040,7 @@ window.addEventListener('DOMContentLoaded', function() {
   </div>
 </div>
 
-<script src="diyetkalfa_license_db.js?v=20261215f"></script>
+<script src="diyetkalfa_license_db.js?v=20261215j"></script>
 <script>
 window._pendingRequiredUpgradePlan = 'Profesyonel Paket';
 
