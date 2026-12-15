@@ -33,8 +33,8 @@
     var p = (window.location.pathname || '').toLowerCase();
     if (p.indexOf('fiyatlar') >= 0) {
       return {
-        greeting: 'Merhaba, ben <strong>Kalfa</strong>. Paketler, 6 aylık (%15) veya yıllık (%25) avantajlar hakkında merak ettiğiniz her şeyi sorabilirsiniz.',
-        chips: ['Paketleri karşılaştır', 'Yıllık ne kadar tasarruf?', 'Pahalı değil mi?', 'İade şartları neler?']
+        greeting: 'Merhaba, ben <strong>Kalfa</strong>. Paketler, aylık, 6 aylık ve yıllık dönem fiyatları hakkında merak ettiğiniz her şeyi sorabilirsiniz.',
+        chips: ['Paketleri karşılaştır', 'Yıllık dönem fiyatları', 'Kalfa Ücretsiz sınırı ne?', 'İade şartları neler?']
       };
     }
     if (p.indexOf('kayit') >= 0 || p.indexOf('odeme') >= 0) {
@@ -117,7 +117,7 @@
       id: 'expensive_student_discount',
       phrases: ['pahali degil mi', 'cok pahali', 'indirim var mi', 'ogrenci indirimi', 'yeni mezunum', 'kupon kodu', 'kampanya var mi', 'cok para'],
       stems: ['pahali', 'indirim', 'kupon', 'kampanya', 'ucuz', 'ogrenci', 'stajyer', 'mezun', 'butce'],
-      reply: 'DiyetKalfa\'da <strong>3 danışana kadar ömür boyu ücretsiz</strong> başlangıç planıyla hiçbir ücret ödemeden başlayabilirsiniz. Ücretli planlarda yıllık seçimde <strong>%25 avantaj</strong> sunulur (ör. Başlangıç planı aylık <strong>₺950</strong>\'ye denk gelir); tek bir danışan seans ücreti bile aylık yazılım maliyetini fazlasıyla karşılar.',
+      reply: 'DiyetKalfa\'da <strong>3 danışana kadar ömür boyu ücretsiz</strong> başlangıç planıyla hiçbir ücret ödemeden başlayabilirsiniz. Ücretli planlarda yıllık tek ödeme seçeneğinde Başlangıç planı aylık <strong>₺950 birim tutar</strong> ile sunulur; tek bir danışan seans ücreti bile aylık yazılım maliyetini fazlasıyla karşılar.',
       ctas: [{ label: 'Ücretsiz Başla →', href: 'kayit.html?trial=1' }, { label: 'Fiyatları İncele →', href: 'fiyatlar.html', secondary: true }]
     },
     {
@@ -606,6 +606,7 @@
       if (panel.classList.contains('is-open')) window.closeKalfa();
       else window.openKalfa();
     };
+    window.toggleAiChat = window.toggleKalfa;
 
     fab.addEventListener('click', window.toggleKalfa);
     document.getElementById('dk-kalfa-close-btn').addEventListener('click', window.closeKalfa);

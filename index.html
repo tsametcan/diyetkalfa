@@ -5822,48 +5822,7 @@ body:not(.app-locked) .header-clinical-actions {
 
   
 
-      <!-- AI Mesajlaşma Gövdesi -->
-      <div id="ai-chat-messages" style="flex: 1; padding: 14px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
-        <div class="ai-msg-bubble ai-msg-bot">
-          <div>Merhaba! <strong>DiyetKalfa Akıllı Asistan</strong> ile tüm işlemlerinizi anında halledebilirsiniz.</div>
-          <div style="margin-top: 6px; color: #475569;">
-            Platformumuz, 12 aylık kampanyalı paketlerimiz, kartsız ömür boyu ücretsiz plan veya DSÖ standartlarımız hakkında dilediğinizi sorabilirsiniz.
-          </div>
-        </div>
-        <!-- Hızlı Soru Çipleri -->
-        <div id="ai-quick-chips" style="display: flex; flex-direction: column; gap: 6px; margin-top: 4px;">
-          <button type="button" onclick="triggerQuickPrompt('Paketler ve fiyatlar ne kadar?')" class="ai-chip-btn">Paketler ve Fiyatlar Ne Kadar?</button>
-          <button type="button" onclick="triggerQuickPrompt('ömür boyu ücretsiz nasıl deneyebilirim?')" class="ai-chip-btn">Ömür Boyu Ücretsiz Nasıl Başlarım?</button>
-          <button type="button" onclick="triggerQuickPrompt('DSÖ 2024 ve HOMA-IR tahlil motoru nasıl çalışır?')" class="ai-chip-btn">HOMA-IR & Tahlil Analizi Nasıl Çalışır?</button>
-          <button type="button" onclick="triggerQuickPrompt('Türkomp kaynaklı besin cetveli içeriği nedir?')" class="ai-chip-btn">13.440+ Besin Veritabanı ve Baklagiller</button>
-          <button type="button" onclick="triggerQuickPrompt('Beslenme Merkezi paneline nasıl giriş yaparım?')" class="ai-chip-btn">Beslenme Merkezi Paneline Nasıl Giriş Yaparım?</button>
-        </div>
-      </div>
-
-      <!-- AI Input Alanı -->
-      <form onsubmit="handleAiChatSubmit(event)" style="display: flex; align-items: center; gap: 6px; padding: 10px; background: #ffffff; border-top: 1px solid #e2e8f0; margin: 0;">
-        <input type="text" id="ai-chat-input" placeholder="Bir soru sorun veya konu yazın..." style="flex: 1; padding: 9px 12px; border-radius: 999px; border: 1.5px solid #cbd5e1; font-size: 13px; outline: none; font-family: inherit;">
-        <button type="submit" style="background: #0284c7; color: #ffffff; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 6px rgba(5, 150, 105, 0.28);">→</button>
-      </form>
-    </div>
-
-    <!-- ALT BUTONLAR (AI BUTONU + WHATSAPP BUTONU) -->
-    <div style="display: flex; align-items: center; gap: 10px;">
-      <!-- AI Canlı Destek Butonu -->
-      <button type="button" onclick="toggleAiChat()" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.22); padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 8px 24px rgba(6, 95, 70, 0.28); transition: all 0.2s;" title="DiyetKalfa 7/24 Destek Asistanı">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>Destek Asistanı</span>
-      </button>
-
-      
-    </div>
-
-  </div>
-
-</div>
-
-
-  <div id="view-diet" style="display: none;">
+      <div id="view-diet" style="display: none;">
 
     <!-- Hero Banner -->
     <div class="hero-banner">
@@ -12193,7 +12152,6 @@ function closeDirectCheckout() {
 
     </script>
 <script src="diyetkalfa_license_db.js?v=20261215f"></script>
-<script src="diyetkalfa_ai_engine.js"></script>
 <script src="diyetkalfa_luxury_ui.js?v=20261213"></script>
 
 <!-- ========================================================================== -->
@@ -12579,8 +12537,8 @@ function handleModalLogin(e) {
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }
 </script>
-  <script src="diyetkalfa_legal_modal.js?v=20261215g"></script>
-<script src="dk-kalfa-assistant.js?v=20261215g"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261215h"></script>
+<script src="dk-kalfa-assistant.js?v=20261215h"></script>
   <script src="diyetkalfa_luxury_showcase.js"></script>
 
 <!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-START -->

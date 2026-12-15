@@ -177,7 +177,7 @@
         <h4>3. Hizmet Paketleri, Dönem ve Ödeme Bilgileri</h4>
         <ul>
           <li><strong>Güncel Lisans Paketleri:</strong> ${LEGAL_COMPANY_INFO.pricingSummaryHtml}</li>
-          <li>Seçilen pakete göre <strong>Aylık</strong> ve <strong>Yıllık (2 ay ücretsiz avantajlı)</strong> abonelik bedelleri satın alma ekranında KDV hariç tutar, KDV (%20) ve toplam tutar olarak açıkça gösterilir.</li>
+          <li>Seçilen pakete göre <strong>Aylık</strong>, <strong>6 Aylık</strong> ve <strong>Yıllık</strong> abonelik bedelleri satın alma ekranında KDV hariç tutar, KDV (%20) ve toplam tutar olarak açıkça gösterilir.</li>
           <li>Ödeme; kredi/banka kartı (3D Secure sanal POS) ile tahsil edilir; ödemenin onaylanmasıyla <strong>dijital abonelik anında aktivasyon</strong> ile hesabınıza tanımlanır.</li>
         </ul>
 
