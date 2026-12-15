@@ -1062,108 +1062,36 @@
     });
   }
 
-  /* Transparent Canvas Logo Processor & Unified Brand Lockup (Navbar 40px, Sidebar 38px, Footer 44px) */
+  /* Instant Zero-Flicker Brand Lockup (Static Transparent logo-emblem.png?v=202612 — No Delayed Canvas Swap) */
   function initLuxuryBrandLockup() {
-    var imgs = Array.prototype.slice.call(document.querySelectorAll('img[src*="logo.png"]'));
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('img[src*="logo.png"], img[src*="logo-emblem.png"]'));
     if (!imgs.length) return;
+    imgs.forEach(function (img) {
+      if (img.dataset.dkLogoUpgraded === '1') return;
+      img.dataset.dkLogoUpgraded = '1';
+      var parent = img.parentElement;
+      var inHeader = Boolean(img.closest('header.app-header, .dk-mobile-drawer-top'));
+      var inFooter = Boolean(img.closest('footer.dk-light-footer'));
+      var inSidebar = Boolean(img.closest('#dk-panel-sidebar'));
+      var isDarkHeroLogo = Boolean(img.closest('.dk-giris-showcase, .dk-dark-stage, [style*="02140f"], [style*="06281e"]'));
 
-    function applyLockup(emblemUrl, fullCleanUrl) {
-      imgs.forEach(function (img) {
-        if (img.dataset.dkLogoUpgraded === '1') return;
-        img.dataset.dkLogoUpgraded = '1';
-        var parent = img.parentElement;
-        var inHeader = Boolean(img.closest('header.app-header, .dk-mobile-drawer-top'));
-        var inFooter = Boolean(img.closest('footer.dk-light-footer'));
-        var inSidebar = Boolean(img.closest('#dk-panel-sidebar'));
-        var isDarkHeroLogo = Boolean(img.closest('.dk-giris-showcase, .dk-dark-stage, [style*="02140f"], [style*="06281e"]'));
-
-        if ((inHeader || inFooter || inSidebar) && !isDarkHeroLogo && parent) {
-          if (emblemUrl) {
-            img.src = emblemUrl;
-            img.classList.add('dk-logo-processed');
-          }
-          parent.classList.add('dk-brand-lockup-link');
-          if (!parent.querySelector('.dk-brand-lockup-text')) {
-            var span = document.createElement('span');
-            span.className = 'dk-brand-lockup-text';
-            span.innerHTML = '<span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span>';
-            parent.appendChild(span);
-          }
-        } else if (fullCleanUrl) {
-          img.src = fullCleanUrl;
-          img.classList.add('dk-logo-processed');
+      if ((inHeader || inFooter || inSidebar) && !isDarkHeroLogo && parent) {
+        if (img.getAttribute('src') !== 'logo-emblem.png?v=202612') {
+          img.src = 'logo-emblem.png?v=202612';
         }
-      });
-    }
-
-    try {
-      var probe = new Image();
-      probe.crossOrigin = 'anonymous';
-      probe.onload = function () {
-        try {
-          var w = probe.naturalWidth || 1024;
-          var h = probe.naturalHeight || 512;
-          var fullCanvas = document.createElement('canvas');
-          fullCanvas.width = w;
-          fullCanvas.height = h;
-          var fctx = fullCanvas.getContext('2d');
-          fctx.drawImage(probe, 0, 0);
-          var imgData = fctx.getImageData(0, 0, w, h);
-          var d = imgData.data;
-          for (var i = 0; i < d.length; i += 4) {
-            var r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
-            if (a > 0 && r > 215 && g > 205 && b > 185) {
-              d[i + 3] = 0;
-            }
-          }
-          fctx.putImageData(imgData, 0, 0);
-          var fullCleanUrl = fullCanvas.toDataURL('image/png');
-
-          // Crop top emblem region (0..56% height, x >= 24% width to exclude lower-left 'i' leaf tip)
-          var embMinX = Math.floor(w * 0.235);
-          var embMaxY = Math.floor(h * 0.56);
-          var minX = w, minY = embMaxY, maxX = 0, maxY = 0;
-          for (var y = 0; y < embMaxY; y++) {
-            for (var x = embMinX; x < w; x++) {
-              var alpha = d[(y * w + x) * 4 + 3];
-              if (alpha > 18) {
-                if (x < minX) minX = x;
-                if (x > maxX) maxX = x;
-                if (y < minY) minY = y;
-                if (y > maxY) maxY = y;
-              }
-            }
-          }
-          var emblemUrl = fullCleanUrl;
-          if (maxX > minX + 20 && maxY > minY + 20) {
-            var cw = maxX - minX + 4;
-            var ch = maxY - minY + 4;
-            var embCanvas = document.createElement('canvas');
-            embCanvas.width = cw;
-            embCanvas.height = ch;
-            var ectx = embCanvas.getContext('2d');
-            ectx.drawImage(fullCanvas, Math.max(0, minX - 2), Math.max(0, minY - 2), cw, ch, 0, 0, cw, ch);
-            // Strip any isolated lower-left noise dot (x < 0.25*cw && y > 0.65*ch)
-            var eData = ectx.getImageData(0, 0, cw, ch);
-            var ed = eData.data;
-            for (var ey = Math.floor(ch * 0.65); ey < ch; ey++) {
-              for (var ex = 0; ex < Math.floor(cw * 0.25); ex++) {
-                ed[(ey * cw + ex) * 4 + 3] = 0;
-              }
-            }
-            ectx.putImageData(eData, 0, 0);
-            emblemUrl = embCanvas.toDataURL('image/png');
-          }
-          applyLockup(emblemUrl, fullCleanUrl);
-        } catch (ce) {
-          applyLockup(null, null);
+        img.classList.add('dk-logo-processed');
+        parent.classList.add('dk-brand-lockup-link');
+        if (!parent.querySelector('.dk-brand-lockup-text')) {
+          var span = document.createElement('span');
+          span.className = 'dk-brand-lockup-text';
+          span.innerHTML = '<span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span>';
+          parent.appendChild(span);
         }
-      };
-      probe.onerror = function () { applyLockup(null, null); };
-      probe.src = 'logo.png';
-    } catch (e) {
-      applyLockup(null, null);
-    }
+      } else if (img.getAttribute('src') && img.getAttribute('src').indexOf('logo.png') >= 0 && img.getAttribute('src').indexOf('?v=202612') < 0) {
+        img.src = 'logo.png?v=202612';
+        img.classList.add('dk-logo-processed');
+      }
+    });
   }
 
   /* Flagship Dark Emerald-Obsidian Pre-Footer CTA & 4-Column Dark Footer */
@@ -1197,7 +1125,7 @@
       '<div class="dk-lf-inner">' +
         '<div class="dk-lf-grid">' +
           '<div>' +
-            '<a href="index.html" class="dk-brand-lockup-link"><img src="logo.png" alt="DiyetKalfa" style="height:44px;width:auto;"></a>' +
+            '<a href="index.html" class="dk-brand-lockup-link"><img src="logo-emblem.png?v=202612" alt="DiyetKalfa" class="dk-logo-processed" style="height:36px;width:auto;"><span class="dk-brand-lockup-text"><span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span></span></a>' +
             '<p class="dk-lf-brand-desc">Beslenme uzmanları ve danışmanlık merkezleri için DSÖ 2024 ve TÜBER bilimsel kılavuzları ile Türkomp verileri baz alınarak geliştirilmiş yeni nesil beslenme planlama ve merkez yönetim platformu.</p>' +
             '<div class="dk-lf-status"><span class="dk-lf-status-dot" aria-hidden="true"></span><span>Sistem Durumu: Tüm Servisler Aktif (%99.9)</span></div>' +
             '<div class="dk-lf-badges">' +

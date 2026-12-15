@@ -334,7 +334,7 @@
     var st = document.createElement('style');
     st.id = 'dk-kalfa-styles';
     st.textContent =
-      '#diyetkalfa-ai-widget, .dk-floating-assistant, #dk-ai-fab, #ai-chat-fab, .ai-floating-btn { display: none !important; visibility: hidden !important; pointer-events: none !important; }\n' +
+      '#diyetkalfa-ai-widget, button[onclick*="toggleAiChat"], .dk-floating-assistant, #dk-ai-fab, #ai-chat-fab, .ai-floating-btn { display: none !important; visibility: hidden !important; pointer-events: none !important; }\n' +
       '#dk-kalfa-fab { position: fixed; right: 22px; bottom: 22px; z-index: 99980; display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px 11px 14px; border-radius: 999px; border: 1px solid rgba(110, 231, 183, 0.35); background: linear-gradient(135deg, #064e3b 0%, #031c15 100%); color: #ffffff; font-family: "Plus Jakarta Sans", Inter, sans-serif; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer; box-shadow: 0 18px 38px -10px rgba(2, 20, 15, 0.55), 0 0 0 1px rgba(255,255,255,0.08) inset; transition: transform 0.22s cubic-bezier(0.22,1,0.36,1), box-shadow 0.22s ease; }\n' +
       '#dk-kalfa-fab:hover { transform: translateY(-2px); box-shadow: 0 22px 44px -10px rgba(5, 150, 105, 0.55); }\n' +
       '.dk-kalfa-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgba(52,211,153,0.25); }\n' +
