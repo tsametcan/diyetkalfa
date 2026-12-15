@@ -418,7 +418,7 @@
     var cleanId = String(emailOrKey || '').trim().toLowerCase();
     var cleanPass = String(password || '');
     if (!cleanId) {
-      return { ok: false, error: 'Lütfen kayıtlı e-posta adresinizi veya lisans anahtarınızı giriniz.' };
+      return { ok: false, error: 'Lütfen kayıtlı e-posta adresinizi giriniz.' };
     }
     var db = getUsersDb();
     var found = null;
@@ -442,15 +442,12 @@
 
     if (found) {
       if (found.passwordHash) {
-        var okPass = Boolean(cleanPass) && ((hashPassword(cleanPass) === found.passwordHash) || (found.licenseKey && cleanPass.toUpperCase() === found.licenseKey.toUpperCase()));
+        var okPass = Boolean(cleanPass) && (hashPassword(cleanPass) === found.passwordHash);
         if (!okPass) {
-          return { ok: false, error: 'Girdiğiniz şifre veya lisans anahtarı hatalı. Lütfen kontrol edip tekrar deneyin.' };
+          return { ok: false, error: 'Girdiğiniz e-posta adresi veya şifre hatalı. Lütfen kontrol edip tekrar deneyin.' };
         }
       } else {
-        var matchedKeyLogin = Boolean(found.licenseKey && cleanPass && cleanPass.toUpperCase() === found.licenseKey.toUpperCase());
-        if (!matchedKeyLogin) {
-          return { ok: false, error: 'Bu hesap için lisans anahtarınızı giriniz veya kayıt olurken belirlediğiniz şifreyi kullanın.' };
-        }
+        return { ok: false, error: 'Girdiğiniz e-posta adresi veya şifre hatalı. Lütfen kontrol edip tekrar deneyin.' };
       }
     } else {
       var keyPattern = /^(dk-[a-z0-9-]+|demo30|vip365)$/i;

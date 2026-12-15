@@ -1,15 +1,18 @@
 /* ========================================================================== */
-/* KALFA — DİYETKALFA İLERİ ZEKA DİJİTAL REHBER (12 KATEGORİ + DESTEK TALEBİ) */
+/* KALFA — DIYETKALFA 25+ SENARYOLU ILERI ZEKA DIJITAL REHBER (v2.0)          */
 /* ========================================================================== */
 (function () {
-  var HISTORY_KEY = 'dk_kalfa_chat_history_v1';
-  var TICKETS_KEY = 'dk_kalfa_support_tickets_v1';
+  if (window.__DK_KALFA_LOADED__) return;
+  window.__DK_KALFA_LOADED__ = true;
 
-  function normalizeTr(s) {
-    return String(s || '')
-      .toLowerCase()
-      .replace(/ı/g, 'i')
+  var SESSION_KEY = 'dk_kalfa_chat_history_v2';
+
+  function normalizeTr(str) {
+    return String(str || '')
       .replace(/İ/g, 'i')
+      .replace(/I/g, 'i')
+      .replace(/ı/g, 'i')
+      .toLowerCase()
       .replace(/ş/g, 's')
       .replace(/ğ/g, 'g')
       .replace(/ü/g, 'u')
@@ -20,383 +23,597 @@
       .trim();
   }
 
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
   function getPageContext() {
-    var path = (window.location.pathname || '').toLowerCase();
-    if (path.indexOf('fiyatlar') >= 0) {
+    var p = (window.location.pathname || '').toLowerCase();
+    if (p.indexOf('fiyatlar') >= 0) {
       return {
-        greeting: 'Merhaba, ben <strong>Kalfa</strong>. Paketler, 6 aylık (%15) ve yıllık (%25) avantajlar veya çalışma düzeninize en uygun plan hakkında anında yardımcı olabilirim.',
-        chips: ['Hangi paket bana uygun?', 'Fiyatlar ve yıllık avantajlar neler?', 'Ücretsiz planda neler var?', 'İade ve paket yükseltme nasıl çalışır?']
+        greeting: 'Merhaba, ben <strong>Kalfa</strong>. Paketler, 6 aylık (%15) veya yıllık (%25) avantajlar hakkında merak ettiğiniz her şeyi sorabilirsiniz.',
+        chips: ['Paketleri karşılaştır', 'Yıllık ne kadar tasarruf?', 'Pahalı değil mi?', 'İade şartları neler?']
       };
     }
-    if (path.indexOf('panel') >= 0) {
+    if (p.indexOf('kayit') >= 0 || p.indexOf('odeme') >= 0) {
       return {
-        greeting: 'Merhaba, ben <strong>Kalfa</strong>. 7 günlük A4 PDF çıktısı, 7 günlük su takip çizelgesi, danışan kotası veya paket yükseltme hakkında sorularınızı yanıtlayabilirim.',
-        chips: ['A4 PDF ve su takip çizelgesi nasıl alınır?', 'Kilitli modülleri nasıl açarım?', 'Verilerim KVKK kapsamında güvende mi?', 'Kurumsal pakette neler açık?']
+        greeting: 'Merhaba, ben <strong>Kalfa</strong>. Çalışma alanınızı kurarken plan seçimi, 3D Secure ödeme veya e-Fatura hakkında anında yardımcı olabilirim.',
+        chips: ['Kalfa Ücretsiz sınırı ne?', '3D Secure ve e-Fatura', 'Sitede renkler nasıl değişir?', 'İade koşulları neler?']
       };
     }
-    if (path.indexOf('kayit') >= 0 || path.indexOf('odeme') >= 0) {
+    if (p.indexOf('panel') >= 0 || p.indexOf('demo') >= 0) {
       return {
-        greeting: 'Merhaba, ben <strong>Kalfa</strong>. Hesap kurulumu, 3D Secure kart ödemesi, e-Fatura veya paket seçimi konusunda merak ettiklerinizi sorabilirsiniz.',
-        chips: ['Hangi paket bana uygun?', 'Ödeme ve 3D Secure nasıl çalışır?', 'Ücretsiz plan sınırları neler?', 'İade koşulları neler?']
+        greeting: 'Merhaba, ben <strong>Kalfa</strong>. 7 günlük planlayıcı, tema rengi, A4 PDF, HOMA-IR veya JSON yedekleme hakkında hemen sorabilirsiniz.',
+        chips: ['Sitede renkler nasıl değişir?', 'A4 PDF ve su takibi', 'Bilgisayar formatlanırsa?', 'HOMA-IR nasıl çalışır?']
       };
     }
-    if (path.indexOf('ozellikler') >= 0 || path.indexOf('cozumler') >= 0) {
+    if (p.indexOf('giris') >= 0) {
       return {
-        greeting: 'Merhaba, ben <strong>Kalfa</strong>. DSÖ 2024, Türkomp 13.440+, HOMA-IR, BIA grafikleri, A4 PDF ve yerel KVKK kasası hakkında tüm detayları anında paylaşabilirim.',
-        chips: ['Bilimsel altyapı (DSÖ & Türkomp) nedir?', 'HOMA-IR ve BIA hangi pakette?', 'A4 PDF ve su takip çizelgesi nasıl?', 'Canlı demoyu nasıl incelerim?']
+        greeting: 'Merhaba, ben <strong>Kalfa</strong>. Oturum açma, şifre yenileme veya cihaz uyumluluğu konusunda size hemen yol gösterebilirim.',
+        chips: ['Giriş yapamıyorum', 'Telefondan kullanılır mı?', 'Ücretsiz plan nasıl açılır?', 'Verilerim güvende mi?']
+      };
+    }
+    if (p.indexOf('iletisim') >= 0) {
+      return {
+        greeting: 'Merhaba, ben <strong>Kalfa</strong>. Çoğu soruyu saniyeler içinde yanıtlayabilirim; dilerseniz ekibimize doğrudan destek kaydı da açabilirim.',
+        chips: ['Paketleri karşılaştır', 'Verilerim güvende mi?', 'Sitede renkler nasıl değişir?', 'Yetkiliyle görüşmek istiyorum']
       };
     }
     return {
-      greeting: 'Merhaba, ben <strong>Kalfa</strong> — DiyetKalfa Akıllı Dijital Rehberiniz. Paket seçimi, güncel fiyatlar, KVKK yerel güvenlik ve modüller hakkında 7/24 anında yanıt alabilirsiniz.',
-      chips: ['Hangi paket bana uygun?', 'Fiyatlar ve yıllık avantajlar neler?', 'Verilerim KVKK kapsamında güvende mi?', 'İade ve paket yükseltme nasıl çalışır?']
+      greeting: 'Merhaba, ben <strong>Kalfa</strong> — DiyetKalfa\'nın 7/24 dijital rehberiyim. Modüller, fiyatlar, tema özelleştirme veya teknik detaylar hakkında dilediğinizi sorabilirsiniz.',
+      chips: ['Paketleri karşılaştır', 'Sitede renkler nasıl değişir?', 'Telefondan kullanılır mı?', 'Verilerim güvende mi?']
     };
   }
 
+  /* 25+ Senaryolu Kök & Eş Anlamlı Ağırlıklı Bilgi Tabanı */
   var INTENTS = [
     {
-      id: 'pricing',
-      keys: ['fiyat', 'ucret', 'kac tl', 'ne kadar', 'aylik', 'yillik', '6 aylik', 'indirim', 'avantaj', 'kdv', 'tarife', 'butce', 'odeme tutar'],
-      answer:
-        '<strong>Güncel Kalfa Lisans Fiyatları (%20 KDV Dahil):</strong><br>' +
-        '• <strong>Kalfa Ücretsiz:</strong> ₺0 (Ömür Boyu | 3 Kayıtlı Danışan | 3 Modül)<br>' +
-        '• <strong>Kalfa Başlangıç (6 Modül, Sınırsız Danışan):</strong> Aylık <strong>₺1.250</strong> | 6 Aylık <strong>₺6.300</strong> (₺1.050/ay) | Yıllık <strong>₺11.400</strong> (₺950/ay)<br>' +
-        '• <strong>Kalfa Profesyonel (9 Modül, Sınırsız Danışan):</strong> Aylık <strong>₺2.200</strong> | 6 Aylık <strong>₺11.100</strong> (₺1.850/ay) | Yıllık <strong>₺19.800</strong> (₺1.650/ay)<br>' +
-        '• <strong>Kalfa Kurumsal (Önerilen — 12 Tam Modül, Sınırsız Danışan):</strong> Aylık <strong>₺3.300</strong> | 6 Aylık <strong>₺16.800</strong> (₺2.800/ay) | Yıllık <strong>₺30.000</strong> (₺2.500/ay)',
-      cta: { label: 'Paketleri Karşılaştır →', href: 'fiyatlar.html' }
+      id: 'human_support',
+      phrases: ['yetkiliyle gorus', 'insanla konus', 'destek kaydi', 'destek talebi', 'mail at', 'eposta gonder', 'canli temsilci', 'musteri hizmetleri', 'biriyle gorus', 'ekibe ilet', 'sikayet et'],
+      stems: ['yetkili', 'temsilci', 'sikayet', 'ulasam', 'ararmisiniz', 'telefon numarasi'],
+      reply: 'Memnuniyetle. Konuyu uzman ekibimize doğrudan iletmeniz için aşağıya <strong>Kurumsal Destek Talebi</strong> kartını açtım; mesajınız <strong>destek@diyetkalfa.com</strong> adresine kayıt numarasıyla aktarılır.',
+      ctas: [{ label: 'İletişim Sayfası →', href: 'iletisim.html' }],
+      showTicketForm: true
     },
     {
-      id: 'recommend',
-      keys: ['hangi paket', 'bana uygun', 'hangisini sec', 'oneri', 'tavsiye', 'karsilastir', 'fark nedir', 'farklari', 'ihtiyac'],
-      answer:
-        '<strong>Çalışma Düzeninize Göre Paket Önerisi:</strong><br>' +
-        '• Sistemi denemek istiyorsanız: <strong>Kalfa Ücretsiz</strong> (3 danışan, 3 temel modül).<br>' +
-        '• Yoğun menü, pazar listesi ve özel antetli A4 PDF odaklıysanız: <strong>Kalfa Başlangıç</strong> (₺1.250/ay — 6 modül, sınırsız danışan).<br>' +
-        '• HOMA-IR biyokimya, BIA grafikleri ve randevu takibi aktifse: <strong>Kalfa Profesyonel</strong> (₺2.200/ay — 9 modül, sınırsız danışan).<br>' +
-        '• Tahsilat, Bio Link, Reels Stüdyosu dahil tüm 12 modülde tam kontrol için: <strong>Kalfa Kurumsal (Önerilen)</strong> (₺3.300/ay).',
-      cta: { label: 'Kalfa Kurumsal ile Başla →', href: 'kayit.html?paket=kurumsal' }
+      id: 'theme_color_brand',
+      phrases: ['renkler nasil degis', 'rengi nasil degis', 'tema rengi', 'kendi rengim', 'karanlik mod', 'gece modu', 'logo ekle', 'antet degis', 'marka ayarlari'],
+      stems: ['renk', 'tema', 'tasarim', 'gorunum', 'logo', 'antet', 'marka', 'yesil', 'mavi', 'mor', 'murdum', 'lacivert'],
+      reply: 'Çalışma panelindeki <strong>Merkez &amp; Marka Ayarları</strong> bölümünden merkezinizin <strong>kurumsal tema rengini</strong> (Zümrüt, Mürdüm, Adaçayı, Lacivert vb.) ve <strong>merkez logonuzu</strong> tek tıkla seçebilirsiniz. Seçtiğiniz renk ve logo tüm <strong>7 Günlük A4 PDF</strong> programlarına otomatik uygulanır; tanıtım sayfaları ise sabit kurumsal zümrüt-inci arayüzünde çalışır.',
+      ctas: [{ label: 'Canlı Demoda Rengi Dene →', href: 'demo.html' }]
     },
     {
-      id: 'free_limits',
-      keys: ['ucretsiz', 'bedava', 'kota', '3 danisan', 'sinir', 'deneme', 'yukselt', 'gecis', 'silinir mi'],
-      answer:
-        '<strong>Kalfa Ücretsiz Plan Sınırları & Yükseltme:</strong><br>' +
-        'Kart bilgisi istenmeden ömür boyu ₺0 kullanılır. Toplam <strong>3 kayıtlı danışan hakkı</strong> (kalıcı 3 slot), <strong>3 adet 7 günlük plan çıktısı kotası</strong> ve standart DiyetKalfa antetli A4 çıktı içerir. Ücretli pakete geçtiğinizde mevcut danışan verileriniz hiç silinmeden tüm seçili modüller anında açılır.',
-      cta: { label: 'Kayıt Ekranına Git →', href: 'kayit.html?trial=1' }
+      id: 'personal_diet_boundary',
+      phrases: ['bana diyet yaz', 'diyet yaz', 'bana liste ver', 'kilo vermek istiyorum', 'zayiflamak istiyorum', 'ne yemeliyim', 'kac kilo vermeliyim', 'kalori hesapla bana', 'diyet listesi ver'],
+      stems: ['zayifla', 'kilover', 'gobek', 'yag yak', 'diyet yaz'],
+      reply: 'DiyetKalfa bireylere otomatik diyet yazan bir uygulama değil, <strong>beslenme uzmanları ve diyetisyenler için geliştirilmiş profesyonel bir planlama ve merkez yönetim yazılımıdır</strong>. Sağlıklı ve size özel bir beslenme programı için mutlaka yetkili bir uzman diyetisyene danışmanızı öneririz.',
+      ctas: [{ label: 'Platformu İncele →', href: 'ozellikler.html' }, { label: 'Canlı Demo →', href: 'demo.html', secondary: true }]
     },
     {
-      id: 'kvkk',
-      keys: ['kvkk', 'guven', 'veri', 'sunucu', 'bulut', 'saklan', 'gizli', 'yedek', 'localstorage', 'silin'],
-      answer:
-        '<strong>6698 Sayılı KVKK & Yerel Kasa Mimarisi:</strong><br>' +
-        'Danışan dosyaları, anamnez yanıtları, kan tahlilleri ve beslenme planları harici sunuculara gönderilmez; tamamen kendi cihazınızdaki yerel kasada saklanır. İstediğiniz an tek tıkla <strong>JSON / Excel</strong> yedek alabilirsiniz.',
-      cta: { label: 'Özellikleri İncele →', href: 'ozellikler.html' }
+      id: 'identity_jokes',
+      phrases: ['sen kimsin', 'sen nesin', 'yapay zeka misin', 'seni kim yapti', 'adin ne', 'kahve fali', 'saka yap', 'espri yap', 'fal bak', 'hava durumu', 'mac sonucu'],
+      stems: ['kimsin', 'nesin', 'robot', 'bot', 'yapay zeka', 'fali', 'saka', 'espri', 'sohbet'],
+      reply: 'Ben <strong>Kalfa</strong> — DiyetKalfa\'nın 7/24 aktif dijital rehberiyim. Kahve falı bakamıyorum ama <strong>13.440+ Türkomp besin verisi</strong>, DSÖ 2024 hesaplamaları, paket seçimi ve panel modülleri konusunda saniyeler içinde nokta atışı yardımcı olabilirim!',
+      ctas: [{ label: 'Canlı Demoyu Gör →', href: 'demo.html' }]
     },
     {
-      id: 'science',
-      keys: ['bilimsel', 'dso', 'who', 'turkomp', 'tuber', 'kalori', 'makro', 'besin', '13440', '13 440', 'degisim'],
-      answer:
-        '<strong>Bilimsel Referans Altyapısı:</strong><br>' +
-        'Enerji, makro, günlük tuz (<5g), lif (>25g) ve su (Kilo × 35 ml) hesaplamaları <strong>DSÖ 2024</strong> ve <strong>TÜBER</strong> kılavuzlarına dayanır. Besin aramaları ve porsiyon eşdeğerlikleri <strong>13.440+ Türkomp</strong> ulusal veri tabanından beslenir.',
-      cta: { label: 'Canlı Demoyu Aç →', href: 'demo.html' }
+      id: 'greeting',
+      phrases: ['merhaba', 'selam', 'gunaydin', 'iyi aksamlar', 'iyi gunler', 'nasilsin', 'naber', 'hey', 'selamlar', 'iyi calismalar'],
+      stems: ['merhaba', 'selam', 'gunaydin', 'nasilsin', 'naber', 'slm'],
+      exactWords: ['sa', 'hey', 'hi', 'hello'],
+      reply: 'Merhaba, hoş geldiniz! Ben <strong>Kalfa</strong>. Size paket fiyatları, modüller, 7 günlük A4 PDF çıktısı veya ücretsiz başlangıç hakkında nasıl yardımcı olabilirim?',
+      ctas: [{ label: 'Paketleri Gör →', href: 'fiyatlar.html' }, { label: 'Canlı Demo →', href: 'demo.html', secondary: true }]
     },
     {
-      id: 'pdf_water',
-      keys: ['pdf', 'a4', 'yazdir', 'cikti', 'antet', 'logo', 'su', 'matara', 'hidrasyon', 'cizelge'],
-      answer:
-        '<strong>Kurumsal Antetli A4 PDF & 7 Günlük Su Takip Çizelgesi:</strong><br>' +
-        'Ücretli paketlerde kendi merkez logonuz ve seçili tema renginizle (Zümrüt, Safir, Mürdüm, Adaçayı veya özel renk) 7 günlük program, makro özeti ve danışanın kalemle işaretleyebileceği <strong>7 Günlük 250 ml Su Takip Çizelgesi</strong> tek tıkla sayfa bölünmeden A4 PDF olarak üretilir.',
-      cta: { label: 'Canlı A4 Stüdyosunu Gör →', href: 'index.html#dk-home-a4-studio' }
+      id: 'thanks_bye',
+      phrases: ['tesekkur ederim', 'cok tesekkurler', 'sag ol', 'eline saglik', 'gorusuruz', 'hoscakal', 'kolay gelsin'],
+      stems: ['tesekkur', 'sagol', 'eyvallah', 'harika', 'super', 'tamam', 'anladim', 'mukemmel'],
+      reply: 'Rica ederim, her zaman buradayım! Başka bir sorunuz olursa dilediğiniz an yazabilirsiniz; dilerseniz <strong>3 danışana kadar ömür boyu ücretsiz</strong> çalışma alanınızı hemen açabilirsiniz.',
+      ctas: [{ label: 'Ücretsiz Başla →', href: 'kayit.html?trial=1' }]
     },
     {
-      id: 'modules',
-      keys: ['homa', 'biyokimya', 'tahlil', 'bia', 'inbody', 'vucut', 'tahsilat', 'seans', 'biolink', 'bio link', 'reels', 'pazar', 'randevu', 'anamnez', 'modul'],
-      answer:
-        '<strong>Klinik, Analiz & Büyüme Modülleri Dağılımı:</strong><br>' +
-        '• <strong>Başlangıç (6 Modül):</strong> 7 Günlük Planlayıcı, Türkomp & Değişim, Cam Matara, Dijital Anamnez, Pazar Listesi, Özel A4 PDF.<br>' +
-        '• <strong>Profesyonel (+3 Modül = 9):</strong> Biyokimya & HOMA-IR, Vücut Analizi & BIA Grafikleri, Randevu Takvimi & WhatsApp/SMS Taslağı + Excel/CSV.<br>' +
-        '• <strong>Kurumsal (+3 Modül = 12 Tam):</strong> Seans & Tahsilat Yönetimi, Kişisel Bio Link Vitrini, Tekrarsız Reels & İçerik Stüdyosu.',
-      cta: { label: 'Tüm Çözümleri İncele →', href: 'cozumler.html?modul=beslenme-planlayici' }
+      id: 'expensive_student_discount',
+      phrases: ['pahali degil mi', 'cok pahali', 'indirim var mi', 'ogrenci indirimi', 'yeni mezunum', 'kupon kodu', 'kampanya var mi', 'cok para'],
+      stems: ['pahali', 'indirim', 'kupon', 'kampanya', 'ucuz', 'ogrenci', 'stajyer', 'mezun', 'butce'],
+      reply: 'DiyetKalfa\'da <strong>3 danışana kadar ömür boyu ücretsiz</strong> başlangıç planıyla hiçbir ücret ödemeden başlayabilirsiniz. Ücretli planlarda yıllık seçimde <strong>%25 avantaj</strong> sunulur (ör. Başlangıç planı aylık <strong>₺950</strong>\'ye denk gelir); tek bir danışan seans ücreti bile aylık yazılım maliyetini fazlasıyla karşılar.',
+      ctas: [{ label: 'Ücretsiz Başla →', href: 'kayit.html?trial=1' }, { label: 'Fiyatları İncele →', href: 'fiyatlar.html', secondary: true }]
     },
     {
-      id: 'payment',
-      keys: ['odeme', 'kart', '3d secure', 'fatura', 'efatura', 'e fatura', 'earsiv', 'taksit', 'pos', 'satin al', 'abonelik'],
-      answer:
-        '<strong>3D Secure Kartlı Ödeme & Kurumsal e-Fatura:</strong><br>' +
-        'Kredi veya banka kartınızla 256-Bit SSL ve <strong>3D Secure Banka Onayı</strong> üzerinden saniyeler içinde abone olabilirsiniz. Ödeme doğrulandığı an seçili paketinizin tüm modülleri otomatik açılır ve şahsınız veya şirketiniz adına resmi <strong>e-Arşiv / e-Fatura</strong> düzenlenir.',
-      cta: { label: 'Paketi Seç ve Başla →', href: 'kayit.html?paket=kurumsal' }
+      id: 'backup_offline_format',
+      phrases: ['bilgisayarim bozulursa', 'format atarsam', 'bilgisayar degisirse', 'verilerim silinir mi', 'danisanlarim silinir mi', 'yedek nasil alinir', 'cevrimdisi calisir mi', 'internet giderse'],
+      stems: ['format', 'bozul', 'yedek', 'silinir', 'cevrimdisi', 'offline', 'elektrik', 'aktar', 'json'],
+      reply: 'Danışan verileriniz KVKK güvenliği gereği harici açık sunuculara gönderilmeden cihazınızın yerel kasasında tutulur. Paneldeki <strong>Tek Tıkla Yedek Al (JSON / Excel)</strong> özelliğiyle tüm verilerinizi saniyeler içinde indirebilir, format veya cihaz değişiminde tek tıkla geri yükleyebilirsiniz.',
+      ctas: [{ label: 'Özellikleri İncele →', href: 'ozellikler.html' }]
     },
     {
-      id: 'refund',
-      keys: ['iade', 'iptal', 'cayma', 'geri odeme', '14 gun', 'adil kullanim'],
-      answer:
-        '<strong>14 Gün İade & Adil Kullanım Koşulları:</strong><br>' +
-        '6502 sayılı Kanun kapsamında satın alma sonrası ilk 14 gün içinde destek@diyetkalfa.com üzerinden iade talebi iletebilirsiniz. Adil Kullanım Kuralı gereği ücretli pakete geçtikten sonra <strong>3\'ten fazla danışan kaydı veya 3\'ten fazla A4 PDF çıktısı</strong> üretildiğinde dijital hizmet fiilen tüketilmiş sayılır.',
-      cta: { label: 'SSS Sayfasını İncele →', href: 'sss.html' }
+      id: 'trust_kvkk_security',
+      phrases: ['guvenilir mi', 'verilerim calinir mi', 'kvkk uyumlu mu', 'guvenli mi', 'kapanir mi', 'gercek mi', 'dolandirici'],
+      stems: ['guvenilir', 'dolandir', 'sahte', 'calinir', 'kvkk', 'guvenlik', 'gizlilik', 'ssl', 'sifreleme'],
+      reply: 'DiyetKalfa, <strong>6698 Sayılı KVKK</strong> ilkelerine uygun yerel-öncelikli veri kasası ve <strong>256-Bit SSL</strong> ile çalışır; danışan sağlık verileriniz üçüncü taraf reklam veya bulut ağlarına aktarılmaz. Tüm ödemeler <strong>3D Secure</strong> korumasıyla alınır ve resmi e-Fatura düzenlenir.',
+      ctas: [{ label: 'KVKK Metnini Oku →', action: 'legal:kvkk' }]
     },
     {
-      id: 'device',
-      keys: ['kurulum', 'indir', 'program', 'telefon', 'mobil', 'tablet', 'ipad', 'mac', 'windows', 'cihaz', 'uygulama'],
-      answer:
-        '<strong>Kurulumsuz Her Cihazdan Erişim:</strong><br>' +
-        'DiyetKalfa %100 tarayıcı tabanlıdır; hiçbir program kurulumu gerektirmez. Windows, Mac, iPad ve akıllı telefon tarayıcılarından hesabınıza anında giriş yapabilirsiniz.',
-      cta: { label: 'Canlı Demoyu Dene →', href: 'demo.html' }
+      id: 'devices_mobile_install',
+      phrases: ['telefondan kullanilir mi', 'uygulama indir', 'kurulum gerekli mi', 'tabletten acilir mi', 'mac uyumlu mu', 'app store', 'play store'],
+      stems: ['telefon', 'tablet', 'ipad', 'mobil', 'windows', 'uygulama', 'indir', 'kurulum', 'tarayici'],
+      exactWords: ['mac', 'ios', 'android'],
+      reply: 'Hiçbir program indirmenize veya kurulum yapmanıza gerek yoktur. DiyetKalfa tamamen tarayıcı üzerinden <strong>bilgisayar (Windows/Mac), tablet (iPad) ve cep telefonlarında</strong> tam uyumlu ve hızlı çalışır.',
+      ctas: [{ label: 'Tarayıcıda Dene →', href: 'demo.html' }]
     },
     {
-      id: 'enterprise',
-      keys: ['sube', 'ekip', 'coklu', 'klinik', 'kurumsal', 'sekreter', 'destek', 'iletisim', 'mail'],
-      answer:
-        '<strong>Kurumsal Lisanslama & Çoklu Uzman Yönetimi:</strong><br>' +
-        '<strong>Kalfa Kurumsal</strong> paketi (₺3.300/ay | Yıllık ₺30.000) sınırsız danışan ve 12 modülün tamamıyla beslenme merkezleri için eksiksiz tam pakettir. Çoklu şube veya özel kurumsal talepleriniz için doğrudan <strong>destek@diyetkalfa.com</strong> adresinden veya aşağıdan talep oluşturarak bize ulaşabilirsiniz.',
-      cta: { label: 'Kalfa Kurumsal ile Başla →', href: 'kayit.html?paket=kurumsal' }
+      id: 'login_password_account',
+      phrases: ['giris yapamiyorum', 'sifremi unuttum', 'hesabima giremiyorum', 'oturum acamiyorum', 'sifre yanlis', 'eposta yanlis'],
+      stems: ['sifre', 'giris', 'hesabim', 'oturum', 'unuttum', 'cikis'],
+      reply: 'Çalışma alanınıza kayıt olurken belirlediğiniz <strong>e-posta adresi ve şifrenizle</strong> giriş yapabilirsiniz. Şifrenizi hatırlamıyorsanız giriş ekranındaki <strong>Şifremi Unuttum</strong> adımını kullanabilir veya yeni hesabınızı saniyeler içinde oluşturabilirsiniz.',
+      ctas: [{ label: 'Giriş Ekranı →', href: 'giris.html' }, { label: 'Kayıt Ol →', href: 'kayit.html?trial=1', secondary: true }]
+    },
+    {
+      id: 'non_dietitian_scope',
+      phrases: ['diyetisyen degilim', 'kimler kullanabilir', 'antrenor kullanabilir mi', 'doktor kullanabilir mi', 'yasam kocu', 'kullanabilir miyim'],
+      stems: ['antrenor', 'doktor', 'hekim', 'kocu', 'mesleki', 'yetki'],
+      exactWords: ['pt'],
+      reply: 'DiyetKalfa, <strong>yetkili diyetisyenler ve beslenme danışmanlık merkezlerinin</strong> planlama ve takip süreçlerini hızlandırmak üzere geliştirilmiş bir karar destek yazılımıdır. Tıbbi tanı veya tedavi amacı taşımaz; mesleki uygulama sorumluluğu yetkili sağlık profesyoneline aittir.',
+      ctas: [{ label: 'Kullanım Koşulları →', action: 'legal:terms' }]
+    },
+    {
+      id: 'billing_refund_invoice',
+      phrases: ['iade sartlari', 'iptal edebilir miyim', 'fatura kesiliyor mu', 'kdv dahil mi', 'taksit var mi', '3d secure', 'odeme yontemleri', '14 gun iade'],
+      stems: ['fatura', 'kdv', 'vergi', 'sirket', 'kart', 'taksit', 'odeme', 'iptal', 'iade', 'cayma'],
+      reply: 'Tüm fiyatlara <strong>%20 KDV dahildir</strong>; ödemeler <strong>3D Secure</strong> korumalı kredi/banka kartıyla alınır ve adınıza resmi <strong>e-Fatura / e-Arşiv</strong> kesilir. İptal &amp; İade Politikası kapsamında, ücretli pakette 3\'ten fazla danışan kaydı veya 3\'ten fazla A4 PDF üretilmediği sürece ilk <strong>14 gün</strong> içinde ücret iadesi talep edebilirsiniz.',
+      ctas: [{ label: 'İptal & İade Politikası →', action: 'legal:refund' }, { label: 'Paketleri Gör →', href: 'fiyatlar.html', secondary: true }]
+    },
+    {
+      id: 'pricing_packages',
+      phrases: ['paketleri karsilastir', 'yillik ne kadar', 'fiyatlar ne kadar', 'ucretler neler', 'kalfa ucretsiz', 'kalfa baslangic', 'kalfa profesyonel', 'kalfa kurumsal', 'paket farklari'],
+      stems: ['fiyat', 'ucret', 'paket', 'abonelik', 'aylik', 'yillik', 'ucretsiz', 'baslangic', 'profesyonel', 'kurumsal', 'kac lira', 'tasarruf'],
+      reply: '<strong>Kalfa Ücretsiz:</strong> ₺0 (3 danışan, 3 temel modül, ömür boyu).<br>' +
+        '<strong>Kalfa Başlangıç (6 Modül, Sınırsız Danışan):</strong> Aylık <strong>₺1.250</strong> | 6 Aylık <strong>₺6.300</strong> | Yıllık <strong>₺11.400</strong>.<br>' +
+        '<strong>Kalfa Profesyonel (9 Modül, Sınırsız Danışan):</strong> Aylık <strong>₺2.200</strong> | 6 Aylık <strong>₺11.100</strong> | Yıllık <strong>₺19.800</strong>.<br>' +
+        '<strong>Kalfa Kurumsal (12 Tam Modül, Önerilen):</strong> Aylık <strong>₺3.300</strong> | 6 Aylık <strong>₺16.800</strong> | Yıllık <strong>₺30.000</strong> (KDV dahil).',
+      ctas: [{ label: 'Fiyatları Karşılaştır →', href: 'fiyatlar.html' }, { label: 'Hemen Başla →', href: 'kayit.html?paket=kurumsal', secondary: true }]
+    },
+    {
+      id: 'meal_planner',
+      phrases: ['7 gunluk plan', 'beslenme planlayici', 'turk mutfagi', 'ogun plani', 'menu olustur'],
+      stems: ['planlayici', 'menu', 'ogun', 'dso', 'tuber', 'makro', 'kalori'],
+      reply: '<strong>7 Günlük Beslenme Planlayıcı</strong>; DSÖ 2024 ve TÜBER bilimsel kılavuzları baz alınarak, her danışanın kolayca bulabileceği yerel Türk mutfağı havuzuyla saniyeler içinde makro-mikro dengeli haftalık liste üretir. İstediğiniz öğünü tek tıkla değiştirebilirsiniz.',
+      ctas: [{ label: 'Planlayıcıyı İncele →', href: 'cozumler.html?modul=beslenme-planlayici' }, { label: 'Canlı Demo →', href: 'demo.html', secondary: true }]
+    },
+    {
+      id: 'turkomp_exchange',
+      phrases: ['besin degisim', 'turkomp', 'porsiyon olcusu', 'el olcusu', 'glisemik indeks'],
+      stems: ['turkomp', 'besin', 'degisim', 'cetvel', 'glisemik', 'porsiyon'],
+      reply: '<strong>Besin Değişim &amp; Türkomp Kütüphanesi</strong>, Türkomp Ulusal Gıda Kompozisyon Veri Tabanı kaynaklı <strong>13.440+ besin</strong> için makro, lif, sodyum ve glisemik indeks değerlerini anlık aramanızı ve pratik el ölçüleriyle değişim kurmanızı sağlar.',
+      ctas: [{ label: 'Türkomp Modülü →', href: 'cozumler.html?modul=besin-degisim' }]
+    },
+    {
+      id: 'homair_biochemistry',
+      phrases: ['homa ir', 'homair', 'kan tahlili', 'biyokimya', 'insulin direnci'],
+      stems: ['homair', 'homa', 'biyokimya', 'tahlil', 'insulin', 'glukoz', 'hba1c', 'tsh'],
+      reply: '<strong>Biyokimya &amp; HOMA-IR Modülü</strong> (Profesyonel ve Kurumsal planlarda); açlık glukozu ve insülin değerlerinden otomatik HOMA-IR hesaplar, kan parametrelerini referans aralıklarına göre düzenli biçimde takip etmenizi sağlar.',
+      ctas: [{ label: 'Biyokimya Modülü →', href: 'cozumler.html?modul=biyokimya-homair' }]
+    },
+    {
+      id: 'bia_body_analysis',
+      phrases: ['vucut analizi', 'bia grafigi', 'yag orani', 'kas kutlesi', 'inbody'],
+      stems: ['bia', 'inbody', 'tanita', 'vucut', 'yag', 'kas', 'olcum', 'grafik'],
+      reply: '<strong>Vücut Analizi &amp; BIA Grafikleri</strong> (Profesyonel ve Kurumsal planlarda); yağ oranı, kas kütlesi ve bel-kalça değişimlerini seans bazlı karşılaştırmalı grafiklere dönüştürür.',
+      ctas: [{ label: 'BIA Modülü →', href: 'cozumler.html?modul=vucut-analizi-bia' }]
+    },
+    {
+      id: 'pdf_water_carafe',
+      phrases: ['a4 pdf', 'su takibi', 'cam matara', 'hidrasyon', 'pdf cikti'],
+      stems: ['pdf', 'cikti', 'yazdir', 'matara', 'hidrasyon', 'bardak'],
+      reply: '<strong>Kurumsal Antetli 7 Günlük A4 PDF</strong> çıktısı; kendi merkez logonuz ve tema renginizle tek tıkla üretilir. Makro özetinin hemen altında otomatik hesaplanan <strong>Günlük Su Hedefi &amp; 7 Günlük Su Takip Çizelgesi</strong> yer alır.',
+      ctas: [{ label: 'A4 PDF Önizle →', href: 'cozumler.html?modul=antetli-a4-pdf' }]
+    },
+    {
+      id: 'grocery_list',
+      phrases: ['pazar listesi', 'alisveris listesi', 'market listesi'],
+      stems: ['pazar', 'alisveris', 'market', 'reyon'],
+      reply: '<strong>Akıllı Pazar Listesi</strong>, 7 günlük beslenme planındaki tüm malzemeleri otomatik olarak <strong>Manav, Protein, Süt &amp; Probiyotik, Bakliyat</strong> reyonlarına göre gruplayıp tek tıkla paylaşılabilir hale getirir.',
+      ctas: [{ label: 'Pazar Listesi Modülü →', href: 'cozumler.html?modul=pazar-listesi' }]
+    },
+    {
+      id: 'clients_anamnesis',
+      phrases: ['danisan kasasi', 'anamnez formu', 'danisan kaydi', 'excel aktar'],
+      stems: ['danisan', 'anamnez', 'kasa', 'excel', 'csv'],
+      reply: '<strong>Danışan Kasası &amp; Dijital Anamnez</strong> ile tüm danışan kartlarınızı, sağlık öykülerini ve seans notlarını tek merkezde yönetebilir; Profesyonel ve Kurumsal planlarda <strong>Excel/CSV</strong> olarak dışa aktarabilirsiniz.',
+      ctas: [{ label: 'Danışan Kasası →', href: 'cozumler.html?modul=danisan-kasasi' }]
+    },
+    {
+      id: 'appointments_reminders',
+      phrases: ['randevu takvimi', 'sms hatirlatici', 'whatsapp hatirlatici'],
+      stems: ['randevu', 'takvim', 'hatirlatici', 'sms', 'whatsapp'],
+      reply: '<strong>Akıllı Randevu Takvimi</strong> (Profesyonel ve Kurumsal planlarda); seans planlamanızı düzenler ve danışanlarınıza tek tıkla <strong>SMS veya WhatsApp</strong> hatırlatma mesajı hazırlamanızı sağlar.',
+      ctas: [{ label: 'Randevu Modülü →', href: 'cozumler.html?modul=randevu-takvimi' }]
+    },
+    {
+      id: 'cashbox_sessions',
+      phrases: ['seans takibi', 'tahsilat yonetimi', 'kasa takibi', 'gelir gider'],
+      stems: ['tahsilat', 'seans', 'gelir', 'cari', 'muhasebe'],
+      reply: '<strong>Seans &amp; Tahsilat Yönetimi</strong> (Kalfa Kurumsal planında); danışan paket seans sayılarını, kalan hakları ve aylık tahsilat özetini tek ekrandan izlemenizi sağlar.',
+      ctas: [{ label: 'Tahsilat Modülü →', href: 'cozumler.html?modul=seans-tahsilat' }]
+    },
+    {
+      id: 'reels_biolink',
+      phrases: ['reels studyosu', 'bio link', 'instagram icerik', 'dijital vitrin'],
+      stems: ['reels', 'instagram', 'icerik', 'sosyal', 'biolink', 'vitrin'],
+      reply: '<strong>Kalfa Kurumsal</strong> planında yer alan <strong>Reels &amp; İçerik Stüdyosu</strong> ile danışan bilgilendirme senaryoları üretebilir, <strong>Bio Link Vitrini</strong> ile merkezinize özel çevrimiçi iletişim sayfası oluşturabilirsiniz.',
+      ctas: [{ label: 'Bio Link & Reels →', href: 'cozumler.html?modul=bio-link' }]
+    },
+    {
+      id: 'live_demo',
+      phrases: ['canli demo', 'nasil deneyebilirim', 'test etmek istiyorum', 'nasil calisir'],
+      stems: ['demo', 'dene', 'test', 'incele'],
+      reply: 'Kredi kartı veya kayıt gerektirmeden <strong>Canlı Demo</strong> üzerinden 7 günlük planlayıcıyı, tema rengi değişimini ve A4 PDF çıktısını hemen test edebilirsiniz.',
+      ctas: [{ label: 'Canlı Demoyu Aç →', href: 'demo.html' }]
     }
   ];
 
-  function analyzeQuery(text) {
-    var norm = normalizeTr(text);
-    if (!norm) return null;
+  function scoreIntent(intent, norm, tokens) {
+    var score = 0;
+    if (intent.phrases) {
+      for (var i = 0; i < intent.phrases.length; i++) {
+        if (norm.indexOf(intent.phrases[i]) >= 0) score += 8;
+      }
+    }
+    if (intent.exactWords) {
+      for (var e = 0; e < intent.exactWords.length; e++) {
+        if (tokens.indexOf(intent.exactWords[e]) >= 0) score += 6;
+      }
+    }
+    if (intent.stems) {
+      for (var j = 0; j < intent.stems.length; j++) {
+        var st = intent.stems[j];
+        if (st.indexOf(' ') >= 0) {
+          if (norm.indexOf(st) >= 0) score += 5;
+        } else {
+          for (var t = 0; t < tokens.length; t++) {
+            if (tokens[t] === st) { score += 5; break; }
+            if (st.length >= 3 && tokens[t].indexOf(st) === 0) { score += 4; break; }
+            if (st.length >= 4 && tokens[t].indexOf(st) >= 0) { score += 3; break; }
+          }
+        }
+      }
+    }
+    return score;
+  }
+
+  function resolveAnswer(rawText) {
+    var norm = normalizeTr(rawText);
+    var tokens = norm ? norm.split(' ') : [];
     var best = null;
     var bestScore = 0;
-    INTENTS.forEach(function (intent) {
-      var score = 0;
-      intent.keys.forEach(function (kw) {
-        if (norm.indexOf(kw) !== -1) {
-          score += kw.length > 5 ? 3 : 2;
-        }
-      });
-      if (score > bestScore) {
-        bestScore = score;
-        best = intent;
+
+    for (var i = 0; i < INTENTS.length; i++) {
+      var sc = scoreIntent(INTENTS[i], norm, tokens);
+      if (sc > bestScore) {
+        bestScore = sc;
+        best = INTENTS[i];
       }
-    });
-    if (best && bestScore >= 2) return best;
-    return null;
+    }
+
+    if (best && bestScore >= 3) {
+      return {
+        html: best.reply,
+        ctas: (best.ctas || []).slice(0, 2),
+        showTicketForm: Boolean(best.showTicketForm),
+        fallbackChips: null
+      };
+    }
+
+    return {
+      html: 'Bu konuda size en doğru bilgiyi verebilmem için aşağıdaki en yakın başlıklardan birini seçebilir veya sorunuzu biraz daha detaylandırabilirsiniz.<div style="margin-top:8px;"><button type="button" class="dk-kalfa-inline-link" data-kalfa-open-ticket="1">Konuyu ekibimize iletmek isterseniz buraya tıklayın</button></div>',
+      ctas: [],
+      showTicketForm: false,
+      fallbackChips: ['Paketleri karşılaştır', 'Sitede renkler nasıl değişir?', 'Verilerim güvende mi?']
+    };
   }
 
   function loadHistory() {
     try {
-      var raw = sessionStorage.getItem(HISTORY_KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch (e) { return []; }
+      var raw = sessionStorage.getItem(SESSION_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
   }
 
   function saveHistory(arr) {
-    try { sessionStorage.setItem(HISTORY_KEY, JSON.stringify(arr.slice(-30))); } catch (e) {}
+    try {
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify((arr || []).slice(-30)));
+    } catch (e) {}
   }
 
-  function injectKalfaUI() {
-    if (document.getElementById('dk-kalfa-root')) return;
-
-    // Hide legacy floating AI / Destek Asistanı widgets cleanly so only Kalfa is shown
-    ['diyetkalfa-ai-widget'].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el && el.parentElement) el.parentElement.style.display = 'none';
-    });
-    document.querySelectorAll('button[onclick*="toggleAiChat"]').forEach(function (b) {
-      if (b.closest('[style*="position: fixed"]')) b.closest('[style*="position: fixed"]').style.display = 'none';
-    });
-
-    var style = document.createElement('style');
-    style.id = 'dk-kalfa-css';
-    style.textContent =
-      '#dk-kalfa-root { position: fixed; right: 22px; bottom: 22px; z-index: 10040; font-family: "Inter", system-ui, sans-serif; }\n' +
-      '.dk-kalfa-fab { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(52, 211, 153, 0.35); background: linear-gradient(135deg, #063729 0%, #031c15 100%); color: #ffffff; font-family: "Plus Jakarta Sans", sans-serif; font-size: 14.5px; font-weight: 800; cursor: pointer; box-shadow: 0 16px 36px -10px rgba(2, 17, 13, 0.55); transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease; }\n' +
-      '.dk-kalfa-fab:hover { transform: translateY(-2px); box-shadow: 0 22px 44px -10px rgba(5, 150, 105, 0.5); }\n' +
-      '.dk-kalfa-live-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }\n' +
-      '.dk-kalfa-panel { position: fixed; right: 22px; bottom: 80px; width: 392px; max-width: calc(100vw - 24px); height: 550px; max-height: calc(100vh - 110px); background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.1); border-radius: 22px; box-shadow: 0 32px 72px -18px rgba(2, 17, 13, 0.42); display: flex; flex-direction: column; overflow: hidden; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(14px) scale(0.97); transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.32s ease; }\n' +
-      '.dk-kalfa-panel.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }\n' +
-      '.dk-kalfa-head { background: linear-gradient(135deg, #063729 0%, #031c15 100%); color: #ffffff; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }\n' +
-      '.dk-kalfa-body { flex: 1; overflow-y: auto; padding: 16px; background: #f8fafc; display: flex; flex-direction: column; gap: 11px; }\n' +
-      '.dk-kalfa-msg { max-width: 90%; padding: 11px 14px; border-radius: 15px; font-size: 13px; line-height: 1.55; word-wrap: break-word; }\n' +
-      '.dk-kalfa-msg-bot { align-self: flex-start; background: #ffffff; color: #1e293b; border: 1px solid #e2e8f0; border-bottom-left-radius: 5px; box-shadow: 0 4px 12px -6px rgba(15,23,42,0.08); }\n' +
-      '.dk-kalfa-msg-user { align-self: flex-end; background: linear-gradient(135deg, #059669 0%, #047857 100%); color: #ffffff; border-bottom-right-radius: 5px; font-weight: 500; }\n' +
-      '.dk-kalfa-cta { display: inline-flex; align-items: center; gap: 5px; margin-top: 9px; padding: 7px 12px; border-radius: 9px; background: #ecfdf5; border: 1px solid rgba(5,150,105,0.28); color: #065f46; font-family: "Plus Jakarta Sans", sans-serif; font-size: 12px; font-weight: 700; text-decoration: none; }\n' +
-      '.dk-kalfa-cta:hover { background: #059669; color: #ffffff; }\n' +
+  function injectStyles() {
+    if (document.getElementById('dk-kalfa-styles')) return;
+    var st = document.createElement('style');
+    st.id = 'dk-kalfa-styles';
+    st.textContent =
+      '#diyetkalfa-ai-widget, .dk-floating-assistant, #dk-ai-fab, #ai-chat-fab, .ai-floating-btn { display: none !important; visibility: hidden !important; pointer-events: none !important; }\n' +
+      '#dk-kalfa-fab { position: fixed; right: 22px; bottom: 22px; z-index: 99980; display: inline-flex; align-items: center; gap: 9px; padding: 11px 18px 11px 14px; border-radius: 999px; border: 1px solid rgba(110, 231, 183, 0.35); background: linear-gradient(135deg, #064e3b 0%, #031c15 100%); color: #ffffff; font-family: "Plus Jakarta Sans", Inter, sans-serif; font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; cursor: pointer; box-shadow: 0 18px 38px -10px rgba(2, 20, 15, 0.55), 0 0 0 1px rgba(255,255,255,0.08) inset; transition: transform 0.22s cubic-bezier(0.22,1,0.36,1), box-shadow 0.22s ease; }\n' +
+      '#dk-kalfa-fab:hover { transform: translateY(-2px); box-shadow: 0 22px 44px -10px rgba(5, 150, 105, 0.55); }\n' +
+      '.dk-kalfa-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgba(52,211,153,0.25); }\n' +
+      '#dk-kalfa-panel { position: fixed; right: 22px; bottom: 78px; z-index: 99985; width: 388px; max-width: calc(100vw - 24px); height: 540px; max-height: calc(100vh - 104px); background: #ffffff; border: 1px solid rgba(15,23,42,0.1); border-radius: 22px; box-shadow: 0 28px 64px -16px rgba(2, 20, 15, 0.34); display: none; flex-direction: column; overflow: hidden; font-family: "Inter", system-ui, sans-serif; }\n' +
+      '#dk-kalfa-panel.is-open { display: flex; animation: dkKalfaPop 0.24s cubic-bezier(0.22,1,0.36,1); }\n' +
+      '@keyframes dkKalfaPop { from { opacity: 0; transform: translateY(12px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }\n' +
+      '.dk-kalfa-head { background: linear-gradient(135deg, #064e3b 0%, #031c15 100%); color: #ffffff; padding: 15px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }\n' +
+      '.dk-kalfa-head-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }\n' +
+      '.dk-kalfa-head-sub { font-size: 11px; color: #a7f3d0; font-weight: 500; margin-top: 2px; }\n' +
+      '.dk-kalfa-close { width: 32px; height: 32px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.08); color: #ffffff; cursor: pointer; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; }\n' +
+      '.dk-kalfa-close:hover { background: rgba(255,255,255,0.18); }\n' +
+      '.dk-kalfa-body { flex: 1; overflow-y: auto; padding: 14px 14px 10px; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; }\n' +
+      '.dk-kalfa-msg { max-width: 88%; padding: 10px 13px; border-radius: 14px; font-size: 13px; line-height: 1.55; word-break: break-word; }\n' +
+      '.dk-kalfa-msg.bot { align-self: flex-start; background: #ffffff; color: #1e293b; border: 1px solid #e2e8f0; border-bottom-left-radius: 4px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }\n' +
+      '.dk-kalfa-msg.user { align-self: flex-end; background: #042f24; color: #ffffff; border-bottom-right-radius: 4px; }\n' +
+      '.dk-kalfa-ctas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }\n' +
+      '.dk-kalfa-cta { display: inline-flex; align-items: center; padding: 6px 11px; border-radius: 9px; font-family: "Plus Jakarta Sans", sans-serif; font-size: 11.5px; font-weight: 700; text-decoration: none; cursor: pointer; border: none; background: #059669; color: #ffffff; transition: filter 0.16s ease; }\n' +
+      '.dk-kalfa-cta:hover { filter: brightness(1.08); }\n' +
+      '.dk-kalfa-cta.sec { background: #ecfdf5; color: #065f46; border: 1px solid rgba(5,150,105,0.25); }\n' +
       '.dk-kalfa-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }\n' +
-      '.dk-kalfa-chip { padding: 7px 11px; border-radius: 10px; border: 1px solid rgba(5,150,105,0.25); background: #ffffff; color: #065f46; font-family: "Plus Jakarta Sans", sans-serif; font-size: 11.5px; font-weight: 700; cursor: pointer; text-align: left; transition: all 0.18s ease; }\n' +
-      '.dk-kalfa-chip:hover { background: #ecfdf5; border-color: #059669; }\n' +
-      '.dk-kalfa-foot { display: flex; align-items: center; gap: 8px; padding: 11px 12px; background: #ffffff; border-top: 1px solid #e2e8f0; }\n' +
-      '.dk-kalfa-inp { flex: 1; height: 40px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #cbd5e1; font-size: 13px; color: #0f172a; outline: none; font-family: inherit; }\n' +
-      '.dk-kalfa-inp:focus { border-color: #059669; }\n' +
-      '.dk-kalfa-send { width: 40px; height: 40px; border-radius: 12px; border: none; background: #059669; color: #ffffff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }\n' +
-      '@media print { #dk-kalfa-root { display: none !important; } }\n';
-    document.head.appendChild(style);
-
-    var ctx = getPageContext();
-    var root = document.createElement('div');
-    root.id = 'dk-kalfa-root';
-    root.innerHTML =
-      '<div id="dk-kalfa-panel" class="dk-kalfa-panel" role="dialog" aria-label="Kalfa Dijital Rehber">' +
-        '<div class="dk-kalfa-head">' +
-          '<div style="display:flex;align-items:center;gap:10px;">' +
-            '<div style="width:36px;height:36px;border-radius:11px;background:rgba(16,185,129,0.2);border:1px solid rgba(52,211,153,0.4);display:flex;align-items:center;justify-content:center;color:#6ee7b7;">' +
-              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>' +
-            '</div>' +
-            '<div>' +
-              '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:15.5px;font-weight:800;line-height:1.15;">Kalfa</div>' +
-              '<div style="font-size:11px;color:#6ee7b7;font-weight:600;">DiyetKalfa Akıllı Rehber | 7/24 Aktif</div>' +
-            '</div>' +
-          '</div>' +
-          '<button type="button" onclick="closeKalfa()" aria-label="Kapat" style="width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.08);color:#ffffff;font-size:16px;cursor:pointer;">&times;</button>' +
-        '</div>' +
-        '<div id="dk-kalfa-body" class="dk-kalfa-body"></div>' +
-        '<form class="dk-kalfa-foot" onsubmit="window.dkKalfaSubmit(event)">' +
-          '<input type="text" id="dk-kalfa-input" class="dk-kalfa-inp" placeholder="Kalfa\'ya bir soru sorun..." autocomplete="off">' +
-          '<button type="submit" class="dk-kalfa-send" aria-label="Gönder">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>' +
-          '</button>' +
-        '</form>' +
-      '</div>' +
-      '<button type="button" id="dk-kalfa-fab" class="dk-kalfa-fab" onclick="toggleKalfa()" aria-label="Kalfa Dijital Rehberi Aç">' +
-        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>' +
-        '<span>Kalfa</span>' +
-        '<span class="dk-kalfa-live-dot" aria-hidden="true"></span>' +
-      '</button>';
-    document.body.appendChild(root);
-
-    renderInitialMessages(ctx);
+      '.dk-kalfa-chip { background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; font-size: 11.5px; font-weight: 600; padding: 6px 10px; border-radius: 999px; cursor: pointer; transition: all 0.16s ease; font-family: inherit; }\n' +
+      '.dk-kalfa-chip:hover { border-color: #059669; color: #065f46; background: #ecfdf5; }\n' +
+      '.dk-kalfa-inline-link { background: none; border: none; padding: 0; color: #047857; font-size: 12px; font-weight: 700; text-decoration: underline; cursor: pointer; font-family: inherit; text-align: left; }\n' +
+      '.dk-kalfa-ticket { margin-top: 8px; padding: 12px; border-radius: 12px; background: #f8fafc; border: 1px solid #cbd5e1; display: flex; flex-direction: column; gap: 7px; }\n' +
+      '.dk-kalfa-ticket-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: 12px; font-weight: 800; color: #065f46; }\n' +
+      '.dk-kalfa-ticket input, .dk-kalfa-ticket textarea { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 12px; font-family: inherit; background: #ffffff; color: #0f172a; }\n' +
+      '.dk-kalfa-ticket button { background: #042f24; color: #ffffff; border: none; border-radius: 8px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: "Plus Jakarta Sans", sans-serif; }\n' +
+      '.dk-kalfa-foot { padding: 10px 12px; border-top: 1px solid #e2e8f0; background: #ffffff; display: flex; gap: 8px; align-items: center; flex-shrink: 0; }\n' +
+      '.dk-kalfa-input { flex: 1; border: 1px solid #cbd5e1; border-radius: 11px; padding: 9px 12px; font-size: 13px; font-family: inherit; color: #0f172a; outline: none; }\n' +
+      '.dk-kalfa-input:focus { border-color: #059669; box-shadow: 0 0 0 3px rgba(5,150,105,0.12); }\n' +
+      '.dk-kalfa-send { width: 38px; height: 38px; border-radius: 11px; border: none; background: #059669; color: #ffffff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }\n' +
+      '.dk-kalfa-send:hover { background: #047857; }\n' +
+      '@media print { #dk-kalfa-fab, #dk-kalfa-panel { display: none !important; } }\n' +
+      '@media (max-width: 520px) { #dk-kalfa-fab { right: 14px; bottom: 14px; } #dk-kalfa-panel { right: 12px; bottom: 70px; width: calc(100vw - 24px); height: 72vh; } }';
+    document.head.appendChild(st);
   }
 
-  function renderInitialMessages(ctx) {
-    var body = document.getElementById('dk-kalfa-body');
-    if (!body) return;
-    body.innerHTML = '';
+  function buildTicketHtml() {
+    var uid = 'dk-tkt-' + Date.now().toString(36) + Math.floor(Math.random() * 999);
+    return (
+      '<div class="dk-kalfa-ticket" data-ticket-box="' + uid + '">' +
+        '<div class="dk-kalfa-ticket-title">Kurumsal Destek Talebi Oluştur (destek@diyetkalfa.com)</div>' +
+        '<input type="text" class="dk-tkt-name" placeholder="Adınız Soyadınız">' +
+        '<input type="email" class="dk-tkt-email" placeholder="E-posta Adresiniz *">' +
+        '<textarea rows="2" class="dk-tkt-msg" placeholder="Talebinizi kısaca yazın *"></textarea>' +
+        '<button type="button" data-kalfa-submit-ticket="' + uid + '">Talebi Oluştur &amp; İlet</button>' +
+        '<div class="dk-tkt-fb" style="display:none;font-size:11.5px;font-weight:700;color:#065f46;"></div>' +
+      '</div>'
+    );
+  }
 
-    var hist = loadHistory();
-    if (hist.length === 0) {
-      appendBubble('bot', ctx.greeting, null, false);
-      var chipsWrap = document.createElement('div');
-      chipsWrap.className = 'dk-kalfa-chips';
-      ctx.chips.forEach(function (q) {
+  function buildBotBubble(item) {
+    var wrap = document.createElement('div');
+    wrap.className = 'dk-kalfa-msg bot';
+    var html = '<div>' + item.html + '</div>';
+
+    if (item.ctas && item.ctas.length) {
+      html += '<div class="dk-kalfa-ctas">';
+      item.ctas.forEach(function (c) {
+        var cls = 'dk-kalfa-cta' + (c.secondary ? ' sec' : '');
+        if (c.action && c.action.indexOf('legal:') === 0) {
+          var key = c.action.split(':')[1];
+          html += '<button type="button" class="' + cls + '" data-kalfa-legal="' + escHtml(key) + '">' + escHtml(c.label) + '</button>';
+        } else {
+          html += '<a href="' + escHtml(c.href || '#') + '" class="' + cls + '">' + escHtml(c.label) + '</a>';
+        }
+      });
+      html += '</div>';
+    }
+
+    if (item.fallbackChips && item.fallbackChips.length) {
+      html += '<div class="dk-kalfa-chips" style="margin-top:8px;">';
+      item.fallbackChips.forEach(function (ch) {
+        html += '<button type="button" class="dk-kalfa-chip" data-kalfa-q="' + escHtml(ch) + '">' + escHtml(ch) + '</button>';
+      });
+      html += '</div>';
+    }
+
+    if (item.showTicketForm) {
+      html += buildTicketHtml();
+    }
+
+    wrap.innerHTML = html;
+    return wrap;
+  }
+
+  function mountKalfa() {
+    injectStyles();
+    if (document.getElementById('dk-kalfa-fab')) return;
+
+    var fab = document.createElement('button');
+    fab.type = 'button';
+    fab.id = 'dk-kalfa-fab';
+    fab.setAttribute('aria-label', 'Kalfa Dijital Rehberi Aç');
+    fab.innerHTML =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>' +
+      '<span>Kalfa</span>' +
+      '<span class="dk-kalfa-dot" aria-hidden="true"></span>';
+
+    var panel = document.createElement('section');
+    panel.id = 'dk-kalfa-panel';
+    panel.setAttribute('aria-label', 'Kalfa Dijital Rehber');
+    panel.innerHTML =
+      '<div class="dk-kalfa-head">' +
+        '<div>' +
+          '<div class="dk-kalfa-head-title">' +
+            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>' +
+            '<span>Kalfa</span>' +
+            '<span class="dk-kalfa-dot" aria-hidden="true"></span>' +
+          '</div>' +
+          '<div class="dk-kalfa-head-sub">DiyetKalfa 7/24 Akıllı Dijital Rehber</div>' +
+        '</div>' +
+        '<button type="button" class="dk-kalfa-close" id="dk-kalfa-close-btn" aria-label="Kapat">&times;</button>' +
+      '</div>' +
+      '<div class="dk-kalfa-body" id="dk-kalfa-body"></div>' +
+      '<form class="dk-kalfa-foot" id="dk-kalfa-form">' +
+        '<input type="text" class="dk-kalfa-input" id="dk-kalfa-input" placeholder="Kalfa\'ya bir şey sorun..." autocomplete="off">' +
+        '<button type="submit" class="dk-kalfa-send" aria-label="Gönder">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>' +
+        '</button>' +
+      '</form>';
+
+    document.body.appendChild(fab);
+    document.body.appendChild(panel);
+
+    var bodyEl = document.getElementById('dk-kalfa-body');
+    var inputEl = document.getElementById('dk-kalfa-input');
+    var formEl = document.getElementById('dk-kalfa-form');
+    var ctx = getPageContext();
+    var history = loadHistory();
+
+    function renderInitial() {
+      bodyEl.innerHTML = '';
+      var welcome = document.createElement('div');
+      welcome.className = 'dk-kalfa-msg bot';
+      welcome.innerHTML = ctx.greeting;
+      bodyEl.appendChild(welcome);
+
+      var chipRow = document.createElement('div');
+      chipRow.className = 'dk-kalfa-chips';
+      ctx.chips.forEach(function (ch) {
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'dk-kalfa-chip';
-        b.textContent = q;
-        b.onclick = function () { askKalfa(q); };
-        chipsWrap.appendChild(b);
+        b.setAttribute('data-kalfa-q', ch);
+        b.textContent = ch;
+        chipRow.appendChild(b);
       });
-      body.appendChild(chipsWrap);
-    } else {
-      hist.forEach(function (item) {
-        appendBubble(item.role, item.html, item.cta || null, false);
+      bodyEl.appendChild(chipRow);
+
+      history.forEach(function (m) {
+        if (m.role === 'user') {
+          var u = document.createElement('div');
+          u.className = 'dk-kalfa-msg user';
+          u.textContent = m.text;
+          bodyEl.appendChild(u);
+        } else {
+          bodyEl.appendChild(buildBotBubble(m));
+        }
       });
+      bodyEl.scrollTop = bodyEl.scrollHeight;
     }
-  }
 
-  function appendBubble(role, html, cta, persist) {
-    var body = document.getElementById('dk-kalfa-body');
-    if (!body) return;
-    var div = document.createElement('div');
-    div.className = 'dk-kalfa-msg ' + (role === 'user' ? 'dk-kalfa-msg-user' : 'dk-kalfa-msg-bot');
-    div.innerHTML = html + (cta ? '<div><a href="' + cta.href + '" class="dk-kalfa-cta">' + cta.label + '</a></div>' : '');
-    body.appendChild(div);
-    body.scrollTop = body.scrollHeight;
-    if (persist) {
-      var hist = loadHistory();
-      hist.push({ role: role, html: html, cta: cta || null });
-      saveHistory(hist);
+    function askQuestion(text) {
+      var q = String(text || '').trim();
+      if (!q) return;
+
+      var u = document.createElement('div');
+      u.className = 'dk-kalfa-msg user';
+      u.textContent = q;
+      bodyEl.appendChild(u);
+
+      var ans = resolveAnswer(q);
+      var botEl = buildBotBubble(ans);
+      bodyEl.appendChild(botEl);
+      bodyEl.scrollTop = bodyEl.scrollHeight;
+
+      history.push({ role: 'user', text: q });
+      history.push({
+        role: 'bot',
+        html: ans.html,
+        ctas: ans.ctas,
+        showTicketForm: ans.showTicketForm,
+        fallbackChips: ans.fallbackChips
+      });
+      saveHistory(history);
     }
-  }
 
-  function appendSupportTicketCard(originalQuery) {
-    var body = document.getElementById('dk-kalfa-body');
-    if (!body) return;
-    var card = document.createElement('div');
-    card.className = 'dk-kalfa-msg dk-kalfa-msg-bot';
-    card.style.maxWidth = '96%';
-    var uid = 'dk-tlp-' + Date.now();
-    card.innerHTML =
-      '<div style="font-weight:700;color:#0f172a;margin-bottom:6px;">Özel talebinizi doğrudan ekibimize iletelim</div>' +
-      '<div style="font-size:12px;color:#475569;margin-bottom:8px;">E-posta adresinizi bırakın; <strong>destek@diyetkalfa.com</strong> ekibimiz en kısa sürede dönüş yapsın.</div>' +
-      '<input type="email" id="' + uid + '-mail" placeholder="kurumsal@epostaniz.com" style="width:100%;height:34px;padding:0 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:12px;margin-bottom:7px;box-sizing:border-box;">' +
-      '<button type="button" id="' + uid + '-btn" style="width:100%;height:34px;border-radius:8px;border:none;background:#059669;color:#ffffff;font-family:\'Plus Jakarta Sans\',sans-serif;font-size:12px;font-weight:700;cursor:pointer;">Kurumsal Destek Talebi Oluştur</button>' +
-      '<div id="' + uid + '-out" style="display:none;margin-top:7px;font-size:12px;font-weight:700;color:#065f46;"></div>';
-    body.appendChild(card);
-    body.scrollTop = body.scrollHeight;
+    renderInitial();
 
-    var btn = document.getElementById(uid + '-btn');
-    if (btn) {
-      btn.onclick = function () {
-        var em = (document.getElementById(uid + '-mail').value || '').trim();
-        var out = document.getElementById(uid + '-out');
-        if (!em || em.indexOf('@') < 1) {
-          if (out) { out.style.display = 'block'; out.style.color = '#b91c1c'; out.textContent = 'Lütfen geçerli bir e-posta adresi girin.'; }
+    bodyEl.addEventListener('click', function (ev) {
+      var chipBtn = ev.target.closest('[data-kalfa-q]');
+      if (chipBtn) {
+        askQuestion(chipBtn.getAttribute('data-kalfa-q'));
+        return;
+      }
+      var legalBtn = ev.target.closest('[data-kalfa-legal]');
+      if (legalBtn) {
+        var k = legalBtn.getAttribute('data-kalfa-legal');
+        if (typeof window.openLegalModal === 'function') window.openLegalModal(k);
+        return;
+      }
+      var openTkt = ev.target.closest('[data-kalfa-open-ticket]');
+      if (openTkt) {
+        var box = document.createElement('div');
+        box.className = 'dk-kalfa-msg bot';
+        box.innerHTML = '<div>Talebinizi aşağıdan hemen iletebilirsiniz:</div>' + buildTicketHtml();
+        bodyEl.appendChild(box);
+        bodyEl.scrollTop = bodyEl.scrollHeight;
+        return;
+      }
+      var subTkt = ev.target.closest('[data-kalfa-submit-ticket]');
+      if (subTkt) {
+        var tktId = subTkt.getAttribute('data-kalfa-submit-ticket');
+        var container = bodyEl.querySelector('[data-ticket-box="' + tktId + '"]');
+        if (!container) return;
+        var nm = (container.querySelector('.dk-tkt-name') || {}).value || 'Ziyaretçi';
+        var em = ((container.querySelector('.dk-tkt-email') || {}).value || '').trim();
+        var ms = ((container.querySelector('.dk-tkt-msg') || {}).value || '').trim();
+        var fb = container.querySelector('.dk-tkt-fb');
+        if (!em || em.indexOf('@') < 0 || !ms) {
+          if (fb) {
+            fb.style.display = 'block';
+            fb.style.color = '#b91c1c';
+            fb.textContent = 'Lütfen geçerli bir e-posta adresi ve mesaj giriniz.';
+          }
           return;
         }
-        var ticketNo = 'DK-TLP-' + Date.now().toString().slice(-6);
+        var refCode = 'DK-TLP-' + Date.now().toString().slice(-6);
         try {
-          var arr = JSON.parse(localStorage.getItem(TICKETS_KEY) || '[]') || [];
-          arr.unshift({ id: ticketNo, email: em, query: originalQuery, at: new Date().toISOString() });
-          localStorage.setItem(TICKETS_KEY, JSON.stringify(arr));
+          fetch('https://formsubmit.co/ajax/destek@diyetkalfa.com', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              _subject: 'Kalfa Destek Talebi (' + refCode + ')',
+              TalepNo: refCode,
+              AdSoyad: nm,
+              Eposta: em,
+              Mesaj: ms,
+              Sayfa: window.location.href
+            })
+          }).catch(function () {});
         } catch (e) {}
-        btn.disabled = true;
-        btn.textContent = 'Talep Oluşturuldu ✓';
-        if (out) {
-          out.style.display = 'block';
-          out.style.color = '#065f46';
-          out.textContent = ticketNo + ' numaralı talebiniz destek@diyetkalfa.com kuyruğuna alındı.';
+        if (fb) {
+          fb.style.display = 'block';
+          fb.style.color = '#065f46';
+          fb.innerHTML = 'Talebiniz <strong>' + refCode + '</strong> numarasıyla kaydedildi. Ekibimiz <strong>destek@diyetkalfa.com</strong> üzerinden dönüş yapacaktır.';
         }
-      };
-    }
-  }
-
-  function askKalfa(rawText) {
-    var txt = String(rawText || '').trim();
-    if (!txt) return;
-    var safe = txt.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
-    appendBubble('user', safe, null, true);
-
-    var matched = analyzeQuery(txt);
-    setTimeout(function () {
-      if (matched) {
-        appendBubble('bot', matched.answer, matched.cta, true);
-      } else {
-        appendBubble(
-          'bot',
-          'Bu konuyu doğrudan uzman ekibimizle netleştirebiliriz. Dilerseniz aşağıdan tek adımda kurumsal destek talebi oluşturabilir veya paketlerimizi inceleyebilirsiniz.',
-          { label: 'Paketleri İncele →', href: 'fiyatlar.html' },
-          true
-        );
-        appendSupportTicketCard(txt);
+        subTkt.disabled = true;
+        subTkt.textContent = 'Talep Alındı ✓';
       }
-    }, 180);
+    });
+
+    formEl.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var val = inputEl.value;
+      inputEl.value = '';
+      askQuestion(val);
+    });
+
+    window.openKalfa = function () {
+      panel.classList.add('is-open');
+      setTimeout(function () { if (inputEl) inputEl.focus(); }, 120);
+    };
+    window.closeKalfa = function () {
+      panel.classList.remove('is-open');
+    };
+    window.toggleKalfa = function () {
+      if (panel.classList.contains('is-open')) window.closeKalfa();
+      else window.openKalfa();
+    };
+
+    fab.addEventListener('click', window.toggleKalfa);
+    document.getElementById('dk-kalfa-close-btn').addEventListener('click', window.closeKalfa);
   }
-
-  window.openKalfa = function () {
-    injectKalfaUI();
-    var p = document.getElementById('dk-kalfa-panel');
-    if (p) p.classList.add('is-open');
-    var inp = document.getElementById('dk-kalfa-input');
-    if (inp) setTimeout(function () { inp.focus(); }, 180);
-  };
-
-  window.closeKalfa = function () {
-    var p = document.getElementById('dk-kalfa-panel');
-    if (p) p.classList.remove('is-open');
-  };
-
-  window.toggleKalfa = function () {
-    injectKalfaUI();
-    var p = document.getElementById('dk-kalfa-panel');
-    if (!p) return;
-    if (p.classList.contains('is-open')) window.closeKalfa();
-    else window.openKalfa();
-  };
-
-  window.toggleAiChat = window.toggleKalfa;
-
-  window.dkKalfaSubmit = function (e) {
-    if (e) e.preventDefault();
-    var inp = document.getElementById('dk-kalfa-input');
-    if (!inp) return;
-    var val = inp.value.trim();
-    if (!val) return;
-    inp.value = '';
-    askKalfa(val);
-  };
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', injectKalfaUI);
+    document.addEventListener('DOMContentLoaded', mountKalfa);
   } else {
-    injectKalfaUI();
+    mountKalfa();
   }
 })();

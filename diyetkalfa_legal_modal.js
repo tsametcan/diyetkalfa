@@ -771,7 +771,7 @@
       '  header.app-header.dk-top-architecture .dk-mobile-actions { display: inline-flex !important; }\n' +
       '  header.app-header.dk-top-architecture .dk-embossed-logo { height: 34px !important; }\n' +
       '}\n' +
-      '.dk-light-footer { background: #02110d !important; color: #cbd5e1 !important; border-top: 1px solid rgba(16, 185, 129, 0.16) !important; padding: 56px 24px 32px !important; margin-top: 64px !important; }\n' +
+      'footer.dk-light-footer, footer#section-contact.dk-light-footer { background: radial-gradient(circle at 15% 10%, #063729 0%, #031c15 55%, #02110d 100%) !important; color: #e2e8f0 !important; border-top: 1px solid rgba(16, 185, 129, 0.16) !important; padding: 56px 24px 32px !important; margin-top: 64px !important; }\n' +
       '.dk-prefooter-wrap { max-width: 1240px; margin: 48px auto -28px; padding: 0 24px; position: relative; z-index: 4; }\n' +
       '.dk-prefooter-card { background: linear-gradient(135deg, #063729 0%, #031c15 60%, #02110d 100%); border: 1px solid rgba(16, 185, 129, 0.22); border-radius: 24px; padding: 40px 44px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; box-shadow: 0 28px 64px -18px rgba(2, 17, 13, 0.45); }\n' +
       '.dk-prefooter-eyebrow { font-family: "Plus Jakarta Sans", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #6ee7b7; text-transform: uppercase; margin-bottom: 8px; }\n' +
