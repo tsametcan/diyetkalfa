@@ -617,8 +617,32 @@ header.app-header.dk-top-architecture .dk-command-inner {
 header.app-header.dk-top-architecture .dk-brand-pod {
   display: inline-flex !important;
   align-items: center !important;
+  gap: 10px !important;
   text-decoration: none !important;
   flex-shrink: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  transition: transform 0.25s ease !important;
+}
+header.app-header.dk-top-architecture .dk-brand-pod:hover {
+  transform: scale(1.02) !important;
+}
+header.app-header.dk-top-architecture .dk-brand-pod img,
+header.app-header.dk-top-architecture .dk-embossed-logo {
+  height: 40px !important;
+  max-height: 40px !important;
+  width: auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  object-fit: contain !important;
+  mix-blend-mode: multiply;
+}
+header.app-header.dk-top-architecture .dk-brand-pod img.dk-logo-processed {
+  mix-blend-mode: normal !important;
 }
 
 header.app-header.dk-top-architecture .dk-segmented-nav {

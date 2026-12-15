@@ -706,8 +706,18 @@
       'header.app-header.dk-top-architecture { position: sticky !important; top: 12px !important; z-index: 1000 !important; max-width: 1280px !important; width: calc(100% - 28px) !important; margin: 12px auto 0 !important; border-radius: 18px !important; background: rgba(255,255,255,0.92) !important; backdrop-filter: blur(16px) !important; -webkit-backdrop-filter: blur(16px) !important; border: 1px solid rgba(15,23,42,0.08) !important; box-shadow: 0 10px 30px -14px rgba(15,23,42,0.12) !important; }\n' +
       'header.app-header.dk-top-architecture .dk-main-command-header { width: 100% !important; }\n' +
       'header.app-header.dk-top-architecture .dk-command-inner { position: relative !important; max-width: 1280px !important; margin: 0 auto !important; padding: 10px 22px !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 18px !important; flex-wrap: nowrap !important; }\n' +
-      'header.app-header.dk-top-architecture .dk-brand-pod { display: inline-flex !important; align-items: center !important; flex-shrink: 0 !important; text-decoration: none !important; }\n' +
-      'header.app-header.dk-top-architecture .dk-embossed-logo { height: 40px !important; width: auto !important; object-fit: contain !important; display: block !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-brand-pod { display: inline-flex !important; align-items: center !important; gap: 10px !important; flex-shrink: 0 !important; text-decoration: none !important; background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; transition: transform 0.25s ease !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-brand-pod:hover { transform: scale(1.02) !important; }\n' +
+      'img[src*="logo.png"], .dk-embossed-logo { background: transparent !important; border: none !important; box-shadow: none !important; filter: none !important; object-fit: contain !important; transition: transform 0.25s ease !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-embossed-logo, header.app-header.dk-top-architecture .dk-brand-pod img { height: 40px !important; max-height: 40px !important; width: auto !important; display: block !important; mix-blend-mode: multiply; }\n' +
+      '#dk-panel-sidebar img[src*="logo.png"], #dk-panel-sidebar img.dk-logo-processed { height: 38px !important; max-height: 38px !important; width: auto !important; mix-blend-mode: multiply; }\n' +
+      'footer.dk-light-footer img[src*="logo.png"], footer.dk-light-footer img.dk-logo-processed { height: 44px !important; max-height: 44px !important; width: auto !important; mix-blend-mode: multiply; }\n' +
+      'img.dk-logo-processed { mix-blend-mode: normal !important; }\n' +
+      '.dk-brand-lockup-link { display: inline-flex !important; align-items: center !important; gap: 10px !important; text-decoration: none !important; background: transparent !important; border: none !important; box-shadow: none !important; transition: transform 0.25s ease !important; }\n' +
+      '.dk-brand-lockup-link:hover { transform: scale(1.02) !important; }\n' +
+      '.dk-brand-lockup-text { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; font-size: 18px !important; font-weight: 800 !important; letter-spacing: -0.025em !important; line-height: 1 !important; display: inline-flex !important; align-items: baseline !important; white-space: nowrap !important; }\n' +
+      '.dk-brand-lockup-diyet { color: #0f172a !important; }\n' +
+      '.dk-brand-lockup-kalfa { color: #059669 !important; }\n' +
       'header.app-header.dk-top-architecture .dk-segmented-nav { display: flex !important; align-items: center !important; gap: 26px !important; background: transparent !important; border: none !important; padding: 0 !important; box-shadow: none !important; flex-wrap: nowrap !important; }\n' +
       'header.app-header.dk-top-architecture .dropdown-solutions-container { position: static !important; display: inline-flex !important; align-items: center !important; }\n' +
       'header.app-header.dk-top-architecture .dk-segmented-nav > a.dk-nav-pill, header.app-header.dk-top-architecture .dk-segmented-nav > a.dk-nav-pill.active, header.app-header.dk-top-architecture .dk-segmented-nav > a.dk-nav-pill[aria-current="page"], header.app-header.dk-top-architecture #btn-toggle-solutions { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #1e293b !important; white-space: nowrap !important; text-decoration: none !important; background: transparent !important; background-color: transparent !important; border: none !important; border-bottom: none !important; padding: 8px 4px !important; border-radius: 0 !important; display: inline-flex !important; align-items: center !important; gap: 5px !important; cursor: pointer !important; transition: color 0.2s ease !important; box-shadow: none !important; }\n' +
@@ -1018,10 +1028,108 @@
     });
   }
 
+  /* Transparent Canvas Logo Processor & Unified Brand Lockup (Navbar 40px, Sidebar 38px, Footer 44px) */
+  function initLuxuryBrandLockup() {
+    var imgs = Array.prototype.slice.call(document.querySelectorAll('img[src*="logo.png"]'));
+    if (!imgs.length) return;
+
+    function applyLockup(emblemUrl, fullCleanUrl) {
+      imgs.forEach(function (img) {
+        if (img.dataset.dkLogoUpgraded === '1') return;
+        img.dataset.dkLogoUpgraded = '1';
+        var parent = img.parentElement;
+        var inHeader = Boolean(img.closest('header.app-header, .dk-mobile-drawer-top'));
+        var inFooter = Boolean(img.closest('footer.dk-light-footer'));
+        var inSidebar = Boolean(img.closest('#dk-panel-sidebar'));
+        var isDarkHeroLogo = Boolean(img.closest('.dk-giris-showcase, .dk-dark-stage, [style*="02140f"], [style*="06281e"]'));
+
+        if ((inHeader || inFooter || inSidebar) && !isDarkHeroLogo && parent) {
+          if (emblemUrl) {
+            img.src = emblemUrl;
+            img.classList.add('dk-logo-processed');
+          }
+          parent.classList.add('dk-brand-lockup-link');
+          if (!parent.querySelector('.dk-brand-lockup-text')) {
+            var span = document.createElement('span');
+            span.className = 'dk-brand-lockup-text';
+            span.innerHTML = '<span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span>';
+            parent.appendChild(span);
+          }
+        } else if (fullCleanUrl) {
+          img.src = fullCleanUrl;
+          img.classList.add('dk-logo-processed');
+        }
+      });
+    }
+
+    try {
+      var probe = new Image();
+      probe.crossOrigin = 'anonymous';
+      probe.onload = function () {
+        try {
+          var w = probe.naturalWidth || 1024;
+          var h = probe.naturalHeight || 512;
+          var fullCanvas = document.createElement('canvas');
+          fullCanvas.width = w;
+          fullCanvas.height = h;
+          var fctx = fullCanvas.getContext('2d');
+          fctx.drawImage(probe, 0, 0);
+          var imgData = fctx.getImageData(0, 0, w, h);
+          var d = imgData.data;
+          for (var i = 0; i < d.length; i += 4) {
+            var r = d[i], g = d[i + 1], b = d[i + 2], a = d[i + 3];
+            if (a > 0 && r > 215 && g > 205 && b > 185) {
+              d[i + 3] = 0;
+            }
+          }
+          fctx.putImageData(imgData, 0, 0);
+          var fullCleanUrl = fullCanvas.toDataURL('image/png');
+
+          // Crop top emblem region (0..56% height, centered) tightly to non-transparent bounds
+          var embMaxY = Math.floor(h * 0.57);
+          var minX = w, minY = embMaxY, maxX = 0, maxY = 0;
+          for (var y = 0; y < embMaxY; y++) {
+            for (var x = 0; x < w; x++) {
+              var alpha = d[(y * w + x) * 4 + 3];
+              if (alpha > 18) {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+          var emblemUrl = fullCleanUrl;
+          if (maxX > minX + 20 && maxY > minY + 20) {
+            var cw = maxX - minX + 4;
+            var ch = maxY - minY + 4;
+            var embCanvas = document.createElement('canvas');
+            embCanvas.width = cw;
+            embCanvas.height = ch;
+            var ectx = embCanvas.getContext('2d');
+            ectx.drawImage(fullCanvas, Math.max(0, minX - 2), Math.max(0, minY - 2), cw, ch, 0, 0, cw, ch);
+            emblemUrl = embCanvas.toDataURL('image/png');
+          }
+          applyLockup(emblemUrl, fullCleanUrl);
+        } catch (ce) {
+          applyLockup(null, null);
+        }
+      };
+      probe.onerror = function () { applyLockup(null, null); };
+      probe.src = 'logo.png';
+    } catch (e) {
+      applyLockup(null, null);
+    }
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initMobileNavDrawer);
+    document.addEventListener('DOMContentLoaded', function () {
+      initMobileNavDrawer();
+      initLuxuryBrandLockup();
+    });
   } else {
     initMobileNavDrawer();
+    initLuxuryBrandLockup();
   }
 
   /* Luxury Above-the-Fold Stagger & Scroll-Reveal (IntersectionObserver, Single-Run Cascade) */
