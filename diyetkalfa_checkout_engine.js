@@ -18,8 +18,8 @@ var DIYETKALFA_PLANS = {
     yearlyMonthly: 1308,
     features: [
       '50 Danışan Dosyası Kapasitesi',
-      'DSÖ 2024 Referanslı Beslenme Planlayıcı',
-      'Türkomp 13.440+ Besin Veritabanı',
+      'DSÖ 2024 & TÜBER Bilimsel Kılavuzları Bazlı Planlayıcı',
+      '13.440+ Besin Cetveli (Kaynak: Türkomp Ulusal Gıda Kompozisyon Veri Tabanı)',
       'Aylık 250 Klinik SMS Kotası & Pazar Listesi'
     ]
   },

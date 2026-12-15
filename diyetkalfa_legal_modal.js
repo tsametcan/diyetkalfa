@@ -11,13 +11,22 @@
     email: 'destek@diyetkalfa.com',
     phone: 'destek@diyetkalfa.com (7/24 Çevrimiçi Destek)',
     address: 'İstanbul, Türkiye',
-    taxInfo: 'e-Fatura Mükellefi (destek@diyetkalfa.com)',
+    taxInfo: 'İstanbul / e-Fatura Mükellefi (VKN resmi e-fatura belgesinde yer alır)',
     website: 'https://tsametcan.github.io/diyetkalfa/',
     effectiveYear: '2026',
     refundDays: 14,
     bankRefundWindow: '3–14 iş günü',
     pricingSummaryHtml: 'Kalfa Ücretsiz (<strong>₺0</strong> — 3 danışan, 3 temel modül, ömür boyu ücretsiz), Kalfa Başlangıç (Aylık <strong>₺1.250</strong> / 6 Aylık <strong>₺6.300</strong> / Yıllık <strong>₺11.400</strong> — Sınırsız danışan, 6 modül), Kalfa Profesyonel (Aylık <strong>₺2.200</strong> / 6 Aylık <strong>₺11.100</strong> / Yıllık <strong>₺19.800</strong> — Sınırsız danışan, 9 modül), Kalfa Kurumsal (Aylık <strong>₺3.300</strong> / 6 Aylık <strong>₺16.800</strong> / Yıllık <strong>₺30.000</strong> — Sınırsız danışan, 12 tam modül) — tüm fiyatlara %20 KDV dahildir.'
   };
+
+  var LEGAL_IMPRINT_HTML =
+    '<div style="margin-top:18px;padding:14px 16px;border-radius:12px;background:#f8fafc;border:1px solid #cbd5e1;font-size:12px;line-height:1.65;color:#334155;">' +
+      '<div style="font-weight:800;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;color:#065f46;margin-bottom:6px;">Şirket &amp; Veri Sorumlusu Künyesi</div>' +
+      '<div><strong>Ticari Unvan:</strong> ' + LEGAL_COMPANY_INFO.companyName + '</div>' +
+      '<div><strong>Vergi Dairesi / VKN:</strong> ' + LEGAL_COMPANY_INFO.taxInfo + '</div>' +
+      '<div><strong>Adres:</strong> ' + LEGAL_COMPANY_INFO.address + '</div>' +
+      '<div><strong>Resmi E-Posta:</strong> <a href="mailto:' + LEGAL_COMPANY_INFO.email + '" style="color:#047857;font-weight:700;text-decoration:underline;">' + LEGAL_COMPANY_INFO.email + '</a></div>' +
+    '</div>';
 
   var LEGAL_DOCS = {
     kvkk: {
@@ -175,27 +184,27 @@
         <h4>4. İfa ve Dijital Teslimat</h4>
         <p>Hizmet niteliği gereği tamamen elektronik ortamda sunulan bulut yazılım erişimidir; fiziki kargo teslimatı bulunmaz. Ödeme onayının ardından dijital lisans anında aktivasyon ile elektronik ortamda veya destek ekibi (${LEGAL_COMPANY_INFO.email}) onayıyla ifa edilir.</p>
 
-        <h4>5. İptal, Cayma ve ${LEGAL_COMPANY_INFO.refundDays} Gün Koşulsuz İade Güvencesi</h4>
-        <p>Mesafeli Sözleşmeler Yönetmeliği m.15/ğ uyarınca anında ifa edilen dijital hizmetlerde yasal cayma hakkı sınırlı olsa da <strong>${LEGAL_COMPANY_INFO.brandName} 14 gün Adil Kullanım İade Güvencesi</strong> sunar. Ücretli pakete geçtikten sonra <strong>3'ten fazla danışan kaydı veya 3'ten fazla A4 PDF çıktısı</strong> üretilmediği sürece ilk <strong>${LEGAL_COMPANY_INFO.refundDays} gün</strong> içerisinde <strong>${LEGAL_COMPANY_INFO.email}</strong> adresine bildirimde bulunarak tam ücret iadesi alabilirsiniz. İade tamamlanan kart parmak izi ve e-posta adresi aynı iade hakkından ikinci kez yararlanamaz.</p>
+        <h4>5. İptal, Cayma ve ${LEGAL_COMPANY_INFO.refundDays} Gün İade Güvencesi (İptal &amp; İade Koşulları Kapsamında)</h4>
+        <p>Mesafeli Sözleşmeler Yönetmeliği m.15/ğ uyarınca elektronik ortamda anında ifa edilen dijital yazılım hizmetlerinde yasal cayma hakkı, hizmetin ifasına tüketicinin onayıyla başlanması halinde istisna kapsamındadır. Buna karşın <strong>${LEGAL_COMPANY_INFO.brandName}</strong>, kullanıcı memnuniyeti amacıyla <strong>14 Gün İade Güvencesi (İptal &amp; İade Koşulları Kapsamında)</strong> uygular: Ücretli pakete geçtikten sonra <strong>3'ten fazla danışan kaydı veya 3'ten fazla A4 PDF çıktısı</strong> üretilmediği sürece ilk <strong>${LEGAL_COMPANY_INFO.refundDays} gün</strong> içerisinde <strong>${LEGAL_COMPANY_INFO.email}</strong> adresine bildirimde bulunarak tam ücret iadesi talep edebilirsiniz. İade tamamlanan kart parmak izi ve e-posta adresi aynı iade hakkından ikinci kez yararlanamaz.</p>
 
         <h4>6. Uyuşmazlık Çözümü &amp; Yürürlük</h4>
         <p>Uyuşmazlıklarda tüketici işlemleri bakımından Alıcı'nın yerleşim yerindeki Tüketici Hakem Heyetleri ve Tüketici Mahkemeleri; ticari (B2B) işlemlerde ise İstanbul Mahkemeleri ve İcra Daireleri yetkilidir. Alıcı, ödeme onayını tamamladığında işbu sözleşmenin tüm hükümlerini elektronik olarak kabul etmiş sayılır.</p>
       `
     },
     refund: {
-      title: 'İptal, Cayma & Ücret İade Prosedürü',
-      badge: 'Şeffaf Abonelik Güvencesi',
-      subtitle: '6502 Sayılı Kanun ve DiyetKalfa Memnuniyet Garantisi Kapsamında İptal ve İade Şartları',
+      title: 'İptal & İade Politikası',
+      badge: 'İptal & İade Koşulları',
+      subtitle: '6502 Sayılı Kanun, Mesafeli Sözleşmeler Yönetmeliği m.15/ğ ve DiyetKalfa İade Koşulları',
       body: `
         <h4>1. Kalfa Ücretsiz Plan İptali (0 TL Risk)</h4>
         <p>Kalfa Ücretsiz planında kredi kartı bilgisi alınmaz; dilediğiniz an tek tıkla oturumu kapatabilir veya üyeliğinizi sonlandırabilirsiniz. Otomatik kart çekimi yapılmaz.</p>
 
-        <h4>2. Ücretli Paketlerde (Aylık &amp; Yıllık) ${LEGAL_COMPANY_INFO.refundDays} Gün %100 İade Hakkı</h4>
+        <h4>2. Ücretli Paketlerde ${LEGAL_COMPANY_INFO.refundDays} Gün İade Güvencesi (İptal &amp; İade Koşulları Kapsamında)</h4>
         <p><strong>Geçerli Paketler:</strong> ${LEGAL_COMPANY_INFO.pricingSummaryHtml}</p>
-        <p>Ödemesi onaylanmış lisansınızı ilk <strong>${LEGAL_COMPANY_INFO.refundDays} gün</strong> içerisinde hiçbir gerekçe sunmadan <strong>${LEGAL_COMPANY_INFO.email}</strong> adresine bildirimde bulunarak iptal edebilir ve <strong>%100 iade hakkı</strong> kapsamında tam ücret iadesi (varsa fiilen tüketilen SMS/ek hizmet bedeli düşülerek) talep edebilirsiniz. Onaylanan iadeler banka kartı/hesap süreçlerine bağlı olarak <strong>${LEGAL_COMPANY_INFO.bankRefundWindow}</strong> içinde ödeme yaptığınız karta veya IBAN hesabına aktarılır.</p>
+        <p>6502 sayılı Kanun ve Mesafeli Sözleşmeler Yönetmeliği m.15/ğ uyarınca, elektronik ortamda anında ifa edilen dijital yazılım hizmetinin kullanımı başlatıldığında yasal cayma hakkı istisna kapsamına girer. Buna ek olarak <strong>${LEGAL_COMPANY_INFO.brandName}</strong>, şeffaf adil kullanım ölçütüyle <strong>14 Gün İade Güvencesi</strong> sunar: Ücretli pakete geçtikten sonra <strong>3'ten fazla danışan kaydı veya 3'ten fazla A4 PDF çıktısı</strong> üretilmediği sürece ilk <strong>${LEGAL_COMPANY_INFO.refundDays} gün</strong> içinde <strong>${LEGAL_COMPANY_INFO.email}</strong> adresine yazılı bildirimde bulunarak tam ücret iadesi talep edebilirsiniz. Onaylanan iadeler banka süreçlerine bağlı olarak <strong>${LEGAL_COMPANY_INFO.bankRefundWindow}</strong> içinde ödeme yaptığınız karta aktarılır. İade tamamlanan kart ve e-posta adresi aynı iade hakkından ikinci kez yararlanamaz.</p>
 
         <h4>3. ${LEGAL_COMPANY_INFO.refundDays} Gün Sonrası Dönem Sonu İptali &amp; Paket Geçişi</h4>
-        <p>İlk ${LEGAL_COMPANY_INFO.refundDays} günden sonra yapılan iptal taleplerinde <strong>dönem sonu iptali</strong> uygulanır: Mevcut fatura döneminin (aylık veya yıllık) son gününe kadar tüm modüllere ve tahsilat kaydı arşivine kesintisiz erişim devam eder; bir sonraki dönem yenilenmez ve ek ücret tahsil edilmez. Başlangıç (₺1.570/ay), Standart (₺2.280/ay), Profesyonel (₺2.930/ay) ve Kurumsal (₺4.850/ay) paketler arasında dönem ortasında geçiş yapabilir, yalnızca aradaki dönem farkını ödeyerek çalışma alanı modüllerine anında erişebilirsiniz.</p>
+        <p>İlk ${LEGAL_COMPANY_INFO.refundDays} günden sonra veya dijital hizmetin fiilen tüketildiği durumlarda yapılan iptal taleplerinde <strong>dönem sonu iptali</strong> uygulanır: Mevcut fatura döneminin (aylık, 6 aylık veya yıllık) son gününe kadar tüm modüllere kesintisiz erişim devam eder; bir sonraki dönem yenilenmez ve ek ücret tahsil edilmez. Kalfa Başlangıç (₺1.250/ay), Kalfa Profesyonel (₺2.200/ay) ve Kalfa Kurumsal (₺3.300/ay) paketleri arasında dilediğiniz zaman geçiş yapabilirsiniz.</p>
       `
     },
     iso: {
@@ -647,7 +656,7 @@
     if (badgeEl) badgeEl.textContent = doc.badge;
     if (titleEl) titleEl.textContent = doc.title;
     if (subEl) subEl.textContent = doc.subtitle;
-    if (bodyEl) bodyEl.innerHTML = doc.body;
+    if (bodyEl) bodyEl.innerHTML = doc.body + LEGAL_IMPRINT_HTML;
 
     ['kvkk', 'cookies', 'terms', 'distance', 'refund', 'iso'].forEach(function (k) {
       var btn = document.getElementById('ltab-' + k);
@@ -847,7 +856,7 @@
   }
 
   var DK_MEGA_MODULES_12 = [
-    { cat: 'Beslenme & Bilimsel Analiz', num: '01', slug: 'beslenme-planlayici', title: '7 Günlük Beslenme Planlayıcı', desc: 'DSÖ 2024 & TÜBER referanslı otomatik makro motoru' },
+    { cat: 'Beslenme & Bilimsel Analiz', num: '01', slug: 'beslenme-planlayici', title: '7 Günlük Beslenme Planlayıcı', desc: 'DSÖ 2024 ve TÜBER bilimsel kılavuzları bazlı otomatik makro motoru' },
     { cat: 'Beslenme & Bilimsel Analiz', num: '02', slug: 'besin-degisim', title: 'Akıllı Besin Değişim Cetveli', desc: 'Kalori ve karbonhidrat eşdeğerli porsiyon dönüşümü' },
     { cat: 'Beslenme & Bilimsel Analiz', num: '03', slug: 'biyokimya-homair', title: 'Biyokimya & HOMA-IR Takibi', desc: 'Kan parametreleri ve insülin direnci referans aralığı' },
     { cat: 'Beslenme & Bilimsel Analiz', num: '04', slug: 'turkomp-kutuphanesi', title: 'Türkomp 13.440+ Besin Kütüphanesi', desc: 'Glisemik indeks ve mikro/makro besin veritabanı' },
@@ -1189,11 +1198,11 @@
         '<div class="dk-lf-grid">' +
           '<div>' +
             '<a href="index.html" class="dk-brand-lockup-link"><img src="logo.png" alt="DiyetKalfa" style="height:44px;width:auto;"></a>' +
-            '<p class="dk-lf-brand-desc">Beslenme uzmanları ve danışmanlık merkezleri için DSÖ 2024 ve Türkomp 13.440+ referanslı yeni nesil beslenme planlama ve merkez yönetim platformu.</p>' +
+            '<p class="dk-lf-brand-desc">Beslenme uzmanları ve danışmanlık merkezleri için DSÖ 2024 ve TÜBER bilimsel kılavuzları ile Türkomp verileri baz alınarak geliştirilmiş yeni nesil beslenme planlama ve merkez yönetim platformu.</p>' +
             '<div class="dk-lf-status"><span class="dk-lf-status-dot" aria-hidden="true"></span><span>Sistem Durumu: Tüm Servisler Aktif (%99.9)</span></div>' +
             '<div class="dk-lf-badges">' +
               '<span class="dk-lf-badge">6698 KVKK Yerel Kasa</span>' +
-              '<span class="dk-lf-badge">DSÖ 2024 &amp; Türkomp</span>' +
+              '<span class="dk-lf-badge">Kaynak: DSÖ 2024 &amp; Türkomp</span>' +
             '</div>' +
           '</div>' +
           '<div>' +
@@ -1230,7 +1239,7 @@
           '</div>' +
         '</div>' +
         '<div class="dk-lf-legal-box">' +
-          '<strong>Yasal Uyarı &amp; Tıbbi Sorumluluk Reddi:</strong> DiyetKalfa, yalnızca yetkili beslenme uzmanlarının planlama süreçlerini kolaylaştıran bir karar destek yazılımıdır; tıbbi tanı veya tedavi amacı taşımaz. Hesaplamalarda DSÖ 2024 kılavuzları ile Türkomp (Türkiye Ulusal Gıda Kompozisyon Veri Tabanı) ve TÜBER veri tabanları bilimsel kaynak olarak referans alınmıştır.' +
+          '<strong>Yasal Uyarı &amp; Bilimsel Kaynak Atfı:</strong> DiyetKalfa, yalnızca yetkili beslenme uzmanlarının planlama süreçlerini kolaylaştıran bir karar destek yazılımıdır; tıbbi tanı veya tedavi amacı taşımaz. DSÖ 2024 ve TÜBER Bilimsel Kılavuzları Baz Alınarak Hesaplanmıştır | Kaynak: Türkomp Ulusal Gıda Kompozisyon Veri Tabanı.' +
         '</div>' +
         '<div class="dk-lf-bottom">' +
           '<span>© 2026 DiyetKalfa Yazılım ve Teknoloji Hizmetleri | Türkiye</span>' +
