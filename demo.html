@@ -981,6 +981,20 @@
 
     window.dkDemoOpenA4Preview = function() {
       var sc = SCENARIOS[activeSc];
+      var waterMl = Math.round((parseFloat(String(sc.water).replace(',', '.')) || 2.5) * 1000);
+      var cupCount = Math.max(6, Math.min(14, Math.round(waterMl / 250)));
+      var bottleCount = (waterMl / 500).toFixed(1).replace('.', ',');
+      var waterBox = '<span style="display:inline-block;width:13px;height:13px;border:1.3px solid #059669;border-radius:3px;vertical-align:middle;margin-right:3px;background:#ffffff;-webkit-print-color-adjust:exact;print-color-adjust:exact;"></span>';
+      var allBoxes = '';
+      for (var bx = 0; bx < cupCount; bx++) allBoxes += waterBox;
+      var waterRows = DAYS.map(function(dName, idx) {
+        return '<tr style="border-bottom:1px solid #e2e8f0;">' +
+          '<td style="padding:6px 8px;font-weight:700;color:#0f172a;white-space:nowrap;">' + (idx + 1) + '. Gün (' + dName + ')</td>' +
+          '<td style="padding:6px 8px;font-weight:700;color:#059669;white-space:nowrap;">' + waterMl.toLocaleString('tr-TR') + ' ml</td>' +
+          '<td style="padding:6px 8px;">' + allBoxes + '<span style="font-size:9.5px;color:#64748b;margin-left:3px;">(×250 ml)</span></td>' +
+          '<td style="padding:6px 8px;text-align:right;white-space:nowrap;color:#334155;font-weight:600;">Toplam: ______ ml</td>' +
+        '</tr>';
+      }).join('');
       var daysHtml = DAYS.map(function(dName, idx) {
         var rows = getDayMeals(activeSc, idx).map(function(m) {
           return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f1f5f9;font-size:12px;"><span><strong>' + m.slot.split('|')[0].trim() + ':</strong> ' + m.title + '</span><strong style="color:#059669;white-space:nowrap;margin-left:10px;">' + m.kcal + ' kcal</strong></div>';
@@ -997,8 +1011,16 @@
             '<div><div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:17px;font-weight:800;color:#0f172a;">DiyetKalfa Beslenme Merkezi</div><div style="font-size:12px;font-weight:600;color:#059669;">Senaryo: ' + sc.title + '</div></div>' +
             '<div style="font-size:11.5px;font-weight:700;background:#ecfdf5;color:#065f46;padding:4px 10px;border-radius:6px;">7 Günlük A4 Plan</div>' +
           '</div>' +
-          '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:#334155;"><strong>Hedef:</strong> ' + sc.kcal + ' | <strong>Su:</strong> ' + sc.water + ' | ' + sc.macros + '</div>' +
+          '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:12px;color:#334155;"><strong>Hedef:</strong> ' + sc.kcal + ' | <strong>Su:</strong> ' + waterMl.toLocaleString('tr-TR') + ' ml / Gün | ' + sc.macros + '</div>' +
+          '<div style="background:#f8fafc;border:1.5px solid #059669;border-radius:9px;padding:10px 13px;margin-bottom:14px;font-size:11.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact;">' +
+            '<strong style="color:#059669;text-transform:uppercase;display:block;margin-bottom:3px;">Günlük Su Hedefi &amp; Hidrasyon Takibi — ' + waterMl.toLocaleString('tr-TR') + ' ml / Gün</strong>' +
+            '<span style="color:#334155;">Yaklaşık ' + cupCount + ' Su Bardağı (250 ml) veya ' + bottleCount + ' Adet 500 ml Matara</span>' +
+          '</div>' +
           daysHtml +
+          '<section style="margin:14px 0;border:1.5px solid #059669;border-radius:11px;overflow:hidden;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;">' +
+            '<div style="background:#059669;color:#ffffff;padding:8px 12px;display:flex;justify-content:space-between;font-size:12px;font-weight:800;"><span>7 Günlük Su Takip Çizelgesi (Her Kutu = 250 ml)</span><span>Hedef: ' + waterMl.toLocaleString('tr-TR') + ' ml / Gün</span></div>' +
+            '<table style="width:100%;border-collapse:collapse;font-size:10.5px;"><tbody>' + waterRows + '</tbody></table>' +
+          '</section>' +
           '<div style="font-size:10.5px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:10px;">Yasal Bilgilendirme: Bu 7 günlük beslenme planı DSÖ 2024 ve TÜBER referanslı karar destek çıktısıdır; tıbbi tanı yerine geçmez.</div>' +
         '</div>';
 
@@ -1116,7 +1138,7 @@
 <script src="diyetkalfa_ai_engine.js"></script>
 <script src="diyetkalfa_luxury_ui.js"></script>
 <script src="diyetkalfa_solutions_engine.js"></script>
-<script src="diyetkalfa_legal_modal.js?v=20261214f"></script>
+<script src="diyetkalfa_legal_modal.js?v=20261215a"></script>
 <script>
 function openLoginModal() {
   window.location.href = 'giris.html';

@@ -5233,14 +5233,74 @@ a.dk-brand-pod, .dk-brand-pod {
       return p.lockedModules.indexOf(sbId) >= 0;
     }
 
+    var FREE_CLIENT_COUNT_KEY = 'dk_free_created_clients_total';
+    var FREE_EXPORT_COUNT_KEY = 'dk_free_export_count';
+
+    function getFreeCreatedClientsCount() {
+      try {
+        var stored = parseInt(localStorage.getItem(FREE_CLIENT_COUNT_KEY) || '0', 10) || 0;
+        var currentSaved = 0;
+        if (typeof savedClientsData === 'object' && savedClientsData) currentSaved = Object.keys(savedClientsData).length;
+        return Math.max(stored, currentSaved);
+      } catch (e) { return 0; }
+    }
+
+    function recordFreeClientCreated() {
+      if (!isFreePlan()) return;
+      try {
+        var next = getFreeCreatedClientsCount() + 1;
+        localStorage.setItem(FREE_CLIENT_COUNT_KEY, String(next));
+      } catch (e) {}
+      syncSidebarUI();
+    }
+
+    function getFreeExportCount() {
+      try {
+        return parseInt(localStorage.getItem(FREE_EXPORT_COUNT_KEY) || '0', 10) || 0;
+      } catch (e) { return 0; }
+    }
+
+    function isFreePlan() {
+      if (isDemoFreeExplore()) return false;
+      return getPlan().slug === 'ucretsiz';
+    }
+
     function checkClientLimit(currentCount, addingCount) {
       if (isDemoFreeExplore()) return true;
       var p = getPlan();
+      if (p.slug === 'ucretsiz') {
+        var usedLifetime = Math.max(currentCount || 0, getFreeCreatedClientsCount());
+        if (usedLifetime + (addingCount || 1) > p.maxClients) {
+          openUpgradeModal('capacity', { current: Math.min(usedLifetime, p.maxClients), limit: p.maxClients, planName: p.name });
+          return false;
+        }
+        return true;
+      }
       var nextTotal = (currentCount || 0) + (addingCount || 1);
       if (nextTotal > p.maxClients) {
         openUpgradeModal('capacity', { current: currentCount, limit: p.maxClients, planName: p.name });
         return false;
       }
+      return true;
+    }
+
+    function canExportPlan(actionLabel) {
+      if (!isFreePlan()) return true;
+      var rawName = document.getElementById('inp-name') ? document.getElementById('inp-name').value.trim() : '';
+      var isSaved = Boolean(rawName && typeof savedClientsData === 'object' && savedClientsData && Object.prototype.hasOwnProperty.call(savedClientsData, rawName));
+      if (!isSaved) {
+        openUpgradeModal('unsaved_export', { action: actionLabel || 'Plan Çıktısı' });
+        return false;
+      }
+      var usedExports = getFreeExportCount();
+      if (usedExports >= 3) {
+        openUpgradeModal('export_quota', { used: usedExports, limit: 3 });
+        return false;
+      }
+      try {
+        localStorage.setItem(FREE_EXPORT_COUNT_KEY, String(usedExports + 1));
+      } catch (e) {}
+      syncSidebarUI();
       return true;
     }
 
@@ -5264,10 +5324,25 @@ a.dk-brand-pod, .dk-brand-pod {
       var meta = document.getElementById('dk-plm-meta');
 
       if (reason === 'capacity') {
-        if (kicker) kicker.textContent = 'AKTİF DANIŞAN KAPASİTESİ DOLDU';
-        if (title) title.textContent = p.name + ' Danışan Limitine Ulaştınız';
-        if (desc) desc.textContent = 'Kalfa Ücretsiz paketinde en fazla ' + data.limit + ' aktif danışan kaydı tutulabilir. Sınırsız danışan kapasitesi ve gelişmiş modüller için ücretli Kalfa paketlerine anında geçebilirsiniz.';
-        if (meta) meta.textContent = 'Mevcut Kullanım: ' + data.current + ' / ' + data.limit + ' Aktif Danışan';
+        if (kicker) kicker.textContent = 'KALFA ÜCRETSİZ DANIŞAN HAKKI DOLDU';
+        if (title) title.textContent = p.name + ' 3/3 Danışan Hakkına Ulaştınız';
+        if (desc) desc.textContent = 'Kalfa Ücretsiz paketinde toplam ' + data.limit + ' danışan oluşturma hakkınız doldu (silinen danışanlar hakkı sıfırlamaz). Sınırsız danışan kapasitesi için ücretli Kalfa paketlerine anında geçebilirsiniz.';
+        if (meta) meta.textContent = 'Kullanılan Danışan Hakkı: ' + data.current + ' / ' + data.limit + ' (Kalıcı Sayaç)';
+      } else if (reason === 'unsaved_export') {
+        if (kicker) kicker.textContent = 'ZORUNLU KAYITLI DANIŞAN KİLİDİ';
+        if (title) title.textContent = 'Önce Danışanı 3 Kişilik Kasanıza Kaydedin';
+        if (desc) desc.textContent = 'Ücretsiz planda PDF indirmek, kopyalamak veya paylaşmak için önce danışanı 3 kişilik Danışan Kasanıza kaydetmelisiniz. Üst bardaki "Kaydet" butonunu kullanın veya sınırsız kullanım için paketinizi yükseltin.';
+        if (meta) meta.textContent = 'Kalan Ücretsiz Çıktı: ' + Math.max(0, 3 - getFreeExportCount()) + ' / 3';
+      } else if (reason === 'export_quota') {
+        if (kicker) kicker.textContent = 'ÜCRETSİZ ÇIKTI KOTASI DOLDU';
+        if (title) title.textContent = '3/3 Ücretsiz Plan Çıktı Hakkınız Doldu';
+        if (desc) desc.textContent = 'Kalfa Ücretsiz planında toplam 3 adet 7 Günlük Plan Çıktısı (PDF / Kopyala / WhatsApp) hakkı bulunur. Sınırsız A4 PDF çıktısı ve özel merkez logosu için ücretli pakete geçebilirsiniz.';
+        if (meta) meta.textContent = 'Kullanılan Çıktı Kotası: 3 / 3';
+      } else if (reason === 'variation') {
+        if (kicker) kicker.textContent = 'SINIRSIZ MENÜ VARYASYON MOTORU';
+        if (title) title.textContent = '7 Günlük Menüyü Yenile Özelliği Ücretli Paketlerde Açıktır';
+        if (desc) desc.textContent = 'Kalfa Ücretsiz planda yalnızca temel beslenme şablonu kullanılabilir. Sınırsız 7 günlük menü yenileme ve alerjen filtreli varyasyonlar için Kalfa Başlangıç veya üstü bir pakete geçebilirsiniz.';
+        if (meta) meta.textContent = 'Mevcut Paketiniz: ' + p.badge;
       } else if (reason === 'excel') {
         if (kicker) kicker.textContent = 'ÜST PAKET ÖZELLİĞİ';
         if (title) title.textContent = 'Excel / CSV Toplu Veri Aktarımı';
@@ -5293,6 +5368,23 @@ a.dk-brand-pod, .dk-brand-pod {
       var p = getPlan();
       var lt = document.getElementById('dk-sidebar-license-tier');
       if (lt) lt.textContent = p.badge;
+      var qBadge = document.getElementById('dk-sidebar-free-quota');
+      if (isFreePlan()) {
+        var remExp = Math.max(0, 3 - getFreeExportCount());
+        var usedCli = Math.min(3, getFreeCreatedClientsCount());
+        if (!qBadge && lt && lt.parentElement) {
+          qBadge = document.createElement('div');
+          qBadge.id = 'dk-sidebar-free-quota';
+          qBadge.style.cssText = 'margin-top:6px;padding:6px 9px;border-radius:8px;background:#ecfdf5;border:1px solid rgba(5,150,105,0.22);font-size:11px;font-weight:700;color:#065f46;line-height:1.4;';
+          lt.parentElement.appendChild(qBadge);
+        }
+        if (qBadge) {
+          qBadge.style.display = 'block';
+          qBadge.textContent = 'Kalan Ücretsiz Çıktı: ' + remExp + ' / 3 | Danışan Hakkı: ' + usedCli + ' / 3';
+        }
+      } else if (qBadge) {
+        qBadge.style.display = 'none';
+      }
       var lockSvg = '<svg class="dk-sb-lock-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;opacity:0.65;flex-shrink:0;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
       document.querySelectorAll('#dk-panel-sidebar .dk-sb-btn[data-sb-id]').forEach(function(btn) {
         var existingLock = btn.querySelector('.dk-sb-lock-ico');
@@ -5309,8 +5401,11 @@ a.dk-brand-pod, .dk-brand-pod {
 
     return {
       getPlan: getPlan,
+      isFreePlan: isFreePlan,
       isModuleLocked: isModuleLocked,
       checkClientLimit: checkClientLimit,
+      recordFreeClientCreated: recordFreeClientCreated,
+      canExportPlan: canExportPlan,
       checkExcelBulkAllowed: checkExcelBulkAllowed,
       openUpgradeModal: openUpgradeModal,
       closeUpgradeModal: closeUpgradeModal,
@@ -5319,6 +5414,9 @@ a.dk-brand-pod, .dk-brand-pod {
   })();
 
   function dkShareWorkspaceWhatsApp() {
+    if (window.DKPlanGuard && typeof window.DKPlanGuard.canExportPlan === 'function' && !window.DKPlanGuard.canExportPlan('WhatsApp Paylaş')) {
+      return;
+    }
     var btn = document.querySelector('[onclick*="sharePlanWhatsApp"], [onclick*="WhatsApp"]');
     if (typeof sharePlanWhatsApp === 'function') { sharePlanWhatsApp(); return; }
     var txt = encodeURIComponent('DiyetKalfa Beslenme Merkezi Yönetim Sistemi üzerinden güncel beslenme programınız hazırlandı.');
@@ -8957,6 +9055,10 @@ a.dk-brand-pod, .dk-brand-pod {
 
     /* Tüm 7 günü baştan üret (7 Günü Yenile - ÖĞÜN KATEGORİLİ, ALERJEN FİLTRELİ & TEKRARSIZ) */
     function regenerateAll7Days(isSilent) {
+      if (!isSilent && window.DKPlanGuard && typeof window.DKPlanGuard.isFreePlan === 'function' && window.DKPlanGuard.isFreePlan()) {
+        window.DKPlanGuard.openUpgradeModal('variation', {});
+        return;
+      }
       const dayNames = {
         1: "Pazartesi", 2: "Salı", 3: "Çarşamba", 4: "Perşembe",
         5: "Cuma", 6: "Cumartesi", 7: "Pazar"
@@ -9380,8 +9482,16 @@ a.dk-brand-pod, .dk-brand-pod {
         pantry: [...pantryItems]
       };
 
+      const isExisting = Object.prototype.hasOwnProperty.call(savedClientsData || {}, name);
+      if (!isExisting && window.DKPlanGuard && !window.DKPlanGuard.checkClientLimit(Object.keys(savedClientsData || {}).length, 1)) {
+        return;
+      }
+
       savedClientsData[name] = clientData;
       localStorage.setItem('diyetkalfa_clients', JSON.stringify(savedClientsData));
+      if (!isExisting && window.DKPlanGuard && typeof window.DKPlanGuard.recordFreeClientCreated === 'function') {
+        window.DKPlanGuard.recordFreeClientCreated();
+      }
       refreshSavedClientsDropdown();
       renderClientVault();
       showToastNotification(`"${name}" danışan kasasına kaydedildi!`);
@@ -9564,6 +9674,9 @@ a.dk-brand-pod, .dk-brand-pod {
 
     // Güncellenmiş WhatsApp Paylaşım Fonksiyonu (Diyetisyen Notu ve Su Takibi Dahil)
     function shareActiveDayWhatsApp() {
+      if (window.DKPlanGuard && typeof window.DKPlanGuard.canExportPlan === 'function' && !window.DKPlanGuard.canExportPlan('Metin Kopyalama / WhatsApp Paylaş')) {
+        return;
+      }
       const nameInput = document.getElementById('inp-name').value.trim();
       const name = nameInput ? `Sevgili ${nameInput}` : "Değerli Danışanımız";
       const rawPhone = document.getElementById('inp-phone').value.replace(/[^0-9]/g, '');
@@ -9740,19 +9853,69 @@ a.dk-brand-pod, .dk-brand-pod {
       var water = document.getElementById('who-val-water') ? document.getElementById('who-val-water').innerText : '2.5 L';
       var directiveEl = document.getElementById('inp-clinical-directive');
       var directive = directiveEl ? directiveEl.value.trim() : '';
+      var isFreeTier = Boolean(window.DKPlanGuard && typeof window.DKPlanGuard.isFreePlan === 'function' && window.DKPlanGuard.isFreePlan());
       var p = (typeof clinicProfile !== 'undefined' && clinicProfile) ? clinicProfile : {};
-      var cName = p.clinicName || 'Beslenme ve Diyet Merkezi';
-      var dName = p.dietitianName || 'Dyt. Adınız Soyadınız';
-      var dTitle = p.title || 'Diyetisyen';
-      var phone = p.phone || '';
-      var addr = p.address || 'Türkiye';
-      var slogan = p.slogan || 'Kişiye Özel Dengeli Beslenme ve Sağlıklı Yaşam Planı';
-      var accent = p.customColor || '#059669';
+      var cName = isFreeTier ? 'DiyetKalfa Beslenme Planlama' : (p.clinicName || 'Beslenme ve Diyet Merkezi');
+      var dName = isFreeTier ? 'DiyetKalfa Ücretsiz Sürüm' : (p.dietitianName || 'Dyt. Adınız Soyadınız');
+      var dTitle = isFreeTier ? 'Standart Antet' : (p.title || 'Diyetisyen');
+      var phone = isFreeTier ? '' : (p.phone || '');
+      var addr = isFreeTier ? 'Türkiye' : (p.address || 'Türkiye');
+      var slogan = isFreeTier ? 'DiyetKalfa Ücretsiz Sürüm — Kurumsal Antet İçin Lisansınızı Yükseltin' : (p.slogan || 'Kişiye Özel Dengeli Beslenme ve Sağlıklı Yaşam Planı');
+      var accent = isFreeTier ? '#059669' : (p.customColor || '#059669');
       var todayStr = new Date().toLocaleDateString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric' });
-      var mono = cName.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(function(w) { return w[0]; }).join('').toUpperCase() || 'DK';
-      var logoHtml = p.logoDataUrl
+      var mono = isFreeTier ? 'DK' : (cName.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(function(w) { return w[0]; }).join('').toUpperCase() || 'DK');
+      var logoHtml = (!isFreeTier && p.logoDataUrl)
         ? '<img src="' + p.logoDataUrl + '" alt="Logo" style="width:44px;height:44px;object-fit:contain;border-radius:8px;border:1px solid #e2e8f0;">'
-        : '<div style="width:44px;height:44px;border-radius:10px;background:' + accent + ';color:#ffffff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;">' + mono + '</div>';
+        : '<div style="width:44px;height:44px;border-radius:10px;background:' + accent + ';color:#ffffff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;-webkit-print-color-adjust:exact;print-color-adjust:exact;">' + mono + '</div>';
+
+      var targetWaterMl = (typeof dkGetTargetWaterMl === 'function') ? dkGetTargetWaterMl() : 2500;
+      var drankWaterMl = (typeof dkGetStoredWaterMl === 'function') ? dkGetStoredWaterMl() : 0;
+      var cupCount = Math.max(6, Math.min(14, Math.round(targetWaterMl / 250)));
+      var bottleCount = (targetWaterMl / 500).toFixed(1).replace('.', ',');
+      var drankPct = Math.min(100, Math.round((drankWaterMl / (targetWaterMl || 2500)) * 100));
+      var targetWaterFmt = targetWaterMl.toLocaleString('tr-TR') + ' ml / Gün';
+      var hydrationStripHtml =
+        '<div style="background:#f8fafc;border:1.5px solid ' + accent + ';border-radius:10px;padding:11px 14px;margin-bottom:14px;font-size:11px;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px;">' +
+            '<strong style="color:' + accent + ';font-size:11.5px;letter-spacing:0.03em;text-transform:uppercase;">Günlük Su Hedefi &amp; Hidrasyon Takibi</strong>' +
+            '<span style="font-weight:800;color:#0f172a;font-size:12px;">' + targetWaterFmt + '</span>' +
+          '</div>' +
+          '<div style="color:#334155;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;">' +
+            '<span><strong>Pratik Karşılık:</strong> Yaklaşık ' + cupCount + ' Su Bardağı (250 ml) veya ' + bottleCount + ' Adet 500 ml Matara</span>' +
+            (drankWaterMl > 0 ? '<span style="color:' + accent + ';font-weight:700;">| Bugünkü Kayıtlı Tüketim: ' + drankWaterMl.toLocaleString('tr-TR') + ' ml (%' + drankPct + ')</span>' : '') +
+          '</div>' +
+        '</div>';
+
+      var boxUnit = '<span style="display:inline-block;width:13px;height:13px;border:1.3px solid ' + accent + ';border-radius:3px;vertical-align:middle;margin-right:3px;background:#ffffff;-webkit-print-color-adjust:exact;print-color-adjust:exact;"></span>';
+      var allBoxes = '';
+      for (var bx = 0; bx < cupCount; bx++) allBoxes += boxUnit;
+      var waterRowsHtml = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'].map(function(dn, idx) {
+        return '<tr style="border-bottom:1px solid #e2e8f0;">' +
+          '<td style="padding:6px 8px;font-weight:700;color:#0f172a;white-space:nowrap;">' + (idx + 1) + '. Gün (' + dn + ')</td>' +
+          '<td style="padding:6px 8px;font-weight:700;color:' + accent + ';white-space:nowrap;">' + targetWaterMl.toLocaleString('tr-TR') + ' ml</td>' +
+          '<td style="padding:6px 8px;line-height:1.6;">' + allBoxes + '<span style="font-size:9.5px;color:#64748b;margin-left:3px;">(×250 ml)</span></td>' +
+          '<td style="padding:6px 8px;text-align:right;white-space:nowrap;color:#334155;font-weight:600;">Toplam: ______ ml</td>' +
+        '</tr>';
+      }).join('');
+      var waterTableHtml =
+        '<section style="margin-top:14px;margin-bottom:14px;border:1.5px solid ' + accent + ';border-radius:12px;overflow:hidden;background:#ffffff;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;">' +
+          '<div style="background:' + accent + ';color:#ffffff;padding:9px 14px;display:flex;justify-content:space-between;align-items:center;-webkit-print-color-adjust:exact;print-color-adjust:exact;">' +
+            '<strong style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:12.5px;">7 Günlük Su Takip Çizelgesi (Her Kutu = 1 Su Bardağı / 250 ml)</strong>' +
+            '<span style="font-size:11px;font-weight:700;">Hedef: ' + targetWaterFmt + '</span>' +
+          '</div>' +
+          '<table style="width:100%;border-collapse:collapse;font-size:10.5px;">' +
+            '<thead><tr style="background:#f8fafc;color:#475569;border-bottom:1px solid #cbd5e1;">' +
+              '<th style="text-align:left;padding:6px 8px;">Gün</th>' +
+              '<th style="text-align:left;padding:6px 8px;">Günlük Hedef</th>' +
+              '<th style="text-align:left;padding:6px 8px;">250 ml İşaret Kutucukları</th>' +
+              '<th style="text-align:right;padding:6px 8px;">Gün Sonu</th>' +
+            '</tr></thead>' +
+            '<tbody>' + waterRowsHtml + '</tbody>' +
+          '</table>' +
+        '</section>';
+      var freeWatermarkHtml = isFreeTier
+        ? '<div style="margin-top:10px;padding:7px 12px;border-radius:8px;background:#ecfdf5;border:1px solid rgba(5,150,105,0.28);text-align:center;font-size:10.5px;font-weight:700;color:#065f46;-webkit-print-color-adjust:exact;print-color-adjust:exact;">DiyetKalfa Ücretsiz Sürüm ile Oluşturulmuştur — Kurumsal Antet İçin Lisansınızı Yükseltin</div>'
+        : '';
 
       var dayNames = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
       var daysHtml = '';
@@ -9800,11 +9963,13 @@ a.dk-brand-pod, .dk-brand-pod {
         '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-bottom:14px;font-size:11.5px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">' +
           '<div><span style="color:#64748b;display:block;font-size:10px;font-weight:700;">DANIŞAN AD SOYAD</span><strong style="color:#0f172a;">' + displayName + '</strong></div>' +
           '<div><span style="color:#64748b;display:block;font-size:10px;font-weight:700;">GÜNLÜK ENERJİ HEDEFİ</span><strong style="color:' + accent + ';">' + targetCalStr + '</strong></div>' +
-          '<div><span style="color:#64748b;display:block;font-size:10px;font-weight:700;">GÜNLÜK SU HEDEFİ</span><strong style="color:#0f172a;">' + water + '</strong></div>' +
+          '<div><span style="color:#64748b;display:block;font-size:10px;font-weight:700;">GÜNLÜK SU HEDEFİ</span><strong style="color:#0f172a;">' + targetWaterFmt + '</strong></div>' +
           '<div style="grid-column:1/-1;border-top:1px solid #e2e8f0;padding-top:7px;margin-top:2px;"><span style="color:#64748b;font-size:10px;font-weight:700;">MAKRO DAĞILIMI: </span><strong style="color:#0f172a;">' + macroSummary + '</strong></div>' +
         '</div>' +
+        hydrationStripHtml +
         (directive ? '<div style="background:#f8fafc;border-left:3.5px solid ' + accent + ';padding:10px 14px;border-radius:0 8px 8px 0;margin-bottom:14px;font-size:11px;"><strong style="color:#0f172a;">Diyetisyen Notu:</strong><div style="margin-top:3px;color:#334155;">' + directive.replace(/\n/g, '<br/>') + '</div></div>' : '') +
         daysHtml +
+        waterTableHtml +
         '<div style="margin-top:18px;padding-top:12px;border-top:1.5px solid #cbd5e1;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;font-size:10px;color:#475569;break-inside:avoid;page-break-inside:avoid;">' +
           '<div>' +
             '<div style="font-style:italic;margin-bottom:4px;color:#334155;">' + slogan + '</div>' +
@@ -9812,11 +9977,15 @@ a.dk-brand-pod, .dk-brand-pod {
             (phone || addr ? '<div style="margin-top:3px;color:#475569;">' + (phone ? ('Tel: ' + phone + ' | ') : '') + addr + '</div>' : '') +
           '</div>' +
           '<div style="text-align:right;flex-shrink:0;"><div style="font-weight:700;color:#0f172a;">' + dName + '</div><div>' + dTitle + '</div></div>' +
-        '</div>'
+        '</div>' +
+        freeWatermarkHtml
       );
     }
 
     function downloadOrShareDayPDF() {
+      if (window.DKPlanGuard && typeof window.DKPlanGuard.canExportPlan === 'function' && !window.DKPlanGuard.canExportPlan('7 Günlük A4 PDF İndir')) {
+        return;
+      }
       var rawName = document.getElementById('inp-name') ? document.getElementById('inp-name').value.trim() : '';
       var cleanName = dkSanitizeFilename(rawName);
       var fileBaseName = cleanName ? (cleanName + '_7_Gunluk_Beslenme_Plani') : 'DiyetKalfa_7_Gunluk_Beslenme_Plani';
@@ -14846,7 +15015,7 @@ window.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <script src="diyetkalfa_luxury_ui.js"></script>
-  <script src="diyetkalfa_legal_modal.js?v=20261214f"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261215a"></script>
   <script src="diyetkalfa_foods_12k.js"></script>
   <script src="diyetkalfa_clinical_suite.js?v=20261213x"></script>
 <style id="dk-panel-production-overhaul">

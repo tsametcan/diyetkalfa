@@ -739,6 +739,7 @@
       'header.app-header.dk-top-architecture .dk-action-divider { width: 1px !important; height: 18px !important; background: #e2e8f0 !important; display: inline-block !important; }\n' +
       'header.app-header.dk-top-architecture .dk-btn-login { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; font-size: 14.5px !important; font-weight: 600 !important; color: #0f172a !important; background: #ffffff !important; border: 1px solid #cbd5e1 !important; padding: 8px 15px !important; border-radius: 10px !important; text-decoration: none !important; white-space: nowrap !important; transition: all 0.2s ease !important; }\n' +
       'header.app-header.dk-top-architecture .dk-btn-login:hover { border-color: #059669 !important; color: #065f46 !important; background: #f0fdf4 !important; }\n' +
+      'header.app-header.dk-top-architecture .dk-action-pod.dk-is-logged-in .dk-btn-login, header.app-header.dk-top-architecture .dk-action-pod.dk-is-logged-in .dk-btn-start:not(.dk-btn-panel-return) { display: none !important; }\n' +
       'header.app-header.dk-top-architecture .dk-btn-start { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; font-size: 14.5px !important; font-weight: 700 !important; color: #ffffff !important; background: linear-gradient(135deg, #059669 0%, #047857 100%) !important; border: none !important; padding: 9px 17px !important; border-radius: 10px !important; text-decoration: none !important; display: inline-flex !important; align-items: center !important; gap: 6px !important; white-space: nowrap !important; box-shadow: 0 6px 16px -4px rgba(5,150,105,0.4) !important; transition: transform 0.2s ease, box-shadow 0.2s ease !important; }\n' +
       'header.app-header.dk-top-architecture .dk-btn-start:hover { transform: translateY(-1px) !important; box-shadow: 0 10px 22px -4px rgba(5,150,105,0.5) !important; }\n' +
       'header.app-header.dk-top-architecture .dk-mobile-actions { display: none !important; align-items: center !important; gap: 8px !important; }\n' +
@@ -901,10 +902,11 @@
     var isLoggedIn = hasActivePanelSession();
     var actionPod = hdr.querySelector('.dk-action-pod');
     if (actionPod && isLoggedIn) {
+      actionPod.classList.add('dk-is-logged-in');
       var loginBtn = actionPod.querySelector('.dk-btn-login');
-      var startBtn = actionPod.querySelector('.dk-btn-start');
-      if (loginBtn) loginBtn.style.display = 'none';
-      if (startBtn) startBtn.style.display = 'none';
+      var startBtn = actionPod.querySelector('.dk-btn-start:not(.dk-btn-panel-return)');
+      if (loginBtn) loginBtn.style.setProperty('display', 'none', 'important');
+      if (startBtn) startBtn.style.setProperty('display', 'none', 'important');
       if (!actionPod.querySelector('.dk-btn-panel-return')) {
         var retBtn = document.createElement('a');
         retBtn.href = 'panel.html';
