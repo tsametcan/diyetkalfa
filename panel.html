@@ -67,6 +67,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <meta charset="UTF-8">
+  <script src="dk-security-core.js?v=20261215c"></script>
   <script src="diyetkalfa_notify.js"></script>
   <script src="dk-license.js"></script>
   <script src="dk-reels-engine.js?v=20261213x"></script>
@@ -5209,18 +5210,21 @@ a.dk-brand-pod, .dk-brand-pod {
     function resolveSlug() {
       if (isDemoFreeExplore()) return 'kurumsal';
       try {
-        var q = new URLSearchParams(window.location.search);
-        var qp = (q.get('plan') || q.get('paket') || '').toLowerCase();
-        if (PLANS[qp]) return qp;
-        var stSlug = (localStorage.getItem('dk_license_plan_slug') || '').toLowerCase();
-        if (PLANS[stSlug]) return stSlug;
-        var rawPlan = (localStorage.getItem('dk_license_plan') || '').toLowerCase();
-        if (rawPlan.indexOf('ücretsiz') >= 0 || rawPlan.indexOf('ucretsiz') >= 0) return 'ucretsiz';
-        if (rawPlan.indexOf('başlangıç') >= 0 || rawPlan.indexOf('baslangic') >= 0) return 'baslangic';
-        if (rawPlan.indexOf('profesyonel') >= 0) return 'profesyonel';
-        if (rawPlan.indexOf('kurumsal') >= 0) return 'kurumsal';
+        // URL ?plan= / ?paket= parametreleri güvenlik gereği tamamen devre dışı bırakıldı.
+        if (window.DKSecurity && typeof window.DKSecurity.verifySignedAccount === 'function') {
+          var check = window.DKSecurity.verifySignedAccount();
+          if (check && check.tampered && !window.__dkTamperNotified) {
+            window.__dkTamperNotified = true;
+            setTimeout(function() {
+              if (typeof dkNotify === 'function') {
+                dkNotify('Hesap bütünlük imzası uyuşmazlığı algılandı. Güvenli modda Kalfa Ücretsiz sınırına çekildi.', 'warning');
+              }
+            }, 350);
+          }
+          if (check && check.plan && PLANS[check.plan]) return check.plan;
+        }
       } catch (e) {}
-      return 'kurumsal';
+      return 'ucretsiz';
     }
 
     function getPlan() {
@@ -5356,6 +5360,22 @@ a.dk-brand-pod, .dk-brand-pod {
         if (meta) meta.textContent = 'Mevcut Paketiniz: ' + p.badge;
       }
 
+      var upgBtn = document.getElementById('dk-plm-upgrade-link');
+      if (upgBtn) {
+        var targetPkg = 'kurumsal';
+        if (reason === 'module' && data && data.sbId && MOD_INFO[data.sbId]) {
+          var reqName = MOD_INFO[data.sbId].req || '';
+          if (reqName.indexOf('Başlangıç') >= 0) targetPkg = 'baslangic';
+          else if (reqName.indexOf('Profesyonel') >= 0) targetPkg = 'profesyonel';
+          else targetPkg = 'kurumsal';
+        } else if (reason === 'capacity' || reason === 'unsaved_export' || reason === 'export_quota' || reason === 'variation') {
+          targetPkg = 'baslangic';
+        } else if (reason === 'excel') {
+          targetPkg = 'profesyonel';
+        }
+        upgBtn.href = 'odeme.html?paket=' + encodeURIComponent(targetPkg) + '&mode=upgrade';
+      }
+
       ov.style.display = 'flex';
     }
 
@@ -5428,6 +5448,14 @@ a.dk-brand-pod, .dk-brand-pod {
       var cn = document.getElementById('dk-sidebar-center-name');
       if (cn && brand) cn.textContent = brand;
       if (window.DKPlanGuard) window.DKPlanGuard.syncSidebarUI();
+      if (window.DKSecurity && typeof window.DKSecurity.initSingleSessionGuard === 'function') {
+        window.DKSecurity.initSingleSessionGuard(function() {
+          if (typeof dkNotify === 'function') {
+            dkNotify('Hesabınızla farklı bir tarayıcı veya cihazdan yeni oturum açıldığı için bu oturum sonlandırıldı.', 'warning');
+          }
+          setTimeout(function() { window.location.replace('giris.html?session_replaced=1'); }, 900);
+        });
+      }
       var cNameEl = document.getElementById('client-name-input') || document.getElementById('clientName');
       var pill = document.getElementById('dk-active-client-badge');
       if (pill && cNameEl) {
@@ -5454,7 +5482,7 @@ a.dk-brand-pod, .dk-brand-pod {
     <p id="dk-plm-desc" style="font-size:14px;line-height:1.6;color:#475569;margin:0 0 16px;"></p>
     <div id="dk-plm-meta" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:11px 14px;font-size:12.5px;font-weight:700;color:#0f172a;margin-bottom:20px;"></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
-      <a href="fiyatlar.html" style="flex:1;min-width:170px;background:#059669;color:#ffffff;text-decoration:none;height:44px;border-radius:12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">Paketi Yükselt →</a>
+      <a id="dk-plm-upgrade-link" href="odeme.html?paket=kurumsal&mode=upgrade" style="flex:1;min-width:170px;background:#059669;color:#ffffff;text-decoration:none;height:44px;border-radius:12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">Güvenli Kartla Yükselt →</a>
       <button type="button" onclick="window.DKPlanGuard && window.DKPlanGuard.closeUpgradeModal()" style="height:44px;padding:0 18px;border-radius:12px;border:1px solid #cbd5e1;background:#ffffff;color:#334155;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;">Kapat</button>
     </div>
   </div>
@@ -5476,12 +5504,21 @@ a.dk-brand-pod, .dk-brand-pod {
           </div>
         </div>
         <div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0;">
-          <button type="button" onclick="copyPanelActiveLicenseCode()" title="Aktif lisans kodunu kopyala" style="background: var(--dk-primary-soft, #ecfdf5); color: var(--dk-primary-dark, #047857); border: 1px solid var(--dk-primary-border, rgba(5, 150, 105, 0.25)); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font-family: 'Plus Jakarta Sans', sans-serif;">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <code id="studio-active-license-code" style="font-family: monospace; font-size: 12px; font-weight: 700; color: #0f172a; background: transparent;">DK-PRO-12M-AKTIF</code>
-          </button>
+          <a href="odeme.html?paket=kurumsal&mode=upgrade" id="studio-sub-badge-link" style="background: var(--dk-primary-soft, #ecfdf5); color: var(--dk-primary-dark, #047857); border: 1px solid var(--dk-primary-border, rgba(5, 150, 105, 0.25)); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 7px; font-family: 'Plus Jakarta Sans', sans-serif;">
+            <span id="studio-active-plan-pill">Abonelik Aktif</span>
+          </a>
           <button type="button" onclick="closeClinicModal()" aria-label="Kapat" style="background: #f8fafc; border: 1px solid #e2e8f0; width: 36px; height: 36px; border-radius: 50%; color: #475569; font-size: 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;">×</button>
         </div>
+      </div>
+
+      <!-- AKTİF ABONELİK & KAYITLI KART ÖZET ŞERİDİ -->
+      <div id="dk-studio-sub-card" style="margin: 16px 28px 0; padding: 14px 18px; border-radius: 14px; background: #f8fafc; border: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;">
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: #334155;">
+          <div><span style="color:#64748b;display:block;font-size:10.5px;font-weight:700;">AKTİF PLAN</span><strong id="dk-sub-plan-name" style="color:#0f172a;">Kalfa Ücretsiz</strong></div>
+          <div><span style="color:#64748b;display:block;font-size:10.5px;font-weight:700;">YENİLEME / BİTİŞ</span><strong id="dk-sub-renewal" style="color:#0f172a;">Ömür Boyu</strong></div>
+          <div><span style="color:#64748b;display:block;font-size:10.5px;font-weight:700;">KAYITLI KART</span><strong id="dk-sub-card-mask" style="color:#0f172a;">Kayıtlı Kart Yok</strong></div>
+        </div>
+        <a href="odeme.html?paket=kurumsal&mode=upgrade" style="background:#059669;color:#ffffff;padding:8px 14px;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;">Planı Yükselt / Değiştir &rarr;</a>
       </div>
 
       <!-- 2 Sütunlu Dengeli İçerik Düzeni -->
@@ -6807,12 +6844,23 @@ a.dk-brand-pod, .dk-brand-pod {
         modal.offsetHeight;
         modal.classList.add('dk-drawer-open');
       }
-      let activeCode = 'DK-KRM-2026-AKTIF';
-      try {
-        activeCode = localStorage.getItem('dk_license_code') || (JSON.parse(localStorage.getItem('dk_user_session') || '{}').licenseKey) || 'DK-KRM-2026-AKTIF';
-      } catch (ce) {}
-      var codeEl = document.getElementById('studio-active-license-code');
-      if (codeEl) codeEl.textContent = activeCode;
+      if (window.DKSecurity && typeof window.DKSecurity.verifySignedAccount === 'function') {
+        var ver = window.DKSecurity.verifySignedAccount();
+        var acc = ver && ver.account ? ver.account : {};
+        var pName = acc.planName || 'Kalfa Ücretsiz';
+        var renTxt = (acc.plan && acc.plan !== 'ucretsiz' && acc.expiresAt)
+          ? new Date(acc.expiresAt).toLocaleDateString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric' })
+          : 'Ömür Boyu Ücretsiz';
+        var cardTxt = acc.cardLast4 ? ((acc.cardBrand || 'KART') + ' •••• ' + acc.cardLast4) : 'Kart Tanımlı Değil';
+        var elPlan = document.getElementById('dk-sub-plan-name');
+        var elRen = document.getElementById('dk-sub-renewal');
+        var elCard = document.getElementById('dk-sub-card-mask');
+        var elPill = document.getElementById('studio-active-plan-pill');
+        if (elPlan) elPlan.textContent = pName;
+        if (elRen) elRen.textContent = renTxt;
+        if (elCard) elCard.textContent = cardTxt;
+        if (elPill) elPill.textContent = pName;
+      }
       let sess = null;
       try { sess = JSON.parse(localStorage.getItem('dk_user_session') || 'null'); } catch(e) {}
       if (sess) {
@@ -9492,6 +9540,9 @@ a.dk-brand-pod, .dk-brand-pod {
       if (!isExisting && window.DKPlanGuard && typeof window.DKPlanGuard.recordFreeClientCreated === 'function') {
         window.DKPlanGuard.recordFreeClientCreated();
       }
+      if (!isExisting && window.DKSecurity && typeof window.DKSecurity.incrementUsageMetric === 'function') {
+        window.DKSecurity.incrementUsageMetric('createdClients');
+      }
       refreshSavedClientsDropdown();
       renderClientVault();
       showToastNotification(`"${name}" danışan kasasına kaydedildi!`);
@@ -9992,6 +10043,9 @@ a.dk-brand-pod, .dk-brand-pod {
       if (typeof sevenDayPlanData === 'undefined' || !sevenDayPlanData[1]) {
         if (typeof dkNotify === 'function') dkNotify('Önce 7 günlük beslenme planı oluşturun.', 'info');
         return;
+      }
+      if (window.DKSecurity && typeof window.DKSecurity.incrementUsageMetric === 'function') {
+        window.DKSecurity.incrementUsageMetric('exportedPdfs');
       }
       dkOpenA4PreviewModal(dkBuild7DayA4Html(), fileBaseName, '7 Günlük Kurumsal Antetli A4 Önizleme');
     }
@@ -15015,7 +15069,7 @@ window.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <script src="diyetkalfa_luxury_ui.js"></script>
-  <script src="diyetkalfa_legal_modal.js?v=20261215b"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261215c"></script>
   <script src="diyetkalfa_foods_12k.js"></script>
   <script src="diyetkalfa_clinical_suite.js?v=20261213x"></script>
 <style id="dk-panel-production-overhaul">

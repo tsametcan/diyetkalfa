@@ -169,14 +169,14 @@
         <ul>
           <li><strong>Güncel Lisans Paketleri:</strong> ${LEGAL_COMPANY_INFO.pricingSummaryHtml}</li>
           <li>Seçilen pakete göre <strong>Aylık</strong> ve <strong>Yıllık (2 ay ücretsiz avantajlı)</strong> abonelik bedelleri satın alma ekranında KDV hariç tutar, KDV (%20) ve toplam tutar olarak açıkça gösterilir.</li>
-          <li>Ödeme; kredi/banka kartı (3D Secure sanal POS) veya banka havalesi/EFT/FAST kanallarıyla tahsil edilir; ödemenin onaylanmasıyla <strong>dijital lisans anında aktivasyon</strong> ile tanımlanır.</li>
+          <li>Ödeme; kredi/banka kartı (3D Secure sanal POS) ile tahsil edilir; ödemenin onaylanmasıyla <strong>dijital abonelik anında aktivasyon</strong> ile hesabınıza tanımlanır.</li>
         </ul>
 
         <h4>4. İfa ve Dijital Teslimat</h4>
         <p>Hizmet niteliği gereği tamamen elektronik ortamda sunulan bulut yazılım erişimidir; fiziki kargo teslimatı bulunmaz. Ödeme onayının ardından dijital lisans anında aktivasyon ile elektronik ortamda veya destek ekibi (${LEGAL_COMPANY_INFO.email}) onayıyla ifa edilir.</p>
 
         <h4>5. İptal, Cayma ve ${LEGAL_COMPANY_INFO.refundDays} Gün Koşulsuz İade Güvencesi</h4>
-        <p>Mesafeli Sözleşmeler Yönetmeliği m.15/ğ uyarınca anında ifa edilen dijital hizmetlerde yasal cayma hakkı sınırlı olsa da <strong>${LEGAL_COMPANY_INFO.brandName} 6502 sayılı Kanun uyumlu ${LEGAL_COMPANY_INFO.refundDays} gün koşulsuz iade güvencesi</strong> sunar. Ödemesi onaylanmış lisansınızı ilk <strong>${LEGAL_COMPANY_INFO.refundDays} gün</strong> içerisinde <strong>${LEGAL_COMPANY_INFO.email}</strong> adresine bildirimde bulunarak iptal edebilir; %100 ücret iadenizi (varsa kullanılan SMS/ek kontör bedeli hariç) banka süreçlerine bağlı olarak <strong>${LEGAL_COMPANY_INFO.bankRefundWindow}</strong> içinde ödeme kanalınıza alabilirsiniz.</p>
+        <p>Mesafeli Sözleşmeler Yönetmeliği m.15/ğ uyarınca anında ifa edilen dijital hizmetlerde yasal cayma hakkı sınırlı olsa da <strong>${LEGAL_COMPANY_INFO.brandName} 14 gün Adil Kullanım İade Güvencesi</strong> sunar. Ücretli pakete geçtikten sonra <strong>3'ten fazla danışan kaydı veya 3'ten fazla A4 PDF çıktısı</strong> üretilmediği sürece ilk <strong>${LEGAL_COMPANY_INFO.refundDays} gün</strong> içerisinde <strong>${LEGAL_COMPANY_INFO.email}</strong> adresine bildirimde bulunarak tam ücret iadesi alabilirsiniz. İade tamamlanan kart parmak izi ve e-posta adresi aynı iade hakkından ikinci kez yararlanamaz.</p>
 
         <h4>6. Uyuşmazlık Çözümü &amp; Yürürlük</h4>
         <p>Uyuşmazlıklarda tüketici işlemleri bakımından Alıcı'nın yerleşim yerindeki Tüketici Hakem Heyetleri ve Tüketici Mahkemeleri; ticari (B2B) işlemlerde ise İstanbul Mahkemeleri ve İcra Daireleri yetkilidir. Alıcı, ödeme onayını tamamladığında işbu sözleşmenin tüm hükümlerini elektronik olarak kabul etmiş sayılır.</p>

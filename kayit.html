@@ -1978,6 +1978,7 @@ body {
   </div>
 </footer>
 
+  <script src="dk-security-core.js?v=20261215c"></script>
   <script src="diyetkalfa_license_db.js?v=20261213x"></script>
   <script>
     window.addEventListener('DOMContentLoaded', function() {
@@ -2296,6 +2297,11 @@ body {
         document.getElementById('reg-email').focus();
         return;
       }
+      if (window.DKSecurity && window.DKSecurity.isDisposableEmail(email)) {
+        showErr('Geçici (tek kullanımlık) e-posta adresleriyle hesap açılamaz. Lütfen gerçek kurumsal veya kişisel e-posta adresinizi giriniz.');
+        document.getElementById('reg-email').focus();
+        return;
+      }
       if (pass.length < 6) {
         showErr('Şifreniz en az 6 karakter uzunluğunda olmalıdır.');
         document.getElementById('reg-password').focus();
@@ -2310,62 +2316,33 @@ body {
 
       var pkgSlug = document.getElementById('reg-package-slug') ? document.getElementById('reg-package-slug').value.trim() : 'ucretsiz';
       var perVal = document.getElementById('reg-period') ? document.getElementById('reg-period').value : 'aylik';
-      var pkgCodeMap = { ucretsiz: 'BAS', baslangic: 'BAS', profesyonel: 'PRO', kurumsal: 'KRM' };
-      var shortPkg = pkgCodeMap[pkgSlug] || 'BAS';
-      var durCode = pkgSlug === 'ucretsiz' ? '12M' : (perVal === '6-aylik' ? '06M' : (perVal === 'yillik' ? '12M' : '01M'));
-      var durDays = pkgSlug === 'ucretsiz' ? 3650 : (perVal === '6-aylik' ? 180 : (perVal === 'yillik' ? 365 : 30));
-      var trialCode = (window.DKLicense && typeof window.DKLicense.generateLicenseKey === 'function')
-        ? window.DKLicense.generateLicenseKey(shortPkg, durCode)
-        : ('DK-' + shortPkg + '-' + durCode + '-A1B2C3-0000');
-      var expDate = pkgSlug === 'ucretsiz'
-        ? '2099-12-31T23:59:59.000Z'
-        : new Date(Date.now() + durDays * 86400000).toISOString();
 
-      try {
-        if (window.DKLicense && typeof window.DKLicense.validateLicenseKey === 'function') {
-          var parsedTrial = window.DKLicense.validateLicenseKey(trialCode);
-          if (parsedTrial && parsedTrial.valid) {
-            window.DKLicense.activateLicenseSession(parsedTrial, { name: name, email: email, clinic: clinic });
-          }
-        }
-        localStorage.setItem('dk_license_code', trialCode);
-        localStorage.setItem('dk_license_plan', pkg || 'Kalfa Ücretsiz');
-        localStorage.setItem('dk_license_plan_slug', pkgSlug);
-        localStorage.setItem('dk_license_days', String(durDays));
-        localStorage.setItem('dk_license_activated_at', new Date().toISOString());
-        localStorage.setItem('dk_license_expiry', expDate);
-      } catch (le) {}
-
-      var lic = null;
       if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.registerTrialUser === 'function') {
-        lic = window.DiyetKalfaDB.registerTrialUser({
+        window.DiyetKalfaDB.registerTrialUser({
           name: name,
           title: title,
           email: email,
           phone: phone,
           clinic: clinic,
-          planName: pkg || 'Kalfa Ücretsiz',
+          planName: 'Kalfa Ücretsiz',
           password: pass
         });
       }
-      try {
-        var sess = JSON.parse(localStorage.getItem('dk_user_session') || '{}');
-        sess.licenseKey = trialCode;
-        sess.name = name;
-        sess.clinic = clinic;
-        sess.plan = pkg || 'Kalfa Ücretsiz';
-        sess.planSlug = pkgSlug;
-        sess.expiresAt = expDate;
-        localStorage.setItem('dk_user_session', JSON.stringify(sess));
-        localStorage.setItem('dk_license_status', 'active');
-        localStorage.setItem('dk_license_expires_at', expDate);
-      } catch (se) {}
+
+      if (window.DKSecurity && typeof window.DKSecurity.saveSignedAccount === 'function') {
+        window.DKSecurity.saveSignedAccount({
+          email: email,
+          name: name,
+          clinic: clinic,
+          plan: 'ucretsiz',
+          period: perVal,
+          paymentStatus: 'free',
+          rotateSession: true
+        });
+      }
 
       var redirectTab = '';
       try { redirectTab = new URLSearchParams(window.location.search).get('redirect_tab') || ''; } catch(ex) {}
-
-      window.__dkPendingTrialRedirect = { lic: lic, tab: redirectTab, planSlug: pkgSlug };
-      window.__dkGeneratedTrialCode = trialCode;
 
       if (pkgSlug !== 'ucretsiz') {
         try {
@@ -2377,16 +2354,14 @@ body {
             clinic: clinic,
             planSlug: pkgSlug,
             planName: pkg,
-            period: perVal,
-            licenseCode: trialCode
+            period: perVal
           }));
         } catch (pe) {}
         window.location.href = 'odeme.html?paket=' + encodeURIComponent(pkgSlug) + '&donem=' + encodeURIComponent(perVal);
         return;
       }
 
-      var targetFreeUrl = 'panel.html?entry=register&plan=ucretsiz' + (redirectTab ? ('&tab=' + encodeURIComponent(redirectTab)) : '');
-      window.location.href = targetFreeUrl;
+      window.location.href = 'panel.html' + (redirectTab ? ('?tab=' + encodeURIComponent(redirectTab)) : '');
       return;
 
       var formEl = document.getElementById('reg-form');
@@ -3008,7 +2983,7 @@ function handleModalLogin(e) {
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }
 </script>
-  <script src="diyetkalfa_legal_modal.js?v=20261215b"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261215c"></script>
 
 <!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-START -->
 <style id="dk-vivid-harmony-css">

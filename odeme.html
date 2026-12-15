@@ -432,7 +432,7 @@
 
           <label style="display:flex;align-items:flex-start;gap:8px;margin-bottom:16px;font-size:12.5px;color:#475569;line-height:1.5;cursor:pointer;">
             <input type="checkbox" id="pay-contract-check" required style="margin-top:3px;width:16px;height:16px;accent-color:#059669;flex-shrink:0;">
-            <span><a href="javascript:void(0)" onclick="openLegalModal('distance')" style="color:#047857;font-weight:700;text-decoration:underline;">Mesafeli Satış Sözleşmesi</a> ve <a href="javascript:void(0)" onclick="openLegalModal('refund')" style="color:#047857;font-weight:700;text-decoration:underline;">14 Gün Koşulsuz İade Koşulları</a>'nı okudum, onaylıyorum. *</span>
+            <span><a href="javascript:void(0)" onclick="openLegalModal('distance')" style="color:#047857;font-weight:700;text-decoration:underline;">Mesafeli Satış Sözleşmesi</a>, <a href="javascript:void(0)" onclick="openLegalModal('refund')" style="color:#047857;font-weight:700;text-decoration:underline;">14 Gün İade &amp; Adil Kullanım Koşulları</a>'nı okudum. Ücretli pakete geçtikten sonra <strong>3'ten fazla danışan kaydı veya 3'ten fazla A4 PDF çıktısı</strong> üretildiğinde dijital hizmetin fiilen tüketilmiş sayılacağını onaylıyorum. *</span>
           </label>
 
           <div id="pay-inline-err" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;padding:10px 14px;border-radius:10px;font-size:12.5px;font-weight:700;margin-bottom:12px;"></div>
@@ -504,8 +504,27 @@
     </div>
   </footer>
 
+  <!-- 3D SECURE BANKA ONAYI MODALI (iyzico / PayTR UYUMLU) -->
+  <div id="dk-3ds-modal" style="display:none;position:fixed;inset:0;z-index:10090;background:rgba(15,23,42,0.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px;">
+    <div style="width:440px;max-width:95vw;background:#ffffff;border-radius:22px;padding:28px;border:1px solid rgba(15,23,42,0.09);box-shadow:0 32px 72px -18px rgba(15,23,42,0.34);">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.08em;color:#059669;background:#ecfdf5;border:1px solid rgba(5,150,105,0.24);padding:4px 10px;border-radius:999px;">3D SECURE BANKA ONAYI</span>
+        <button type="button" onclick="close3dsModal()" style="width:32px;height:32px;border-radius:9px;border:1px solid #e2e8f0;background:#f8fafc;color:#475569;cursor:pointer;font-size:16px;">&times;</button>
+      </div>
+      <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:800;color:#0f172a;margin:0 0 6px;">SMS Doğrulama Kodunu Girin</h3>
+      <p id="dk-3ds-summary" style="font-size:13px;color:#475569;margin:0 0 14px;line-height:1.55;"></p>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 13px;font-size:12px;color:#065f46;margin-bottom:14px;">
+        Test 3D Secure Doğrulama Kodu: <strong id="dk-3ds-expected-code" style="font-family:monospace;font-size:14px;letter-spacing:0.08em;">482910</strong>
+      </div>
+      <input type="text" id="dk-3ds-code-inp" maxlength="6" inputmode="numeric" placeholder="6 haneli doğrulama kodu" class="dk-pay-inp" style="text-align:center;font-size:18px;letter-spacing:0.18em;font-weight:800;margin-bottom:10px;">
+      <div id="dk-3ds-err" style="display:none;color:#b91c1c;font-size:12px;font-weight:700;margin-bottom:10px;"></div>
+      <button type="button" onclick="confirm3dsPayment()" class="dk-pay-submit" style="height:46px;font-size:14px;">3D Secure Onayla ve Aboneliği Başlat &rarr;</button>
+    </div>
+  </div>
+
+  <script src="dk-security-core.js?v=20261215c"></script>
   <script src="diyetkalfa_license_db.js?v=20261213x"></script>
-  <script src="diyetkalfa_legal_modal.js?v=20261215b"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261215c"></script>
   <script>
     var DK_CHECKOUT_CATALOG = {
       baslangic: {
@@ -596,6 +615,13 @@
       else inp.value = d;
     }
 
+    var dkPending3dsData = null;
+
+    function close3dsModal() {
+      var m = document.getElementById('dk-3ds-modal');
+      if (m) m.style.display = 'none';
+    }
+
     function handleCheckoutSubmit(e) {
       if (e) e.preventDefault();
       var err = document.getElementById('pay-inline-err');
@@ -608,49 +634,107 @@
       var cvc = (document.getElementById('pay-cvc').value || '').replace(/\D/g, '');
 
       if (holder.length < 3) { showErr('Lütfen kart üzerindeki ad soyad bilgisini giriniz.'); return; }
-      if (num.length < 16) { showErr('Lütfen 16 haneli geçerli kart numarası giriniz.'); return; }
-      if (!/^\d{2}\/\d{2}$/.test(exp)) { showErr('Son kullanma tarihini AA/YY formatında giriniz.'); return; }
+      if (!window.DKSecurity || !window.DKSecurity.validateLuhn(num)) {
+        showErr('Geçersiz kart numarası (Luhn doğrulaması başarısız). Lütfen geçerli bir kredi/banka kartı giriniz.');
+        return;
+      }
+      if (!window.DKSecurity.validateCardExpiry(exp)) {
+        showErr('Kart son kullanma tarihi geçersiz veya süresi dolmuş (AA/YY).');
+        return;
+      }
       if (cvc.length < 3) { showErr('Lütfen 3 veya 4 haneli CVC/CVV kodunu giriniz.'); return; }
+
+      var pending = {};
+      try { pending = JSON.parse(localStorage.getItem('dk_pending_checkout') || '{}') || {}; } catch (ex) {}
+      var existingAcc = (window.DKSecurity.verifySignedAccount().account) || {};
+      var userEmail = pending.email || existingAcc.email || 'uzman@diyetkalfa.com';
+      var cardFp = window.DKSecurity.computeCardFingerprint(num);
+
+      if (window.DKSecurity.isRefundBlacklisted(userEmail, cardFp)) {
+        showErr('Bu kart veya e-posta adresi daha önce iade/kampanya suistimali nedeniyle kısıtlanmıştır. Farklı bir ödeme yöntemi kullanın.');
+        return;
+      }
 
       var pkg = DK_CHECKOUT_CATALOG[dkCoState.paket] || DK_CHECKOUT_CATALOG.profesyonel;
       var pr = pkg.prices[dkCoState.donem] || pkg.prices.aylik;
-      var expIso = new Date(Date.now() + pr.days * 86400000).toISOString();
+      var brandPill = document.getElementById('pay-card-brand');
+      var brand = brandPill ? brandPill.textContent : 'KART';
+      var amountNum = parseInt(String(pr.total).replace(/[^\d]/g, ''), 10) || 0;
 
-      try {
-        var sess = JSON.parse(localStorage.getItem('dk_user_session') || '{}');
-        sess.name = sess.name || holder;
-        sess.plan = pkg.name;
-        sess.planSlug = dkCoState.paket;
-        sess.expiresAt = expIso;
-        sess.paid = true;
-        localStorage.setItem('dk_user_session', JSON.stringify(sess));
-        localStorage.setItem('dk_license_status', 'active');
-        localStorage.setItem('dk_license_plan', pkg.name);
-        localStorage.setItem('dk_license_plan_slug', dkCoState.paket);
-        localStorage.setItem('dk_license_days', String(pr.days));
-        localStorage.setItem('dk_license_expiry', expIso);
-        localStorage.setItem('dk_license_expires_at', expIso);
-      } catch (ex) {}
+      dkPending3dsData = {
+        holder: holder,
+        email: userEmail,
+        clinic: pending.clinic || existingAcc.clinic || 'Beslenme Merkezi',
+        cardLast4: num.slice(-4),
+        cardBrand: brand,
+        cardFingerprint: cardFp,
+        pkg: pkg,
+        pr: pr,
+        amountPaid: amountNum,
+        expectedCode: '482910'
+      };
 
-      if (typeof dkNotify === 'function') dkNotify('Ödeme onaylandı, ' + pkg.name + ' lisansınız aktif edildi.', 'success');
-      window.location.href = 'panel.html?entry=paid&plan=' + encodeURIComponent(dkCoState.paket);
+      var sumEl = document.getElementById('dk-3ds-summary');
+      if (sumEl) {
+        sumEl.textContent = pkg.name + ' (' + pr.label + ') — ' + pr.total + ' tutarındaki işlem için •••• ' + dkPending3dsData.cardLast4 + ' kartınıza gönderilen 6 haneli 3D Secure kodunu onaylayın.';
+      }
+      var codeInp = document.getElementById('dk-3ds-code-inp');
+      if (codeInp) codeInp.value = '';
+      var err3 = document.getElementById('dk-3ds-err');
+      if (err3) err3.style.display = 'none';
+      var modal = document.getElementById('dk-3ds-modal');
+      if (modal) modal.style.display = 'flex';
+    }
+
+    function confirm3dsPayment() {
+      var err3 = document.getElementById('dk-3ds-err');
+      var code = (document.getElementById('dk-3ds-code-inp').value || '').trim();
+      if (!dkPending3dsData) return;
+      if (code !== dkPending3dsData.expectedCode) {
+        if (err3) {
+          err3.textContent = '3D Secure doğrulama kodu hatalı. Lütfen ' + dkPending3dsData.expectedCode + ' kodunu giriniz.';
+          err3.style.display = 'block';
+        }
+        return;
+      }
+
+      var expIso = new Date(Date.now() + dkPending3dsData.pr.days * 86400000).toISOString();
+      var txnId = 'DK-TXN-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+
+      window.DKSecurity.saveSignedAccount({
+        email: dkPending3dsData.email,
+        name: dkPending3dsData.holder,
+        clinic: dkPending3dsData.clinic,
+        plan: dkCoState.paket,
+        period: dkCoState.donem,
+        expiresAt: expIso,
+        paymentStatus: 'verified',
+        transactionId: txnId,
+        amountPaid: dkPending3dsData.amountPaid,
+        cardLast4: dkPending3dsData.cardLast4,
+        cardBrand: dkPending3dsData.cardBrand,
+        cardFingerprint: dkPending3dsData.cardFingerprint,
+        rotateSession: true
+      });
+
+      close3dsModal();
+      if (typeof dkNotify === 'function') dkNotify('3D Secure ödeme doğrulandı (' + txnId + '). ' + dkPending3dsData.pkg.name + ' aktif edildi.', 'success');
+      window.location.href = 'panel.html?entry=paid';
     }
 
     function continueWithFreePlan() {
-      try {
-        var expIso = '2099-12-31T23:59:59.000Z';
-        var sess = JSON.parse(localStorage.getItem('dk_user_session') || '{}');
-        sess.plan = 'Kalfa Ücretsiz';
-        sess.planSlug = 'ucretsiz';
-        sess.expiresAt = expIso;
-        localStorage.setItem('dk_user_session', JSON.stringify(sess));
-        localStorage.setItem('dk_license_status', 'active');
-        localStorage.setItem('dk_license_plan', 'Kalfa Ücretsiz');
-        localStorage.setItem('dk_license_plan_slug', 'ucretsiz');
-        localStorage.setItem('dk_license_expiry', expIso);
-        localStorage.setItem('dk_license_expires_at', expIso);
-      } catch (ex) {}
-      window.location.href = 'panel.html?entry=register&plan=ucretsiz';
+      if (window.DKSecurity && typeof window.DKSecurity.saveSignedAccount === 'function') {
+        var existing = (window.DKSecurity.verifySignedAccount().account) || {};
+        window.DKSecurity.saveSignedAccount({
+          email: existing.email || 'uzman@diyetkalfa.com',
+          name: existing.name || 'Uzman Diyetisyen',
+          clinic: existing.clinic || 'Beslenme Merkezi',
+          plan: 'ucretsiz',
+          paymentStatus: 'free',
+          rotateSession: true
+        });
+      }
+      window.location.href = 'panel.html';
     }
 
     document.addEventListener('DOMContentLoaded', function() {
