@@ -18,7 +18,7 @@
   <meta name="twitter:description" content="7/24 Akıllı Platform Destek asistanı ve destek@diyetkalfa.com kurumsal iletişim formu.">
   <meta name="twitter:image" content="https://tsametcan.github.io/diyetkalfa/logo.png?v=202612">
   <link rel="canonical" href="https://tsametcan.github.io/diyetkalfa/iletisim.html">
-  <link rel="icon" type="image/png" href="logo.png?v=202612">
+  <link rel="icon" type="image/png" href="logo-emblem.png?v=202612">
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -917,19 +917,18 @@ body {
         </div>
 
         <div class="dk-topic-pills" role="tablist" aria-label="Destek Konu Seçenekleri">
-          <button type="button" class="dk-topic-pill is-active" data-topic="Lisans & Paket Danışmanlığı" onclick="dkSelectSupportTopic(this, 'Lisans & Paket Danışmanlığı', 'Kalfa paketleri, dönem geçişleri ve çoklu ekip lisanslaması hakkında doğrudan bilgilendirme.', 'Tahmini Dönüş: ~2 Saat')">Lisans &amp; Paket Danışmanlığı</button>
-          <button type="button" class="dk-topic-pill" data-topic="Kurumsal Fatura & Muhasebe" onclick="dkSelectSupportTopic(this, 'Kurumsal Fatura & Muhasebe', 'e-Arşiv / e-Fatura talepleri, kurumsal fatura bilgileri ve ödeme makbuzu işlemleri.', 'Tahmini Dönüş: Aynı İş Günü')">Kurumsal Fatura &amp; Muhasebe</button>
-          <button type="button" class="dk-topic-pill" data-topic="Veri Aktarımı & Teknik Destek" onclick="dkSelectSupportTopic(this, 'Veri Aktarımı & Teknik Destek', 'Yerel veri yedekleme, cihazlar arası aktarım, A4 antet kurulumu ve teknik sorular.', 'Tahmini Dönüş: ~1 Saat')">Veri Aktarımı &amp; Teknik Destek</button>
-          <button type="button" class="dk-topic-pill" data-topic="Öneri & İş Birliği" onclick="dkSelectSupportTopic(this, 'Öneri & İş Birliği', 'Üniversite, beslenme merkezi zinciri veya mesleki iş birliği talepleri.', 'Tahmini Dönüş: 1 İş Günü')">Öneri &amp; İş Birliği</button>
+          <button type="button" class="dk-topic-pill is-active" data-topic="Paket & Plan Danışmanlığı" onclick="dkSelectSupportTopic(this, 'Paket & Plan Danışmanlığı', 'Kalfa paketleri, dönem geçişleri ve abonelik planları hakkında doğrudan bilgilendirme.')">Paket &amp; Plan Danışmanlığı</button>
+          <button type="button" class="dk-topic-pill" data-topic="Kurumsal Fatura & Muhasebe" onclick="dkSelectSupportTopic(this, 'Kurumsal Fatura & Muhasebe', 'e-Arşiv / e-Fatura talepleri, kurumsal fatura bilgileri ve ödeme makbuzu işlemleri.')">Kurumsal Fatura &amp; Muhasebe</button>
+          <button type="button" class="dk-topic-pill" data-topic="Veri Aktarımı & Teknik Destek" onclick="dkSelectSupportTopic(this, 'Veri Aktarımı & Teknik Destek', 'Yerel veri yedekleme, cihazlar arası aktarım, A4 antet kurulumu ve teknik sorular.')">Veri Aktarımı &amp; Teknik Destek</button>
+          <button type="button" class="dk-topic-pill" data-topic="Öneri & İş Birliği" onclick="dkSelectSupportTopic(this, 'Öneri & İş Birliği', 'Üniversite, beslenme merkezi zinciri veya mesleki iş birliği talepleri.')">Öneri &amp; İş Birliği</button>
         </div>
 
         <div id="dk-topic-status-bar" class="dk-topic-status-bar">
-          <div id="dk-contact-sub-note" style="font-size:13px;color:#334155;font-weight:500;">Kalfa paketleri, dönem geçişleri ve çoklu ekip lisanslaması hakkında doğrudan bilgilendirme.</div>
-          <span id="dk-contact-sla-badge" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11.5px;font-weight:700;color:#065f46;background:#ecfdf5;border:1px solid rgba(5,150,105,0.22);padding:4px 10px;border-radius:8px;white-space:nowrap;">Tahmini Dönüş: ~2 Saat</span>
+          <div id="dk-contact-sub-note" style="font-size:13px;color:#334155;font-weight:500;">Kalfa paketleri, dönem geçişleri ve abonelik planları hakkında doğrudan bilgilendirme.</div>
         </div>
 
         <form id="dk-support-console-form" onsubmit="dkSubmitSupportConsole(event)" novalidate>
-          <input type="hidden" id="contact-subject" value="Lisans & Paket Danışmanlığı">
+          <input type="hidden" id="contact-subject" value="Paket & Plan Danışmanlığı">
 
           <div class="dk-console-form-grid">
             <div class="dk-console-field">
@@ -968,6 +967,10 @@ body {
           <button type="submit" id="dk-console-submit-btn" class="dk-console-submit">
             <span>Talebi İlet &rarr;</span>
           </button>
+          <div style="font-size: 13px; color: #475569; display: flex; align-items: center; gap: 8px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #e2e8f0; line-height: 1.5;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>İletilen tüm talepler uzman ekibimiz tarafından incelenmekte olup genellikle aynı iş günü içerisinde geri dönüş yapılmaktadır.</span>
+          </div>
         </form>
       </div>
 
@@ -981,7 +984,7 @@ body {
         <div style="display:inline-flex;flex-wrap:wrap;gap:14px;justify-content:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px 20px;margin-bottom:22px;font-size:13px;color:#334155;">
           <div>Takip No: <strong id="dk-ticket-id" style="color:#059669;font-family:'Plus Jakarta Sans',sans-serif;">#DK-2026-4821</strong></div>
           <div style="color:#cbd5e1;">|</div>
-          <div>Konu: <strong id="dk-ticket-topic" style="color:#0f172a;">Lisans &amp; Paket Danışmanlığı</strong></div>
+          <div>Konu: <strong id="dk-ticket-topic" style="color:#0f172a;">Paket &amp; Plan Danışmanlığı</strong></div>
         </div>
         <div>
           <button type="button" onclick="dkResetSupportConsole()" style="height:42px;padding:0 22px;border-radius:11px;border:1.5px solid #cbd5e1;background:#ffffff;color:#0f172a;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;">Yeni Mesaj Oluştur</button>
@@ -1015,7 +1018,7 @@ body {
     }
   };
 
-  window.dkSelectSupportTopic = function(btn, topic, note, sla) {
+  window.dkSelectSupportTopic = function(btn, topic, note) {
     document.querySelectorAll('.dk-topic-pill').forEach(function(p) { p.classList.remove('is-active'); });
     if (btn) btn.classList.add('is-active');
     var subj = document.getElementById('contact-subject');
@@ -1025,9 +1028,7 @@ body {
       bar.classList.add('is-switching');
       setTimeout(function() {
         var nEl = document.getElementById('dk-contact-sub-note');
-        var sEl = document.getElementById('dk-contact-sla-badge');
         if (nEl) nEl.textContent = note;
-        if (sEl) sEl.textContent = sla;
         bar.classList.remove('is-switching');
       }, 160);
     }
@@ -1192,8 +1193,8 @@ body {
 <script src="diyetkalfa_license_db.js?v=20261215f"></script>
 <script src="diyetkalfa_luxury_ui.js"></script>
 <script src="diyetkalfa_solutions_engine.js"></script>
-<script src="diyetkalfa_legal_modal.js?v=20261215h"></script>
-<script src="dk-kalfa-assistant.js?v=20261215h"></script>
+<script src="diyetkalfa_legal_modal.js?v=20261215i"></script>
+<script src="dk-kalfa-assistant.js?v=20261215i"></script>
 
 
     <script>

@@ -19,7 +19,7 @@
   <meta name="twitter:description" content="3 danışana kadar ömür boyu ücretsiz başlayın.">
   <meta name="twitter:image" content="https://tsametcan.github.io/diyetkalfa/logo.png?v=202612">
   <link rel="canonical" href="https://tsametcan.github.io/diyetkalfa/kayit.html">
-  <link rel="icon" type="image/png" href="logo.png?v=202612">
+  <link rel="icon" type="image/png" href="logo-emblem.png?v=202612">
 
   <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1588,6 +1588,7 @@ body {
             </div>
             <div style="font-size:11.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">7 Günlük Kişiselleştirilmiş Beslenme Planı</div>
             <div style="font-size:10.5px;color:#64748b;line-height:1.45;">DSÖ 2024 ve TÜBER bilimsel kılavuzları baz alınarak hazırlanan öğün planı, makro özeti ve su takip çizelgesi antetinizle hazır gelir.</div>
+            <div id="dk-live-a4-contact" style="margin-top:8px;padding-top:7px;border-top:1px dashed #e2e8f0;font-size:10.5px;font-weight:600;color:#475569;">İletişim: 05XX XXX XX XX</div>
           </div>
         </div>
 
@@ -1646,19 +1647,19 @@ body {
 
           <div class="dk-kayit-2col-inputs">
             <div class="form-group">
-              <label for="reg-name">Uzman Adı Soyadı *</label>
-              <input type="text" id="reg-name" required placeholder="Örn. Uzm. Dyt. Ad Soyad" oninput="dkSyncKayitSummaryCard()">
+              <label for="reg-first-name">Uzman Adı *</label>
+              <input type="text" id="reg-first-name" required placeholder="Örn: Uzm. Dyt. Ayşe" oninput="dkSyncKayitSummaryCard()">
             </div>
             <div class="form-group">
-              <label for="reg-clinic">Beslenme Merkezi Adı (A4 Antette Görünür)</label>
-              <input type="text" id="reg-clinic" placeholder="Örn. Merkez veya Ofis Adınız" oninput="dkSyncKayitSummaryCard()">
+              <label for="reg-last-name">Soyadı *</label>
+              <input type="text" id="reg-last-name" required placeholder="Örn: Yılmaz" oninput="dkSyncKayitSummaryCard()">
             </div>
           </div>
 
           <div class="dk-kayit-2col-inputs">
             <div class="form-group">
-              <label for="reg-email">E-Posta Adresi *</label>
-              <input type="email" id="reg-email" required placeholder="diyetisyen@merkeziniz.com">
+              <label for="reg-clinic">Beslenme Merkezi Adı (A4 Antette Görünür)</label>
+              <input type="text" id="reg-clinic" placeholder="Örn. Merkez veya Ofis Adınız" oninput="dkSyncKayitSummaryCard()">
             </div>
             <div class="form-group">
               <label for="reg-title">Mesleki Unvanınız *</label>
@@ -1672,11 +1673,22 @@ body {
             </div>
           </div>
 
+          <div class="dk-kayit-2col-inputs">
+            <div class="form-group">
+              <label for="reg-email">E-Posta Adresi *</label>
+              <input type="email" id="reg-email" required placeholder="diyetisyen@merkeziniz.com">
+            </div>
+            <div class="form-group">
+              <label for="reg-phone">Telefon Numarası *</label>
+              <input type="tel" id="reg-phone" required inputmode="numeric" maxlength="14" placeholder="05XX XXX XX XX" oninput="dkFormatTrPhone(this); dkSyncKayitSummaryCard();">
+            </div>
+          </div>
+
           <div class="dk-kayit-2col-inputs" style="margin-bottom: 4px;">
             <div class="form-group" style="margin-bottom: 0;">
               <label for="reg-password">Giriş Şifresi *</label>
               <div style="position: relative;">
-                <input type="password" id="reg-password" required minlength="6" placeholder="En az 6 karakter" oninput="checkRegPasswordsMatch()" style="padding-right: 42px;">
+                <input type="password" id="reg-password" required minlength="8" placeholder="Örn: DiyetKalfa.2026" oninput="checkRegPasswordsMatch()" style="padding-right: 42px;">
                 <button type="button" class="dk-pwd-eye-btn" onclick="toggleRegPasswordVis('reg-password', this)" aria-label="Şifreyi göster veya gizle">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                 </button>
@@ -1685,15 +1697,34 @@ body {
             <div class="form-group" style="margin-bottom: 0;">
               <label for="reg-password-confirm">Şifre Tekrar *</label>
               <div style="position: relative;">
-                <input type="password" id="reg-password-confirm" required minlength="6" placeholder="Şifrenizi tekrar girin" oninput="checkRegPasswordsMatch()" style="padding-right: 42px;">
+                <input type="password" id="reg-password-confirm" required minlength="8" placeholder="Şifrenizi tekrar girin" oninput="checkRegPasswordsMatch()" style="padding-right: 42px;">
                 <button type="button" class="dk-pwd-eye-btn" onclick="toggleRegPasswordVis('reg-password-confirm', this)" aria-label="Şifreyi göster veya gizle">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                 </button>
               </div>
             </div>
           </div>
-          <input type="hidden" id="reg-phone" value="">
-          <div id="reg-pass-match-indicator" style="font-size: 11.5px; font-weight: 700; min-height: 16px; margin-top: 6px; color: #64748b;"></div>
+
+          <!-- CANLI ŞİFRE GÜVENLİK KONTROL PANELİ -->
+          <div id="dk-pwd-strength-panel" style="display:none;margin-top:10px;padding:12px 14px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;">
+              <span style="font-size:11.5px;font-weight:700;color:#475569;">Şifre Güvenlik Seviyesi</span>
+              <span id="dk-pwd-strength-label" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11.5px;font-weight:800;color:#dc2626;">Zayıf</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;">
+              <div id="dk-pwd-bar-1" style="height:5px;border-radius:99px;background:#e2e8f0;transition:background 0.2s;"></div>
+              <div id="dk-pwd-bar-2" style="height:5px;border-radius:99px;background:#e2e8f0;transition:background 0.2s;"></div>
+              <div id="dk-pwd-bar-3" style="height:5px;border-radius:99px;background:#e2e8f0;transition:background 0.2s;"></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <span id="dk-rule-len" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#ffffff;border:1px solid #cbd5e1;color:#64748b;">8+ Karakter</span>
+              <span id="dk-rule-upper" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#ffffff;border:1px solid #cbd5e1;color:#64748b;">Büyük Harf</span>
+              <span id="dk-rule-lower" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#ffffff;border:1px solid #cbd5e1;color:#64748b;">Küçük Harf</span>
+              <span id="dk-rule-digit" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#ffffff;border:1px solid #cbd5e1;color:#64748b;">Rakam</span>
+              <span id="dk-rule-special" style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#ffffff;border:1px solid #cbd5e1;color:#64748b;">Özel İşaret (., !, @...)</span>
+            </div>
+          </div>
+          <div id="reg-pass-match-indicator" style="font-size: 12px; font-weight: 700; min-height: 18px; margin-top: 8px; color: #64748b;"></div>
         </div>
 
         <!-- ADIM 02: ABONELİK PLANI & DÖNEM SEÇİMİ -->
@@ -2036,17 +2067,24 @@ body {
         if (trustPayEl) trustPayEl.textContent = 'Sonraki adımda 3D Secure güvenli ödeme';
         if (submitBtn) submitBtn.textContent = 'Güvenli Ödeme Adımına Geç →';
       }
-      var nmInp = document.getElementById('reg-name');
+      var fnInp = document.getElementById('reg-first-name');
+      var lnInp = document.getElementById('reg-last-name');
+      var phInp = document.getElementById('reg-phone');
       var tlInp = document.getElementById('reg-title');
       var clInp = document.getElementById('reg-clinic');
+      var fVal = (fnInp && fnInp.value.trim()) ? fnInp.value.trim() : '';
+      var lVal = (lnInp && lnInp.value.trim()) ? lnInp.value.trim() : '';
+      var fullVal = (fVal + ' ' + lVal).trim() || 'Uzman Adınız';
       var cVal = (clInp && clInp.value.trim()) ? clInp.value.trim() : 'Beslenme Merkeziniz';
-      var nVal = (nmInp && nmInp.value.trim()) ? nmInp.value.trim() : 'Uzman Adınız';
       var tVal = (tlInp && tlInp.value) ? tlInp.value : 'Diyetisyen';
+      var phVal = (phInp && phInp.value.trim()) ? phInp.value.trim() : '05XX XXX XX XX';
       var a4Clinic = document.getElementById('dk-live-a4-clinic');
       var a4Owner = document.getElementById('dk-live-a4-owner');
       var a4Mono = document.getElementById('dk-live-a4-mono');
+      var a4Contact = document.getElementById('dk-live-a4-contact');
       if (a4Clinic) a4Clinic.textContent = cVal;
-      if (a4Owner) a4Owner.textContent = nVal + ' | ' + tVal;
+      if (a4Owner) a4Owner.textContent = fullVal + ' | ' + tVal;
+      if (a4Contact) a4Contact.textContent = 'İletişim: ' + phVal;
       if (a4Mono) {
         var words = cVal.split(/\s+/).filter(Boolean);
         a4Mono.textContent = words.slice(0, 2).map(function(w) { return w[0]; }).join('').toUpperCase() || 'DK';
@@ -2126,37 +2164,82 @@ body {
       }
     }
 
+    function dkFormatTrPhone(inp) {
+      if (!inp) return;
+      var digits = String(inp.value || '').replace(/\D/g, '');
+      if (digits.length > 0 && digits[0] === '5') {
+        digits = '0' + digits;
+      }
+      if (digits.length > 11) digits = digits.slice(0, 11);
+      var out = digits;
+      if (digits.length > 4) out = digits.slice(0, 4) + ' ' + digits.slice(4);
+      if (digits.length > 7) out = digits.slice(0, 4) + ' ' + digits.slice(4, 7) + ' ' + digits.slice(7);
+      if (digits.length > 9) out = digits.slice(0, 4) + ' ' + digits.slice(4, 7) + ' ' + digits.slice(7, 9) + ' ' + digits.slice(9);
+      inp.value = out;
+    }
+
+    function dkEvalPasswordRules(pw) {
+      var s = String(pw || '');
+      return {
+        len: s.length >= 8,
+        upper: /[A-ZÇĞİÖŞÜ]/.test(s),
+        lower: /[a-zçğıöşü]/.test(s),
+        digit: /[0-9]/.test(s),
+        special: /[^A-Za-z0-9ÇĞİÖŞÜçğıöşü\s]/.test(s)
+      };
+    }
+
     function checkRegPasswordsMatch() {
       var p1El = document.getElementById('reg-password');
       var p2El = document.getElementById('reg-password-confirm');
       var ind = document.getElementById('reg-pass-match-indicator');
       var err = document.getElementById('reg-inline-error');
+      var panel = document.getElementById('dk-pwd-strength-panel');
       if (err) err.style.display = 'none';
       if (!p1El || !p2El || !ind) return true;
       var p1 = p1El.value;
       var p2 = p2El.value;
-      if (!p1 && !p2) {
-        ind.textContent = '';
-        return false;
+      var rules = dkEvalPasswordRules(p1);
+      var passed = (rules.len ? 1 : 0) + (rules.upper ? 1 : 0) + (rules.lower ? 1 : 0) + (rules.digit ? 1 : 0) + (rules.special ? 1 : 0);
+
+      if (panel) panel.style.display = p1.length > 0 ? 'block' : 'none';
+      var setRulePill = function(id, ok, txt) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = (ok ? '✓ ' : '') + txt;
+        el.style.background = ok ? '#ecfdf5' : '#ffffff';
+        el.style.borderColor = ok ? '#059669' : '#cbd5e1';
+        el.style.color = ok ? '#065f46' : '#64748b';
+      };
+      setRulePill('dk-rule-len', rules.len, '8+ Karakter');
+      setRulePill('dk-rule-upper', rules.upper, 'Büyük Harf');
+      setRulePill('dk-rule-lower', rules.lower, 'Küçük Harf');
+      setRulePill('dk-rule-digit', rules.digit, 'Rakam');
+      setRulePill('dk-rule-special', rules.special, 'Özel İşaret (., !, @...)');
+
+      var b1 = document.getElementById('dk-pwd-bar-1');
+      var b2 = document.getElementById('dk-pwd-bar-2');
+      var b3 = document.getElementById('dk-pwd-bar-3');
+      var lbl = document.getElementById('dk-pwd-strength-label');
+      if (b1 && b2 && b3 && lbl) {
+        if (passed <= 2) {
+          b1.style.background = '#dc2626'; b2.style.background = '#e2e8f0'; b3.style.background = '#e2e8f0';
+          lbl.textContent = 'Zayıf'; lbl.style.color = '#dc2626';
+        } else if (passed <= 4) {
+          b1.style.background = '#d97706'; b2.style.background = '#d97706'; b3.style.background = '#e2e8f0';
+          lbl.textContent = 'Orta'; lbl.style.color = '#b45309';
+        } else {
+          b1.style.background = '#059669'; b2.style.background = '#059669'; b3.style.background = '#059669';
+          lbl.textContent = 'Güçlü Kasa Şifresi'; lbl.style.color = '#059669';
+        }
       }
-      if (p1.length > 0 && p1.length < 6) {
-        ind.style.color = '#b45309';
-        ind.textContent = 'Şifreniz en az 6 karakter olmalıdır.';
-        return false;
-      }
-      if (!p2) {
-        ind.style.color = '#64748b';
-        ind.textContent = 'Lütfen ikinci kutuya şifrenizi tekrar yazın.';
-        return false;
-      }
-      if (p1 !== p2) {
-        ind.style.color = '#dc2626';
-        ind.textContent = 'Girdiğiniz şifreler henüz eşleşmiyor.';
-        return false;
-      }
+
+      if (!p1 && !p2) { ind.textContent = ''; return false; }
+      if (!p2) { ind.style.color = '#64748b'; ind.textContent = 'Lütfen ikinci kutuya şifrenizi tekrar yazın.'; return false; }
+      if (p1 !== p2) { ind.style.color = '#dc2626'; ind.textContent = 'Şifreler henüz eşleşmiyor'; return false; }
       ind.style.color = '#047857';
-      ind.textContent = '✓ Şifreler eşleşti, hesap güvenliği doğrulandı.';
-      return true;
+      ind.textContent = '✓ Şifreler eşleşti';
+      return passed === 5;
     }
 
     function handleRegistration(e) {
@@ -2170,18 +2253,26 @@ body {
       };
       if (errEl) errEl.style.display = 'none';
 
-      var name = document.getElementById('reg-name').value.trim();
+      var firstName = (document.getElementById('reg-first-name') ? document.getElementById('reg-first-name').value : '').trim();
+      var lastName = (document.getElementById('reg-last-name') ? document.getElementById('reg-last-name').value : '').trim();
+      var name = (firstName + ' ' + lastName).trim();
       var title = document.getElementById('reg-title').value;
       var email = document.getElementById('reg-email').value.trim();
       var phone = document.getElementById('reg-phone').value.trim();
+      var phoneDigits = phone.replace(/\D/g, '');
       var clinic = document.getElementById('reg-clinic').value.trim() || (name ? (name + ' Merkezi') : 'DiyetKalfa Merkezi');
-      var pkg = document.getElementById('reg-package') ? document.getElementById('reg-package').value.trim() : 'Profesyonel Paket';
+      var pkg = document.getElementById('reg-package') ? document.getElementById('reg-package').value.trim() : 'Kalfa Ücretsiz';
       var pass = document.getElementById('reg-password') ? document.getElementById('reg-password').value : '';
       var pass2 = document.getElementById('reg-password-confirm') ? document.getElementById('reg-password-confirm').value : '';
 
-      if (!name) {
-        showErr('Lütfen Adınız ve Soyadınızı giriniz.');
-        document.getElementById('reg-name').focus();
+      if (!firstName) {
+        showErr('Lütfen Uzman Adınızı giriniz.');
+        document.getElementById('reg-first-name').focus();
+        return;
+      }
+      if (!lastName) {
+        showErr('Lütfen Soyadınızı giriniz.');
+        document.getElementById('reg-last-name').focus();
         return;
       }
       if (!email || email.indexOf('@') < 1) {
@@ -2194,8 +2285,14 @@ body {
         document.getElementById('reg-email').focus();
         return;
       }
-      if (pass.length < 6) {
-        showErr('Şifreniz en az 6 karakter uzunluğunda olmalıdır.');
+      if (phoneDigits.length < 10 || phoneDigits.length > 11) {
+        showErr('Lütfen geçerli bir Türkiye telefon numarası giriniz (Örn: 05XX XXX XX XX).');
+        document.getElementById('reg-phone').focus();
+        return;
+      }
+      var r = dkEvalPasswordRules(pass);
+      if (!(r.len && r.upper && r.lower && r.digit && r.special)) {
+        showErr('Şifreniz en az 8 karakter olmalı; büyük harf, küçük harf, rakam ve özel işaret (., !, @ vb.) içermelidir.');
         document.getElementById('reg-password').focus();
         return;
       }
@@ -2209,8 +2306,31 @@ body {
       var pkgSlug = document.getElementById('reg-package-slug') ? document.getElementById('reg-package-slug').value.trim() : 'ucretsiz';
       var perVal = document.getElementById('reg-period') ? document.getElementById('reg-period').value : 'aylik';
 
+      try {
+        localStorage.setItem('dk_account', JSON.stringify({
+          firstName: firstName,
+          lastName: lastName,
+          fullName: name,
+          title: title,
+          phone: phone,
+          centerName: clinic,
+          email: email,
+          plan: 'ucretsiz',
+          period: perVal
+        }));
+        var prof = {};
+        try { prof = JSON.parse(localStorage.getItem('diyetkalfa_clinic_profile') || '{}') || {}; } catch (pe2) {}
+        prof.clinicName = clinic;
+        prof.dietitianName = name;
+        prof.phone = phone;
+        prof.email = email;
+        localStorage.setItem('diyetkalfa_clinic_profile', JSON.stringify(prof));
+      } catch (accErr) {}
+
       if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.registerTrialUser === 'function') {
         window.DiyetKalfaDB.registerTrialUser({
+          firstName: firstName,
+          lastName: lastName,
           name: name,
           title: title,
           email: email,
@@ -2223,8 +2343,11 @@ body {
 
       if (window.DKSecurity && typeof window.DKSecurity.saveSignedAccount === 'function') {
         window.DKSecurity.saveSignedAccount({
+          firstName: firstName,
+          lastName: lastName,
           email: email,
           name: name,
+          phone: phone,
           clinic: clinic,
           plan: 'ucretsiz',
           period: perVal,
@@ -2239,6 +2362,8 @@ body {
       if (pkgSlug !== 'ucretsiz') {
         try {
           localStorage.setItem('dk_pending_checkout', JSON.stringify({
+            firstName: firstName,
+            lastName: lastName,
             name: name,
             title: title,
             email: email,
@@ -2824,8 +2949,8 @@ function handleModalLogin(e) {
 
 function quickDemoLogin() { window.location.href = "kayit.html"; }
 </script>
-  <script src="diyetkalfa_legal_modal.js?v=20261215h"></script>
-<script src="dk-kalfa-assistant.js?v=20261215h"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261215i"></script>
+<script src="dk-kalfa-assistant.js?v=20261215i"></script>
 
 <!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-START -->
 <style id="dk-vivid-harmony-css">

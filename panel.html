@@ -61,7 +61,7 @@
     });
     setTimeout(function() { document.documentElement.classList.remove('dk-booting'); }, 600);
   </script>
-  <link rel="icon" type="image/png" href="logo.png?v=202612">
+  <link rel="icon" type="image/png" href="logo-emblem.png?v=202612">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -2752,21 +2752,65 @@ a.dk-brand-pod, .dk-brand-pod {
       font-size: 11px !important;
     }
   }
+  .dk-panel-main, .dk-panel-content, main, .app-main { padding-bottom: 84px !important; }
+  .dk-sb-cmd-card {
+    margin-top: 12px;
+    border-radius: 16px;
+    padding: 14px 16px;
+    background: linear-gradient(145deg, #063729 0%, #031c15 100%);
+    color: #ffffff;
+    border: 1px solid rgba(110, 231, 183, 0.2);
+    box-shadow: 0 10px 24px -8px rgba(3, 28, 21, 0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dk-sb-cmd-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .dk-sb-cmd-tier { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; color: #ffffff; cursor: pointer; background: none; border: none; padding: 0; text-align: left; }
+  .dk-sb-cmd-modpill { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; color: #6ee7b7; background: rgba(16,185,129,0.18); border: 1px solid rgba(110,231,183,0.3); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .dk-sb-cmd-dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
+  .dk-sb-bar-row { display: flex; flex-direction: column; gap: 4px; }
+  .dk-sb-bar-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.82); }
+  .dk-sb-bar-track { height: 5px; border-radius: 99px; background: rgba(255,255,255,0.14); overflow: hidden; }
+  .dk-sb-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #10b981 0%, #34d399 100%); transition: width 0.3s ease; }
+  .dk-sb-cmd-cta { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(251,191,36,0.45); background: linear-gradient(135deg, rgba(16,185,129,0.28) 0%, rgba(217,119,6,0.3) 100%); color: #fef3c7; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center; transition: filter 0.18s ease; }
+  .dk-sb-cmd-cta:hover { filter: brightness(1.12); }
 </style>
 <div id="dk-sidebar-backdrop" class="dk-sidebar-backdrop" onclick="dkTogglePanelSidebar(false)"></div>
 <div class="dk-panel-layout">
   <!-- SOL DİKEY NAVİGASYON MENÜSÜ (LEFT SIDEBAR) -->
   <aside id="dk-panel-sidebar" class="dk-panel-sidebar" aria-label="Panel Modül Navigasyonu">
     <div>
-      <div class="dk-sb-brand">
-        <a href="panel.html" style="display:inline-flex;align-items:center;" title="DiyetKalfa Beslenme Merkezi Yönetim Paneli">
-          <img src="logo.png?v=202612" alt="DiyetKalfa" style="height:32px;width:auto;">
+      <div class="dk-sb-brand" style="padding: 18px 16px 14px;">
+        <a href="panel.html" class="dk-brand-lockup-link" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;margin-bottom:6px;" title="DiyetKalfa Beslenme Merkezi Yönetim Paneli">
+          <img src="logo-emblem.png?v=202612" alt="DiyetKalfa" class="dk-logo-processed" style="height:28px;width:auto;">
+          <span class="dk-brand-lockup-text" style="font-size:18px;"><span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span></span>
         </a>
-        <div id="dk-sidebar-center-name" class="dk-sb-center-name">Beslenme Merkezi Yönetimi</div>
-        <button type="button" class="dk-sb-license-pill" onclick="openLicenseModal()">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>
-          <span id="dk-sidebar-license-tier">Kalfa Kurumsal</span>
-        </button>
+        <div id="dk-sidebar-center-name" class="dk-sb-center-name" style="font-size:12.5px;font-weight:700;color:#0f172a;line-height:1.3;">Klinik Çalışma Alanı</div>
+        <div id="dk-sidebar-specialist-name" style="font-size:11.5px;color:#64748b;margin-top:2px;">Beslenme Uzmanı</div>
+
+        <div id="dk-sb-cmd-card" class="dk-sb-cmd-card">
+          <div class="dk-sb-cmd-top">
+            <button type="button" id="dk-sidebar-license-tier" class="dk-sb-cmd-tier" onclick="openLicenseModal()">Kalfa Ücretsiz</button>
+            <span class="dk-sb-cmd-modpill"><span class="dk-sb-cmd-dot"></span><span id="dk-sb-mod-count">3/12 Modül</span></span>
+          </div>
+          <div id="dk-sb-free-bars" style="display:flex;flex-direction:column;gap:7px;">
+            <div class="dk-sb-bar-row">
+              <div class="dk-sb-bar-meta"><span>Kayıtlı Danışan</span><strong id="dk-sb-client-val">0 / 3</strong></div>
+              <div class="dk-sb-bar-track"><div id="dk-sb-client-bar" class="dk-sb-bar-fill" style="width:0%;"></div></div>
+            </div>
+            <div class="dk-sb-bar-row">
+              <div class="dk-sb-bar-meta"><span>Plan Çıktı Hakkı</span><strong id="dk-sb-export-val">3 / 3</strong></div>
+              <div class="dk-sb-bar-track"><div id="dk-sb-export-bar" class="dk-sb-bar-fill" style="width:100%;"></div></div>
+            </div>
+          </div>
+          <div id="dk-sb-paid-status" style="display:none;font-size:11.5px;font-weight:600;color:#a7f3d0;display:none;align-items:center;gap:6px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Sınırsız Danışan &amp; A4 PDF Aktif</span>
+          </div>
+          <button type="button" id="dk-sb-upg-cta" class="dk-sb-cmd-cta" onclick="window.dkGoToUpgradeCheckout('kurumsal','aylik')">Tüm Modülleri Aç (12/12) &rarr;</button>
+          <div id="dk-sb-corp-seal" style="display:none;font-size:11px;font-weight:800;color:#fde68a;text-align:center;padding:5px 8px;border-radius:8px;background:rgba(245,158,11,0.16);border:1px solid rgba(251,191,36,0.32);">Tam Yetkili Kurumsal Hesap</div>
+        </div>
       </div>
     </div>
 
@@ -5318,6 +5362,67 @@ a.dk-brand-pod, .dk-brand-pod {
       return true;
     }
 
+    var MOD_PREVIEWS = {
+      'lab-homa': '<div style="font-size:10.5px;font-weight:700;color:#6ee7b7;letter-spacing:0.06em;margin-bottom:5px;">CANLI MİNİ ÖNİZLEME • HOMA-IR</div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#e2e8f0;flex-wrap:wrap;"><span>Glukoz: <strong>94 mg/dL</strong> • İnsülin: <strong>11.2 µU/mL</strong></span><span style="background:rgba(16,185,129,0.22);color:#6ee7b7;padding:3px 9px;border-radius:999px;font-weight:800;">HOMA-IR: 2.60</span></div>',
+      'inbody-bia': '<div style="font-size:10.5px;font-weight:700;color:#6ee7b7;letter-spacing:0.06em;margin-bottom:5px;">CANLI MİNİ ÖNİZLEME • VÜCUT KOMPOZİSYONU</div><div style="display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#e2e8f0;flex-wrap:wrap;"><span>Yağ Oranı: <strong>%21.4 (-2.1%)</strong></span><span>Kas Kütlesi: <strong>34.8 kg (+0.9)</strong></span><span>Su: <strong>%56.2</strong></span></div>',
+      'pazar-listesi': '<div style="font-size:10.5px;font-weight:700;color:#6ee7b7;letter-spacing:0.06em;margin-bottom:5px;">CANLI MİNİ ÖNİZLEME • REYON GRUPLAMASI</div><div style="display:flex;gap:8px;flex-wrap:wrap;font-size:11.5px;color:#e2e8f0;"><span style="background:rgba(255,255,255,0.1);padding:3px 8px;border-radius:7px;">Manav (12 ürün)</span><span style="background:rgba(255,255,255,0.1);padding:3px 8px;border-radius:7px;">Protein (6 ürün)</span><span style="background:rgba(255,255,255,0.1);padding:3px 8px;border-radius:7px;">Süt &amp; Probiyotik (5 ürün)</span></div>',
+      'anamnez-form': '<div style="font-size:10.5px;font-weight:700;color:#6ee7b7;letter-spacing:0.06em;margin-bottom:5px;">CANLI MİNİ ÖNİZLEME • DİJİTAL ANAMNEZ</div><div style="font-size:12px;color:#e2e8f0;">Alerjen kısıtlamaları, kronik öykü ve uyku/su alışkanlıkları tek tıkla 7 günlük plana senkronize olur.</div>',
+      'randevu-takvimi': '<div style="font-size:10.5px;font-weight:700;color:#6ee7b7;letter-spacing:0.06em;margin-bottom:5px;">CANLI MİNİ ÖNİZLEME • RANDEVU TAKVİMİ</div><div style="font-size:12px;color:#e2e8f0;">Yarın 10:30 Kontrol Seansı • <strong>Tek tıkla SMS / WhatsApp hatırlatıcısı hazır</strong></div>',
+      'seans-tahsilat': '<div style="font-size:10.5px;font-weight:700;color:#6ee7b7;letter-spacing:0.06em;margin-bottom:5px;">CANLI MİNİ ÖNİZLEME • SEANS &amp; TAHSİLAT</div><div style="font-size:12px;color:#e2e8f0;">Aktif Paket: <strong>8 Seans (3 Kalan)</strong> • Aylık Tahsilat Özeti tek ekranda.</div>',
+      'bio-link': '<div style="font-size:10.5px;font-weight:700;color:#6ee7b7;letter-spacing:0.06em;margin-bottom:5px;">CANLI MİNİ ÖNİZLEME • BİO LİNK VİTRİNİ</div><div style="font-size:12px;color:#e2e8f0;">Merkezinize özel çevrimiçi danışan karşılama ve randevu talep sayfası anında yayınlanır.</div>',
+      'reels-studyo': '<div style="font-size:10.5px;font-weight:700;color:#6ee7b7;letter-spacing:0.06em;margin-bottom:5px;">CANLI MİNİ ÖNİZLEME • REELS STÜDYOSU</div><div style="font-size:12px;color:#e2e8f0;">Sınırsız ve tekrarsız beslenme bilgilendirme senaryosu &amp; kanca başlıkları.</div>'
+    };
+
+    var selectedUpgradePkg = 'profesyonel';
+
+    window.dkSelectUpgradeOption = function(slug) {
+      selectedUpgradePkg = slug || 'kurumsal';
+      document.querySelectorAll('#dk-plan-limit-modal .dk-plm-opt').forEach(function(el) {
+        var isSel = el.getAttribute('data-upg-slug') === selectedUpgradePkg;
+        el.style.border = isSel ? '2px solid #059669' : '1.5px solid #e2e8f0';
+        el.style.background = isSel ? 'linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%)' : '#ffffff';
+        el.style.boxShadow = isSel ? '0 12px 26px -10px rgba(5,150,105,0.24)' : 'none';
+      });
+    };
+
+    window.dkGoToUpgradeCheckout = function(pkgSlug, period) {
+      var slug = pkgSlug || selectedUpgradePkg || 'kurumsal';
+      var per = period || 'aylik';
+      var hasAccount = false;
+      var accData = {};
+      try {
+        var rawAcc = localStorage.getItem('dk_account');
+        if (rawAcc) { accData = JSON.parse(rawAcc) || {}; hasAccount = Boolean(accData.email); }
+        if (!hasAccount && window.DiyetKalfaDB && typeof window.DiyetKalfaDB.getActiveSession === 'function') {
+          var s = window.DiyetKalfaDB.getActiveSession();
+          if (s && s.email) { accData = s; hasAccount = true; }
+        }
+        if (!hasAccount) {
+          var rawSess = localStorage.getItem('diyetkalfa_session') || localStorage.getItem('dk_session');
+          if (rawSess) { accData = JSON.parse(rawSess) || {}; hasAccount = Boolean(accData.email || accData.name); }
+        }
+      } catch (e) {}
+
+      if (hasAccount) {
+        try {
+          localStorage.setItem('dk_pending_upgrade', JSON.stringify({
+            paket: slug,
+            donem: per,
+            upgrade: true,
+            email: accData.email || '',
+            name: accData.fullName || accData.name || '',
+            firstName: accData.firstName || '',
+            lastName: accData.lastName || '',
+            phone: accData.phone || '',
+            clinic: accData.centerName || accData.clinic || localStorage.getItem('dk_clinic_name') || ''
+          }));
+        } catch (e2) {}
+        window.location.href = 'odeme.html?paket=' + encodeURIComponent(slug) + '&donem=' + encodeURIComponent(per) + '&upgrade=1';
+      } else {
+        window.location.href = 'kayit.html?paket=' + encodeURIComponent(slug) + '&donem=' + encodeURIComponent(per);
+      }
+    };
+
     function openUpgradeModal(reason, data) {
       var ov = document.getElementById('dk-plan-limit-modal');
       if (!ov) return;
@@ -5326,56 +5431,70 @@ a.dk-brand-pod, .dk-brand-pod {
       var title = document.getElementById('dk-plm-title');
       var desc = document.getElementById('dk-plm-desc');
       var meta = document.getElementById('dk-plm-meta');
+      var prev = document.getElementById('dk-plm-preview');
+      var openModCount = 12 - (p.lockedModules ? p.lockedModules.length : 0);
 
+      var targetPkg = 'profesyonel';
       if (reason === 'capacity') {
         if (kicker) kicker.textContent = 'KALFA ÜCRETSİZ DANIŞAN HAKKI DOLDU';
         if (title) title.textContent = p.name + ' 3/3 Danışan Hakkına Ulaştınız';
-        if (desc) desc.textContent = 'Kalfa Ücretsiz paketinde toplam ' + data.limit + ' danışan oluşturma hakkınız doldu (silinen danışanlar hakkı sıfırlamaz). Sınırsız danışan kapasitesi için ücretli Kalfa paketlerine anında geçebilirsiniz.';
-        if (meta) meta.textContent = 'Kullanılan Danışan Hakkı: ' + data.current + ' / ' + data.limit + ' (Kalıcı Sayaç)';
+        if (desc) desc.textContent = 'Kalfa Ücretsiz paketinde toplam ' + data.limit + ' danışan oluşturma hakkınız doldu. Sınırsız danışan kapasitesi ve özel antetli A4 PDF için üst pakete geçebilirsiniz.';
+        targetPkg = 'baslangic';
       } else if (reason === 'unsaved_export') {
         if (kicker) kicker.textContent = 'ZORUNLU KAYITLI DANIŞAN KİLİDİ';
         if (title) title.textContent = 'Önce Danışanı 3 Kişilik Kasanıza Kaydedin';
-        if (desc) desc.textContent = 'Ücretsiz planda PDF indirmek, kopyalamak veya paylaşmak için önce danışanı 3 kişilik Danışan Kasanıza kaydetmelisiniz. Üst bardaki "Kaydet" butonunu kullanın veya sınırsız kullanım için paketinizi yükseltin.';
-        if (meta) meta.textContent = 'Kalan Ücretsiz Çıktı: ' + Math.max(0, 3 - getFreeExportCount()) + ' / 3';
+        if (desc) desc.textContent = 'Ücretsiz planda PDF indirmek veya paylaşmak için önce danışanı 3 kişilik kasanıza kaydedin ya da sınırsız kullanım için üst pakete geçin.';
+        targetPkg = 'baslangic';
       } else if (reason === 'export_quota') {
         if (kicker) kicker.textContent = 'ÜCRETSİZ ÇIKTI KOTASI DOLDU';
         if (title) title.textContent = '3/3 Ücretsiz Plan Çıktı Hakkınız Doldu';
-        if (desc) desc.textContent = 'Kalfa Ücretsiz planında toplam 3 adet 7 Günlük Plan Çıktısı (PDF / Kopyala / WhatsApp) hakkı bulunur. Sınırsız A4 PDF çıktısı ve özel merkez logosu için ücretli pakete geçebilirsiniz.';
-        if (meta) meta.textContent = 'Kullanılan Çıktı Kotası: 3 / 3';
+        if (desc) desc.textContent = 'Kalfa Ücretsiz planında toplam 3 adet 7 Günlük Plan Çıktısı hakkı bulunur. Sınırsız A4 PDF çıktısı ve kendi merkez logonuz için paketinizi yükseltebilirsiniz.';
+        targetPkg = 'baslangic';
       } else if (reason === 'variation') {
         if (kicker) kicker.textContent = 'SINIRSIZ MENÜ VARYASYON MOTORU';
-        if (title) title.textContent = '7 Günlük Menüyü Yenile Özelliği Ücretli Paketlerde Açıktır';
-        if (desc) desc.textContent = 'Kalfa Ücretsiz planda yalnızca temel beslenme şablonu kullanılabilir. Sınırsız 7 günlük menü yenileme ve alerjen filtreli varyasyonlar için Kalfa Başlangıç veya üstü bir pakete geçebilirsiniz.';
-        if (meta) meta.textContent = 'Mevcut Paketiniz: ' + p.badge;
+        if (title) title.textContent = '7 Günlük Menüyü Yenile Özelliğini Açın';
+        if (desc) desc.textContent = 'Sınırsız 7 günlük Türk mutfağı menü yenileme ve alerjen filtreli varyasyonlar Kalfa Başlangıç ve üzeri planlarda açıktır.';
+        targetPkg = 'baslangic';
       } else if (reason === 'excel') {
-        if (kicker) kicker.textContent = 'ÜST PAKET ÖZELLİĞİ';
-        if (title) title.textContent = 'Excel / CSV Toplu Veri Aktarımı';
-        if (desc) desc.textContent = 'Toplu Excel/CSV danışan yükleme ve dışa aktarım özelliği Kalfa Profesyonel (9 Modül) ve Kalfa Kurumsal (12 Tam Modül) paketlerinde sınırsız danışanla açıktır.';
-        if (meta) meta.textContent = 'Mevcut Paketiniz: ' + p.badge;
+        if (kicker) kicker.textContent = 'KALFA PROFESYONEL MODÜLÜ';
+        if (title) title.textContent = 'Excel / CSV Toplu Veri Aktarımını Açın';
+        if (desc) desc.textContent = 'Toplu Excel/CSV danışan yükleme ve dışa aktarım özelliği Kalfa Profesyonel (9 Modül) ve Kalfa Kurumsal (12 Modül) paketlerinde açıktır.';
+        targetPkg = 'profesyonel';
       } else {
-        var info = MOD_INFO[data.sbId] || { desc: 'Bu modül üst lisans paketlerinde yer almaktadır.', req: 'Kalfa Profesyonel' };
-        if (kicker) kicker.textContent = info.req.toUpperCase() + ' VE ÜZERİ MODÜL';
-        if (title) title.textContent = (data.title || 'Kilitli Modül') + ' İçin Paketinizi Yükseltin';
-        if (desc) desc.textContent = info.desc + ' Bu modülü çalışma alanınızda açmak için ' + info.req + ' veya üstü bir pakete geçebilirsiniz.';
-        if (meta) meta.textContent = 'Mevcut Paketiniz: ' + p.badge;
+        var info = MOD_INFO[data.sbId] || { desc: 'Bu modül üst abonelik planlarında yer almaktadır.', req: 'Kalfa Profesyonel' };
+        if (kicker) kicker.textContent = info.req.toUpperCase() + ' MODÜLÜ';
+        if (title) title.textContent = (data.title || 'Kilitli Modül') + ' Modülünü Açın';
+        if (desc) desc.textContent = info.desc + ' Mevcut danışan verileriniz korunarak anında aktif edilir.';
+        if (info.req.indexOf('Başlangıç') >= 0) targetPkg = 'baslangic';
+        else if (info.req.indexOf('Profesyonel') >= 0) targetPkg = 'profesyonel';
+        else targetPkg = 'kurumsal';
       }
 
-      var upgBtn = document.getElementById('dk-plm-upgrade-link');
-      if (upgBtn) {
-        var targetPkg = 'kurumsal';
-        if (reason === 'module' && data && data.sbId && MOD_INFO[data.sbId]) {
-          var reqName = MOD_INFO[data.sbId].req || '';
-          if (reqName.indexOf('Başlangıç') >= 0) targetPkg = 'baslangic';
-          else if (reqName.indexOf('Profesyonel') >= 0) targetPkg = 'profesyonel';
-          else targetPkg = 'kurumsal';
-        } else if (reason === 'capacity' || reason === 'unsaved_export' || reason === 'export_quota' || reason === 'variation') {
-          targetPkg = 'baslangic';
-        } else if (reason === 'excel') {
-          targetPkg = 'profesyonel';
+      if (meta) meta.textContent = 'Mevcut Planınız: ' + p.name + ' • ' + openModCount + '/12 Modül Aktif';
+      if (prev) {
+        prev.innerHTML = (data && data.sbId && MOD_PREVIEWS[data.sbId])
+          ? MOD_PREVIEWS[data.sbId]
+          : '<div style="font-size:10.5px;font-weight:700;color:#6ee7b7;letter-spacing:0.06em;margin-bottom:4px;">ANINDA AKTİVASYON • VERİ KAYBI YOK</div><div style="font-size:12px;color:#e2e8f0;">Sınırsız danışan kapasitesi, özel logolu A4 PDF ve seçili klinik modüller ödeme onayında anında açılır.</div>';
+      }
+
+      var opt1 = document.getElementById('dk-plm-opt-target');
+      if (opt1) {
+        if (targetPkg === 'baslangic') {
+          opt1.setAttribute('data-upg-slug', 'baslangic');
+          opt1.onclick = function() { window.dkSelectUpgradeOption('baslangic'); };
+          opt1.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;"><strong style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:15px;color:#0f172a;">Kalfa Başlangıç</strong><strong style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:16px;color:#059669;">₺1.250 / Ay</strong></div><div style="font-size:12px;color:#475569;">Sınırsız Danışan • 6/12 Çekirdek Modül (Planlayıcı, Türkomp, Anamnez, Pazar Listesi, A4 PDF)</div>';
+          opt1.style.display = 'block';
+        } else if (targetPkg === 'profesyonel') {
+          opt1.setAttribute('data-upg-slug', 'profesyonel');
+          opt1.onclick = function() { window.dkSelectUpgradeOption('profesyonel'); };
+          opt1.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;"><strong style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:15px;color:#0f172a;">Kalfa Profesyonel</strong><strong style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:16px;color:#059669;">₺2.200 / Ay</strong></div><div style="font-size:12px;color:#475569;">Sınırsız Danışan • 9/12 Gelişmiş Modül (Biyokimya &amp; HOMA-IR, BIA Grafikleri, Randevu, Excel/CSV)</div>';
+          opt1.style.display = 'block';
+        } else {
+          opt1.style.display = 'none';
         }
-        upgBtn.href = 'odeme.html?paket=' + encodeURIComponent(targetPkg) + '&mode=upgrade';
       }
 
+      window.dkSelectUpgradeOption(targetPkg);
       ov.style.display = 'flex';
     }
 
@@ -5386,25 +5505,54 @@ a.dk-brand-pod, .dk-brand-pod {
 
     function syncSidebarUI() {
       var p = getPlan();
+      var openMods = 12 - (p.lockedModules ? p.lockedModules.length : 0);
       var lt = document.getElementById('dk-sidebar-license-tier');
-      if (lt) lt.textContent = p.badge;
-      var qBadge = document.getElementById('dk-sidebar-free-quota');
+      if (lt) lt.textContent = p.name;
+      var mc = document.getElementById('dk-sb-mod-count');
+      if (mc) mc.textContent = openMods + '/12 Modül';
+
+      var freeBars = document.getElementById('dk-sb-free-bars');
+      var paidSt = document.getElementById('dk-sb-paid-status');
+      var upgCta = document.getElementById('dk-sb-upg-cta');
+      var corpSeal = document.getElementById('dk-sb-corp-seal');
+
       if (isFreePlan()) {
         var remExp = Math.max(0, 3 - getFreeExportCount());
         var usedCli = Math.min(3, getFreeCreatedClientsCount());
-        if (!qBadge && lt && lt.parentElement) {
-          qBadge = document.createElement('div');
-          qBadge.id = 'dk-sidebar-free-quota';
-          qBadge.style.cssText = 'margin-top:6px;padding:6px 9px;border-radius:8px;background:#ecfdf5;border:1px solid rgba(5,150,105,0.22);font-size:11px;font-weight:700;color:#065f46;line-height:1.4;';
-          lt.parentElement.appendChild(qBadge);
-        }
-        if (qBadge) {
-          qBadge.style.display = 'block';
-          qBadge.textContent = 'Kalan Ücretsiz Çıktı: ' + remExp + ' / 3 | Danışan Hakkı: ' + usedCli + ' / 3';
-        }
-      } else if (qBadge) {
-        qBadge.style.display = 'none';
+        if (freeBars) freeBars.style.display = 'flex';
+        if (paidSt) paidSt.style.display = 'none';
+        var cv = document.getElementById('dk-sb-client-val');
+        var cb = document.getElementById('dk-sb-client-bar');
+        var ev = document.getElementById('dk-sb-export-val');
+        var eb = document.getElementById('dk-sb-export-bar');
+        if (cv) cv.textContent = usedCli + ' / 3';
+        if (cb) cb.style.width = Math.round((usedCli / 3) * 100) + '%';
+        if (ev) ev.textContent = remExp + ' / 3';
+        if (eb) eb.style.width = Math.round((remExp / 3) * 100) + '%';
+      } else {
+        if (freeBars) freeBars.style.display = 'none';
+        if (paidSt) paidSt.style.display = 'flex';
       }
+
+      if (p.slug === 'kurumsal') {
+        if (upgCta) upgCta.style.display = 'none';
+        if (corpSeal) corpSeal.style.display = 'block';
+      } else {
+        if (upgCta) upgCta.style.display = 'block';
+        if (corpSeal) corpSeal.style.display = 'none';
+      }
+
+      try {
+        var rawAcc = localStorage.getItem('dk_account');
+        var acc = rawAcc ? JSON.parse(rawAcc) : null;
+        var spEl = document.getElementById('dk-sidebar-specialist-name');
+        var cnEl = document.getElementById('dk-sidebar-center-name');
+        if (acc) {
+          if (cnEl && acc.centerName) cnEl.textContent = acc.centerName;
+          if (spEl && (acc.fullName || acc.name)) spEl.textContent = acc.fullName || acc.name;
+        }
+      } catch (se) {}
+
       var lockSvg = '<svg class="dk-sb-lock-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;opacity:0.65;flex-shrink:0;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
       document.querySelectorAll('#dk-panel-sidebar .dk-sb-btn[data-sb-id]').forEach(function(btn) {
         var existingLock = btn.querySelector('.dk-sb-lock-ico');
@@ -5469,21 +5617,43 @@ a.dk-brand-pod, .dk-brand-pod {
   });
 </script>
 
-<!-- PAKET KAPASİTE & MODÜL YÜKSELTME MODALI (ZÜMRÜT & İNCİ) -->
-<div id="dk-plan-limit-modal" onclick="if(event.target===this && window.DKPlanGuard)window.DKPlanGuard.closeUpgradeModal()" style="display:none;position:fixed;inset:0;z-index:10080;background:rgba(15,23,42,0.58);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:20px;">
-  <div style="width:480px;max-width:95vw;background:#ffffff;border:1px solid rgba(15,23,42,0.09);border-radius:24px;padding:30px 28px;box-shadow:0 32px 72px -18px rgba(15,23,42,0.28);text-align:left;font-family:'Inter',sans-serif;">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-      <span id="dk-plm-kicker" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.08em;color:#059669;background:#ecfdf5;border:1px solid rgba(5,150,105,0.22);padding:5px 11px;border-radius:999px;">PAKET YÜKSELTME</span>
-      <button type="button" onclick="window.DKPlanGuard && window.DKPlanGuard.closeUpgradeModal()" aria-label="Kapat" style="width:32px;height:32px;border-radius:9px;border:1px solid #e2e8f0;background:#f8fafc;color:#475569;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
+<!-- İKİ BÖLMELİ AMİRAL GEMİSİ MODÜL YÜKSELTME MODALI -->
+<div id="dk-plan-limit-modal" onclick="if(event.target===this && window.DKPlanGuard)window.DKPlanGuard.closeUpgradeModal()" style="display:none;position:fixed;inset:0;z-index:10080;background:rgba(2,17,13,0.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:18px;">
+  <div style="width:680px;max-width:96vw;max-height:92vh;overflow-y:auto;background:#ffffff;border-radius:26px;overflow-x:hidden;box-shadow:0 32px 72px -16px rgba(2,17,13,0.55);text-align:left;font-family:'Inter',sans-serif;">
+    <!-- ÜST VİTRİN: KOYU ZÜMRÜT-OBSİDYEN HEADER -->
+    <div style="background:radial-gradient(circle at 85% 20%, #0d5c46 0%, #04241b 60%, #02110d 100%);color:#ffffff;padding:26px 30px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+        <span id="dk-plm-kicker" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:0.09em;color:#fde68a;background:rgba(245,158,11,0.18);border:1px solid rgba(251,191,36,0.4);padding:5px 12px;border-radius:999px;">KALFA PROFESYONEL MODÜLÜ</span>
+        <button type="button" onclick="window.DKPlanGuard && window.DKPlanGuard.closeUpgradeModal()" aria-label="Kapat" style="width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.08);color:#ffffff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:16px;">&times;</button>
+      </div>
+      <h3 id="dk-plm-title" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#ffffff;margin:0 0 8px;line-height:1.25;letter-spacing:-0.02em;"></h3>
+      <p id="dk-plm-desc" style="font-size:13.5px;line-height:1.55;color:rgba(255,255,255,0.8);margin:0 0 16px;"></p>
+      <div id="dk-plm-preview" style="background:rgba(255,255,255,0.07);border:1px solid rgba(110,231,183,0.22);border-radius:14px;padding:12px 14px;"></div>
     </div>
-    <h3 id="dk-plm-title" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;color:#0f172a;margin:0 0 10px;line-height:1.25;"></h3>
-    <p id="dk-plm-desc" style="font-size:14px;line-height:1.6;color:#475569;margin:0 0 16px;"></p>
-    <div id="dk-plm-meta" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:11px 14px;font-size:12.5px;font-weight:700;color:#0f172a;margin-bottom:20px;"></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;">
-      <a id="dk-plm-upgrade-link" href="odeme.html?paket=kurumsal&mode=upgrade" style="flex:1;min-width:170px;background:#059669;color:#ffffff;text-decoration:none;height:44px;border-radius:12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;">Güvenli Kartla Yükselt →</a>
-      <button type="button" onclick="window.DKPlanGuard && window.DKPlanGuard.closeUpgradeModal()" style="height:44px;padding:0 18px;border-radius:12px;border:1px solid #cbd5e1;background:#ffffff;color:#334155;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;">Kapat</button>
+
+    <!-- ALT SEÇİM & KARŞILAŞTIRMA ALANI -->
+    <div style="padding:24px 30px 26px;">
+      <div id="dk-plm-meta" style="font-size:12px;font-weight:700;color:#065f46;background:#ecfdf5;border:1px solid rgba(5,150,105,0.2);border-radius:10px;padding:8px 13px;margin-bottom:16px;"></div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;">
+        <div id="dk-plm-opt-target" class="dk-plm-opt" data-upg-slug="profesyonel" onclick="window.dkSelectUpgradeOption('profesyonel')" style="border-radius:15px;padding:15px 18px;cursor:pointer;transition:all 0.18s ease;"></div>
+        <div id="dk-plm-opt-kurumsal" class="dk-plm-opt" data-upg-slug="kurumsal" onclick="window.dkSelectUpgradeOption('kurumsal')" style="border-radius:15px;padding:15px 18px;cursor:pointer;border:1.5px solid #e2e8f0;background:#ffffff;transition:all 0.18s ease;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;color:#0f172a;">Kalfa Kurumsal</strong>
+              <span style="font-size:9.5px;font-weight:800;color:#ffffff;background:linear-gradient(135deg,#059669 0%,#b45309 100%);padding:2px 8px;border-radius:999px;">ÖNERİLEN • 12/12</span>
+            </div>
+            <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;color:#059669;">₺3.300 / Ay</strong>
+          </div>
+          <div style="font-size:12px;color:#475569;">Tüm klinik, randevu, tahsilat ve büyüme modüllerini tek seferde sınırsız danışanla açın.</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <button type="button" id="dk-plm-upgrade-link" onclick="window.dkGoToUpgradeCheckout()" style="flex:1;min-width:210px;background:linear-gradient(135deg,#059669 0%,#047857 100%);color:#ffffff;border:none;height:46px;border-radius:12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 12px 26px -8px rgba(5,150,105,0.45);">Seçili Paketle Ödemeye Geç &rarr;</button>
+        <a href="fiyatlar.html" style="height:46px;padding:0 16px;border-radius:12px;border:1px solid #cbd5e1;background:#ffffff;color:#334155;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;">Tüm Paketleri Karşılaştır</a>
+      </div>
+      <div style="margin-top:12px;text-align:center;font-size:11.5px;color:#64748b;font-weight:600;">3D Secure Güvenli Ödeme • Mevcut Danışan Verileriniz Korunur • 14 Gün İade Güvencesi</div>
     </div>
   </div>
 </div>
@@ -13362,6 +13532,33 @@ function confirmAndTerminateSession() {
   }, 1150);
 }
 
+window.dkDownloadQuickJsonBackup = function(btn) {
+  try {
+    var payload = {
+      exportedAt: new Date().toISOString(),
+      source: 'DiyetKalfa Yerel Kasa',
+      clients: JSON.parse(localStorage.getItem('diyetkalfa_clients') || '[]'),
+      profile: JSON.parse(localStorage.getItem('diyetkalfa_clinic_profile') || '{}'),
+      appointments: JSON.parse(localStorage.getItem('diyetkalfa_appointments') || '[]')
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'diyetkalfa-yedek-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    if (btn) {
+      btn.innerHTML = '✓ JSON Yedek İndirildi';
+      btn.style.background = '#ecfdf5';
+      btn.style.color = '#065f46';
+      btn.style.borderColor = '#059669';
+    }
+  } catch (e) {}
+};
+
 function lockApplication() {
   if (window.__dkLogoutTimer) {
     clearTimeout(window.__dkLogoutTimer);
@@ -13375,30 +13572,57 @@ function lockApplication() {
     var st = document.createElement('style');
     st.id = 'dk-logout-modal-css';
     st.textContent =
-      '#dk-logout-overlay{position:fixed;inset:0;z-index:10060;background:rgba(15,23,42,0.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px;transition:opacity 0.25s cubic-bezier(0.22,1,0.36,1);}' +
-      '.dk-logout-confirm-card{max-width:440px;width:calc(100% - 32px);background:#ffffff;border:1px solid rgba(15,23,42,0.08);border-radius:24px;padding:32px;box-shadow:0 32px 72px -16px rgba(15,23,42,0.25);transition:opacity 0.28s cubic-bezier(0.22,1,0.36,1),transform 0.28s cubic-bezier(0.22,1,0.36,1);}' +
-      '.dk-logout-btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px;}' +
-      '.dk-logout-btn-cancel{height:46px;border-radius:12px;background:#ffffff;border:1.5px solid #cbd5e1;color:#334155;font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:border-color 0.2s ease,background-color 0.2s ease;}' +
+      '#dk-logout-overlay{position:fixed;inset:0;z-index:10060;background:rgba(2,17,13,0.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px;transition:opacity 0.25s cubic-bezier(0.22,1,0.36,1);}' +
+      '.dk-logout-confirm-card{max-width:480px;width:calc(100% - 24px);background:#ffffff;border:1px solid rgba(15,23,42,0.08);border-radius:24px;overflow:hidden;box-shadow:0 28px 64px -16px rgba(2,17,13,0.5);transition:opacity 0.28s cubic-bezier(0.22,1,0.36,1),transform 0.28s cubic-bezier(0.22,1,0.36,1);}' +
+      '.dk-logout-btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;}' +
+      '.dk-logout-btn-cancel{height:46px;border-radius:12px;background:#ffffff;border:1.5px solid #cbd5e1;color:#334155;font-family:"Plus Jakarta Sans",sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;transition:border-color 0.2s ease,background-color 0.2s ease;}' +
       '.dk-logout-btn-cancel:hover{border-color:#94a3b8;background:#f8fafc;}' +
-      '.dk-logout-btn-confirm{height:46px;border-radius:12px;background:#0f172a;border:none;color:#ffffff;font-family:"Plus Jakarta Sans",sans-serif;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px -6px rgba(15,23,42,0.35);transition:background-color 0.2s ease,transform 0.2s ease;}' +
-      '.dk-logout-btn-confirm:hover{background:#dc2626;transform:translateY(-1px);}' +
+      '.dk-logout-btn-confirm{height:46px;border-radius:12px;background:linear-gradient(135deg,#04241b 0%,#991b1b 100%);border:none;color:#ffffff;font-family:"Plus Jakarta Sans",sans-serif;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px -6px rgba(153,27,27,0.35);transition:filter 0.2s ease,transform 0.2s ease;}' +
+      '.dk-logout-btn-confirm:hover{filter:brightness(1.08);transform:translateY(-1px);}' +
       '@media(max-width:520px){.dk-logout-btn-grid{grid-template-columns:1fr;}}';
     document.head.appendChild(st);
   }
+
+  var activeEmail = 'Aktif Çalışma Alanı';
+  var clientCount = 0;
+  try {
+    var acc = JSON.parse(localStorage.getItem('dk_account') || 'null');
+    if (acc && acc.email) activeEmail = acc.email;
+    else if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.getActiveSession === 'function') {
+      var s = window.DiyetKalfaDB.getActiveSession();
+      if (s && s.email) activeEmail = s.email;
+    }
+    var cl = JSON.parse(localStorage.getItem('diyetkalfa_clients') || '[]');
+    if (Array.isArray(cl)) clientCount = cl.length;
+  } catch (e) {}
 
   var overlay = document.createElement('div');
   overlay.id = 'dk-logout-overlay';
   overlay.onclick = function(e) { if (e.target === overlay) closeLogoutConfirmModal(); };
   overlay.innerHTML =
     '<div id="dk-logout-modal-card" class="dk-logout-confirm-card">' +
-      '<div style="width:48px;height:48px;border-radius:14px;background:#f8fafc;border:1px solid #e2e8f0;color:#0f172a;display:flex;align-items:center;justify-content:center;margin-bottom:18px;">' +
-        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>' +
+      '<div style="background:radial-gradient(circle at 85% 15%, #0b4f3c 0%, #04241b 65%, #02110d 100%);color:#ffffff;padding:24px 28px;">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">' +
+          '<span style="display:inline-flex;align-items:center;gap:6px;font-family:\'Plus Jakarta Sans\',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:0.08em;color:#6ee7b7;background:rgba(16,185,129,0.16);border:1px solid rgba(110,231,183,0.3);padding:4px 11px;border-radius:999px;">' +
+            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' +
+            '<span>6698 KVKK YEREL KASA KORUMASI</span>' +
+          '</span>' +
+          '<button type="button" onclick="closeLogoutConfirmModal()" aria-label="Kapat" style="width:32px;height:32px;border-radius:9px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.08);color:#ffffff;cursor:pointer;font-size:16px;">&times;</button>' +
+        '</div>' +
+        '<h2 style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:21px;font-weight:800;color:#ffffff;margin:0;line-height:1.25;">Çalışma Alanını Kilitle ve Çıkış Yap</h2>' +
       '</div>' +
-      '<h2 style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:20px;font-weight:800;color:#0f172a;margin:0 0 10px;line-height:1.3;">Çıkış Yapmak İstediğinize Emin Misiniz?</h2>' +
-      '<p style="font-family:\'Inter\',sans-serif;font-size:14px;line-height:1.6;color:#475569;margin:0;">Oturumunuz sonlandırıldığında yönetim paneli kilitlenir. Cihazınızdaki yerel bellekte kayıtlı danışan ve beslenme planı verileriniz silinmez; yeniden giriş yaptığınızda kaldığınız yerden devam edebilirsiniz.</p>' +
-      '<div class="dk-logout-btn-grid">' +
-        '<button type="button" id="dk-logout-cancel-btn" class="dk-logout-btn-cancel" onclick="closeLogoutConfirmModal()">Vazgeç</button>' +
-        '<button type="button" id="dk-logout-confirm-btn" class="dk-logout-btn-confirm" onclick="confirmAndTerminateSession()">Oturumu Sonlandır</button>' +
+      '<div style="padding:24px 28px 26px;">' +
+        '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:13px 15px;margin-bottom:14px;display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#334155;">' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;"><span>Aktif Hesap:</span><strong style="color:#0f172a;">' + activeEmail + '</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;"><span>Kayıtlı Danışan:</span><strong style="color:#0f172a;">' + clientCount + ' Kayıt</strong></div>' +
+          '<div style="display:flex;justify-content:space-between;gap:8px;"><span>Yerel Kasa Durumu:</span><strong style="color:#059669;">Tüm Veriler Cihazınızda Güvende</strong></div>' +
+        '</div>' +
+        '<p style="font-family:\'Inter\',sans-serif;font-size:13.5px;line-height:1.6;color:#475569;margin:0 0 14px;">Oturumunuz kapatıldığında yönetim paneli yetkisiz erişime karşı kilitlenir. Yerel bellekteki danışan kayıtlarınız ve 7 günlük beslenme planlarınız silinmez; yeniden giriş yaptığınızda kaldığınız yerden devam edebilirsiniz.</p>' +
+        '<button type="button" onclick="window.dkDownloadQuickJsonBackup(this)" style="width:100%;padding:10px 14px;border-radius:11px;border:1px dashed #cbd5e1;background:#ffffff;color:#0f172a;font-family:\'Plus Jakarta Sans\',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;transition:all 0.18s ease;">Çıkmadan Önce JSON Yedek İndir &darr;</button>' +
+        '<div class="dk-logout-btn-grid">' +
+          '<button type="button" id="dk-logout-cancel-btn" class="dk-logout-btn-cancel" onclick="closeLogoutConfirmModal()">Panele Dön</button>' +
+          '<button type="button" id="dk-logout-confirm-btn" class="dk-logout-btn-confirm" onclick="confirmAndTerminateSession()">Güvenli Çıkış Yap &rarr;</button>' +
+        '</div>' +
       '</div>' +
     '</div>';
   document.body.appendChild(overlay);
@@ -15069,8 +15293,8 @@ window.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 <script src="diyetkalfa_luxury_ui.js"></script>
-  <script src="diyetkalfa_legal_modal.js?v=20261215h"></script>
-<script src="dk-kalfa-assistant.js?v=20261215h"></script>
+  <script src="diyetkalfa_legal_modal.js?v=20261215i"></script>
+<script src="dk-kalfa-assistant.js?v=20261215i"></script>
   <script src="diyetkalfa_foods_12k.js"></script>
   <script src="diyetkalfa_clinical_suite.js?v=20261213x"></script>
 <style id="dk-panel-production-overhaul">

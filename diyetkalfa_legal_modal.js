@@ -788,10 +788,7 @@
       '.dk-lf-links a { color: #cbd5e1 !important; text-decoration: none !important; font-size: 13.5px !important; font-weight: 500 !important; transition: color 0.18s ease !important; }\n' +
       '.dk-lf-links a:hover { color: #6ee7b7 !important; }\n' +
       '.dk-lf-brand-desc { font-size: 13.5px !important; line-height: 1.6 !important; color: #94a3b8 !important; margin: 14px 0 16px !important; max-width: 340px !important; }\n' +
-      '@keyframes dkPulseGreen { 0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.55); } 50% { box-shadow: 0 0 0 6px rgba(16,185,129,0); } }\n' +
-      '.dk-lf-status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(16,185,129,0.12); border: 1px solid rgba(52,211,153,0.28); font-size: 11.5px; font-weight: 700; color: #6ee7b7; margin-bottom: 12px; }\n' +
-      '.dk-lf-status-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; animation: dkPulseGreen 2s infinite; }\n' +
-      '.dk-lf-badges { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; }\n' +
+      '.dk-lf-badges { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; margin-top: 4px !important; }\n' +
       '.dk-lf-badge { font-size: 11px !important; font-weight: 700 !important; color: #e2e8f0 !important; background: rgba(255,255,255,0.06) !important; border: 1px solid rgba(255,255,255,0.14) !important; padding: 5px 10px !important; border-radius: 8px !important; }\n' +
       '.dk-lf-legal-box { background: rgba(255,255,255,0.04) !important; border: 1px solid rgba(255,255,255,0.1) !important; border-radius: 14px !important; padding: 14px 18px !important; font-size: 12px !important; line-height: 1.6 !important; color: #94a3b8 !important; margin-bottom: 20px !important; }\n' +
       '.dk-lf-legal-box strong { color: #e2e8f0 !important; }\n' +
@@ -1127,7 +1124,6 @@
           '<div>' +
             '<a href="index.html" class="dk-brand-lockup-link"><img src="logo-emblem.png?v=202612" alt="DiyetKalfa" class="dk-logo-processed" style="height:36px;width:auto;"><span class="dk-brand-lockup-text"><span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span></span></a>' +
             '<p class="dk-lf-brand-desc">Beslenme uzmanları ve danışmanlık merkezleri için DSÖ 2024 ve TÜBER bilimsel kılavuzları ile Türkomp verileri baz alınarak geliştirilmiş yeni nesil beslenme planlama ve merkez yönetim platformu.</p>' +
-            '<div class="dk-lf-status"><span class="dk-lf-status-dot" aria-hidden="true"></span><span>Sistem Durumu: Tüm Servisler Aktif (%99.9)</span></div>' +
             '<div class="dk-lf-badges">' +
               '<span class="dk-lf-badge">6698 KVKK Yerel Kasa</span>' +
               '<span class="dk-lf-badge">Kaynak: DSÖ 2024 &amp; Türkomp</span>' +
