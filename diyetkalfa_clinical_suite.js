@@ -1162,8 +1162,13 @@
       const container = document.getElementById('food-cards-container');
       const counterEl = document.getElementById('food-counter-badge');
       const allBtnSpan = document.querySelector('.food-cat-btn[data-cat="all"] span');
+      const totalFormatted = ALL_FOODS.length.toLocaleString('tr-TR');
       if (allBtnSpan) {
-        allBtnSpan.textContent = 'Tümü (13.440+)';
+        allBtnSpan.textContent = `Tümü (${totalFormatted})`;
+      }
+      const searchInputEl = document.getElementById('food-search-query');
+      if (searchInputEl) {
+        searchInputEl.placeholder = `${totalFormatted} besin içinde ara (mercimek, kinoa, somon, siyez, ezine, kefir, matcha...)`;
       }
       if (!container) return;
 

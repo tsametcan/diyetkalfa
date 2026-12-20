@@ -1522,11 +1522,11 @@
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 8px;
     margin-top: 28px;
   }
   .dk-enc-pill {
-    padding: 10px 18px;
+    padding: 8px 14px;
     border-radius: 999px;
     border: 1.5px solid #cbd5e1;
     background: #ffffff;
@@ -1534,6 +1534,7 @@
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 13px;
     font-weight: 700;
+    white-space: nowrap;
     cursor: pointer;
     transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -1974,10 +1975,10 @@
 
   <!-- BÖLÜM 3: 12 MODÜLLÜ DETAYLI PLATFORM ANSİKLOPEDİSİ -->
   <section id="dk-module-encyclopedia" class="dk-ops-section" aria-labelledby="oz-ops-heading">
-    <div style="text-align:center;max-width:760px;margin:0 auto;">
+    <div style="text-align:center;max-width:1100px;margin:0 auto;">
       <div class="dk-oz-eyebrow" style="margin-bottom:10px;">MODÜL ANSİKLOPEDİSİ</div>
       <h2 id="oz-ops-heading" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(24px,2.8vw,34px);font-weight:800;color:#0f172a;margin:0 0 10px;">Yönetim Panelindeki Tüm 12 Entegre Modül</h2>
-      <p style="font-size:15px;color:#475569;margin:0;">Beslenme planlamadan biyokimya takibine, yerel veri kasasından kurumsal A4 PDF çıktısına kadar platformda yer alan her modülü kategoriye göre inceleyin.</p>
+      <p style="font-size:15px;color:#475569;margin:0 auto;max-width:760px;">Beslenme planlamadan biyokimya takibine, yerel veri kasasından kurumsal A4 PDF çıktısına kadar platformda yer alan her modülü kategoriye göre inceleyin.</p>
 
       <div class="dk-enc-filters" role="tablist" aria-label="Modül Kategorileri">
         <button type="button" class="dk-enc-pill is-active" data-cat="all" onclick="dkOzFilterModules('all', this)">Tümü (12)</button>
@@ -3222,7 +3223,7 @@
   <div class="dk-lf-inner">
     <div class="dk-lf-grid">
       <div>
-        <a href="index.html" style="display:inline-flex;align-items:center;"><img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:40px;width:auto;"></a>
+        <a href="index.html" class="dk-brand-lockup-link" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;"><img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" class="dk-logo-processed" style="height:36px;width:auto;object-fit:contain;"><span class="dk-brand-lockup-text" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.025em;"><span style="color:#ffffff;">Diyet</span><span style="color:#34d399;">Kalfa</span></span></a>
         <p class="dk-lf-brand-desc">Beslenme uzmanları ve danışmanlık merkezleri için DSÖ 2024 ve TÜBER bilimsel kılavuzları ile Türkomp verileri baz alınarak geliştirilmiş yeni nesil beslenme planlama ve merkez yönetim platformu.</p>
         <div class="dk-lf-badges">
           <span class="dk-lf-badge">KVKK Uyumlu Altyapı</span>

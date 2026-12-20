@@ -720,7 +720,7 @@
       'img[src*="logo-emblem.png?v=20261215"], .dk-embossed-logo { background: transparent !important; border: none !important; box-shadow: none !important; filter: none !important; object-fit: contain !important; transition: transform 0.25s ease !important; }\n' +
       'header.app-header.dk-top-architecture .dk-embossed-logo, header.app-header.dk-top-architecture .dk-brand-pod img { height: 40px !important; max-height: 40px !important; width: auto !important; display: block !important; mix-blend-mode: multiply; }\n' +
       '#dk-panel-sidebar img[src*="logo-emblem.png?v=20261215"], #dk-panel-sidebar img.dk-logo-processed { height: 38px !important; max-height: 38px !important; width: auto !important; mix-blend-mode: multiply; }\n' +
-      'footer.dk-light-footer img[src*="logo-emblem.png?v=20261215"], footer.dk-light-footer img.dk-logo-processed { height: 44px !important; max-height: 44px !important; width: auto !important; mix-blend-mode: multiply; }\n' +
+      'footer.dk-light-footer img[src*="logo-emblem.png?v=20261215"], footer.dk-light-footer img.dk-logo-processed { height: 36px !important; max-height: 36px !important; width: auto !important; object-fit: contain !important; mix-blend-mode: normal !important; }\n' +
       'img.dk-logo-processed { mix-blend-mode: normal !important; }\n' +
       '.dk-brand-lockup-link { display: inline-flex !important; align-items: center !important; gap: 10px !important; text-decoration: none !important; background: transparent !important; border: none !important; box-shadow: none !important; transition: transform 0.25s ease !important; }\n' +
       '.dk-brand-lockup-link:hover { transform: scale(1.02) !important; }\n' +
@@ -912,7 +912,7 @@
         catsHtml +
         '<aside class="dk-mega-aside">' +
           '<div>' +
-            '<span class="dk-mega-aside-tag">TEK LİSANS | TAM YETKİ</span>' +
+            '<span class="dk-mega-aside-tag">TEK PAKET | TAM YETKİ</span>' +
             '<h3 class="dk-mega-aside-title">12 Modülün Tamamı Tek Panelde</h3>' +
             '<p class="dk-mega-aside-desc">Ayrı eklenti ücreti olmadan beslenme planlamadan tahsilat takibine tüm altyapıyı tek merkezden yönetin.</p>' +
           '</div>' +

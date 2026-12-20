@@ -707,22 +707,31 @@
   .dk-demo-workspace {
     padding: 26px 28px;
   }
+  .dk-demo-day-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
   .dk-demo-day-pills {
     display: flex;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
   .dk-demo-day-btn {
-    height: 36px;
-    padding: 0 14px;
+    height: auto;
+    padding: 7px 10px;
     border-radius: 10px;
     border: 1px solid #e2e8f0;
     background: #f8fafc;
     color: #475569;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
     transition: all 0.2s ease;
   }
@@ -801,7 +810,7 @@
     <section class="dk-demo-stage" aria-label="Canlı Senaryo Simülatörü">
       <div class="dk-demo-scenario-bar">
         <div class="dk-demo-scenario-tabs" role="tablist" aria-label="Danışan Senaryoları">
-          <button type="button" class="dk-demo-sc-btn is-active" data-sc="insulin" onclick="dkDemoSelectScenario('insulin')">İnsülin Direnci &amp; Düşük GI</button>
+          <button type="button" class="dk-demo-sc-btn is-active" data-sc="insulin" onclick="dkDemoSelectScenario('insulin')">İnsülin Direnci &amp; Düşük Gİ</button>
           <button type="button" class="dk-demo-sc-btn" data-sc="weightloss" onclick="dkDemoSelectScenario('weightloss')">Sağlıklı Kilo Verme</button>
           <button type="button" class="dk-demo-sc-btn" data-sc="athlete" onclick="dkDemoSelectScenario('athlete')">Sporcu &amp; Yüksek Protein</button>
         </div>
@@ -836,6 +845,10 @@
         </aside>
 
         <div class="dk-demo-workspace">
+          <div class="dk-demo-day-toolbar">
+            <span style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.06em;color:#64748b;text-transform:uppercase;">7 Günlük Program Takvimi</span>
+            <button type="button" class="dk-demo-day-btn" onclick="dkDemoRefreshWeek()" style="background:#ecfdf5;color:#065f46;border-color:rgba(5,150,105,0.35);font-weight:700;">&#8635; 7 Günlük Menüyü Yenile</button>
+          </div>
           <div id="demo-day-pills" class="dk-demo-day-pills" role="tablist" aria-label="7 Günlük Program Günleri"></div>
           <div id="demo-meal-list" class="dk-demo-meal-list"></div>
         </div>
@@ -864,7 +877,7 @@
     var DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
     var SCENARIOS = {
       insulin: {
-        title: 'İnsülin Direnci & Düşük GI',
+        title: 'İnsülin Direnci & Düşük Gİ',
         sub: '36 Yaş, Kadın | HOMA-IR: 3.1 | Glisemik yükü kontrollü, yüksek lifli Türk mutfağı programı.',
         kcal: '1.550 kcal', water: '2.6 L', salt: '3,4 g', fiber: '32 g',
         macros: 'Karbonhidrat %40 (155g) | Protein %28 (108g) | Yağ %32 (55g)',
@@ -873,7 +886,7 @@
             { slot: 'KAHVALTI | 08:30', kcal: 360, title: 'Ispanaklı & Lor Peynirli Tava Omleti & Zeytin', desc: '2 yumurta, taze ıspanak, 45g lor peyniri, 5 zeytin, bol domates ve salatalık.' },
             { slot: 'ARA ÖĞÜN | 11:00', kcal: 135, title: '1 Su Bardağı Sade Kefir & 2 Tam Ceviz İçi', desc: 'Probiyotik destek ve omega-3 yağ asitleriyle glisemik denge.' },
             { slot: 'ÖĞLE | 13:30', kcal: 420, title: 'Zeytinyağlı Yeşil Mercimek Yemeği, Cacık & Mevsim Salata', desc: '6 YK yeşil mercimek yemeği, 1 kase naneli cacık ve bol limonlu yeşil salata.' },
-            { slot: 'İKİNDİ | 16:30', kcal: 140, title: '1 Küçük Yeşil Elma & 10 Çiğ Badem & Tarçın', desc: 'Akşam yemeği öncesi kan şekeri düşüşünü önleyen düşük GI ara öğün.' },
+            { slot: 'İKİNDİ | 16:30', kcal: 140, title: '1 Küçük Yeşil Elma & 10 Çiğ Badem & Tarçın', desc: 'Akşam yemeği öncesi kan şekeri düşüşünü önleyen düşük Gİ ara öğün.' },
             { slot: 'AKŞAM | 19:30', kcal: 395, title: 'Fırında Izgara Levrek & Bol Roka Salatası', desc: '150g fırın levrek, limonlu roka, marul ve 1 tatlı kaşığı zeytinyağı.' }
           ],
           [
@@ -983,7 +996,7 @@
       var pills = document.getElementById('demo-day-pills');
       pills.innerHTML = DAYS.map(function(d, idx) {
         return '<button type="button" class="dk-demo-day-btn' + (idx === activeDay ? ' is-active' : '') + '" onclick="dkDemoSelectDay(' + idx + ')">' + (idx + 1) + '. Gün (' + d + ')</button>';
-      }).join('') + '<button type="button" class="dk-demo-day-btn" onclick="dkDemoRefreshWeek()" style="margin-left:auto;background:#ecfdf5;color:#065f46;border-color:rgba(5,150,105,0.35);font-weight:800;">↻ 7 Günlük Menüyü Yenile</button>';
+      }).join('');
 
       var list = document.getElementById('demo-meal-list');
       list.innerHTML = getDayMeals(activeSc, activeDay).map(function(m) {
@@ -1063,7 +1076,7 @@
   <div class="dk-lf-inner">
     <div class="dk-lf-grid">
       <div>
-        <a href="index.html" style="display:inline-flex;align-items:center;"><img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:40px;width:auto;"></a>
+        <a href="index.html" class="dk-brand-lockup-link" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;"><img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" class="dk-logo-processed" style="height:36px;width:auto;object-fit:contain;"><span class="dk-brand-lockup-text" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.025em;"><span style="color:#ffffff;">Diyet</span><span style="color:#34d399;">Kalfa</span></span></a>
         <p class="dk-lf-brand-desc">Beslenme uzmanları ve danışmanlık merkezleri için DSÖ 2024 ve TÜBER bilimsel kılavuzları ile Türkomp verileri baz alınarak geliştirilmiş yeni nesil beslenme planlama ve merkez yönetim platformu.</p>
         <div class="dk-lf-badges">
           <span class="dk-lf-badge">KVKK Uyumlu Altyapı</span>
