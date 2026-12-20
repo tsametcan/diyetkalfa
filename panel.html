@@ -72,7 +72,7 @@
   <script src="diyetkalfa_notify.js"></script>
   <script src="dk-license.js"></script>
   <script src="dk-reels-engine.js?v=20261213x"></script>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261215b">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261220">
   <script>
     (function dkPanelRouteGuard() {
       try {
@@ -2754,70 +2754,314 @@ a.dk-brand-pod, .dk-brand-pod {
     }
   }
   .dk-panel-main, .dk-panel-content, main, .app-main { padding-bottom: 96px !important; }
-  .dk-sb-cmd-card {
-    margin-top: 12px;
-    border-radius: 16px;
-    padding: 14px 16px;
-    background: linear-gradient(145deg, #063729 0%, #031c15 100%);
+  .dk-sb-identity-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .dk-sb-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: linear-gradient(145deg, #065f46 0%, #022c22 100%);
     color: #ffffff;
-    border: 1px solid rgba(110, 231, 183, 0.2);
-    box-shadow: 0 10px 24px -8px rgba(3, 28, 21, 0.35);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px -2px rgba(2, 44, 34, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .dk-sb-identity-meta {
+    min-width: 0;
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 1px;
   }
-  .dk-sb-cmd-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-  .dk-sb-cmd-tier { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12.5px; font-weight: 800; color: #ffffff !important; cursor: pointer; background: none; border: none; padding: 0; text-align: left; }
-  .dk-sb-cmd-modpill { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; color: #ecfdf5 !important; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(110, 231, 183, 0.45); padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
-  .dk-sb-cmd-modpill.is-gold { background: rgba(245, 158, 11, 0.18); border-color: rgba(251, 191, 36, 0.55); color: #fef3c7 !important; }
-  .dk-sb-cmd-dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; flex-shrink: 0; }
-  .dk-sb-cmd-modpill.is-gold .dk-sb-cmd-dot { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
-  .dk-sb-seg-bar { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; margin: 2px 0 2px; }
-  .dk-sb-seg-item { height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.14); transition: background 0.25s ease; }
+  .dk-sb-identity-center {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dk-sb-identity-spec {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: #64748b;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dk-sb-cmd-card {
+    margin-top: 12px;
+    border-radius: 18px;
+    padding: 16px;
+    background: radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.22) 0%, transparent 55%), linear-gradient(155deg, #063729 0%, #031c15 58%, #02110d 100%);
+    color: #ffffff;
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    box-shadow: 0 14px 30px -10px rgba(2, 17, 13, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+  }
+  .dk-sb-cmd-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .dk-sb-cmd-title-wrap {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .dk-sb-cmd-kicker {
+    font-family: 'Inter', sans-serif;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #6ee7b7;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .dk-sb-cmd-tier {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff !important;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    text-align: left;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dk-sb-cmd-tier:hover { color: #a7f3d0 !important; }
+  .dk-sb-cmd-modpill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #ecfdf5 !important;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(110, 231, 183, 0.4);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .dk-sb-cmd-modpill.is-gold {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: rgba(251, 191, 36, 0.55);
+    color: #fef3c7 !important;
+  }
+  .dk-sb-cmd-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+    flex-shrink: 0;
+  }
+  .dk-sb-cmd-modpill.is-gold .dk-sb-cmd-dot {
+    background: #fbbf24;
+    box-shadow: 0 0 8px #fbbf24;
+  }
+  .dk-sb-seg-bar {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 3px;
+    margin: 12px 0 14px;
+    height: 4px;
+  }
+  .dk-sb-seg-item {
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.14);
+    transition: background 0.25s ease;
+  }
   .dk-sb-seg-item.is-on { background: #34d399; }
   .dk-sb-seg-item.is-gold { background: #fbbf24; }
-  .dk-sb-bar-row { display: flex; flex-direction: column; gap: 4px; }
-  .dk-sb-bar-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.85); }
-  .dk-sb-bar-track { height: 5px; border-radius: 99px; background: rgba(255,255,255,0.14); overflow: hidden; }
-  .dk-sb-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #10b981 0%, #34d399 100%); transition: width 0.3s ease; }
-  .dk-sb-cmd-cta { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(52, 211, 153, 0.45); background: linear-gradient(135deg, rgba(16, 185, 129, 0.24) 0%, rgba(5, 150, 105, 0.34) 100%); color: #ffffff !important; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center; transition: filter 0.18s ease; }
-  .dk-sb-cmd-cta:hover { filter: brightness(1.14); }
+  .dk-sb-quota-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .dk-sb-quota-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .dk-sb-quota-lbl {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    color: #a7f3d0;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dk-sb-quota-val {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    line-height: 1.1;
+  }
+  .dk-sb-quota-val strong {
+    font-size: 16px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .dk-sb-quota-val span {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.52);
+  }
+  .dk-sb-bar-track {
+    height: 3px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+  .dk-sb-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: #34d399;
+    transition: width 0.3s ease, background 0.25s ease;
+  }
+  .dk-sb-bar-fill.is-warn { background: #f59e0b; }
+  .dk-sb-bar-fill.is-danger { background: #fb7185; }
+  .dk-sb-paid-strip {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(110, 231, 183, 0.22);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #ecfdf5;
+    line-height: 1.3;
+  }
+  .dk-sb-cmd-cta {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff !important;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.45);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  }
+  .dk-sb-cmd-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px -4px rgba(16, 185, 129, 0.58);
+    filter: brightness(1.05);
+  }
+  .dk-sb-corp-seal {
+    display: none;
+    margin-top: 12px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(16, 185, 129, 0.14) 100%);
+    border: 1px solid rgba(251, 191, 36, 0.42);
+    color: #fef3c7;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.01em;
+  }
 </style>
 <div id="dk-sidebar-backdrop" class="dk-sidebar-backdrop" onclick="dkTogglePanelSidebar(false)"></div>
 <div class="dk-panel-layout">
   <!-- SOL DİKEY NAVİGASYON MENÜSÜ (LEFT SIDEBAR) -->
   <aside id="dk-panel-sidebar" class="dk-panel-sidebar" aria-label="Panel Modül Navigasyonu">
     <div>
-      <div class="dk-sb-brand" style="padding: 18px 16px 14px;">
-        <a href="panel.html" class="dk-brand-lockup-link" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;margin-bottom:6px;" title="DiyetKalfa Beslenme Merkezi Yönetim Paneli">
+      <div class="dk-sb-brand" style="padding: 16px 14px 14px;">
+        <a href="panel.html" class="dk-brand-lockup-link" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;" title="DiyetKalfa Beslenme Merkezi Yönetim Paneli">
           <img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" class="dk-logo-processed" style="height:28px;width:auto;">
-          <span class="dk-brand-lockup-text" style="font-size:18px;"><span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span></span>
+          <span class="dk-brand-lockup-text" style="font-size:18px;"><span class="dk-brand-lockup-diyet" style="color:#0f172a;">Diyet</span><span class="dk-brand-lockup-kalfa" style="color:#059669;">Kalfa</span></span>
         </a>
-        <div id="dk-sidebar-center-name" class="dk-sb-center-name" style="font-size:12.5px;font-weight:700;color:#0f172a;line-height:1.3;">Klinik Çalışma Alanı</div>
-        <div id="dk-sidebar-specialist-name" style="font-size:11.5px;color:#64748b;margin-top:2px;">Beslenme Uzmanı</div>
+
+        <div class="dk-sb-identity-row">
+          <div id="dk-sb-avatar" class="dk-sb-avatar" aria-hidden="true">DK</div>
+          <div class="dk-sb-identity-meta">
+            <div id="dk-sidebar-center-name" class="dk-sb-identity-center">Klinik Çalışma Alanı</div>
+            <div id="dk-sidebar-specialist-name" class="dk-sb-identity-spec">Beslenme Uzmanı</div>
+          </div>
+        </div>
 
         <div id="dk-sb-cmd-card" class="dk-sb-cmd-card">
           <div class="dk-sb-cmd-top">
-            <button type="button" id="dk-sidebar-license-tier" class="dk-sb-cmd-tier" onclick="openLicenseModal()">Kalfa Ücretsiz</button>
+            <div class="dk-sb-cmd-title-wrap">
+              <span class="dk-sb-cmd-kicker">AKTİF PLAN</span>
+              <button type="button" id="dk-sidebar-license-tier" class="dk-sb-cmd-tier" onclick="openLicenseModal()">Kalfa Ücretsiz</button>
+            </div>
             <span id="dk-sb-mod-pill" class="dk-sb-cmd-modpill"><span class="dk-sb-cmd-dot"></span><span id="dk-sb-mod-count">3/12 Modül</span></span>
           </div>
+
           <div id="dk-sb-seg-bar" class="dk-sb-seg-bar" aria-label="12 Modül Yetki Çubuğu"></div>
-          <div id="dk-sb-free-bars" style="display:flex;flex-direction:column;gap:7px;">
-            <div class="dk-sb-bar-row">
-              <div class="dk-sb-bar-meta"><span>Kayıtlı Danışan</span><strong id="dk-sb-client-val">0 / 3</strong></div>
+
+          <div id="dk-sb-free-bars" class="dk-sb-quota-grid">
+            <div class="dk-sb-quota-box">
+              <span class="dk-sb-quota-lbl">Kayıtlı Danışan</span>
+              <div class="dk-sb-quota-val"><strong id="dk-sb-client-val">0</strong><span>/ 3</span></div>
               <div class="dk-sb-bar-track"><div id="dk-sb-client-bar" class="dk-sb-bar-fill" style="width:0%;"></div></div>
             </div>
-            <div class="dk-sb-bar-row">
-              <div class="dk-sb-bar-meta"><span>Plan Çıktı Hakkı</span><strong id="dk-sb-export-val">3 / 3</strong></div>
+            <div class="dk-sb-quota-box">
+              <span class="dk-sb-quota-lbl">Plan Çıktı</span>
+              <div class="dk-sb-quota-val"><strong id="dk-sb-export-val">3</strong><span>/ 3</span></div>
               <div class="dk-sb-bar-track"><div id="dk-sb-export-bar" class="dk-sb-bar-fill" style="width:100%;"></div></div>
             </div>
           </div>
-          <div id="dk-sb-paid-status" style="display:none;font-size:11.5px;font-weight:600;color:#a7f3d0;align-items:center;gap:6px;">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+
+          <div id="dk-sb-paid-status" class="dk-sb-paid-strip">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"/></svg>
             <span>Sınırsız Danışan &amp; A4 PDF Aktif</span>
           </div>
+
           <button type="button" id="dk-sb-upg-cta" class="dk-sb-cmd-cta" onclick="window.dkGoToUpgradeCheckout('kurumsal','aylik')">Tüm Modülleri Aç (12/12) &rarr;</button>
-          <div id="dk-sb-corp-seal" style="display:none;font-size:11px;font-weight:800;color:#fde68a;text-align:center;padding:5px 8px;border-radius:8px;background:rgba(245,158,11,0.16);border:1px solid rgba(251,191,36,0.32);">Tam Yetkili Kurumsal Hesap</div>
+          <div id="dk-sb-corp-seal" class="dk-sb-corp-seal">&#10003; Tam Yetkili Kurumsal Hesap</div>
         </div>
       </div>
     </div>
@@ -5330,7 +5574,14 @@ a.dk-brand-pod, .dk-brand-pod {
       try {
         var stored = parseInt(localStorage.getItem(FREE_CLIENT_COUNT_KEY) || '0', 10) || 0;
         var currentSaved = 0;
-        if (typeof savedClientsData === 'object' && savedClientsData) currentSaved = Object.keys(savedClientsData).length;
+        if (typeof savedClientsData === 'object' && savedClientsData) {
+          currentSaved = Object.keys(savedClientsData).length;
+        } else {
+          var rawCli = JSON.parse(localStorage.getItem('diyetkalfa_clients') || '{}');
+          if (rawCli && typeof rawCli === 'object' && !Array.isArray(rawCli)) {
+            currentSaved = Object.keys(rawCli).length;
+          }
+        }
         return Math.max(stored, currentSaved);
       } catch (e) { return 0; }
     }
@@ -5545,6 +5796,17 @@ a.dk-brand-pod, .dk-brand-pod {
       if (ov) ov.style.display = 'none';
     }
 
+    function computeInitials(nameStr) {
+      if (!nameStr || typeof nameStr !== 'string') return 'DK';
+      var parts = nameStr.trim().split(/\s+/).filter(function(w) {
+        return !/^(uzm\.?|dyt\.?|dr\.?|prof\.?|doç\.?|diyetisyen)$/i.test(w);
+      });
+      if (!parts.length) parts = nameStr.trim().split(/\s+/);
+      var a = (parts[0] || 'D').charAt(0).toUpperCase();
+      var b = (parts.length > 1 ? parts[parts.length - 1] : (parts[0] || 'K').slice(1)).charAt(0).toUpperCase();
+      return (a + (b || '')).slice(0, 2) || 'DK';
+    }
+
     function syncSidebarUI() {
       var p = getPlan();
       var openMods = typeof p.openModules === 'number' ? p.openModules : (12 - (p.lockedModules ? p.lockedModules.length : 0));
@@ -5572,18 +5834,27 @@ a.dk-brand-pod, .dk-brand-pod {
       var corpSeal = document.getElementById('dk-sb-corp-seal');
 
       if (isFreePlan()) {
-        var remExp = Math.max(0, 3 - getFreeExportCount());
+        var usedExp = Math.min(3, getFreeExportCount());
+        var remExp = Math.max(0, 3 - usedExp);
         var usedCli = Math.min(3, getFreeCreatedClientsCount());
-        if (freeBars) freeBars.style.display = 'flex';
+        if (freeBars) freeBars.style.display = 'grid';
         if (paidSt) paidSt.style.display = 'none';
         var cv = document.getElementById('dk-sb-client-val');
         var cb = document.getElementById('dk-sb-client-bar');
         var ev = document.getElementById('dk-sb-export-val');
         var eb = document.getElementById('dk-sb-export-bar');
-        if (cv) cv.textContent = usedCli + ' / 3';
-        if (cb) cb.style.width = Math.round((usedCli / 3) * 100) + '%';
-        if (ev) ev.textContent = remExp + ' / 3';
-        if (eb) eb.style.width = Math.round((remExp / 3) * 100) + '%';
+        if (cv) cv.textContent = String(usedCli);
+        if (cb) {
+          cb.style.width = Math.round((usedCli / 3) * 100) + '%';
+          cb.classList.toggle('is-warn', usedCli === 2);
+          cb.classList.toggle('is-danger', usedCli >= 3);
+        }
+        if (ev) ev.textContent = String(remExp);
+        if (eb) {
+          eb.style.width = remExp === 0 ? '100%' : Math.round((remExp / 3) * 100) + '%';
+          eb.classList.toggle('is-warn', remExp === 1);
+          eb.classList.toggle('is-danger', remExp === 0);
+        }
       } else {
         if (freeBars) freeBars.style.display = 'none';
         if (paidSt) paidSt.style.display = 'flex';
@@ -5602,10 +5873,13 @@ a.dk-brand-pod, .dk-brand-pod {
         var acc = rawAcc ? JSON.parse(rawAcc) : null;
         var spEl = document.getElementById('dk-sidebar-specialist-name');
         var cnEl = document.getElementById('dk-sidebar-center-name');
-        if (acc) {
-          if (cnEl && acc.centerName) cnEl.textContent = acc.centerName;
-          if (spEl && (acc.fullName || acc.name)) spEl.textContent = acc.fullName || acc.name;
-        }
+        var avEl = document.getElementById('dk-sb-avatar');
+        var clinicFallback = localStorage.getItem('dk_clinic_name') || localStorage.getItem('clinicName') || '';
+        var centerLabel = (acc && (acc.centerName || acc.clinic)) || clinicFallback || 'Klinik Çalışma Alanı';
+        var specLabel = (acc && (acc.fullName || acc.name)) || 'Beslenme Uzmanı';
+        if (cnEl) cnEl.textContent = centerLabel;
+        if (spEl) spEl.textContent = specLabel;
+        if (avEl) avEl.textContent = computeInitials(specLabel !== 'Beslenme Uzmanı' ? specLabel : centerLabel);
       } catch (se) {}
 
       var lockSvg = '<svg class="dk-sb-lock-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;opacity:0.65;flex-shrink:0;" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';

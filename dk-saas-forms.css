@@ -1866,7 +1866,7 @@ footer.dk-light-footer.no-cta-stage {
   position: sticky;
   top: 0;
   height: 100vh;
-  width: 268px;
+  width: 278px;
   flex-shrink: 0;
   background: #ffffff;
   border-right: 1px solid #e2e8f0;
@@ -1875,6 +1875,7 @@ footer.dk-light-footer.no-cta-stage {
   justify-content: space-between;
   z-index: 120;
   box-sizing: border-box;
+  overflow-y: auto;
 }
 
 .dk-sb-brand {
@@ -2135,6 +2136,9 @@ footer.dk-light-footer.no-cta-stage {
     left: 0;
     top: 0;
     height: 100vh;
+    width: 288px;
+    max-width: 88vw;
+    overflow-y: auto;
     transform: translateX(-105%);
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     z-index: 9999;
