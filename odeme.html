@@ -722,6 +722,10 @@
         var accObj = JSON.parse(localStorage.getItem('dk_account') || '{}') || {};
         accObj.plan = dkCoState.paket;
         accObj.period = dkCoState.donem;
+        accObj.paymentVerified = true;
+        accObj.paymentStatus = 'verified';
+        accObj.transactionId = txnId;
+        accObj.expiresAt = expIso;
         accObj.email = accObj.email || dkPending3dsData.email;
         accObj.fullName = accObj.fullName || dkPending3dsData.holder;
         accObj.centerName = accObj.centerName || dkPending3dsData.clinic;
@@ -731,7 +735,7 @@
 
       close3dsModal();
       if (typeof dkNotify === 'function') dkNotify('3D Secure ödeme doğrulandı (' + txnId + '). ' + dkPending3dsData.pkg.name + ' aktif edildi.', 'success');
-      window.location.href = 'panel.html?entry=paid&plan=' + encodeURIComponent(dkCoState.paket);
+      window.location.href = 'panel.html?entry=paid';
     }
 
     function continueWithFreePlan() {
@@ -756,7 +760,7 @@
         var pendingUpg = JSON.parse(localStorage.getItem('dk_pending_upgrade') || '{}') || {};
         var pending = JSON.parse(localStorage.getItem('dk_pending_checkout') || '{}') || {};
         var acc = JSON.parse(localStorage.getItem('dk_account') || '{}') || {};
-        var pSlug = (q.get('paket') || pendingUpg.paket || pending.planSlug || 'profesyonel').toLowerCase();
+        var pSlug = (q.get('plan') || q.get('paket') || pendingUpg.paket || pending.planSlug || 'profesyonel').toLowerCase();
         var per = (q.get('donem') || pendingUpg.donem || pending.period || 'aylik').toLowerCase();
         if (per === '1-yillik') per = 'yillik';
         if (per === '6aylik') per = '6-aylik';

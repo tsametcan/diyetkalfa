@@ -1111,7 +1111,7 @@
     activeCategory: 'all',
     searchQuery: '',
     page: 1,
-    pageSize: 30,
+    pageSize: 48,
 
     getTotalCount: function() {
       return ALL_FOODS.length;
@@ -1140,7 +1140,7 @@
       if (self._searchTimer) clearTimeout(self._searchTimer);
       self._searchTimer = setTimeout(function() {
         self.render();
-      }, 65);
+      }, 200);
     },
 
     nextPage: function() {

@@ -538,10 +538,9 @@
       var st = document.createElement('style');
       st.id = 'dk-launch-style';
       st.textContent =
-        '@keyframes dkStudioHalo{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,0.34),0 0 36px rgba(16,185,129,0.28);}50%{box-shadow:0 0 0 12px rgba(52,211,153,0),0 0 46px rgba(52,211,153,0.42);}}' +
-        '@keyframes dkLaunchFade{from{opacity:0;transform:translateY(10px) scale(0.98)}to{opacity:1;transform:translateY(0) scale(1)}}' +
-        '#dk-panel-launch-overlay{position:fixed;inset:0;width:100vw;height:100vh;z-index:9999999;background:radial-gradient(circle at 50% 35%, #073b2c 0%, #031912 60%, #010b08 100%);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;transition:opacity 0.28s ease;}' +
-        '.dk-studio-launch-card{max-width:400px;width:90%;padding:36px 32px;border-radius:26px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);text-align:center;box-shadow:0 32px 72px -18px rgba(0,0,0,0.55);animation:dkLaunchFade 0.26s cubic-bezier(0.22,1,0.36,1) both;}';
+        '@keyframes dkLaunchFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}' +
+        '#dk-panel-launch-overlay{position:fixed;inset:0;width:100vw;height:100vh;z-index:9999999;background:radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.08) 0%, #f8fafc 60%, #f1f5f9 100%);display:flex;align-items:center;justify-content:center;padding:24px;font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;transition:opacity 0.24s ease;}' +
+        '.dk-studio-launch-card{max-width:360px;width:100%;text-align:center;animation:dkLaunchFade 0.22s cubic-bezier(0.22,1,0.36,1) both;}';
       document.head.appendChild(st);
     }
 
@@ -549,43 +548,38 @@
     ov.id = 'dk-panel-launch-overlay';
     ov.innerHTML =
       '<div class="dk-studio-launch-card">' +
-        '<div style="width:68px;height:68px;margin:0 auto 20px;border-radius:20px;background:rgba(16,185,129,0.14);border:1px solid rgba(110,231,183,0.35);display:flex;align-items:center;justify-content:center;animation:dkStudioHalo 1.8s ease-in-out infinite;">' +
-          '<img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:38px;width:auto;display:block;">' +
+        '<div style="display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;">' +
+          '<img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:44px;width:auto;object-fit:contain;display:block;">' +
+          '<span style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1;"><span style="color:#0f172a;">Diyet</span><span style="color:#059669;">Kalfa</span></span>' +
         '</div>' +
-        '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:21px;font-weight:800;color:#ffffff !important;letter-spacing:-0.025em;margin-bottom:6px;">DiyetKalfa Studio OS</div>' +
-        '<div style="font-family:\'Inter\',sans-serif;font-size:13.5px;font-weight:600;color:#6ee7b7 !important;margin-bottom:24px;">Klinik Çalışma Alanınız Hazırlanıyor...</div>' +
-        '<div style="width:100%;height:3px;background:rgba(255,255,255,0.12);border-radius:99px;overflow:hidden;margin-bottom:14px;">' +
-          '<div id="dk-launch-progress" style="width:0%;height:100%;background:linear-gradient(90deg,#10b981,#6ee7b7);border-radius:99px;transition:width 0.78s cubic-bezier(0.22,1,0.36,1);"></div>' +
+        '<div style="font-family:\'Inter\',sans-serif;font-size:13.5px;font-weight:600;color:#475569;margin-bottom:22px;">Klinik Çalışma Alanı Hazırlanıyor</div>' +
+        '<div style="width:100%;height:3px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:12px;">' +
+          '<div id="dk-launch-progress" style="width:20%;height:100%;background:linear-gradient(90deg,#10b981 0%,#059669 100%);border-radius:999px;transition:width 0.36s cubic-bezier(0.22,1,0.36,1);"></div>' +
         '</div>' +
-        '<div style="font-family:\'Inter\',sans-serif;font-size:11.5px;font-weight:500;color:rgba(255,255,255,0.62) !important;letter-spacing:0.01em;">6698 KVKK Yerel Kasa Doğrulanıyor • Modüller Yükleniyor</div>' +
+        '<div id="dk-launch-stage" style="font-family:\'Inter\',sans-serif;font-size:12px;font-weight:500;color:#64748b;">Oturum doğrulanıyor...</div>' +
       '</div>';
 
     document.body.appendChild(ov);
 
     requestAnimationFrame(function() {
-      requestAnimationFrame(function() {
-        var bar = document.getElementById('dk-launch-progress');
-        if (bar) bar.style.width = '100%';
-      });
+      var bar = document.getElementById('dk-launch-progress');
+      var stg = document.getElementById('dk-launch-stage');
+      if (bar) bar.style.width = '75%';
+      if (stg) stg.textContent = 'Danışan kasası yükleniyor...';
     });
 
     setTimeout(function() {
+      var bar = document.getElementById('dk-launch-progress');
+      var stg = document.getElementById('dk-launch-stage');
+      if (bar) bar.style.width = '100%';
+      if (stg) stg.textContent = 'Hazır';
       window.location.href = targetUrl;
-    }, 820);
+    }, 360);
   }
 
   function triggerSeventhDayExpiration() {
-    var lic = getActiveSession() || registerTrialUser({ name: '', planName: 'Profesyonel Paket' });
-    lic.isTrial = true;
-    lic.isPaid = false;
-    lic.status = 'trial_expired_payment_due';
-    lic.expiryDate = new Date(Date.now() - 3600000).toISOString();
-    try {
-      localStorage.setItem('diyetkalfa_license', JSON.stringify(lic));
-      saveUserToDb(lic);
-      syncCanonicalSessionStorage(lic, true);
-    } catch (e) {}
-    return lic;
+    // 7 günlük deneme kaldırıldı; Kalfa Ücretsiz ömür boyu ücretsizdir.
+    return getActiveSession();
   }
 
   function kickUnpaidUserFromSystem() {
