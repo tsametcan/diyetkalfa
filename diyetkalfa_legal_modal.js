@@ -1098,7 +1098,8 @@
     footer.dataset.dkDarkUpgraded = '1';
 
     var path = (window.location.pathname || '').toLowerCase();
-    var isPromoPage = !/(giris|kayit|odeme|panel)\.html/.test(path) && !footer.classList.contains('no-cta-stage');
+    var isHomePath = /\/(index\.html)?$/.test(path) || path === '' || path === '/diyetkalfa/' || path === '/diyetkalfa';
+    var isPromoPage = !isHomePath && !/(giris|kayit|odeme|panel)\.html/.test(path) && !footer.classList.contains('no-cta-stage');
     if (isPromoPage && !document.getElementById('dk-prefooter-cta-wrap')) {
       var pre = document.createElement('section');
       pre.id = 'dk-prefooter-cta-wrap';
