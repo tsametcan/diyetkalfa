@@ -141,28 +141,8 @@
           localStorage.setItem('dk_license_plan', planNamesMap[initSlug]);
           localStorage.setItem('dk_license_expires_at', demoExp);
         }
-        var rawSession = localStorage.getItem('dk_user_session');
-        var licStatus = localStorage.getItem('dk_license_status');
-        var rawExp = localStorage.getItem('dk_license_expires_at');
-        var session = rawSession ? JSON.parse(rawSession) : null;
-        var expStr = rawExp || (session && (session.expiresAt || session.expiryDate)) || '';
-        var expMs = expStr ? Date.parse(expStr) : 0;
-        var now = Date.now();
-        var hasValidSession = Boolean(session && typeof session === 'object' && (session.userId || session.email || session.licenseKey));
-        var isExpired = (licStatus === 'expired') || (hasValidSession && expMs > 0 && expMs <= now);
-        if (isExpired) {
-          document.documentElement.style.display = 'none';
-          window.location.replace('fiyatlar.html?expired=1');
-          return;
-        }
-        if (!hasValidSession || licStatus !== 'active' || !(expMs > now)) {
-          document.documentElement.style.display = 'none';
-          var q = new URLSearchParams(window.location.search);
-          var reqTab = q.get('tab') || q.get('redirect_tab') || '';
-          var dest = 'kayit.html?auth_required=1' + (reqTab ? '&redirect_tab=' + encodeURIComponent(reqTab) : '');
-          window.location.replace(dest);
-          return;
-        }
+        // Oturum ve yetki doğrulaması artık yalnızca Supabase Auth (dkSyncSupabaseProfile) üzerinden yapılır;
+        // #dk-boot-splash perdesi doğrulama tamamlanana kadar arayüzü gizler.
         if (localStorage.getItem('diyetkalfa_dietitian_name') === 'Uzm. Dyt. Klinik Danışan Dosyası #101') {
           localStorage.removeItem('diyetkalfa_dietitian_name');
         }
