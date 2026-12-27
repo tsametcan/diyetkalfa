@@ -932,29 +932,37 @@
       var closeMega = function () {
         var p = document.getElementById('solutions-dropdown-panel');
         var b = document.getElementById('btn-toggle-solutions');
+        var chev = document.getElementById('solutions-chevron');
         if (p) {
           p.classList.remove('dk-mega-open', 'open', 'show');
           p.style.display = 'none';
         }
         if (b) b.setAttribute('aria-expanded', 'false');
+        if (chev) chev.style.transform = 'rotate(0deg)';
       };
       window.dkCloseSolutionsMega = closeMega;
 
+      // Tekil, çakışmasız Çözümler aç/kapa yöneticisi (inline onclick="toggleSolutionsMenu(event)" ile birebir uyumlu)
+      window.toggleSolutionsMenu = function (ev) {
+        if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+        var p = document.getElementById('solutions-dropdown-panel');
+        var b = document.getElementById('btn-toggle-solutions');
+        var chev = document.getElementById('solutions-chevron');
+        if (!p) return;
+        var willOpen = !p.classList.contains('dk-mega-open');
+        if (willOpen) {
+          p.style.display = 'block';
+          p.classList.add('dk-mega-open');
+          if (b) b.setAttribute('aria-expanded', 'true');
+          if (chev) chev.style.transform = 'rotate(180deg)';
+        } else {
+          closeMega();
+        }
+      };
+
       var toggleBtn = document.getElementById('btn-toggle-solutions');
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', function (ev) {
-          ev.stopPropagation();
-          var p = document.getElementById('solutions-dropdown-panel');
-          if (!p) return;
-          var willOpen = !p.classList.contains('dk-mega-open');
-          if (willOpen) {
-            p.style.display = 'block';
-            p.classList.add('dk-mega-open');
-            toggleBtn.setAttribute('aria-expanded', 'true');
-          } else {
-            closeMega();
-          }
-        });
+      if (toggleBtn && !toggleBtn.getAttribute('onclick')) {
+        toggleBtn.addEventListener('click', window.toggleSolutionsMenu);
       }
 
       document.addEventListener('click', function (ev) {
