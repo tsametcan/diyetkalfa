@@ -206,7 +206,7 @@
     { id: 'sn43', title: '1 YK Çiğ Antep Fıstığı (Kabuksuz) & 1 Küçük Armut', desc: 'Yüksek antioksidan ve lif birleşimi.', kcal: 145, a: ['kuruyemis'] },
     { id: 'sn44', title: '1 Kase Ev Yoğurdu & 1 TK Yulaf Kepeği & Tarçın', desc: 'Kolesterol ve tokluk yönetimine destek.', kcal: 130, a: ['sut'] },
     { id: 'sn45', title: '3 Adet Kuru Dut (1 YK) & 10 Çiğ Badem', desc: 'Demir ve E vitamini açısından dengeli ara öğün.', kcal: 140, a: ['kuruyemis'] },
-    { id: 'sn46', title: '1 Su Bardağı Naneli Ayran & 1 Haşlanmış Yumurta', desc: 'Yüksek proteinli spor sonrası / ikindi seçeneği.', kcal: 145, a: ['sut', 'yumurta'] },
+    { id: 'sn46', title: '1 Su Bardağı Naneli Ayran & 1 Haşlanmış Yumurta', desc: 'Yüksek proteinli, doyurucu ara öğün seçeneği.', kcal: 145, a: ['sut', 'yumurta'] },
     { id: 'sn47', title: '1 Orta Boy Nektarin & 8 Çiğ Kaju', desc: 'Beta-karoten ve sağlıklı yağ dengesi.', kcal: 140, a: ['kuruyemis'] },
     { id: 'sn48', title: '1 Kase Probiyotik Yoğurt & 1 TK Chia Tohumu', desc: 'Gece açlığını önleyen hafif probiyotik kase.', kcal: 130, a: ['sut'] }
   ];

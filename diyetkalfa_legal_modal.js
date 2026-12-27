@@ -9,14 +9,14 @@
     companyName: 'DiyetKalfa Yazılım ve Teknoloji Hizmetleri',
     brandName: 'DiyetKalfa',
     email: 'destek@diyetkalfa.com',
-    phone: 'destek@diyetkalfa.com (7/24 Çevrimiçi Destek)',
+    phone: 'destek@diyetkalfa.com (Çevrimiçi Teknik Destek)',
     address: 'İstanbul, Türkiye',
     taxInfo: 'İstanbul / e-Fatura Mükellefi (VKN resmi e-fatura belgesinde yer alır)',
     website: 'https://tsametcan.github.io/diyetkalfa/',
-    effectiveYear: '2026',
+    effectiveYear: String(new Date().getFullYear()),
     refundDays: 14,
     bankRefundWindow: '3–14 iş günü',
-    pricingSummaryHtml: 'Kalfa Ücretsiz (<strong>₺0</strong> — 3 danışan, 3 temel modül, ömür boyu ücretsiz), Kalfa Başlangıç (Aylık <strong>₺1.250</strong> / 6 Aylık <strong>₺6.300</strong> / Yıllık <strong>₺11.400</strong> — Sınırsız danışan, 6 modül), Kalfa Profesyonel (Aylık <strong>₺2.200</strong> / 6 Aylık <strong>₺11.100</strong> / Yıllık <strong>₺19.800</strong> — Sınırsız danışan, 9 modül), Kalfa Kurumsal (Aylık <strong>₺3.300</strong> / 6 Aylık <strong>₺16.800</strong> / Yıllık <strong>₺30.000</strong> — Sınırsız danışan, 12 tam modül) — tüm fiyatlara %20 KDV dahildir.'
+    pricingSummaryHtml: 'Kalfa Ücretsiz (<strong>₺0</strong> — 3 danışana kadar ücretsiz başlangıç, 3 temel modül), Kalfa Başlangıç (Aylık <strong>₺1.250</strong> / 6 Aylık <strong>₺6.300</strong> / Yıllık <strong>₺11.400</strong> — Sınırsız danışan, 6 temel modül), Kalfa Profesyonel (Aylık <strong>₺2.200</strong> / 6 Aylık <strong>₺11.100</strong> / Yıllık <strong>₺19.800</strong> — Sınırsız danışan, 9 modül), Kalfa Kurumsal (Aylık <strong>₺3.300</strong> / 6 Aylık <strong>₺16.800</strong> / Yıllık <strong>₺30.000</strong> — Sınırsız danışan, 12 tam modül) — tüm fiyatlara %20 KDV dahildir.'
   };
 
   var LEGAL_IMPRINT_HTML =
@@ -50,7 +50,7 @@
 
         <h4>3. İşleme Amaçları ve Hukuki Sebepleri (KVKK m.5 &amp; m.6)</h4>
         <ul>
-          <li><strong>Sözleşmenin Kurulması ve İfası (m.5/2-c):</strong> Ömür boyu ücretsiz Kalfa Ücretsiz hesabı oluşturma, lisans aktivasyonu, beslenme planlayıcı ve randevu/tahsilat kaydı modüllerinin çalıştırılması.</li>
+          <li><strong>Sözleşmenin Kurulması ve İfası (m.5/2-c):</strong> Kalfa Ücretsiz başlangıç hesabı oluşturma, abonelik aktivasyonu, beslenme planlayıcı ve randevu/tahsilat kaydı modüllerinin çalıştırılması.</li>
           <li><strong>Hukuki Yükümlülüklerin Yerine Getirilmesi (m.5/2-ç):</strong> Elektronik ticaret, faturalandırma ve 5651 sayılı kanun kapsamındaki yasal kayıtların muhafazası.</li>
           <li><strong>Açık Rıza (KVKK m.5/1):</strong> Tercih/analitik çerezlerinin kullanımı ve iletişim formları üzerinden destek/geri dönüş yapılması.</li>
         </ul>
@@ -151,15 +151,15 @@
         <h4>1. Hizmet Kapsamı ve Mesleki Yetki</h4>
         <p>${LEGAL_COMPANY_INFO.brandName} (${LEGAL_COMPANY_INFO.companyName}), beslenme ve diyetetik çalışma alanı kapsamında diyetisyenlerin ve beslenme danışmanlık merkezlerinin beslenme planı hazırlama, biyokimya verisi değerlendirme, randevu ve tahsilat kaydı takibi süreçlerini hızlandırmak üzere geliştirilmiş profesyonel karar destek yazılımıdır. Tıbbi tanı ve tedavi sorumluluğu yetkili sağlık profesyoneline aittir.</p>
 
-        <h4>2. Ömür Boyu Ücretsiz Plan &amp; Lisans Kuralları</h4>
+        <h4>2. Ücretsiz Başlangıç Planı &amp; Lisans Kuralları</h4>
         <ul>
-          <li>Kalfa Ücretsiz planında kredi kartı bilgisi istenmez; 3 aktif danışana ve 3 temel modüle kadar ömür boyu ücretsiz kullanılır.</li>
+          <li>Kalfa Ücretsiz planında kredi kartı bilgisi istenmez; 3 aktif danışana ve 3 temel modüle kadar ücretsiz başlangıç olarak kullanılır. Plan kapsam ve koşulları önceden bildirimle güncellenebilir.</li>
           <li>Lisans hakları satın alan diyetisyen/danışmanlık merkezine münhasırdır; tekli kullanıcı paketleri yetkisiz üçüncü kişilere devredilemez.</li>
           <li>Plan fiyatları (${LEGAL_COMPANY_INFO.pricingSummaryHtml}) ödeme ekranında şeffaf biçimde %20 KDV dahil toplam tutar olarak gösterilir.</li>
         </ul>
 
         <h4>3. Fikri Mülkiyet</h4>
-        <p>Sistem algoritmaları, 13.440+ kategorize besin matrisi, Reels senaryo motoru ve arayüz tasarımları ${LEGAL_COMPANY_INFO.companyName} mülkiyetindedir. Üretilen PDF beslenme planları ve pazar listesi çıktıları ise çalışma alanınızın kendi White-Label markasıyla danışanlarınıza sunulabilir.</p>
+        <p>Sistem algoritmaları, geniş besin kompozisyon veritabanı matrisi, Reels senaryo motoru ve arayüz tasarımları ${LEGAL_COMPANY_INFO.companyName} mülkiyetindedir. Üretilen PDF beslenme planları ve pazar listesi çıktıları ise çalışma alanınızın kendi kurumsal markasıyla danışanlarınıza sunulabilir.</p>
       `
     },
     distance: {
@@ -1249,6 +1249,8 @@
     var path = (window.location.pathname || '').toLowerCase();
     var isHomePath = /\/(index\.html)?$/.test(path) || path === '' || path === '/diyetkalfa/' || path === '/diyetkalfa';
     var isPromoPage = !isHomePath && !/(giris|kayit|odeme|panel)\.html/.test(path) && !footer.classList.contains('no-cta-stage');
+    var isDemoPage = /demo\.html/.test(path);
+    var curYear = new Date().getFullYear();
     if (isPromoPage && !document.getElementById('dk-prefooter-cta-wrap')) {
       var pre = document.createElement('section');
       pre.id = 'dk-prefooter-cta-wrap';
@@ -1257,12 +1259,14 @@
       pre.innerHTML =
         '<div class="dk-prefooter-card">' +
           '<div>' +
-            '<div class="dk-prefooter-eyebrow">DİJİTAL BESLENME MERKEZİ STANDARTI</div>' +
+            '<div class="dk-prefooter-eyebrow">DİJİTAL BESLENME MERKEZİ STANDARDI</div>' +
             '<h2 class="dk-prefooter-title">Beslenme Planlama ve Merkez Yönetiminizi Tek Ekranda Birleştirin</h2>' +
           '</div>' +
           '<div class="dk-prefooter-actions">' +
-            '<a href="kayit.html?trial=1" class="dk-prefooter-btn-pri">Ücretsiz Çalışma Alanı Aç &rarr;</a>' +
-            '<a href="demo.html" class="dk-prefooter-btn-sec">Canlı Demoyu İncele</a>' +
+            '<a href="kayit.html?paket=ucretsiz" class="dk-prefooter-btn-pri">Ücretsiz Çalışma Alanı Aç &rarr;</a>' +
+            (isDemoPage
+              ? '<a href="fiyatlar.html" class="dk-prefooter-btn-sec">Paketleri İncele</a>'
+              : '<a href="demo.html" class="dk-prefooter-btn-sec">Canlı Demoyu İncele</a>') +
           '</div>' +
         '</div>';
       footer.parentNode.insertBefore(pre, footer);
@@ -1273,10 +1277,10 @@
         '<div class="dk-lf-grid">' +
           '<div>' +
             '<a href="index.html" class="dk-brand-lockup-link"><img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" class="dk-logo-processed" style="height:36px;width:auto;"><span class="dk-brand-lockup-text"><span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span></span></a>' +
-            '<p class="dk-lf-brand-desc">Beslenme uzmanları ve danışmanlık merkezleri için DSÖ 2024 ve TÜBER bilimsel kılavuzları ile Türkomp verileri baz alınarak geliştirilmiş yeni nesil beslenme planlama ve merkez yönetim platformu.</p>' +
+            '<p class="dk-lf-brand-desc">Beslenme uzmanları ve danışmanlık merkezleri için DSÖ 2024 ve TÜBER bilimsel kılavuzları ile geniş besin kompozisyon veritabanı baz alınarak geliştirilmiş beslenme planlama ve merkez yönetim platformu.</p>' +
             '<div class="dk-lf-badges">' +
-              '<span class="dk-lf-badge">6698 KVKK Yerel Kasa</span>' +
-              '<span class="dk-lf-badge">Kaynak: DSÖ 2024 &amp; Türkomp</span>' +
+              '<span class="dk-lf-badge">6698 KVKK Uyumlu Altyapı</span>' +
+              '<span class="dk-lf-badge">Geniş Besin Kompozisyon Veritabanı</span>' +
             '</div>' +
           '</div>' +
           '<div>' +
@@ -1297,7 +1301,7 @@
               '<li><a href="fiyatlar.html">Paketler &amp; Fiyatlandırma</a></li>' +
               '<li><a href="demo.html">Etkileşimli Canlı Demo</a></li>' +
               '<li><a href="sss.html">Sıkça Sorulan Sorular (SSS)</a></li>' +
-              '<li><a href="iletisim.html">7/24 Teknik Destek &amp; İletişim</a></li>' +
+              '<li><a href="iletisim.html">Teknik Destek &amp; İletişim</a></li>' +
               '<li><a href="giris.html">Çalışma Alanı Girişi</a></li>' +
             '</ul>' +
           '</div>' +
@@ -1316,11 +1320,11 @@
           '<strong>Yasal Uyarı &amp; Bilimsel Kaynak Atfı:</strong> DiyetKalfa, yalnızca yetkili beslenme uzmanlarının planlama süreçlerini kolaylaştıran bir karar destek yazılımıdır; tıbbi tanı veya tedavi amacı taşımaz. DSÖ 2024 ve TÜBER Bilimsel Kılavuzları Baz Alınarak Hesaplanmıştır | Kaynak: Türkomp Ulusal Gıda Kompozisyon Veri Tabanı.' +
         '</div>' +
         '<div class="dk-lf-bottom">' +
-          '<span>© 2026 DiyetKalfa Yazılım ve Teknoloji Hizmetleri | Türkiye</span>' +
+          '<span>© ' + curYear + ' DiyetKalfa Yazılım ve Teknoloji Hizmetleri | Türkiye</span>' +
           '<div class="dk-lf-badges">' +
             '<span class="dk-lf-badge">256-Bit SSL Şifreleme</span>' +
             '<span class="dk-lf-badge">3D Secure Ödeme Koruması</span>' +
-            '<span class="dk-lf-badge">Yerel Veri Mimarisi</span>' +
+            '<span class="dk-lf-badge">Güvenli Veri Mimarisi</span>' +
           '</div>' +
         '</div>' +
       '</div>';
