@@ -829,65 +829,6 @@ body {
 .btn-submit-reg:hover { background: linear-gradient(135deg, #047857 0%, #065f46 100%) !important; }
 .login-link { color: #475569 !important; }
 .login-link a { color: #065f46 !important; }
-.dk-pkg-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-@media (max-width: 520px) {
-  .dk-pkg-grid { grid-template-columns: 1fr; }
-}
-.dk-pkg-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 4px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  border: 1.5px solid #cbd5e1;
-  background: #f8fafc;
-  color: #0f172a;
-  text-align: left;
-  cursor: pointer;
-  font-family: inherit;
-  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
-  outline: none;
-  width: 100%;
-}
-.dk-pkg-card:hover {
-  border-color: #059669;
-  background: #f0fdf4;
-}
-.dk-pkg-card:focus-visible {
-  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.22);
-}
-.dk-pkg-card.is-selected,
-.dk-pkg-card[aria-checked="true"] {
-  border: 2px solid #059669;
-  background: #ecfdf5;
-  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.1);
-}
-.dk-pkg-card-name {
-  font-size: 13.5px;
-  font-weight: 800;
-  color: #0f172a;
-  line-height: 1.3;
-}
-.dk-pkg-card.is-selected .dk-pkg-card-name,
-.dk-pkg-card[aria-checked="true"] .dk-pkg-card-name {
-  color: #065f46;
-}
-.dk-pkg-card-price {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #475569;
-  font-variant-numeric: tabular-nums;
-}
-.dk-pkg-card.is-selected .dk-pkg-card-price,
-.dk-pkg-card[aria-checked="true"] .dk-pkg-card-price {
-  color: #059669;
-}
 </style>
 
 <style id="dk-service-title-only-css">
@@ -1342,13 +1283,13 @@ body {
     margin: 0;
   }
   .dk-setup-studio {
-    max-width: 1240px;
+    max-width: 1280px;
     margin: 0 auto;
     padding: 112px 20px 72px;
   }
   .dk-setup-grid {
     display: grid;
-    grid-template-columns: 440px 1fr;
+    grid-template-columns: minmax(340px, 38%) minmax(0, 62%);
     gap: 32px;
     align-items: start;
   }
@@ -1451,12 +1392,12 @@ body {
   .dk-reg-seg-bar {
     position: relative;
     display: inline-grid !important;
-    grid-template-columns: repeat(3, minmax(74px, 1fr));
+    grid-template-columns: repeat(3, minmax(84px, 1fr));
     align-items: center;
-    background: #f1f5f9 !important;
+    background: #F1F5F9 !important;
     padding: 4px !important;
-    border-radius: 13px !important;
-    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    border: 1px solid #E2E8F0 !important;
     margin-bottom: 0 !important;
     flex-shrink: 0;
   }
@@ -1466,9 +1407,9 @@ body {
     left: 4px;
     bottom: 4px;
     width: calc((100% - 8px) / 3);
-    background: #ffffff;
+    background: #FFFFFF;
     border-radius: 9px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.09);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
     z-index: 0;
@@ -1478,132 +1419,243 @@ body {
   .dk-reg-seg-btn {
     position: relative;
     z-index: 1;
-    height: 34px;
+    height: 36px;
     padding: 0 12px;
     border-radius: 9px;
     border: none;
     background: transparent !important;
-    color: #64748b;
+    color: #64748B;
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 12.5px;
     font-weight: 700;
     cursor: pointer;
     transition: color 0.18s ease;
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
   }
-  .dk-reg-seg-btn:hover:not(.is-active) { color: #0f172a; }
+  .dk-reg-seg-btn:hover:not(.is-active) { color: #0F172A; }
   .dk-reg-seg-btn.is-active {
-    color: #0f172a !important;
+    color: #0F172A !important;
     box-shadow: none !important;
+  }
+  .dk-seg-disc {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: #DCFCE7;
+    color: #166534;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.1;
   }
   @keyframes dkPriceSlideUp {
     from { opacity: 0; transform: translate3d(0, 5px, 0); }
     to { opacity: 1; transform: translate3d(0, 0, 0); }
   }
-  @keyframes dkCardGlow {
-    0%, 100% { box-shadow: 0 10px 26px -14px rgba(5, 150, 105, 0.28), 0 0 0 1px rgba(16, 185, 129, 0.35); }
-    50% { box-shadow: 0 14px 32px -12px rgba(16, 185, 129, 0.42), 0 0 0 1.5px rgba(52, 211, 153, 0.65); }
-  }
   .dk-pkg-price-anim { animation: dkPriceSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
-  #package-card-grid.dk-pkg-rows {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 14px !important;
-  }
-  #package-card-grid .dk-pkg-card {
-    width: 100% !important;
+
+  /* TEK SÜTUNLU TAM GENİŞLİKTE YATAY (ROW-BASED) LÜKS PLAN KARTLARI */
+  #package-card-grid.dk-plan-rows-stack {
     display: flex !important;
     flex-direction: column !important;
-    align-items: stretch !important;
-    justify-content: space-between !important;
     gap: 12px !important;
-    padding: 18px !important;
+    width: 100% !important;
+  }
+  #package-card-grid .dk-pkg-card {
+    position: relative !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    padding: 18px 20px !important;
     border-radius: 16px !important;
-    background: #ffffff !important;
-    border: 1.5px solid #e2e8f0 !important;
+    background: #FFFFFF !important;
+    border: 1.5px solid #E5E7EB !important;
     text-align: left !important;
     cursor: pointer !important;
+    box-sizing: border-box !important;
+    font-family: inherit !important;
+    outline: none !important;
     transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease, background 0.2s ease !important;
-    will-change: transform;
+  }
+  #package-card-grid .dk-pkg-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: transparent;
+    transition: background 0.2s ease;
   }
   #package-card-grid .dk-pkg-card:hover {
-    transform: translateY(-2px);
-    border-color: #94a3b8 !important;
-    box-shadow: 0 12px 24px -12px rgba(15, 23, 42, 0.14) !important;
+    transform: translateY(-1px);
+    border-color: #CBD5E1 !important;
+    box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.12) !important;
   }
-  #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"] {
-    border: 1.5px solid rgba(16, 185, 129, 0.5) !important;
-    background: linear-gradient(160deg, #ffffff 0%, #f4fdf9 100%) !important;
-    animation: dkCardGlow 3.6s ease-in-out infinite;
+  #package-card-grid .dk-pkg-card:focus-visible {
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.24) !important;
   }
   #package-card-grid .dk-pkg-card.is-selected {
-    transform: translateY(-2px) scale(1.012);
-    border: 2px solid #059669 !important;
-    background: #f6fef9 !important;
-    box-shadow: 0 14px 30px -12px rgba(5, 150, 105, 0.28) !important;
+    border-color: #059669 !important;
+    background: linear-gradient(135deg, #F0FDF4 0%, #FFFFFF 100%) !important;
+    box-shadow: 0 10px 25px -10px rgba(5, 150, 105, 0.25) !important;
   }
-  .dk-pkg-card-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
+  #package-card-grid .dk-pkg-card.is-selected::before {
+    background: #059669;
   }
-  .dk-pkg-chk {
-    width: 21px; height: 21px; border-radius: 50%; border: 1.5px solid #cbd5e1;
-    display: inline-flex; align-items: center; justify-content: center;
-    background: #ffffff; color: transparent; flex-shrink: 0;
-    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+
+  /* KALFA KURUMSAL (ÖNERİLEN) — KOYU ZÜMRÜT/GRAFİT LÜKS KART */
+  #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"] {
+    background: linear-gradient(135deg, #064E3B 0%, #022C22 100%) !important;
+    border: 1.5px solid rgba(16, 185, 129, 0.45) !important;
+    box-shadow: 0 12px 28px -12px rgba(2, 44, 34, 0.42) !important;
   }
-  #package-card-grid .dk-pkg-card.is-selected .dk-pkg-chk {
-    background: #059669; border-color: #059669; color: #ffffff; transform: scale(1.05);
+  #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"]:hover {
+    border-color: rgba(52, 211, 153, 0.7) !important;
+    box-shadow: 0 16px 34px -12px rgba(2, 44, 34, 0.55) !important;
   }
-  .dk-pkg-head-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 2px; }
-  .dk-pkg-card-name {
-    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15.5px; font-weight: 800; color: #0f172a; line-height: 1.2;
+  #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"].is-selected {
+    background: linear-gradient(135deg, #064E3B 0%, #022C22 100%) !important;
+    border-color: #10B981 !important;
+    box-shadow: 0 0 0 2px #10B981, 0 16px 36px -12px rgba(2, 44, 34, 0.55) !important;
   }
-  .dk-seg-disc { display:inline-block; margin-left:4px; padding:1px 6px; border-radius:999px; background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; font-size:10px; font-weight:800; vertical-align:middle; }
-  #package-card-grid .dk-pkg-card { padding: 20px 22px !important; border-radius: 18px !important; }
-  .dk-pkg-meta-line {
-    font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 700; color: #047857; background: #ecfdf5; border: 1px solid rgba(5,150,105,0.22); border-radius: 999px; padding: 3px 9px; line-height: 1.3; display: inline-block; margin-top: 5px;
+  #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"].is-selected::before {
+    background: #34D399;
   }
-  .dk-pkg-rec-pill {
-    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 9.5px; font-weight: 800; letter-spacing: 0.05em;
-    color: #92400e; background: #fef3c7; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
-  }
-  .dk-pkg-price-box {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    padding: 8px 0;
-    border-top: 1px solid #f1f5f9;
-    border-bottom: 1px solid #f1f5f9;
-  }
-  .dk-pkg-card-price {
-    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 25px; font-weight: 800; letter-spacing: -0.02em; color: #0f172a !important;
-    font-variant-numeric: tabular-nums; line-height: 1.1;
-  }
-  .dk-pkg-card-equiv {
-    font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; color: #64748b; white-space: nowrap;
-  }
-  .dk-pkg-feats {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .dk-pkg-feats li {
+
+  .dk-pr-left {
     display: flex;
     align-items: center;
-    gap: 7px;
-    font-family: 'Inter', sans-serif;
-    font-size: 12px;
-    font-weight: 500;
-    color: #334155;
-    line-height: 1.3;
+    gap: 14px;
+    min-width: 0;
+    flex: 1;
   }
-  .dk-pkg-feats li svg { flex-shrink: 0; color: #059669; }
+  .dk-pr-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid #CBD5E1;
+    background: #FFFFFF;
+    color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+  #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"] .dk-pr-radio {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(167, 243, 208, 0.45);
+  }
+  #package-card-grid .dk-pkg-card.is-selected .dk-pr-radio {
+    background: #059669;
+    border-color: #059669;
+    color: #FFFFFF;
+    transform: scale(1.04);
+  }
+  #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"].is-selected .dk-pr-radio {
+    background: #10B981;
+    border-color: #10B981;
+    color: #FFFFFF;
+  }
+  .dk-pr-info {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .dk-pr-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .dk-pr-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  .dk-pr-cap {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748B;
+    line-height: 1.25;
+  }
+  .dk-pr-highlights {
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #475569;
+    line-height: 1.35;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+  .dk-pr-dot {
+    color: #10B981;
+    font-weight: 800;
+  }
+  .dk-pr-right {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    text-align: right;
+    gap: 2px;
+  }
+  .dk-pr-rec-badge {
+    display: inline-block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #92400E;
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 3px;
+    white-space: nowrap;
+  }
+  .dk-pkg-card-price {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #0F172A !important;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .dk-pkg-card-equiv {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748B;
+    white-space: nowrap;
+  }
+
+  /* KOYU KURUMSAL KART METİN RENKLERİ */
+  #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"] .dk-pr-name { color: #FFFFFF; }
+  #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"] .dk-pr-cap { color: #A7F3D0; }
+  #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"] .dk-pr-highlights { color: rgba(236, 253, 245, 0.84); }
+  #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"] .dk-pr-dot { color: #34D399; }
+  #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"] .dk-pkg-card-price { color: #FFFFFF !important; }
+  #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"] .dk-pkg-card-equiv { color: #A7F3D0; }
+
   @media (prefers-reduced-motion: reduce) {
     #package-card-grid .dk-pkg-card, .dk-reg-seg-slider { animation: none !important; transition: none !important; }
   }
@@ -1616,14 +1668,15 @@ body {
     }
     .dk-setup-studio { padding: 12px 12px 48px !important; }
     .dk-setup-form-card, .dk-setup-showcase { padding: 20px 16px !important; border-radius: 18px !important; }
-    #package-card-grid.dk-pkg-rows { grid-template-columns: 1fr !important; }
-    #package-card-grid .dk-pkg-card { padding: 15px !important; }
+    .dk-reg-seg-bar { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dk-reg-seg-btn { padding: 0 6px; font-size: 11.5px; }
   }
   .dk-mini-a4-paper {
     background: #ffffff; border-radius: 16px; padding: 18px; color: #0f172a;
     box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.42);
   }
-  .dk-dark-summary-box { transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; } .dk-dark-summary-box.is-updated { border-color: rgba(110, 231, 183, 0.55); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16); }
+  .dk-dark-summary-box { transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; }
+  .dk-dark-summary-box.is-updated { border-color: rgba(110, 231, 183, 0.55); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16); }
   .dk-dark-summary-box {
     background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 18px; padding: 18px 20px; backdrop-filter: blur(8px);
@@ -1637,10 +1690,27 @@ body {
     .dk-setup-form-card { padding: 28px 22px; }
     .dk-setup-showcase { padding: 28px 22px; }
   }
-  @media (max-width: 640px) {
-    #package-card-grid .dk-pkg-card { flex-direction: column !important; align-items: flex-start !important; padding: 18px !important; }
-    .dk-pkg-row-right { text-align: left; width: 100%; padding-top: 8px; border-top: 1px solid #f1f5f9; }
-    .dk-pkg-card-equiv { white-space: normal; }
+  @media (max-width: 600px) {
+    #package-card-grid .dk-pkg-card {
+      flex-direction: column !important;
+      align-items: stretch !important;
+      gap: 12px !important;
+      padding: 16px !important;
+    }
+    .dk-pr-right {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      text-align: left;
+      padding-top: 10px;
+      border-top: 1px solid #F1F5F9;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    #package-card-grid .dk-pkg-card[data-plan-slug="kurumsal"] .dk-pr-right {
+      border-top-color: rgba(255, 255, 255, 0.14);
+    }
+    .dk-pr-rec-badge { margin-bottom: 0; }
   }
 </style>
 
@@ -1833,95 +1903,85 @@ body {
           <input type="hidden" id="reg-package-slug" name="reg-package-slug" value="ucretsiz">
           <input type="hidden" id="reg-period" name="reg-period" value="aylik">
 
-          <div id="package-card-grid" class="dk-pkg-rows" role="radiogroup" aria-labelledby="reg-package-label">
+          <div id="package-card-grid" class="dk-plan-rows-stack" role="radiogroup" aria-labelledby="reg-package-label">
             <!-- 1. KALFA ÜCRETSİZ -->
             <button type="button" class="dk-pkg-card is-selected" role="radio" aria-checked="true" tabindex="0" data-plan-slug="ucretsiz" data-plan-name="Kalfa Ücretsiz" onclick="selectPackageCard('ucretsiz', true)">
-              <div>
-                <div class="dk-pkg-card-top">
-                  <div>
-                    <div class="dk-pkg-head-line"><span class="dk-pkg-card-name">Kalfa Ücretsiz</span></div>
-                    <span class="dk-pkg-meta-line">3 Danışan · 3/12 Modül</span>
+              <div class="dk-pr-left">
+                <span class="dk-pr-radio" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <div class="dk-pr-info">
+                  <div class="dk-pr-head">
+                    <span class="dk-pr-name">Kalfa Ücretsiz</span>
+                    <span class="dk-pr-cap">3 Danışan · 3/12 Modül</span>
                   </div>
-                  <span class="dk-pkg-chk" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <div class="dk-pr-highlights">
+                    <span>Temel planlayıcı</span><span class="dk-pr-dot">·</span><span>Besin arama</span><span class="dk-pr-dot">·</span><span>3 çıktı</span>
+                  </div>
                 </div>
-                <div class="dk-pkg-price-box">
-                  <span class="dk-pkg-card-price" data-fixed="1">₺0</span>
-                  <span class="dk-pkg-card-equiv" data-fixed="1">Ücretsiz Başlangıç · Kart Gerekmez</span>
-                </div>
-                <ul class="dk-pkg-feats">
-                  <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>3 kayıtlı danışan kapasitesi</span></li>
-                  <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Temel 7 günlük planlayıcı</span></li>
-                  <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Besin arama &amp; değişim cetveli · 3 çıktı</span></li>
-                </ul>
+              </div>
+              <div class="dk-pr-right">
+                <span class="dk-pkg-card-price" data-fixed="1">₺0</span>
+                <span class="dk-pkg-card-equiv" data-fixed="1">Kart gerekmez</span>
               </div>
             </button>
 
             <!-- 2. KALFA BAŞLANGIÇ -->
             <button type="button" class="dk-pkg-card" role="radio" aria-checked="false" tabindex="-1" data-plan-slug="baslangic" data-plan-name="Kalfa Başlangıç" onclick="selectPackageCard('baslangic', true)">
-              <div>
-                <div class="dk-pkg-card-top">
-                  <div>
-                    <div class="dk-pkg-head-line"><span class="dk-pkg-card-name">Kalfa Başlangıç</span></div>
-                    <span class="dk-pkg-meta-line">Sınırsız Danışan · 6/12 Modül</span>
+              <div class="dk-pr-left">
+                <span class="dk-pr-radio" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <div class="dk-pr-info">
+                  <div class="dk-pr-head">
+                    <span class="dk-pr-name">Kalfa Başlangıç</span>
+                    <span class="dk-pr-cap">Sınırsız · 6/12 Modül</span>
                   </div>
-                  <span class="dk-pkg-chk" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <div class="dk-pr-highlights">
+                    <span>Sınırsız A4 PDF</span><span class="dk-pr-dot">·</span><span>Dijital anamnez</span><span class="dk-pr-dot">·</span><span>Pazar listesi</span>
+                  </div>
                 </div>
-                <div class="dk-pkg-price-box">
-                  <span class="dk-pkg-card-price" data-aylik="₺1.250" data-6-aylik="₺6.300" data-yillik="₺11.400">₺1.250</span>
-                  <span class="dk-pkg-card-equiv" data-aylik-eq="/ Ay · KDV Dahil" data-6-aylik-eq="/ 6 Ay · ₺1.050/ay" data-yillik-eq="/ Yıl · ₺950/ay">/ Ay · KDV Dahil</span>
-                </div>
-                <ul class="dk-pkg-feats">
-                  <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Sınırsız danışan &amp; A4 PDF</span></li>
-                  <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Dijital anamnez &amp; pazar listesi</span></li>
-                  <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Besin değişim cetveli &amp; cam matara</span></li>
-                </ul>
+              </div>
+              <div class="dk-pr-right">
+                <span class="dk-pkg-card-price" data-aylik="₺1.250" data-6-aylik="₺6.300" data-yillik="₺11.400">₺1.250</span>
+                <span class="dk-pkg-card-equiv" data-aylik-eq="/ ay · KDV dahil" data-6-aylik-eq="/ 6 ay · ₺1.050/ay" data-yillik-eq="/ yıl · ₺950/ay">/ ay · KDV dahil</span>
               </div>
             </button>
 
             <!-- 3. KALFA PROFESYONEL -->
             <button type="button" class="dk-pkg-card" role="radio" aria-checked="false" tabindex="-1" data-plan-slug="profesyonel" data-plan-name="Kalfa Profesyonel" onclick="selectPackageCard('profesyonel', true)">
-              <div>
-                <div class="dk-pkg-card-top">
-                  <div>
-                    <div class="dk-pkg-head-line"><span class="dk-pkg-card-name">Kalfa Profesyonel</span></div>
-                    <span class="dk-pkg-meta-line">Sınırsız Danışan · 9/12 Modül</span>
+              <div class="dk-pr-left">
+                <span class="dk-pr-radio" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <div class="dk-pr-info">
+                  <div class="dk-pr-head">
+                    <span class="dk-pr-name">Kalfa Profesyonel</span>
+                    <span class="dk-pr-cap">Sınırsız · 9/12 Modül</span>
                   </div>
-                  <span class="dk-pkg-chk" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <div class="dk-pr-highlights">
+                    <span>Biyokimya &amp; HOMA-IR</span><span class="dk-pr-dot">·</span><span>BIA grafikleri</span><span class="dk-pr-dot">·</span><span>Randevu &amp; CSV</span>
+                  </div>
                 </div>
-                <div class="dk-pkg-price-box">
-                  <span class="dk-pkg-card-price" data-aylik="₺2.200" data-6-aylik="₺11.100" data-yillik="₺19.800">₺2.200</span>
-                  <span class="dk-pkg-card-equiv" data-aylik-eq="/ Ay · KDV Dahil" data-6-aylik-eq="/ 6 Ay · ₺1.850/ay" data-yillik-eq="/ Yıl · ₺1.650/ay">/ Ay · KDV Dahil</span>
-                </div>
-                <ul class="dk-pkg-feats">
-                  <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Başlangıç'taki 6 modülün tamamı</span></li>
-                  <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Biyokimya &amp; HOMA-IR + BIA grafiği</span></li>
-                  <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Randevu takvimi &amp; Excel/CSV</span></li>
-                </ul>
+              </div>
+              <div class="dk-pr-right">
+                <span class="dk-pkg-card-price" data-aylik="₺2.200" data-6-aylik="₺11.100" data-yillik="₺19.800">₺2.200</span>
+                <span class="dk-pkg-card-equiv" data-aylik-eq="/ ay · KDV dahil" data-6-aylik-eq="/ 6 ay · ₺1.850/ay" data-yillik-eq="/ yıl · ₺1.650/ay">/ ay · KDV dahil</span>
               </div>
             </button>
 
             <!-- 4. KALFA KURUMSAL (ÖNERİLEN) -->
             <button type="button" class="dk-pkg-card" role="radio" aria-checked="false" tabindex="-1" data-plan-slug="kurumsal" data-plan-name="Kalfa Kurumsal" onclick="selectPackageCard('kurumsal', true)">
-              <div>
-                <div class="dk-pkg-card-top">
-                  <div>
-                    <div class="dk-pkg-head-line">
-                      <span class="dk-pkg-card-name">Kalfa Kurumsal</span>
-                      <span class="dk-pkg-rec-pill">ÖNERİLEN</span>
-                    </div>
-                    <span class="dk-pkg-meta-line">Sınırsız Danışan · 12/12 Tam Modül</span>
+              <div class="dk-pr-left">
+                <span class="dk-pr-radio" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <div class="dk-pr-info">
+                  <div class="dk-pr-head">
+                    <span class="dk-pr-name">Kalfa Kurumsal</span>
+                    <span class="dk-pr-cap">Sınırsız · 12/12 Modül</span>
                   </div>
-                  <span class="dk-pkg-chk" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  <div class="dk-pr-highlights">
+                    <span>Seans &amp; Tahsilat</span><span class="dk-pr-dot">·</span><span>Bio Link</span><span class="dk-pr-dot">·</span><span>Reels &amp; Öncelikli Destek</span>
+                  </div>
                 </div>
-                <div class="dk-pkg-price-box">
-                  <span class="dk-pkg-card-price" data-aylik="₺3.300" data-6-aylik="₺16.800" data-yillik="₺30.000">₺3.300</span>
-                  <span class="dk-pkg-card-equiv" data-aylik-eq="/ Ay · KDV Dahil" data-6-aylik-eq="/ 6 Ay · ₺2.800/ay" data-yillik-eq="/ Yıl · ₺2.500/ay">/ Ay · KDV Dahil</span>
-                </div>
-                <ul class="dk-pkg-feats">
-                  <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Tüm 12 klinik &amp; yönetim modülü</span></li>
-                  <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Seans &amp; Tahsilat + Bio Link vitrin</span></li>
-                  <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Reels Stüdyosu &amp; Öncelikli Destek</span></li>
-                </ul>
+              </div>
+              <div class="dk-pr-right">
+                <span class="dk-pr-rec-badge">ÖNERİLEN</span>
+                <span class="dk-pkg-card-price" data-aylik="₺3.300" data-6-aylik="₺16.800" data-yillik="₺30.000">₺3.300</span>
+                <span class="dk-pkg-card-equiv" data-aylik-eq="/ ay · KDV dahil" data-6-aylik-eq="/ 6 ay · ₺2.800/ay" data-yillik-eq="/ yıl · ₺2.500/ay">/ ay · KDV dahil</span>
               </div>
             </button>
           </div>
@@ -1939,8 +1999,8 @@ body {
           <button type="submit" id="btn-submit-reg-main" class="btn-submit-reg">
             Ücretsiz Çalışma Alanını Başlat &rarr;
           </button>
-          <p style="font-size: 11.5px; color: #64748b; text-align: center; margin: 10px 0 0; line-height: 1.5;">
-            3D Secure güvenli ödeme ve resmi e-Arşiv / e-Fatura güvencesiyle çalışır.
+          <p id="dk-reg-footer-note" style="font-size: 11.5px; color: #64748b; text-align: center; margin: 10px 0 0; line-height: 1.5;">
+            Ücretsiz başlangıçta kart bilgisi gerekmez.
           </p>
         </div>
       </form>
@@ -2158,6 +2218,7 @@ body {
       var a4Tier = document.getElementById('dk-live-a4-tier');
       var trustPayEl = document.getElementById('dk-kayit-trust-payment-text');
       var submitBtn = document.getElementById('btn-submit-reg-main');
+      var footNoteEl = document.getElementById('dk-reg-footer-note');
 
       if (liveName) liveName.textContent = planName;
       var sumBox = document.getElementById('dk-kayit-live-plan-card'); if (sumBox) { sumBox.classList.add('is-updated'); setTimeout(function(){ sumBox.classList.remove('is-updated'); }, 260); }
@@ -2169,6 +2230,7 @@ body {
         if (liveMods) liveMods.textContent = '3 Modül';
         if (trustPayEl) trustPayEl.textContent = 'Ücretsiz planda kart bilgisi istenmez';
         if (submitBtn) submitBtn.textContent = 'Ücretsiz Çalışma Alanını Başlat →';
+        if (footNoteEl) footNoteEl.textContent = 'Ücretsiz başlangıçta kart bilgisi gerekmez.';
       } else {
         var tierObj = DK_REG_PRICES[slug] || DK_REG_PRICES.profesyonel;
         var pr = tierObj[per] || tierObj.aylik;
@@ -2178,6 +2240,7 @@ body {
         if (liveMods) liveMods.textContent = tierObj.mods;
         if (trustPayEl) trustPayEl.textContent = 'Sonraki adımda 3D Secure güvenli ödeme';
         if (submitBtn) submitBtn.textContent = 'Güvenli Ödeme Adımına Geç →';
+        if (footNoteEl) footNoteEl.textContent = '3D Secure güvenli ödeme ve resmi e-Arşiv / e-Fatura güvencesiyle çalışır.';
       }
       var fnInp = document.getElementById('reg-first-name');
       var lnInp = document.getElementById('reg-last-name');
