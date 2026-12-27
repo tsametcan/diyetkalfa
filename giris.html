@@ -512,6 +512,8 @@
   <link rel="prefetch" href="kayit.html">
   <link rel="prefetch" href="sss.html">
   <link rel="prefetch" href="iletisim.html">  <link rel="prefetch" href="cozumler.html">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js?v=20261227"></script>
 </head>
 <body>
 
@@ -907,7 +909,7 @@ function closeForgotPasswordModal() {
   if (m) m.style.display = 'none';
 }
 
-function submitForgotPassword(e) {
+async function submitForgotPassword(e) {
   if (e) e.preventDefault();
   var fInp = document.getElementById('forgot-email-input');
   var val = fInp ? fInp.value.trim() : '';
@@ -915,13 +917,19 @@ function submitForgotPassword(e) {
     if (typeof dkNotify === 'function') dkNotify('Lütfen geçerli bir e-posta adresi giriniz.', 'warning', { focus: 'forgot-email-input' });
     return;
   }
+  try {
+    var sb = window.DKSupabase && window.DKSupabase.getClient ? window.DKSupabase.getClient() : null;
+    if (sb) {
+      await sb.auth.resetPasswordForEmail(val, { redirectTo: window.location.origin + window.location.pathname.replace(/[^/]*$/, 'giris.html') });
+    }
+  } catch (re) {}
   closeForgotPasswordModal();
   if (typeof dkNotify === 'function') {
     dkNotify('Şifre yenileme bağlantısı e-posta adresinize gönderildi.', 'success');
   }
 }
 
-function handleFullPageLogin(e) {
+async function handleFullPageLogin(e) {
   if (e) e.preventDefault();
   var errEl = document.getElementById('login-inline-error');
   if (errEl) errEl.style.display = 'none';
@@ -943,37 +951,81 @@ function handleFullPageLogin(e) {
     return;
   }
 
-  if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.loginExistingOrAuthorizedUser === 'function') {
-    var res = window.DiyetKalfaDB.loginExistingOrAuthorizedUser(email, pass);
-    if (res && res.ok === false) {
-      if (errEl) {
-        errEl.textContent = res.error || 'Giriş bilgileri doğrulanamadı.';
-        errEl.style.display = 'block';
+  var submitBtn = document.querySelector('#fullpage-login-form button[type="submit"]');
+  var origHtml = submitBtn ? submitBtn.innerHTML : '';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = 'Oturum doğrulanıyor...';
+  }
+
+  var sb = window.DKSupabase && window.DKSupabase.getClient ? window.DKSupabase.getClient() : null;
+  if (!sb) {
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origHtml; }
+    if (errEl) { errEl.textContent = 'Kimlik doğrulama servisine ulaşılamadı. Lütfen sayfayı yenileyin.'; errEl.style.display = 'block'; }
+    return;
+  }
+
+  try {
+    var authRes = await sb.auth.signInWithPassword({ email: email, password: pass });
+    if (authRes.error || !authRes.data || !authRes.data.user) {
+      var rawErr = String((authRes.error && authRes.error.message) || '').toLowerCase();
+      var trMsg = 'Girdiğiniz e-posta adresi veya şifre hatalı. Lütfen kontrol edip tekrar deneyin.';
+      if (rawErr.indexOf('email not confirmed') >= 0) {
+        trMsg = 'E-posta adresiniz henüz onaylanmamış. Lütfen gelen kutunuzdaki onay bağlantısına tıklayın.';
+      } else if (rawErr.indexOf('too many') >= 0 || rawErr.indexOf('rate limit') >= 0) {
+        trMsg = 'Çok fazla başarısız deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.';
       }
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origHtml; }
+      if (errEl) { errEl.textContent = trMsg; errEl.style.display = 'block'; }
       return;
     }
-    if (window.DKSecurity) {
-      var prev = window.DKSecurity.verifySignedAccount();
-      var sameEmail = prev.account && prev.account.email === email.toLowerCase();
-      window.DKSecurity.saveSignedAccount({
-        email: email,
-        name: (res && res.user && res.user.name) || (prev.account && prev.account.name) || 'Uzman Diyetisyen',
-        clinic: (res && res.user && res.user.clinic) || (prev.account && prev.account.clinic) || 'Beslenme Merkezi',
-        plan: sameEmail ? prev.plan : 'ucretsiz',
-        paymentStatus: sameEmail && prev.account ? prev.account.paymentStatus : 'free',
-        transactionId: sameEmail && prev.account ? prev.account.transactionId : '',
-        amountPaid: sameEmail && prev.account ? prev.account.amountPaid : 0,
-        expiresAt: sameEmail && prev.account ? prev.account.expiresAt : undefined,
-        rotateSession: true
-      });
-    }
+
+    var user = authRes.data.user;
+    var profile = await window.DKSupabase.getProfile(user.id);
+    var effPlan = window.DKSupabase.resolveEffectivePlan(profile);
+    var fullName = (profile && profile.full_name) || (user.user_metadata && user.user_metadata.full_name) || 'Uzman Diyetisyen';
+    var clinicName = (profile && profile.clinic_name) || (user.user_metadata && user.user_metadata.clinic_name) || 'Beslenme Merkezi';
+    var userRole = (profile && profile.role) || 'member';
+
+    try {
+      localStorage.setItem('dk_account', JSON.stringify({
+        id: user.id,
+        email: user.email || email,
+        fullName: fullName,
+        centerName: clinicName,
+        phone: (profile && profile.phone) || (user.user_metadata && user.user_metadata.phone) || '',
+        role: userRole,
+        plan: effPlan,
+        is_vip: Boolean(profile && profile.is_vip),
+        plan_expires_at: (profile && profile.plan_expires_at) || null,
+        paymentStatus: effPlan === 'ucretsiz' ? 'free' : 'verified',
+        paymentVerified: effPlan !== 'ucretsiz'
+      }));
+      localStorage.setItem('dk_user_session', JSON.stringify({
+        userId: user.id,
+        name: fullName,
+        email: user.email || email,
+        clinic: clinicName,
+        role: userRole,
+        planSlug: effPlan,
+        expiresAt: (profile && profile.plan_expires_at) || '2099-12-31T23:59:59.000Z'
+      }));
+      localStorage.setItem('dk_license_status', 'active');
+      localStorage.setItem('dk_license_plan_slug', effPlan);
+    } catch (stErr) {}
+
+    window.DKSupabase.logUsageEvent('login', { plan: effPlan, source: 'giris' });
+
     var redirectTab = '';
     try { redirectTab = new URLSearchParams(window.location.search).get('redirect_tab') || ''; } catch(ex) {}
-    window.DiyetKalfaDB.launchPanelWithTransition('login', (res && res.user) ? res.user : res, redirectTab);
-  } else {
-    var rt = '';
-    try { rt = new URLSearchParams(window.location.search).get('redirect_tab') || ''; } catch(ex) {}
-    window.location.href = 'panel.html?entry=login' + (rt ? ('&tab=' + encodeURIComponent(rt)) : '');
+    if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.launchPanelWithTransition === 'function') {
+      window.DiyetKalfaDB.launchPanelWithTransition('login', { name: fullName, email: user.email || email, clinic: clinicName }, redirectTab);
+    } else {
+      window.location.href = 'panel.html?entry=login' + (redirectTab ? ('&tab=' + encodeURIComponent(redirectTab)) : '');
+    }
+  } catch (loginEx) {
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origHtml; }
+    if (errEl) { errEl.textContent = 'Giriş sırasında bağlantı hatası oluştu. Lütfen tekrar deneyin.'; errEl.style.display = 'block'; }
   }
 }
 window.addEventListener('DOMContentLoaded', function() {

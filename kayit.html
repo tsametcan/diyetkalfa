@@ -982,6 +982,8 @@ body {
   <link rel="prefetch" href="kayit.html">
   <link rel="prefetch" href="sss.html">
   <link rel="prefetch" href="iletisim.html">  <link rel="prefetch" href="cozumler.html">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js?v=20261227"></script>
 </head>
 <body>
 
@@ -2260,7 +2262,7 @@ body {
       return passed === 5;
     }
 
-    function handleRegistration(e) {
+    async function handleRegistration(e) {
       if (e) e.preventDefault();
       var errEl = document.getElementById('reg-inline-error');
       var showErr = function(msg) {
@@ -2324,6 +2326,53 @@ body {
       var pkgSlug = document.getElementById('reg-package-slug') ? document.getElementById('reg-package-slug').value.trim() : 'ucretsiz';
       var perVal = document.getElementById('reg-period') ? document.getElementById('reg-period').value : 'aylik';
 
+      var submitBtn = document.querySelector('#reg-form button[type="submit"]');
+      var origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'Hesabınız oluşturuluyor...';
+      }
+
+      // Supabase Auth signUp (URL ?plan= veya seçilen paket asla profiles.plan değerini yükseltmez)
+      var sb = window.DKSupabase && window.DKSupabase.getClient ? window.DKSupabase.getClient() : null;
+      if (!sb) {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origBtnHtml; }
+        showErr('Kimlik doğrulama servisine ulaşılamadı. Lütfen sayfayı yenileyip tekrar deneyin.');
+        return;
+      }
+
+      try {
+        var signUpRes = await sb.auth.signUp({
+          email: email,
+          password: pass,
+          options: {
+            data: {
+              full_name: name,
+              clinic_name: clinic,
+              phone: phone
+            }
+          }
+        });
+        if (signUpRes.error) {
+          var rawMsg = String(signUpRes.error.message || '').toLowerCase();
+          var trMsg = 'Kayıt işlemi tamamlanamadı: ' + signUpRes.error.message;
+          if (rawMsg.indexOf('already registered') >= 0 || rawMsg.indexOf('already exists') >= 0) {
+            trMsg = 'Bu e-posta adresi zaten kayıtlı. Giriş ekranından oturum açabilirsiniz.';
+          } else if (rawMsg.indexOf('rate limit') >= 0) {
+            trMsg = 'Çok fazla deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.';
+          } else if (rawMsg.indexOf('password') >= 0) {
+            trMsg = 'Şifre güvenlik kurallarını karşılamıyor. Lütfen daha güçlü bir şifre belirleyin.';
+          }
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origBtnHtml; }
+          showErr(trMsg);
+          return;
+        }
+      } catch (authEx) {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origBtnHtml; }
+        showErr('Bağlantı hatası oluştu. Lütfen internet bağlantınızı kontrol edip tekrar deneyin.');
+        return;
+      }
+
       try {
         localStorage.setItem('dk_account', JSON.stringify({
           firstName: firstName,
@@ -2334,7 +2383,9 @@ body {
           centerName: clinic,
           email: email,
           plan: 'ucretsiz',
-          period: perVal
+          period: perVal,
+          paymentStatus: 'free',
+          paymentVerified: false
         }));
         var prof = {};
         try { prof = JSON.parse(localStorage.getItem('diyetkalfa_clinic_profile') || '{}') || {}; } catch (pe2) {}
@@ -2344,20 +2395,6 @@ body {
         prof.email = email;
         localStorage.setItem('diyetkalfa_clinic_profile', JSON.stringify(prof));
       } catch (accErr) {}
-
-      if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.registerTrialUser === 'function') {
-        window.DiyetKalfaDB.registerTrialUser({
-          firstName: firstName,
-          lastName: lastName,
-          name: name,
-          title: title,
-          email: email,
-          phone: phone,
-          clinic: clinic,
-          planName: 'Kalfa Ücretsiz',
-          password: pass
-        });
-      }
 
       if (window.DKSecurity && typeof window.DKSecurity.saveSignedAccount === 'function') {
         window.DKSecurity.saveSignedAccount({
@@ -2392,7 +2429,7 @@ body {
             period: perVal
           }));
         } catch (pe) {}
-        window.location.href = 'odeme.html?paket=' + encodeURIComponent(pkgSlug) + '&donem=' + encodeURIComponent(perVal);
+        window.location.href = 'odeme.html?plan=' + encodeURIComponent(pkgSlug) + '&paket=' + encodeURIComponent(pkgSlug) + '&donem=' + encodeURIComponent(perVal);
         return;
       }
 

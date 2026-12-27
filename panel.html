@@ -73,6 +73,8 @@
   <script src="dk-license.js"></script>
   <script src="dk-reels-engine.js?v=20261213x"></script>
   <link rel="stylesheet" href="dk-saas-forms.css?v=20261222">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js?v=20261227"></script>
   <script>
     window.safeStorage = {
       get: function(k, fb) { try { var v = localStorage.getItem(k); return v === null ? (fb !== undefined ? fb : null) : v; } catch (e) { return fb !== undefined ? fb : null; } },
@@ -5316,7 +5318,12 @@ a.dk-brand-pod, .dk-brand-pod {
     function resolveSlug() {
       if (isDemoFreeExplore()) return 'kurumsal';
       try {
-        // SIKI ÖDEME KAPISI: URL ?plan= parametresi tek başına asla ücretli yetki vermez.
+        // 1. Birincil kaynak: Supabase public.profiles kaydı (role, plan, is_vip, plan_expires_at)
+        if (window.__dkSupabaseProfile && window.DKSupabase && typeof window.DKSupabase.resolveEffectivePlan === 'function') {
+          var sbPlan = window.DKSupabase.resolveEffectivePlan(window.__dkSupabaseProfile);
+          if (sbPlan && PLANS[sbPlan]) return sbPlan;
+        }
+        // 2. Yerel doğrulanmış yedek kontrol (URL ?plan= tek başına asla ücretli yetki vermez)
         if (window.DKSecurity && typeof window.DKSecurity.verifySignedAccount === 'function') {
           var check = window.DKSecurity.verifySignedAccount();
           if (check && check.valid && check.account && check.plan && PLANS[check.plan]) {
@@ -5329,11 +5336,12 @@ a.dk-brand-pod, .dk-brand-pod {
         var rawAcc = localStorage.getItem('dk_account');
         if (rawAcc) {
           var accObj = JSON.parse(rawAcc);
+          if (accObj && String(accObj.role || '').toLowerCase() === 'owner') return 'kurumsal';
           var accPlan = normalizePlanSlug(accObj && accObj.plan);
           if (accPlan && accPlan !== 'ucretsiz' && PLANS[accPlan]) {
-            var isPaidVerified = accObj.paymentVerified === true && accObj.paymentStatus === 'verified' && Boolean(accObj.transactionId);
+            var expOk = !accObj.plan_expires_at || new Date(accObj.plan_expires_at).getTime() > Date.now();
+            var isPaidVerified = accObj.paymentVerified === true && accObj.paymentStatus === 'verified' && (Boolean(accObj.transactionId) || Boolean(accObj.is_vip)) && expOk;
             if (isPaidVerified) return accPlan;
-            // Ödemesiz/eski deneme kaydını güvenli ücretsiz plana indirge
             accObj.plan = 'ucretsiz';
             accObj.paymentStatus = 'free';
             accObj.paymentVerified = false;
@@ -5853,7 +5861,19 @@ a.dk-brand-pod, .dk-brand-pod {
           <div><span style="color:#64748b;display:block;font-size:10.5px;font-weight:700;">YENİLEME / BİTİŞ</span><strong id="dk-sub-renewal" style="color:#0f172a;">Ömür Boyu</strong></div>
           <div><span style="color:#64748b;display:block;font-size:10.5px;font-weight:700;">KAYITLI KART</span><strong id="dk-sub-card-mask" style="color:#0f172a;">Kayıtlı Kart Yok</strong></div>
         </div>
-        <a href="odeme.html?paket=kurumsal&mode=upgrade" style="background:#059669;color:#ffffff;padding:8px 14px;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;">Planı Yükselt / Değiştir &rarr;</a>
+        <a href="odeme.html?plan=kurumsal&paket=kurumsal&mode=upgrade" style="background:#059669;color:#ffffff;padding:8px 14px;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;">Planı Yükselt / Değiştir &rarr;</a>
+      </div>
+
+      <!-- DAVET / VIP KODU KULLAN ALANI (Supabase RPC redeem_invite_code) -->
+      <div id="dk-vip-redeem-box" style="margin: 12px 28px 0; padding: 12px 16px; border-radius: 14px; background: #f0fdf4; border: 1px solid #bbf7d0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+        <div style="min-width: 180px;">
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;font-weight:700;color:#065f46;">Davet / VIP Kodu Kullan</div>
+          <div id="dk-vip-redeem-msg" style="font-size:11.5px;color:#047857;margin-top:2px;">Özel davet veya VIP kodunuz varsa girerek planınızı anında güncelleyin.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <input type="text" id="dk-vip-code-input" placeholder="Örn: KALFA-VIP-2026" style="height:36px;padding:0 12px;border-radius:10px;border:1px solid #a7f3d0;background:#ffffff;color:#0f172a;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;text-transform:uppercase;width:190px;outline:none;">
+          <button type="button" id="dk-vip-redeem-btn" onclick="window.dkRedeemVipInviteCode()" style="height:36px;padding:0 14px;border-radius:10px;border:none;background:#059669;color:#ffffff;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">Kodu Uygula</button>
+        </div>
       </div>
 
       <!-- 2 Sütunlu Dengeli İçerik Düzeni -->
@@ -9456,6 +9476,10 @@ a.dk-brand-pod, .dk-brand-pod {
         return;
       }
 
+      if (!isSilent && window.DKSupabase && typeof window.DKSupabase.logUsageEvent === 'function') {
+        var curP = (window.DKPlanGuard && window.DKPlanGuard.getPlan) ? window.DKPlanGuard.getPlan().slug : 'ucretsiz';
+        window.DKSupabase.logUsageEvent('plan_generated', { plan: curP, source: 'panel' });
+      }
       if (window.DKTurkishMealEngine && typeof window.DKTurkishMealEngine.generateWeek === 'function') {
         var calEl = document.getElementById('stat-target-cal');
         var targetKcal = calEl ? (parseInt(String(calEl.innerText || '').replace(/[^\d]/g, ''), 10) || 1680) : 1680;
@@ -9965,6 +9989,10 @@ a.dk-brand-pod, .dk-brand-pod {
       }
       refreshSavedClientsDropdown();
       renderClientVault();
+      if (window.DKSupabase && typeof window.DKSupabase.logUsageEvent === 'function') {
+        var curP2 = (window.DKPlanGuard && window.DKPlanGuard.getPlan) ? window.DKPlanGuard.getPlan().slug : 'ucretsiz';
+        window.DKSupabase.logUsageEvent('client_saved', { plan: curP2, source: 'panel' });
+      }
       showToastNotification(`"${name}" danışan kasasına kaydedildi!`);
     }
 
@@ -12430,6 +12458,10 @@ a.dk-brand-pod, .dk-brand-pod {
 
 
     function printClinicalDossier() {
+      if (window.DKSupabase && typeof window.DKSupabase.logUsageEvent === 'function') {
+        var curP3 = (window.DKPlanGuard && window.DKPlanGuard.getPlan) ? window.DKPlanGuard.getPlan().slug : 'ucretsiz';
+        window.DKSupabase.logUsageEvent('pdf_export', { plan: curP3, format: 'a4_pdf' });
+      }
       window.print();
     }
 
@@ -13742,7 +13774,11 @@ function closeLogoutConfirmModal() {
 }
 
 function confirmAndTerminateSession() {
+  if (window.DKSupabase && typeof window.DKSupabase.signOut === 'function') {
+    window.DKSupabase.signOut();
+  }
   try {
+    sessionStorage.removeItem('dk_sb_login_logged');
     localStorage.removeItem('dk_user_session');
     [
       'dk_license_status',
@@ -17890,12 +17926,139 @@ body.theme-dark .food-gi-pill.dk-gi-high { background: rgba(239,68,68,0.16) !imp
     var rawName = document.getElementById('inp-name') ? document.getElementById('inp-name').value.trim() : '';
     var cleanName = typeof dkSanitizeFilename === 'function' ? dkSanitizeFilename(rawName) : '';
     var fileBase = cleanName ? (cleanName + '_Beslenme_Plani') : 'DiyetKalfa_Beslenme_Plani';
+    if (window.DKSupabase && typeof window.DKSupabase.logUsageEvent === 'function') {
+      var pdfPlan = (window.DKPlanGuard && window.DKPlanGuard.getPlan) ? window.DKPlanGuard.getPlan().slug : 'ucretsiz';
+      window.DKSupabase.logUsageEvent('pdf_export', { plan: pdfPlan, format: 'a4_pdf' });
+    }
     if (typeof dkOpenA4PreviewModal === 'function') {
       dkOpenA4PreviewModal(box.innerHTML, fileBase);
     } else {
       window.print();
     }
   };
+})();
+</script>
+
+<script>
+(function dkInitSupabasePanelBridge() {
+  function isDemoVisit() {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      return q.get('entry') === 'demo';
+    } catch (e) { return false; }
+  }
+
+  window.dkSyncSupabaseProfile = async function(forceRefresh) {
+    if (isDemoVisit()) return null;
+    if (!window.DKSupabase || typeof window.DKSupabase.getSession !== 'function') return null;
+
+    var session = await window.DKSupabase.getSession();
+    if (!session || !session.user) {
+      window.location.replace('giris.html?auth_required=1');
+      return null;
+    }
+
+    var profile = await window.DKSupabase.getProfile(session.user.id);
+    if (!profile) {
+      profile = {
+        id: session.user.id,
+        email: session.user.email || '',
+        full_name: (session.user.user_metadata && session.user.user_metadata.full_name) || 'Uzman Diyetisyen',
+        clinic_name: (session.user.user_metadata && session.user.user_metadata.clinic_name) || 'Beslenme Merkezi',
+        phone: (session.user.user_metadata && session.user.user_metadata.phone) || '',
+        role: 'member',
+        plan: 'ucretsiz',
+        is_vip: false,
+        plan_expires_at: null
+      };
+    }
+
+    window.__dkSupabaseProfile = profile;
+    var effPlan = window.DKSupabase.resolveEffectivePlan(profile);
+    var isOwner = String(profile.role || '').toLowerCase() === 'owner';
+
+    try {
+      localStorage.setItem('dk_account', JSON.stringify({
+        id: profile.id,
+        email: profile.email || session.user.email || '',
+        fullName: profile.full_name || 'Uzman Diyetisyen',
+        centerName: profile.clinic_name || 'Beslenme Merkezi',
+        phone: profile.phone || '',
+        role: profile.role || 'member',
+        plan: effPlan,
+        is_vip: Boolean(profile.is_vip),
+        plan_expires_at: profile.plan_expires_at || null,
+        paymentStatus: effPlan === 'ucretsiz' ? 'free' : 'verified',
+        paymentVerified: effPlan !== 'ucretsiz'
+      }));
+    } catch (e) {}
+
+    if (window.DKPlanGuard && typeof window.DKPlanGuard.syncSidebarUI === 'function') {
+      window.DKPlanGuard.syncSidebarUI();
+    }
+
+    var planNameMap = {
+      ucretsiz: 'Kalfa Ücretsiz',
+      baslangic: 'Kalfa Başlangıç',
+      profesyonel: 'Kalfa Profesyonel',
+      kurumsal: 'Kalfa Kurumsal'
+    };
+    var subNameEl = document.getElementById('dk-sub-plan-name');
+    if (subNameEl) {
+      subNameEl.textContent = isOwner ? 'Kurucu (12/12 Sınırsız)' : (planNameMap[effPlan] || 'Kalfa Ücretsiz') + (profile.is_vip ? ' · VIP' : '');
+    }
+    var subRenEl = document.getElementById('dk-sub-renewal');
+    if (subRenEl) {
+      if (isOwner) {
+        subRenEl.textContent = 'Süresiz Yetki';
+      } else if (effPlan === 'ucretsiz') {
+        subRenEl.textContent = 'Ömür Boyu';
+      } else if (profile.plan_expires_at) {
+        subRenEl.textContent = new Date(profile.plan_expires_at).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+      } else {
+        subRenEl.textContent = 'Süresiz VIP';
+      }
+    }
+
+    try {
+      if (!forceRefresh && !sessionStorage.getItem('dk_sb_login_logged')) {
+        sessionStorage.setItem('dk_sb_login_logged', '1');
+        window.DKSupabase.logUsageEvent('login', { plan: effPlan, source: 'panel_boot' });
+      }
+    } catch (le) {}
+
+    return profile;
+  };
+
+  window.dkRedeemVipInviteCode = async function() {
+    var inp = document.getElementById('dk-vip-code-input');
+    var btn = document.getElementById('dk-vip-redeem-btn');
+    var msgEl = document.getElementById('dk-vip-redeem-msg');
+    var code = inp ? inp.value.trim().toUpperCase() : '';
+    if (!code) {
+      if (msgEl) { msgEl.style.color = '#b91c1c'; msgEl.textContent = 'Lütfen geçerli bir davet veya VIP kodu girin.'; }
+      if (inp) inp.focus();
+      return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = 'Doğrulanıyor...'; }
+    var res = await window.DKSupabase.redeemInviteCode(code);
+    if (btn) { btn.disabled = false; btn.textContent = 'Kodu Uygula'; }
+
+    if (!res || !res.ok) {
+      if (msgEl) { msgEl.style.color = '#b91c1c'; msgEl.textContent = (res && res.error) || 'Kod doğrulanamadı veya geçersiz.'; }
+      if (typeof dkNotify === 'function') dkNotify((res && res.error) || 'Kod doğrulanamadı.', 'warning');
+      return;
+    }
+
+    if (inp) inp.value = '';
+    if (msgEl) { msgEl.style.color = '#065f46'; msgEl.textContent = 'Kod onaylandı! Profiliniz ve yetkileriniz güncellendi.'; }
+    await window.dkSyncSupabaseProfile(true);
+    if (typeof dkNotify === 'function') dkNotify('Davet / VIP kodu başarıyla uygulandı. Yeni paketiniz aktif!', 'success');
+  };
+
+  document.addEventListener('DOMContentLoaded', function() {
+    window.dkSyncSupabaseProfile(false);
+  });
 })();
 </script>
 

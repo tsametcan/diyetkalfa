@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>DiyetKalfa — Kurucu Yönetim Paneli</title>
+  <link rel="icon" type="image/png" href="logo-emblem.png?v=20261215">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js?v=20261227"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --mint-bg: #ecfdf5;
+      --mint-border: #a7f3d0;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .num { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* AUTH GATE */
+    #admin-auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 25%, rgba(16, 185, 129, 0.08) 0%, #f8fafc 60%, #f1f5f9 100%);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px -18px rgba(15, 23, 42, 0.12);
+    }
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .brand-row img { height: 32px; width: auto; object-fit: contain; }
+    .brand-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -0.025em; }
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--mint-bg);
+      border: 1px solid var(--mint-border);
+      color: var(--emerald-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .fld { margin-bottom: 14px; }
+    .fld label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+    .fld input, .fld select {
+      width: 100%;
+      height: 42px;
+      padding: 0 13px;
+      border-radius: 11px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .fld input:focus, .fld select:focus {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+    }
+    .btn-primary { background: var(--emerald); color: #ffffff; }
+    .btn-primary:hover { background: var(--emerald-dark); }
+    .btn-dark { background: #0f172a; color: #ffffff; }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-ghost { background: #ffffff; border-color: #cbd5e1; color: #334155; }
+    .btn-ghost:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-danger-soft { background: var(--danger-bg); border-color: #fecaca; color: var(--danger); }
+    .btn-danger-soft:hover { background: #fee2e2; }
+    .btn-sm { height: 31px; padding: 0 10px; font-size: 11.5px; border-radius: 8px; }
+    .alert-err {
+      display: none;
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    /* DASHBOARD SHELL */
+    #admin-app { display: none; min-height: 100vh; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .main-wrap {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-size: 28px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 12px; color: var(--emerald-dark); font-weight: 600; }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .panel-head {
+      padding: 18px 22px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .panel-title { font-size: 16px; font-weight: 800; margin: 0; color: var(--text); }
+    .panel-sub { font-size: 12.5px; color: var(--muted); margin: 3px 0 0 0; }
+    .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .toolbar input, .toolbar select {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+    }
+    .toolbar input:focus, .toolbar select:focus { border-color: var(--emerald); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left;
+      padding: 11px 16px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .b-free { background: #f1f5f9; color: #475569; }
+    .b-paid { background: var(--mint-bg); color: var(--emerald-dark); border: 1px solid var(--mint-border); }
+    .b-vip { background: var(--warn-bg); color: var(--warn-text); }
+    .b-owner { background: #0f172a; color: #ffffff; }
+    .b-off { background: var(--danger-bg); color: var(--danger); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .code-form {
+      padding: 18px 22px;
+      border-bottom: 1px solid #f1f5f9;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 0.9fr 0.7fr 1.2fr auto;
+      gap: 10px;
+      align-items: end;
+      background: #fafcfb;
+    }
+    .code-form .fld { margin: 0; }
+    .code-form .fld input, .code-form .fld select { height: 38px; font-size: 12.5px; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12.5px; }
+
+    .feed-list { max-height: 460px; overflow-y: auto; }
+    .feed-item {
+      padding: 12px 18px;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    .feed-item:last-child { border-bottom: none; }
+
+    #admin-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.35);
+      display: none;
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+      .code-form { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .code-form { grid-template-columns: 1fr; }
+      .topbar { padding: 0 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- KURUCU GİRİŞ EKRANI -->
+<section id="admin-auth-screen">
+  <div class="auth-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;">
+      <div class="brand-row" style="margin:0;">
+        <img src="logo-emblem.png?v=20261215" alt="DiyetKalfa">
+        <span class="brand-text"><span style="color:#0f172a;">Diyet</span><span style="color:#059669;">Kalfa</span></span>
+      </div>
+      <span class="pill-tag">Kurucu Erişimi</span>
+    </div>
+    <h1 style="font-size:20px;font-weight:800;margin:0 0 6px;">Kurucu Yönetim Paneli</h1>
+    <p style="font-size:13px;color:#64748b;margin:0 0 20px;line-height:1.5;">Bu alana yalnızca <strong>owner</strong> rolüne sahip yetkili kurucu hesabı erişebilir.</p>
+
+    <div id="auth-err" class="alert-err"></div>
+
+    <form id="admin-login-form" onsubmit="handleOwnerLogin(event)">
+      <div class="fld">
+        <label for="adm-email">Kurucu E-Posta</label>
+        <input type="email" id="adm-email" required placeholder="kurucu@diyetkalfa.com" autocomplete="username">
+      </div>
+      <div class="fld">
+        <label for="adm-pass">Şifre</label>
+        <input type="password" id="adm-pass" required placeholder="••••••••••" autocomplete="current-password">
+      </div>
+      <button type="submit" id="adm-login-btn" class="btn btn-primary" style="width:100%;height:44px;margin-top:4px;">Doğrula ve Giriş Yap &rarr;</button>
+    </form>
+  </div>
+</section>
+
+<!-- KURUCU YÖNETİM PANELİ -->
+<div id="admin-app">
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="brand-row" style="margin:0;">
+        <img src="logo-emblem.png?v=20261215" alt="DiyetKalfa">
+        <span class="brand-text"><span style="color:#0f172a;">Diyet</span><span style="color:#059669;">Kalfa</span></span>
+      </div>
+      <span class="pill-tag">Kurucu Yönetim</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span id="owner-email-lbl" style="font-size:12.5px;font-weight:600;color:#475569;"></span>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="refreshAllAdminData()">&#8635; Yenile</button>
+      <button type="button" class="btn btn-dark btn-sm" onclick="handleOwnerLogout()">Güvenli Çıkış</button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- 1. ÖZET KPI KARTLARI -->
+    <section class="kpi-grid" aria-label="Özet Göstergeler">
+      <div class="kpi-card">
+        <span class="kpi-lbl">Toplam Üye</span>
+        <span id="kpi-total-users" class="kpi-val num">0</span>
+        <span class="kpi-sub">Kayıtlı profil sayısı</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-lbl">Son 7 Gün Aktif</span>
+        <span id="kpi-active-7d" class="kpi-val num">0</span>
+        <span class="kpi-sub">Son 7 günde giriş/işlem</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-lbl">VIP / Ücretli Üye</span>
+        <span id="kpi-paid-vip" class="kpi-val num">0</span>
+        <span class="kpi-sub">Aktif üst paket &amp; VIP</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-lbl">Toplam PDF Çıktısı</span>
+        <span id="kpi-total-pdf" class="kpi-val num">0</span>
+        <span class="kpi-sub">Anonim kullanım sayacı</span>
+      </div>
+    </section>
+
+    <!-- 2. ÜYE YÖNETİMİ TABLOSU -->
+    <section class="panel-card" aria-label="Üye Yönetimi">
+      <div class="panel-head">
+        <div>
+          <h2 class="panel-title">Üye Yönetimi</h2>
+          <p class="panel-sub">Üyeleri arayın, paket değiştirin, süresiz/süreli VIP tanımlayın veya ücretsiz plana çekin.</p>
+        </div>
+        <div class="toolbar">
+          <input type="text" id="member-search" placeholder="E-posta, ad veya merkez ara..." oninput="renderMembersTable()" style="width:240px;">
+          <select id="member-filter" onchange="renderMembersTable()">
+            <option value="all">Tüm Üyeler</option>
+            <option value="ucretsiz">Ücretsiz</option>
+            <option value="baslangic">Başlangıç</option>
+            <option value="profesyonel">Profesyonel</option>
+            <option value="kurumsal">Kurumsal</option>
+            <option value="vip">VIP Üyeler</option>
+            <option value="owner">Kurucu</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>E-Posta</th>
+              <th>Ad &amp; Merkez</th>
+              <th>Son Giriş</th>
+              <th>Mevcut Paket</th>
+              <th>Hızlı Yetki &amp; VIP İşlemleri</th>
+            </tr>
+          </thead>
+          <tbody id="members-tbody">
+            <tr><td colspan="5" style="text-align:center;color:#64748b;padding:24px;">Veriler yükleniyor...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. DAVET / VIP KODLARI + 4. SON KULLANIM OLAYLARI -->
+    <div class="two-col">
+      <section class="panel-card" aria-label="Davet ve VIP Kodu Yönetimi">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Davet &amp; VIP Kodu Yönetimi</h2>
+            <p class="panel-sub">Yeni davet kodu üretin ve aktif kodları yönetin.</p>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="generateRandomCode()">Rastgele Kod Üret</button>
+        </div>
+
+        <form class="code-form" onsubmit="createInviteCode(event)">
+          <div class="fld">
+            <label for="ic-code">Kod</label>
+            <input type="text" id="ic-code" required placeholder="KALFA-VIP-2026" style="text-transform:uppercase;font-family:'JetBrains Mono',monospace;">
+          </div>
+          <div class="fld">
+            <label for="ic-plan">Hedef Plan</label>
+            <select id="ic-plan">
+              <option value="kurumsal" selected>Kurumsal (12/12)</option>
+              <option value="profesyonel">Profesyonel (9/12)</option>
+              <option value="baslangic">Başlangıç (6/12)</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label for="ic-days">Süre</label>
+            <select id="ic-days">
+              <option value="0">Süresiz</option>
+              <option value="30" selected>30 Gün</option>
+              <option value="90">90 Gün</option>
+              <option value="365">365 Gün</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label for="ic-max">Maks. Kullanım</label>
+            <input type="number" id="ic-max" min="1" max="1000" value="1" required>
+          </div>
+          <div class="fld">
+            <label for="ic-note">Not</label>
+            <input type="text" id="ic-note" placeholder="Örn: Lansman VIP">
+          </div>
+          <button type="submit" class="btn btn-primary" style="height:38px;">Oluştur</button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kod</th>
+                <th>Hedef Plan</th>
+                <th>Süre</th>
+                <th>Kullanım</th>
+                <th>Not</th>
+                <th>Durum / İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="codes-tbody">
+              <tr><td colspan="6" style="text-align:center;color:#64748b;padding:22px;">Kodlar yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel-card" aria-label="Son Kullanım Olayları">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Son Kullanım Olayları</h2>
+            <p class="panel-sub">Danışan verisi içermeyen anonim platform olayları.</p>
+          </div>
+        </div>
+        <div id="events-feed" class="feed-list">
+          <div style="text-align:center;color:#64748b;padding:24px;font-size:13px;">Olay akışı yükleniyor...</div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="admin-toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var ALL_PROFILES = [];
+  var ALL_CODES = [];
+  var ALL_EVENTS = [];
+  var PROFILE_BY_ID = {};
+
+  function toast(msg) {
+    var el = document.getElementById('admin-toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = 'block';
+    clearTimeout(window.__admToastT);
+    window.__admToastT = setTimeout(function () { el.style.display = 'none'; }, 2800);
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return '—';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '—';
+    return d.toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+
+  function showAuthError(msg) {
+    var el = document.getElementById('auth-err');
+    if (el) { el.textContent = msg; el.style.display = 'block'; }
+  }
+
+  function showAuthScreen() {
+    document.getElementById('admin-auth-screen').style.display = 'flex';
+    document.getElementById('admin-app').style.display = 'none';
+  }
+
+  function showDashboard(email) {
+    document.getElementById('admin-auth-screen').style.display = 'none';
+    document.getElementById('admin-app').style.display = 'block';
+    var lbl = document.getElementById('owner-email-lbl');
+    if (lbl) lbl.textContent = email || '';
+  }
+
+  async function verifyOwnerAndBoot() {
+    var sb = window.DKSupabase && window.DKSupabase.getClient();
+    if (!sb) {
+      showAuthError('Supabase istemcisi başlatılamadı.');
+      showAuthScreen();
+      return;
+    }
+    var session = await window.DKSupabase.getSession();
+    if (!session || !session.user) {
+      showAuthScreen();
+      return;
+    }
+    var profile = await window.DKSupabase.getProfile(session.user.id);
+    if (!profile || String(profile.role || '').toLowerCase() !== 'owner') {
+      await window.DKSupabase.signOut();
+      showAuthScreen();
+      showAuthError('Erişim reddedildi: Bu panele yalnızca kurucu (owner) hesabı giriş yapabilir. Oturumunuz kapatıldı.');
+      return;
+    }
+    showDashboard(profile.email || session.user.email);
+    await window.refreshAllAdminData();
+  }
+
+  window.handleOwnerLogin = async function (e) {
+    if (e) e.preventDefault();
+    var errEl = document.getElementById('auth-err');
+    if (errEl) errEl.style.display = 'none';
+    var email = (document.getElementById('adm-email').value || '').trim();
+    var pass = document.getElementById('adm-pass').value || '';
+    var btn = document.getElementById('adm-login-btn');
+    if (btn) { btn.disabled = true; btn.textContent = 'Doğrulanıyor...'; }
+
+    var sb = window.DKSupabase.getClient();
+    var res = await sb.auth.signInWithPassword({ email: email, password: pass });
+    if (btn) { btn.disabled = false; btn.innerHTML = 'Doğrula ve Giriş Yap &rarr;'; }
+
+    if (res.error || !res.data || !res.data.user) {
+      showAuthError('E-posta veya şifre hatalı. Lütfen kontrol edip tekrar deneyin.');
+      return;
+    }
+    await verifyOwnerAndBoot();
+  };
+
+  window.handleOwnerLogout = async function () {
+    await window.DKSupabase.signOut();
+    showAuthScreen();
+    toast('Kurucu oturumu kapatıldı.');
+  };
+
+  window.refreshAllAdminData = async function () {
+    var sb = window.DKSupabase.getClient();
+    if (!sb) return;
+    try {
+      var [pRes, cRes, eRes] = await Promise.all([
+        sb.from('profiles').select('id, email, full_name, clinic_name, phone, role, plan, is_vip, plan_expires_at, last_sign_in_at, created_at').order('created_at', { ascending: false }),
+        sb.from('invite_codes').select('*').order('created_at', { ascending: false }),
+        sb.from('usage_events').select('*').order('created_at', { ascending: false }).limit(120)
+      ]);
+      ALL_PROFILES = (pRes && pRes.data) ? pRes.data : [];
+      ALL_CODES = (cRes && cRes.data) ? cRes.data : [];
+      ALL_EVENTS = (eRes && eRes.data) ? eRes.data : [];
+      PROFILE_BY_ID = {};
+      ALL_PROFILES.forEach(function (u) { PROFILE_BY_ID[u.id] = u; });
+
+      renderKpis();
+      renderMembersTable();
+      renderCodesTable();
+      renderEventsFeed();
+    } catch (err) {
+      toast('Veriler alınırken hata oluştu.');
+    }
+  };
+
+  function renderKpis() {
+    var now = Date.now();
+    var weekAgo = now - 7 * 86400000;
+    var activeSet = {};
+    ALL_PROFILES.forEach(function (u) {
+      if (u.last_sign_in_at && new Date(u.last_sign_in_at).getTime() >= weekAgo) activeSet[u.id] = true;
+    });
+    var pdfCount = 0;
+    ALL_EVENTS.forEach(function (ev) {
+      if (ev.created_at && new Date(ev.created_at).getTime() >= weekAgo && ev.user_id) activeSet[ev.user_id] = true;
+      if (ev.event_type === 'pdf_export') pdfCount++;
+    });
+    var paidOrVip = ALL_PROFILES.filter(function (u) {
+      var eff = window.DKSupabase.resolveEffectivePlan(u);
+      return Boolean(u.is_vip) || eff !== 'ucretsiz';
+    }).length;
+
+    document.getElementById('kpi-total-users').textContent = String(ALL_PROFILES.length);
+    document.getElementById('kpi-active-7d').textContent = String(Object.keys(activeSet).length);
+    document.getElementById('kpi-paid-vip').textContent = String(paidOrVip);
+    document.getElementById('kpi-total-pdf').textContent = String(pdfCount);
+  }
+
+  window.renderMembersTable = function () {
+    var tbody = document.getElementById('members-tbody');
+    if (!tbody) return;
+    var q = (document.getElementById('member-search').value || '').toLowerCase().trim();
+    var flt = document.getElementById('member-filter').value || 'all';
+
+    var list = ALL_PROFILES.filter(function (u) {
+      var eff = window.DKSupabase.resolveEffectivePlan(u);
+      if (flt === 'vip' && !u.is_vip) return false;
+      if (flt === 'owner' && String(u.role || '').toLowerCase() !== 'owner') return false;
+      if (['ucretsiz', 'baslangic', 'profesyonel', 'kurumsal'].indexOf(flt) >= 0 && eff !== flt) return false;
+      if (q) {
+        var hay = ((u.email || '') + ' ' + (u.full_name || '') + ' ' + (u.clinic_name || '')).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#64748b;padding:24px;">Eşleşen üye bulunamadı.</td></tr>';
+      return;
+    }
+
+    var planNames = { ucretsiz: 'Ücretsiz', baslangic: 'Başlangıç', profesyonel: 'Profesyonel', kurumsal: 'Kurumsal' };
+    tbody.innerHTML = list.map(function (u) {
+      var eff = window.DKSupabase.resolveEffectivePlan(u);
+      var isOwner = String(u.role || '').toLowerCase() === 'owner';
+      var badgeCls = isOwner ? 'b-owner' : (u.is_vip ? 'b-vip' : (eff === 'ucretsiz' ? 'b-free' : 'b-paid'));
+      var badgeTxt = isOwner ? 'Kurucu (12/12)' : (planNames[eff] || eff) + (u.is_vip ? ' · VIP' : '');
+      var expNote = u.plan_expires_at ? ('<div style="font-size:11px;color:#64748b;margin-top:3px;">Bitiş: ' + fmtDate(u.plan_expires_at) + '</div>') : '';
+
+      return '<tr>' +
+        '<td><div style="font-weight:700;color:#0f172a;">' + esc(u.email) + '</div></td>' +
+        '<td><div style="font-weight:600;">' + esc(u.full_name || '—') + '</div><div style="font-size:11.5px;color:#64748b;">' + esc(u.clinic_name || '—') + '</div></td>' +
+        '<td style="color:#475569;white-space:nowrap;">' + fmtDate(u.last_sign_in_at || u.created_at) + '</td>' +
+        '<td><span class="badge ' + badgeCls + '">' + esc(badgeTxt) + '</span>' + expNote + '</td>' +
+        '<td>' +
+          '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+            '<select id="plan-sel-' + esc(u.id) + '" style="height:31px;padding:0 8px;border-radius:8px;border:1px solid #cbd5e1;font-size:11.5px;">' +
+              '<option value="ucretsiz"' + (eff === 'ucretsiz' ? ' selected' : '') + '>Ücretsiz</option>' +
+              '<option value="baslangic"' + (eff === 'baslangic' ? ' selected' : '') + '>Başlangıç</option>' +
+              '<option value="profesyonel"' + (eff === 'profesyonel' ? ' selected' : '') + '>Profesyonel</option>' +
+              '<option value="kurumsal"' + (eff === 'kurumsal' ? ' selected' : '') + '>Kurumsal</option>' +
+            '</select>' +
+            '<button type="button" class="btn btn-primary btn-sm" onclick="updateMemberPlan(\'' + esc(u.id) + '\')">Plan Değiştir</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" onclick="grantMemberVip(\'' + esc(u.id) + '\', 0)">VIP Süresiz</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" onclick="grantMemberVip(\'' + esc(u.id) + '\', 30)">VIP 30g</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" onclick="grantMemberVip(\'' + esc(u.id) + '\', 90)">VIP 90g</button>' +
+            '<button type="button" class="btn btn-danger-soft btn-sm" onclick="downgradeMemberFree(\'' + esc(u.id) + '\')">Ücretsiz\'e Çek</button>' +
+          '</div>' +
+        '</td>' +
+      '</tr>';
+    }).join('');
+  };
+
+  window.updateMemberPlan = async function (userId) {
+    var sel = document.getElementById('plan-sel-' + userId);
+    if (!sel) return;
+    var plan = sel.value;
+    var sb = window.DKSupabase.getClient();
+    var exp = plan === 'ucretsiz' ? null : new Date(Date.now() + 30 * 86400000).toISOString();
+    var res = await sb.from('profiles').update({ plan: plan, is_vip: false, plan_expires_at: exp }).eq('id', userId);
+    if (res.error) { toast('Hata: ' + res.error.message); return; }
+    toast('Üye planı güncellendi: ' + plan);
+    await window.refreshAllAdminData();
+  };
+
+  window.grantMemberVip = async function (userId, days) {
+    var sb = window.DKSupabase.getClient();
+    var exp = days > 0 ? new Date(Date.now() + days * 86400000).toISOString() : null;
+    var res = await sb.from('profiles').update({ plan: 'kurumsal', is_vip: true, plan_expires_at: exp }).eq('id', userId);
+    if (res.error) { toast('Hata: ' + res.error.message); return; }
+    toast(days > 0 ? ('VIP (' + days + ' gün) tanımlandı.') : 'Süresiz VIP tanımlandı.');
+    await window.refreshAllAdminData();
+  };
+
+  window.downgradeMemberFree = async function (userId) {
+    var sb = window.DKSupabase.getClient();
+    var res = await sb.from('profiles').update({ plan: 'ucretsiz', is_vip: false, plan_expires_at: null }).eq('id', userId);
+    if (res.error) { toast('Hata: ' + res.error.message); return; }
+    toast('Üye ücretsiz plana çekildi.');
+    await window.refreshAllAdminData();
+  };
+
+  window.generateRandomCode = function () {
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var seg = '';
+    for (var i = 0; i < 6; i++) seg += chars.charAt(Math.floor(Math.random() * chars.length));
+    var inp = document.getElementById('ic-code');
+    if (inp) inp.value = 'KALFA-VIP-' + seg;
+  };
+
+  window.createInviteCode = async function (e) {
+    if (e) e.preventDefault();
+    var code = (document.getElementById('ic-code').value || '').trim().toUpperCase();
+    var targetPlan = document.getElementById('ic-plan').value;
+    var durationDays = parseInt(document.getElementById('ic-days').value, 10) || 0;
+    var maxUses = parseInt(document.getElementById('ic-max').value, 10) || 1;
+    var note = (document.getElementById('ic-note').value || '').trim();
+    if (!code) return;
+
+    var sb = window.DKSupabase.getClient();
+    var res = await sb.from('invite_codes').insert({
+      code: code,
+      target_plan: targetPlan,
+      duration_days: durationDays > 0 ? durationDays : null,
+      max_uses: maxUses,
+      used_count: 0,
+      note: note,
+      is_active: true
+    });
+    if (res.error) { toast('Kod oluşturulamadı: ' + res.error.message); return; }
+    document.getElementById('ic-code').value = '';
+    document.getElementById('ic-note').value = '';
+    toast('Davet / VIP kodu oluşturuldu: ' + code);
+    await window.refreshAllAdminData();
+  };
+
+  window.toggleInviteCode = async function (id, nextActive) {
+    var sb = window.DKSupabase.getClient();
+    var res = await sb.from('invite_codes').update({ is_active: nextActive }).eq('id', id);
+    if (res.error) { toast('Hata: ' + res.error.message); return; }
+    toast(nextActive ? 'Kod aktifleştirildi.' : 'Kod pasife alındı.');
+    await window.refreshAllAdminData();
+  };
+
+  function renderCodesTable() {
+    var tbody = document.getElementById('codes-tbody');
+    if (!tbody) return;
+    if (!ALL_CODES.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:22px;">Henüz davet kodu oluşturulmadı.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = ALL_CODES.map(function (c) {
+      var durTxt = c.duration_days ? (c.duration_days + ' Gün') : 'Süresiz';
+      var isAct = c.is_active !== false;
+      return '<tr>' +
+        '<td class="mono" style="color:#065f46;">' + esc(c.code) + '</td>' +
+        '<td><span class="badge b-paid">' + esc(c.target_plan || 'kurumsal') + '</span></td>' +
+        '<td>' + esc(durTxt) + '</td>' +
+        '<td class="num">' + esc((c.used_count || 0) + ' / ' + (c.max_uses || 1)) + '</td>' +
+        '<td style="color:#64748b;">' + esc(c.note || '—') + '</td>' +
+        '<td style="white-space:nowrap;">' +
+          '<span class="badge ' + (isAct ? 'b-paid' : 'b-off') + '" style="margin-right:6px;">' + (isAct ? 'Aktif' : 'Pasif') + '</span>' +
+          '<button type="button" class="btn btn-ghost btn-sm" onclick="toggleInviteCode(\'' + esc(c.id) + '\',' + (!isAct) + ')">' + (isAct ? 'Pasife Al' : 'Aktifleştir') + '</button>' +
+        '</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  function renderEventsFeed() {
+    var feed = document.getElementById('events-feed');
+    if (!feed) return;
+    if (!ALL_EVENTS.length) {
+      feed.innerHTML = '<div style="text-align:center;color:#64748b;padding:24px;font-size:13px;">Henüz kullanım olayı kaydedilmedi.</div>';
+      return;
+    }
+    var labels = {
+      login: { txt: 'Giriş', cls: 'b-free' },
+      pdf_export: { txt: 'PDF Çıktısı', cls: 'b-paid' },
+      client_saved: { txt: 'Danışan Kaydı', cls: 'b-paid' },
+      plan_generated: { txt: 'Plan Üretimi', cls: 'b-vip' }
+    };
+    feed.innerHTML = ALL_EVENTS.slice(0, 40).map(function (ev) {
+      var u = PROFILE_BY_ID[ev.user_id];
+      var email = (u && u.email) || (ev.user_id ? ev.user_id.slice(0, 8) + '…' : 'Anonim');
+      var info = labels[ev.event_type] || { txt: ev.event_type || 'Olay', cls: 'b-free' };
+      return '<div class="feed-item">' +
+        '<div style="min-width:0;">' +
+          '<div style="display:flex;align-items:center;gap:7px;">' +
+            '<span class="badge ' + info.cls + '">' + esc(info.txt) + '</span>' +
+            '<strong style="color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(email) + '</strong>' +
+          '</div>' +
+        '</div>' +
+        '<span style="font-size:11.5px;color:#94a3b8;white-space:nowrap;">' + fmtDate(ev.created_at) + '</span>' +
+      '</div>';
+    }).join('');
+  }
+
+  document.addEventListener('DOMContentLoaded', verifyOwnerAndBoot);
+})();
+</script>
+</body>
+</html>
