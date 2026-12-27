@@ -778,9 +778,10 @@
       '  header.app-header.dk-top-architecture .dk-mobile-actions { display: inline-flex !important; }\n' +
       '  header.app-header.dk-top-architecture .dk-embossed-logo { height: 34px !important; }\n' +
       '}\n' +
-      'footer.dk-light-footer, footer#section-contact.dk-light-footer { background: radial-gradient(circle at 15% 10%, #063729 0%, #031c15 55%, #02110d 100%) !important; color: #e2e8f0 !important; border-top: 1px solid rgba(16, 185, 129, 0.16) !important; padding: 56px 24px 32px !important; margin-top: 64px !important; }\n' +
-      '.dk-prefooter-wrap { max-width: 1240px; margin: 48px auto -28px; padding: 0 24px; position: relative; z-index: 4; }\n' +
-      '.dk-prefooter-card { background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 55%, #ecfdf5 100%); border: 1.5px solid rgba(5, 150, 105, 0.28); border-radius: 24px; padding: 40px 44px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; box-shadow: 0 24px 56px -18px rgba(5, 150, 105, 0.16); color: #0f172a; }\n' +
+      'footer.dk-light-footer, footer#section-contact.dk-light-footer { background: radial-gradient(600px circle at 20% 0%, rgba(16, 185, 129, 0.14), transparent 60%), linear-gradient(180deg, #062C22 0%, #031B15 100%) !important; color: #e2e8f0 !important; border-top: 1px solid rgba(16, 185, 129, 0.25) !important; padding: 72px 24px 34px !important; margin-top: 56px !important; position: relative !important; }\n' +
+      '.dk-prefooter-wrap { max-width: 1240px; margin: 56px auto -44px; padding: 0 24px; position: relative; z-index: 4; }\n' +
+      '.dk-prefooter-wrap + footer.dk-light-footer { margin-top: 0 !important; padding-top: 96px !important; }\n' +
+      '.dk-prefooter-card { background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 55%, #ecfdf5 100%); border: 1.5px solid rgba(5, 150, 105, 0.24); border-radius: 24px; padding: 38px 44px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; box-shadow: 0 24px 56px -18px rgba(3, 27, 21, 0.28); color: #0f172a; }\n' +
       '.dk-prefooter-eyebrow { font-family: "Plus Jakarta Sans", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.12em; color: #059669; text-transform: uppercase; margin-bottom: 8px; }\n' +
       '.dk-prefooter-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(22px, 2.6vw, 30px); font-weight: 800; color: #0f172a; letter-spacing: -0.025em; margin: 0; line-height: 1.2; max-width: 620px; }\n' +
       '.dk-prefooter-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }\n' +
@@ -789,21 +790,26 @@
       '.dk-prefooter-btn-sec { background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; font-family: "Plus Jakarta Sans", sans-serif; font-size: 14px; font-weight: 700; padding: 12px 20px; border-radius: 12px; text-decoration: none; white-space: nowrap; transition: background 0.2s ease, border-color 0.2s ease; }\n' +
       '.dk-prefooter-btn-sec:hover { background: #f8fafc; border-color: #94a3b8; }\n' +
       '.dk-lf-inner { max-width: 1240px !important; margin: 0 auto !important; }\n' +
-      '.dk-lf-grid { display: grid !important; grid-template-columns: 1.35fr 1fr 1fr 1fr !important; gap: 36px !important; margin-bottom: 32px !important; }\n' +
-      '.dk-lf-col-title { font-family: "Plus Jakarta Sans", sans-serif !important; font-size: 11.5px !important; font-weight: 800 !important; letter-spacing: 0.1em !important; text-transform: uppercase !important; color: #6ee7b7 !important; margin-bottom: 14px !important; }\n' +
-      '.dk-lf-links { list-style: none !important; margin: 0 !important; padding: 0 !important; display: flex !important; flex-direction: column !important; gap: 9px !important; }\n' +
-      '.dk-lf-links a { color: #cbd5e1 !important; text-decoration: none !important; font-size: 13.5px !important; font-weight: 500 !important; transition: color 0.18s ease !important; }\n' +
-      '.dk-lf-links a:hover { color: #6ee7b7 !important; }\n' +
-      '.dk-lf-brand-desc { font-size: 13.5px !important; line-height: 1.6 !important; color: #94a3b8 !important; margin: 14px 0 16px !important; max-width: 340px !important; }\n' +
+      '.dk-lf-grid { display: grid !important; grid-template-columns: 1.6fr 1fr 1fr 1fr !important; gap: 48px !important; margin-bottom: 36px !important; }\n' +
+      '.dk-lf-col-title { font-family: "Plus Jakarta Sans", sans-serif !important; font-size: 11px !important; font-weight: 700 !important; letter-spacing: 0.1em !important; text-transform: uppercase !important; color: #6EE7B7 !important; margin-bottom: 14px !important; }\n' +
+      '.dk-lf-links { list-style: none !important; margin: 0 !important; padding: 0 !important; display: flex !important; flex-direction: column !important; gap: 2px !important; }\n' +
+      '.dk-lf-links a { display: inline-block !important; color: rgba(226, 232, 240, 0.8) !important; text-decoration: none !important; font-size: 13.5px !important; font-weight: 500 !important; line-height: 2.1 !important; transition: color 180ms ease, transform 180ms ease !important; }\n' +
+      '.dk-lf-links a:hover { color: #FFFFFF !important; transform: translateX(3px) !important; }\n' +
+      '.dk-lf-brand-desc { font-size: 13.5px !important; line-height: 1.65 !important; color: rgba(226, 232, 240, 0.78) !important; margin: 14px 0 18px !important; max-width: 360px !important; }\n' +
       '.dk-lf-badges { display: flex !important; flex-wrap: wrap !important; gap: 8px !important; margin-top: 4px !important; }\n' +
-      '.dk-lf-badge { font-size: 11px !important; font-weight: 700 !important; color: #e2e8f0 !important; background: rgba(255,255,255,0.06) !important; border: 1px solid rgba(255,255,255,0.14) !important; padding: 5px 10px !important; border-radius: 8px !important; }\n' +
-      '.dk-lf-legal-box { background: rgba(255,255,255,0.04) !important; border: 1px solid rgba(255,255,255,0.1) !important; border-radius: 14px !important; padding: 14px 18px !important; font-size: 12px !important; line-height: 1.6 !important; color: #94a3b8 !important; margin-bottom: 20px !important; }\n' +
-      '.dk-lf-legal-box strong { color: #e2e8f0 !important; }\n' +
-      '.dk-lf-bottom { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 14px !important; flex-wrap: wrap !important; padding-top: 16px !important; border-top: 1px solid rgba(255,255,255,0.08) !important; font-size: 12px !important; color: #94a3b8 !important; }\n' +
+      '.dk-lf-badge { display: inline-flex !important; align-items: center !important; gap: 6px !important; font-size: 11.5px !important; font-weight: 600 !important; color: rgba(241, 245, 249, 0.9) !important; background: rgba(255,255,255,0.06) !important; border: 1px solid rgba(255,255,255,0.12) !important; padding: 5px 11px !important; border-radius: 999px !important; }\n' +
+      '.dk-lf-badge svg { color: #34D399 !important; flex-shrink: 0 !important; }\n' +
+      '.dk-lf-legal-box { background: transparent !important; border: none !important; border-top: 1px solid rgba(255,255,255,0.08) !important; border-left: 2px solid rgba(52, 211, 153, 0.45) !important; border-radius: 0 !important; padding: 18px 0 18px 16px !important; font-size: 12px !important; line-height: 1.65 !important; color: rgba(203, 213, 225, 0.76) !important; margin-bottom: 18px !important; }\n' +
+      '.dk-lf-legal-box strong { color: #e2e8f0 !important; font-weight: 700 !important; }\n' +
+      '.dk-lf-bottom { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 16px !important; flex-wrap: wrap !important; padding-top: 18px !important; border-top: 1px solid rgba(255,255,255,0.08) !important; font-size: 12.5px !important; color: rgba(148, 163, 184, 0.9) !important; }\n' +
+      '.dk-lf-trust-row { display: inline-flex !important; align-items: center !important; flex-wrap: wrap !important; gap: 10px !important; font-size: 12px !important; font-weight: 500 !important; color: rgba(203, 213, 225, 0.8) !important; }\n' +
+      '.dk-lf-trust-item { display: inline-flex !important; align-items: center !important; gap: 5px !important; white-space: nowrap !important; }\n' +
+      '.dk-lf-trust-item svg { color: #34D399 !important; flex-shrink: 0 !important; }\n' +
+      '.dk-lf-trust-dot { color: rgba(148, 163, 184, 0.45) !important; }\n' +
       'footer.dk-light-footer .dk-brand-lockup-diyet { color: #ffffff !important; }\n' +
       'footer.dk-light-footer .dk-brand-lockup-kalfa { color: #34d399 !important; }\n' +
-      '@media (max-width: 960px) { .dk-lf-grid { grid-template-columns: 1fr 1fr !important; } .dk-prefooter-card { padding: 28px 22px; } }\n' +
-      '@media (max-width: 600px) { .dk-lf-grid { grid-template-columns: 1fr !important; } }\n' +
+      '@media (max-width: 960px) { .dk-lf-grid { grid-template-columns: 1fr 1fr !important; gap: 32px !important; } .dk-prefooter-card { padding: 28px 22px; } }\n' +
+      '@media (max-width: 640px) { .dk-lf-grid { grid-template-columns: 1fr !important; gap: 28px !important; } .dk-lf-bottom { flex-direction: column !important; align-items: flex-start !important; } }\n' +
       '.dk-mobile-drawer { position: fixed; inset: 0; z-index: 10020; background: rgba(255,255,255,0.98); backdrop-filter: blur(18px); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; opacity: 0; pointer-events: none; transform: translateY(-10px); transition: opacity 0.25s ease, transform 0.25s ease; overflow-y: auto; }\n' +
       '.dk-mobile-drawer.is-open { opacity: 1; pointer-events: auto; transform: translateY(0); }\n' +
       '.dk-mobile-drawer-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0; margin-bottom: 12px; }\n' +
@@ -1272,15 +1278,19 @@
       footer.parentNode.insertBefore(pre, footer);
     }
 
+    var shieldSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>';
+    var dbSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>';
+    var lockSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+
     footer.innerHTML =
       '<div class="dk-lf-inner">' +
         '<div class="dk-lf-grid">' +
           '<div>' +
             '<a href="index.html" class="dk-brand-lockup-link"><img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" class="dk-logo-processed" style="height:36px;width:auto;"><span class="dk-brand-lockup-text"><span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span></span></a>' +
-            '<p class="dk-lf-brand-desc">Beslenme uzmanları ve danışmanlık merkezleri için DSÖ 2024 ve TÜBER bilimsel kılavuzları ile geniş besin kompozisyon veritabanı baz alınarak geliştirilmiş beslenme planlama ve merkez yönetim platformu.</p>' +
+            '<p class="dk-lf-brand-desc">Beslenme uzmanları ve danışmanlık merkezleri için DSÖ 2024 ve TÜBER kılavuzları baz alınarak geliştirilmiş modern planlama ve merkez yönetim platformu.</p>' +
             '<div class="dk-lf-badges">' +
-              '<span class="dk-lf-badge">6698 KVKK Uyumlu Altyapı</span>' +
-              '<span class="dk-lf-badge">Geniş Besin Kompozisyon Veritabanı</span>' +
+              '<span class="dk-lf-badge">' + shieldSvg + '<span>6698 KVKK Uyumlu Altyapı</span></span>' +
+              '<span class="dk-lf-badge">' + dbSvg + '<span>Geniş Besin Kompozisyon Veritabanı</span></span>' +
             '</div>' +
           '</div>' +
           '<div>' +
@@ -1317,14 +1327,14 @@
           '</div>' +
         '</div>' +
         '<div class="dk-lf-legal-box">' +
-          '<strong>Yasal Uyarı &amp; Bilimsel Kaynak Atfı:</strong> DiyetKalfa, yalnızca yetkili beslenme uzmanlarının planlama süreçlerini kolaylaştıran bir karar destek yazılımıdır; tıbbi tanı veya tedavi amacı taşımaz. DSÖ 2024 ve TÜBER Bilimsel Kılavuzları Baz Alınarak Hesaplanmıştır | Kaynak: Türkomp Ulusal Gıda Kompozisyon Veri Tabanı.' +
+          '<strong>Yasal Uyarı &amp; Bilimsel Kaynak Atfı:</strong> DiyetKalfa, yalnızca yetkili beslenme uzmanlarının planlama süreçlerini kolaylaştıran bir karar destek yazılımıdır; tıbbi tanı veya tedavi amacı taşımaz. Hesaplamalarda DSÖ 2024 ve TÜBER bilimsel kılavuzları ile Geniş Besin Kompozisyon Veritabanı referans alınmıştır.' +
         '</div>' +
         '<div class="dk-lf-bottom">' +
           '<span>© ' + curYear + ' DiyetKalfa Yazılım ve Teknoloji Hizmetleri | Türkiye</span>' +
-          '<div class="dk-lf-badges">' +
-            '<span class="dk-lf-badge">256-Bit SSL Şifreleme</span>' +
-            '<span class="dk-lf-badge">3D Secure Ödeme Koruması</span>' +
-            '<span class="dk-lf-badge">Güvenli Veri Mimarisi</span>' +
+          '<div class="dk-lf-trust-row">' +
+            '<span class="dk-lf-trust-item">' + lockSvg + '<span>256-Bit SSL Şifreleme</span></span>' +
+            '<span class="dk-lf-trust-dot" aria-hidden="true">·</span>' +
+            '<span class="dk-lf-trust-item">' + shieldSvg + '<span>Güvenli Veri Mimarisi</span></span>' +
           '</div>' +
         '</div>' +
       '</div>';
