@@ -40,8 +40,10 @@
    */
   function resolveEffectivePlan(profile) {
     if (!profile) return 'ucretsiz';
-    if (String(profile.role || '').toLowerCase() === 'owner') return 'kurumsal';
+    var role = String(profile.role || '').toLowerCase();
+    if (role === 'owner' || role === 'admin' || profile.is_vip === true) return 'kurumsal';
     var basePlan = normalizePlanSlug(profile.plan);
+    if (basePlan === 'kurumsal') return 'kurumsal';
     if (basePlan === 'ucretsiz') return 'ucretsiz';
     if (profile.plan_expires_at) {
       var expMs = new Date(profile.plan_expires_at).getTime();
@@ -70,7 +72,7 @@
     try {
       var res = await sb
         .from('profiles')
-        .select('*')
+        .select('id, email, role, plan, is_vip, plan_expires_at')
         .eq('id', userId)
         .maybeSingle();
       if (res && res.error) {

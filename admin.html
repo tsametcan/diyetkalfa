@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
+  <style id="dk-zero-flash">
+    html, body { background: #F6FBF8 !important; margin: 0; padding: 0; }
+    #admin-auth-screen, #admin-app { opacity: 0; transition: opacity 0.25s ease; }
+    body.dk-admin-ready #admin-auth-screen, body.dk-admin-ready #admin-app { opacity: 1; }
+    #dk-admin-splash { position: fixed; inset: 0; z-index: 999999; background: radial-gradient(circle at 30% 20%, rgba(16, 185, 129, 0.22) 0%, #04241b 55%, #02120d 100%); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #ffffff; font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; transition: opacity 0.26s ease, visibility 0.26s ease; }
+    #dk-admin-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  </style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
@@ -10,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js?v=20261227b"></script>
+  <script src="supabase-config.js?v=20261227c"></script>
   <style>
     :root {
       --bg: #f8fafc;
@@ -303,6 +310,13 @@
   </style>
 </head>
 <body>
+<div id="dk-admin-splash" role="status" aria-live="polite">
+  <div style="display:inline-flex;align-items:center;gap:10px;">
+    <img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:36px;width:auto;">
+    <span style="font-size:24px;font-weight:800;letter-spacing:-0.03em;"><span style="color:#ffffff;">Diyet</span><span style="color:#34d399;">Kalfa</span></span>
+  </div>
+  <div id="dk-admin-splash-msg" style="font-size:13px;font-weight:600;color:rgba(236,253,245,0.82);">Kurucu oturumu doğrulanıyor...</div>
+</div>
 
 <!-- KURUCU GİRİŞ EKRANI -->
 <section id="admin-auth-screen">
@@ -529,9 +543,22 @@
     if (el) { el.textContent = msg; el.style.display = 'block'; }
   }
 
+  function hideAdminSplash() {
+    document.body.classList.add('dk-admin-ready');
+    var sp = document.getElementById('dk-admin-splash');
+    if (sp) sp.classList.add('is-hidden');
+  }
+  function showAdminSplash(msg) {
+    var sp = document.getElementById('dk-admin-splash');
+    var m = document.getElementById('dk-admin-splash-msg');
+    if (m && msg) m.textContent = msg;
+    if (sp) sp.classList.remove('is-hidden');
+  }
+
   function showAuthScreen() {
     document.getElementById('admin-auth-screen').style.display = 'flex';
     document.getElementById('admin-app').style.display = 'none';
+    hideAdminSplash();
   }
 
   function showDashboard(email) {
@@ -539,6 +566,7 @@
     document.getElementById('admin-app').style.display = 'block';
     var lbl = document.getElementById('owner-email-lbl');
     if (lbl) lbl.textContent = email || '';
+    hideAdminSplash();
   }
 
   async function verifyOwnerAndBoot() {
@@ -604,7 +632,14 @@
   };
 
   window.handleOwnerLogout = async function () {
-    await window.DKSupabase.signOut();
+    showAdminSplash('Güvenli çıkış yapılıyor...');
+    try { await window.DKSupabase.signOut(); } catch (e) {}
+    try {
+      sessionStorage.clear();
+      ['dk_account', 'dk_user_session', 'dk_license_status', 'dk_license_plan_slug', 'dk_license_plan', 'dk_license_expires_at'].forEach(function (k) {
+        localStorage.removeItem(k);
+      });
+    } catch (e) {}
     showAuthScreen();
     toast('Kurucu oturumu kapatıldı.');
   };

@@ -527,9 +527,7 @@
     try {
       if (!tab) tab = new URLSearchParams(window.location.search).get('redirect_tab') || '';
     } catch (e) {}
-    var targetUrl = 'panel.html?entry=' + encodeURIComponent(mode || (isPaid ? 'paid' : 'login')) +
-      '&plan=' + encodeURIComponent(planSlug) +
-      (tab ? ('&tab=' + encodeURIComponent(tab)) : '');
+    var targetUrl = 'panel.html' + (tab ? ('?tab=' + encodeURIComponent(tab)) : '');
 
     var old = document.getElementById('dk-panel-launch-overlay');
     if (old) old.remove();

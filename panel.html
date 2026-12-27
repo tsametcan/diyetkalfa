@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <style id="dk-zero-flash">html, body { background-color: #f8fafc !important; color: #0f172a; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; } @view-transition { navigation: auto; } header.app-header .dk-segmented-nav > a, header.app-header .dk-segmented-nav > a.active, header.app-header #btn-toggle-solutions, header.app-header .dk-btn-sim { background: transparent !important; border: none !important; box-shadow: none !important; color: #1e293b !important; } header a:focus, nav a:focus, header button:focus, nav button:focus { outline: none !important; box-shadow: none !important; background-color: transparent !important; } .dk-brand-lockup-link { display: inline-flex !important; align-items: center !important; gap: 10px !important; text-decoration: none !important; } .dk-brand-lockup-text { display: inline-flex !important; align-items: baseline !important; font-family: "Plus Jakarta Sans", Inter, sans-serif !important; font-size: 20px !important; font-weight: 800 !important; letter-spacing: -0.03em !important; line-height: 1 !important; } .dk-brand-lockup-diyet { color: #0f172a !important; } .dk-brand-lockup-kalfa { color: #059669 !important; } header.app-header .dk-embossed-logo { height: 34px !important; width: auto !important; } footer.dk-light-footer .dk-brand-lockup-diyet { color: #ffffff !important; } footer.dk-light-footer .dk-brand-lockup-kalfa { color: #34d399 !important; }</style>
+  <style id="dk-zero-flash">html, body { background: #F6FBF8 !important; background-color: #F6FBF8 !important; color: #0f172a; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; } @view-transition { navigation: auto; } header.app-header .dk-segmented-nav > a, header.app-header .dk-segmented-nav > a.active, header.app-header #btn-toggle-solutions, header.app-header .dk-btn-sim { background: transparent !important; border: none !important; box-shadow: none !important; color: #1e293b !important; } header a:focus, nav a:focus, header button:focus, nav button:focus { outline: none !important; box-shadow: none !important; background-color: transparent !important; } .dk-brand-lockup-link { display: inline-flex !important; align-items: center !important; gap: 10px !important; text-decoration: none !important; } .dk-brand-lockup-text { display: inline-flex !important; align-items: baseline !important; font-family: "Plus Jakarta Sans", Inter, sans-serif !important; font-size: 20px !important; font-weight: 800 !important; letter-spacing: -0.03em !important; line-height: 1 !important; } .dk-brand-lockup-diyet { color: #0f172a !important; } .dk-brand-lockup-kalfa { color: #059669 !important; } header.app-header .dk-embossed-logo { height: 34px !important; width: auto !important; } footer.dk-light-footer .dk-brand-lockup-diyet { color: #ffffff !important; } footer.dk-light-footer .dk-brand-lockup-kalfa { color: #34d399 !important; }</style>
   <style id="dk-fouc-guard">
     :root {
       --dk-primary: #059669;
@@ -11,7 +11,7 @@
     }
     [id^="view-"] { display: none !important; }
     [id^="view-"].is-active { display: block !important; }
-    html, body { background-color: #f8fafc; }
+    html, body { background: #F6FBF8; margin: 0; } .dk-panel-layout { opacity: 0; transition: opacity 0.26s ease; } body.dk-panel-ready .dk-panel-layout { opacity: 1; } #dk-boot-splash { position: fixed; inset: 0; z-index: 999999; background: radial-gradient(circle at 30% 20%, rgba(16, 185, 129, 0.22) 0%, #04241b 55%, #02120d 100%); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #ffffff; font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif; transition: opacity 0.28s ease, visibility 0.28s ease; } #dk-boot-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .saas-nav-dock { min-height: 76px; }
     .saas-tab-btn { min-height: 44px; }
     .header-clinical-actions button {
@@ -75,7 +75,7 @@
   <link rel="stylesheet" href="dk-saas-forms.css?v=20261227">
   <style>html,body{background-color:#f8fafc !important;}</style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js?v=20261227b"></script>
+  <script src="supabase-config.js?v=20261227c"></script>
   <script>
     window.safeStorage = {
       get: function(k, fb) { try { var v = localStorage.getItem(k); return v === null ? (fb !== undefined ? fb : null) : v; } catch (e) { return fb !== undefined ? fb : null; } },
@@ -105,18 +105,7 @@
           var rawAccNorm = localStorage.getItem('dk_account');
           if (rawAccNorm) {
             var accNorm = JSON.parse(rawAccNorm);
-            var isPaidAcc = accNorm && accNorm.plan && accNorm.plan !== 'ucretsiz';
-            var isVerifiedPaid = Boolean(accNorm && accNorm.paymentVerified === true && accNorm.paymentStatus === 'verified' && accNorm.transactionId);
-            if (isPaidAcc && !isVerifiedPaid) {
-              accNorm.plan = 'ucretsiz';
-              accNorm.paymentStatus = 'free';
-              accNorm.paymentVerified = false;
-              delete accNorm.isTrial;
-              delete accNorm.trialEnd;
-              localStorage.setItem('dk_account', JSON.stringify(accNorm));
-              localStorage.setItem('dk_license_plan_slug', 'ucretsiz');
-              localStorage.setItem('dk_license_plan', planNamesMap.ucretsiz);
-            }
+            // Plan/yetki tek kaynağı Supabase public.profiles kaydıdır; yerel normalizer ücretli/owner/vip hesabı asla ezmez.
           }
           var rawLicNorm = localStorage.getItem('diyetkalfa_license');
           if (rawLicNorm) {
@@ -2846,7 +2835,7 @@ a.dk-brand-pod, .dk-brand-pod {
     text-decoration: underline;
   }
 </style>
-<div id="dk-sidebar-backdrop" class="dk-sidebar-backdrop" onclick="dkTogglePanelSidebar(false)"></div>
+<div id="dk-boot-splash" role="status" aria-live="polite"><div style="display:inline-flex;align-items:center;gap:10px;"><img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:36px;width:auto;"><span style="font-size:24px;font-weight:800;letter-spacing:-0.03em;"><span style="color:#ffffff;">Diyet</span><span style="color:#34d399;">Kalfa</span></span></div><div id="dk-boot-splash-msg" style="font-size:13px;font-weight:600;color:rgba(236,253,245,0.84);">Çalışma alanınız ve yetkileriniz doğrulanıyor...</div></div><div id="dk-sidebar-backdrop" class="dk-sidebar-backdrop" onclick="dkTogglePanelSidebar(false)"></div>
 <div class="dk-panel-layout">
   <!-- SOL DİKEY NAVİGASYON MENÜSÜ (LEFT SIDEBAR — SADE & KAYDIRMASIZ) -->
   <aside id="dk-panel-sidebar" class="dk-panel-sidebar" aria-label="Panel Modül Navigasyonu">
@@ -2869,9 +2858,9 @@ a.dk-brand-pod, .dk-brand-pod {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
             <span>Biyokimya &amp; HOMA-IR</span>
           </button>
-          <button type="button" class="dk-sb-btn" data-sb-id="besin-degisim-turkomp" onclick="dkSwitchSidebar('foods','besin-degisim-turkomp','Besin Değişim & Türkomp')">
+          <button type="button" class="dk-sb-btn" data-sb-id="besin-degisim-turkomp" onclick="dkSwitchSidebar('foods','besin-degisim-turkomp','Besin Değişim & Veritabanı')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <span>Besin Değişim &amp; Türkomp</span>
+            <span>Besin Değişim &amp; Veritabanı</span>
           </button>
           <button type="button" class="dk-sb-btn" data-sb-id="inbody-bia" onclick="dkSwitchSidebar('inbody','inbody-bia','Vücut Analizi & BIA')">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
@@ -2939,7 +2928,7 @@ a.dk-brand-pod, .dk-brand-pod {
 
   <!-- SAĞ ANA ÇALIŞMA ALANI -->
   <div class="dk-panel-workspace">
-    <header class="dk-workspace-topbar">
+    <div id="dk-profile-err-banner" style="display:none;margin:10px 20px 0;padding:12px 16px;border-radius:12px;background:#fef2f2;border:1.5px solid #fecaca;color:#991b1b;font-size:12.5px;font-weight:600;line-height:1.5;"></div><header class="dk-workspace-topbar">
       <div class="dk-wt-left">
         <button type="button" id="dk-mobile-sidebar-btn" class="dk-wt-mobile-btn" onclick="dkTogglePanelSidebar(true)" aria-label="Modüller Menüsünü Aç">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -2949,9 +2938,9 @@ a.dk-brand-pod, .dk-brand-pod {
         <span id="dk-active-client-badge" class="dk-wt-client-pill">Aktif Danışan: Hazır</span>
         <div class="dk-wt-plan-wrap">
           <button type="button" id="dk-header-plan-pill" class="dk-wt-plan-pill" onclick="openLicenseModal()">
-            <span id="dk-sidebar-license-tier">Kalfa Ücretsiz</span>
+            <span id="dk-sidebar-license-tier">Doğrulanıyor...</span>
             <span aria-hidden="true">&middot;</span>
-            <span id="dk-sb-mod-count">3/12</span>
+            <span id="dk-sb-mod-count">—</span>
           </button>
           <button type="button" id="dk-header-upgrade-link" class="dk-wt-upgrade-link" onclick="window.dkGoToUpgradeCheckout('kurumsal','aylik')">Yükselt</button>
         </div>
@@ -5337,16 +5326,12 @@ a.dk-brand-pod, .dk-brand-pod {
         var rawAcc = localStorage.getItem('dk_account');
         if (rawAcc) {
           var accObj = JSON.parse(rawAcc);
-          if (accObj && String(accObj.role || '').toLowerCase() === 'owner') return 'kurumsal';
+          var accRole = String((accObj && accObj.role) || '').toLowerCase();
+          if (accRole === 'owner' || accRole === 'admin' || (accObj && accObj.is_vip === true)) return 'kurumsal';
           var accPlan = normalizePlanSlug(accObj && accObj.plan);
           if (accPlan && accPlan !== 'ucretsiz' && PLANS[accPlan]) {
             var expOk = !accObj.plan_expires_at || new Date(accObj.plan_expires_at).getTime() > Date.now();
-            var isPaidVerified = accObj.paymentVerified === true && accObj.paymentStatus === 'verified' && (Boolean(accObj.transactionId) || Boolean(accObj.is_vip)) && expOk;
-            if (isPaidVerified) return accPlan;
-            accObj.plan = 'ucretsiz';
-            accObj.paymentStatus = 'free';
-            accObj.paymentVerified = false;
-            localStorage.setItem('dk_account', JSON.stringify(accObj));
+            if (expOk) return accPlan;
           }
         }
       } catch (e) {}
@@ -13775,13 +13760,22 @@ function closeLogoutConfirmModal() {
   }, 220);
 }
 
-function confirmAndTerminateSession() {
+async function confirmAndTerminateSession() {
+  var sp = document.getElementById('dk-boot-splash');
+  var spMsg = document.getElementById('dk-boot-splash-msg');
+  if (spMsg) spMsg.textContent = 'Güvenli çıkış yapılıyor...';
+  if (sp) sp.classList.remove('is-hidden');
   if (window.DKSupabase && typeof window.DKSupabase.signOut === 'function') {
-    window.DKSupabase.signOut();
+    try { await window.DKSupabase.signOut(); } catch (soErr) {}
   }
   try {
     sessionStorage.removeItem('dk_sb_login_logged');
+    sessionStorage.clear();
     localStorage.removeItem('dk_user_session');
+    localStorage.removeItem('dk_account');
+    localStorage.removeItem('dk_license_plan_slug');
+    localStorage.removeItem('dk_license_plan');
+    try { Object.keys(localStorage).forEach(function(k) { if (k.indexOf('sb-') === 0) localStorage.removeItem(k); }); } catch(skErr) {}
     [
       'dk_license_status',
       'dk_license_expires_at',
@@ -13832,12 +13826,7 @@ function confirmAndTerminateSession() {
     }, 180);
   }
 
-  window.__dkLogoutTimer = setTimeout(function() {
-    if (typeof window.dkShowTransitionOverlay === 'function') {
-      window.dkShowTransitionOverlay('Giriş ekranına yönlendiriliyorsunuz...');
-    }
-    setTimeout(function() { window.location.replace('giris.html'); }, 180);
-  }, 820);
+  window.location.replace('giris.html');
 }
 
 window.dkDownloadQuickJsonBackup = function(btn) {
@@ -15227,7 +15216,7 @@ window.addEventListener('DOMContentLoaded', function() {
   </div>
 </div>
 
-<script src="diyetkalfa_license_db.js?v=20261215j"></script>
+<script src="diyetkalfa_license_db.js?v=20261227c"></script>
 <script>
 window._pendingRequiredUpgradePlan = 'Profesyonel Paket';
 
@@ -17953,9 +17942,34 @@ body.theme-dark .food-gi-pill.dk-gi-high { background: rgba(239,68,68,0.16) !imp
     } catch (e) { return false; }
   }
 
+  function revealPanelWorkspace() {
+    document.body.classList.add('dk-panel-ready');
+    var sp = document.getElementById('dk-boot-splash');
+    if (sp) sp.classList.add('is-hidden');
+  }
+
+  function showProfileErrorBanner(code, msg, userId) {
+    var el = document.getElementById('dk-profile-err-banner');
+    if (!el) return;
+    el.innerHTML = '<strong>Supabase Profil Doğrulama Uyarısı [' + String(code || 'NULL_DATA').replace(/</g, '&lt;') + ']:</strong> ' +
+      String(msg || 'public.profiles satırı dönmedi (RLS veya kayıt eksik).').replace(/</g, '&lt;') +
+      ' <span style="opacity:0.8;">(user_id: ' + String(userId || '-').replace(/</g, '&lt;') + ')</span>';
+    el.style.display = 'block';
+  }
+
   window.dkSyncSupabaseProfile = async function(forceRefresh) {
-    if (isDemoVisit()) return null;
-    if (!window.DKSupabase || typeof window.DKSupabase.getSession !== 'function') return null;
+    if (isDemoVisit()) {
+      if (window.DKPlanGuard && typeof window.DKPlanGuard.syncSidebarUI === 'function') {
+        window.DKPlanGuard.syncSidebarUI();
+      }
+      revealPanelWorkspace();
+      return null;
+    }
+    if (!window.DKSupabase || typeof window.DKSupabase.getSession !== 'function') {
+      showProfileErrorBanner('CLIENT_INIT', 'Supabase istemcisi yüklenemedi.', '-');
+      revealPanelWorkspace();
+      return null;
+    }
 
     var session = await window.DKSupabase.getSession();
     if (!session || !session.user) {
@@ -17964,27 +17978,24 @@ body.theme-dark .food-gi-pill.dk-gi-high { background: rgba(239,68,68,0.16) !imp
     }
 
     var profRes = await window.DKSupabase.getProfileDetailed(session.user.id);
-    if (profRes && profRes.error && typeof dkNotify === 'function') {
-      dkNotify('Profil okunamadı [' + (profRes.error.code || 'ERR') + ']: ' + (profRes.error.message || ''), 'warning');
+    if ((profRes && profRes.error) || !profRes || !profRes.data) {
+      var errCode = (profRes && profRes.error && profRes.error.code) ? profRes.error.code : 'PROFILE_NULL';
+      var errMsg = (profRes && profRes.error && profRes.error.message) ? profRes.error.message : 'public.profiles sorgusu boş (null) döndü. RLS SELECT politikasını kontrol edin.';
+      console.error('[DiyetKalfa] Supabase profiles sorgusu başarısız:', { code: errCode, message: errMsg, user_id: session.user.id, raw: profRes });
+      showProfileErrorBanner(errCode, errMsg, session.user.id);
+      if (typeof dkNotify === 'function') dkNotify('Profil okunamadı [' + errCode + ']: ' + errMsg, 'warning');
+      revealPanelWorkspace();
+      return null;
     }
-    var profile = profRes && profRes.data ? profRes.data : null;
-    if (!profile) {
-      profile = {
-        id: session.user.id,
-        email: session.user.email || '',
-        full_name: (session.user.user_metadata && session.user.user_metadata.full_name) || 'Uzman Diyetisyen',
-        clinic_name: (session.user.user_metadata && session.user.user_metadata.clinic_name) || 'Beslenme Merkezi',
-        phone: (session.user.user_metadata && session.user.user_metadata.phone) || '',
-        role: 'member',
-        plan: 'ucretsiz',
-        is_vip: false,
-        plan_expires_at: null
-      };
-    }
+
+    var profile = profRes.data;
+    var errB = document.getElementById('dk-profile-err-banner');
+    if (errB) errB.style.display = 'none';
 
     window.__dkSupabaseProfile = profile;
     var effPlan = window.DKSupabase.resolveEffectivePlan(profile);
-    var isOwner = String(profile.role || '').toLowerCase() === 'owner';
+    var roleLower = String(profile.role || '').toLowerCase();
+    var isOwner = (roleLower === 'owner' || roleLower === 'admin');
 
     try {
       localStorage.setItem('dk_account', JSON.stringify({
@@ -18036,6 +18047,7 @@ body.theme-dark .food-gi-pill.dk-gi-high { background: rgba(239,68,68,0.16) !imp
       }
     } catch (le) {}
 
+    revealPanelWorkspace();
     return profile;
   };
 
