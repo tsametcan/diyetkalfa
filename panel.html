@@ -4392,7 +4392,7 @@ a.dk-brand-pod, .dk-brand-pod {
     <!-- ============================================================ -->
     <div id="view-inbody" style="display: none;">
       <div class="hero-banner">
-        <div class="hero-tag">Tanita & InBody Biyoelektrik Empedans Motoru</div>
+        <div class="hero-tag">Biyoelektrik Empedans (BIA) Analiz Modülü</div>
         <h2 class="hero-title">Vücut Kompozisyon & Laboratuvar Takibi</h2>
         <p class="hero-desc">
           Danışanınızın <b>Kilo, Yağ Oranı, İskelet Kası, Vücut Sıvısı ve İç Organ Yağlanmasını</b> yüksek hassasiyetle takip edin, tek tıkla kurumsal vücut analiz raporu üretin.
@@ -4417,40 +4417,40 @@ a.dk-brand-pod, .dk-brand-pod {
               </div>
             </div>
 
-            <div class="form-row">
-              <div class="form-group">
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; align-items: end; margin-bottom: 14px;">
+              <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label">Ağırlık (kg)</label>
                 <input type="number" id="inbody-weight" step="0.1" value="" placeholder="Örn: 70.0" class="form-input" oninput="recalcInbodyMetrics()">
               </div>
-              <div class="form-group">
+              <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label">Vücut Yağ Oranı (%)</label>
                 <input type="number" id="inbody-fat-pct" step="0.1" value="" placeholder="Örn: 24.0" class="form-input" oninput="recalcInbodyMetrics()">
               </div>
-              <div class="form-group">
+              <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label">İskelet Kası (kg)</label>
                 <input type="number" id="inbody-muscle-kg" step="0.1" value="" placeholder="Örn: 30.0" class="form-input" oninput="recalcInbodyMetrics()">
               </div>
-              <div class="form-group">
+              <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label">Vücut Sıvısı (%)</label>
                 <input type="number" id="inbody-water-pct" step="0.1" value="" placeholder="Örn: 55.0" class="form-input" oninput="recalcInbodyMetrics()">
               </div>
             </div>
 
-            <div class="form-row">
-              <div class="form-group" style="grid-column: span 2;">
+            <div style="display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px 14px; align-items: end; margin-bottom: 14px;">
+              <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label">İç Organ Yağlanması (Visceral 1-12)</label>
                 <select id="inbody-visceral" class="form-select" onchange="recalcInbodyMetrics()">
-                  <option value="1">Seviye 1 - İdeal / Mükemmel</option>
+                  <option value="1">Seviye 1 - İdeal</option>
                   <option value="2">Seviye 2 - İdeal</option>
                   <option value="3">Seviye 3 - Sağlıklı</option>
-                  <option value="4" selected>Seviye 4 - Normal Aralık</option>
-                  <option value="5">Seviye 5 - Normal Aralık</option>
-                  <option value="6">Seviye 6 - Dikkat Edilmeli</option>
+                  <option value="4" selected>Seviye 4 - Normal</option>
+                  <option value="5">Seviye 5 - Normal</option>
+                  <option value="6">Seviye 6 - Dikkat</option>
                   <option value="8">Seviye 8 - Yüksek Risk</option>
                   <option value="10">Seviye 10 - Kritik Risk</option>
                 </select>
               </div>
-              <div class="form-group" style="grid-column: span 2;">
+              <div class="form-group" style="margin-bottom: 0;">
                 <label class="form-label">Bel / Kalça Oranı (WHR)</label>
                 <input type="number" id="inbody-whr" step="0.01" value="" placeholder="Örn: 0.85" class="form-input">
               </div>
@@ -4496,13 +4496,13 @@ a.dk-brand-pod, .dk-brand-pod {
                 <div class="inbody-metric-box">
                   <div class="inbody-metric-title">İç Organ Riski</div>
                   <div class="inbody-metric-value" id="disp-visceral-level">—</div>
-                  <div style="font-size: 10px; color: #065f46; font-weight: 800; margin-top: 4px;">✓ Kalp-Damar Güvenli</div>
+                  <div id="disp-visceral-sub" style="font-size: 11px; color: #64748b; font-weight: 600; margin-top: 4px;">Ölçüm bekleniyor</div>
                 </div>
 
                 <div class="inbody-metric-box">
                   <div class="inbody-metric-title">Ödem / Sıvı İndeksi</div>
                   <div class="inbody-metric-value" id="disp-hydration-status">%0.0</div>
-                  <div style="font-size: 10px; color: #059669; font-weight: 800; margin-top: 4px;">Hücre İçi Sıvı Yeterli</div>
+                  <div id="disp-hydration-sub" style="font-size: 11px; color: #64748b; font-weight: 600; margin-top: 4px;">Ölçüm bekleniyor</div>
                 </div>
 
               </div>
@@ -11747,6 +11747,10 @@ a.dk-brand-pod, .dk-brand-pod {
         if (leanMassEl) leanMassEl.innerText = '0.0 kg';
         if (visceralEl) visceralEl.innerText = '—';
         if (waterEl) waterEl.innerText = '%0.0';
+        const viscSubEmpty = document.getElementById('disp-visceral-sub');
+        const hydSubEmpty = document.getElementById('disp-hydration-sub');
+        if (viscSubEmpty) { viscSubEmpty.textContent = 'Ölçüm bekleniyor'; viscSubEmpty.style.color = '#64748b'; viscSubEmpty.style.fontWeight = '600'; }
+        if (hydSubEmpty) { hydSubEmpty.textContent = 'Ölçüm bekleniyor'; hydSubEmpty.style.color = '#64748b'; hydSubEmpty.style.fontWeight = '600'; }
         if (barFat) barFat.style.width = '0%';
         if (barMuscle) barMuscle.style.width = '0%';
         if (badgeEl) badgeEl.innerText = 'Ölçüm Bekleniyor';
@@ -11767,6 +11771,20 @@ a.dk-brand-pod, .dk-brand-pod {
       if (leanMassEl) leanMassEl.innerText = `${leanMass} kg`;
       if (visceralEl) visceralEl.innerText = `Seviye ${visceral}`;
       if (waterEl) waterEl.innerText = `%${waterPct} (${waterPct >= 50 ? 'İdeal' : 'Düşük / Su İhtiyacı'})`;
+
+      const viscSubEl = document.getElementById('disp-visceral-sub');
+      if (viscSubEl) {
+        if (visceral <= 5) { viscSubEl.textContent = '✓ Normal Aralık'; viscSubEl.style.color = '#065f46'; }
+        else if (visceral <= 7) { viscSubEl.textContent = 'Dikkat Edilmeli'; viscSubEl.style.color = '#b45309'; }
+        else { viscSubEl.textContent = 'Yüksek Risk'; viscSubEl.style.color = '#b91c1c'; }
+        viscSubEl.style.fontWeight = '700';
+      }
+      const hydSubEl = document.getElementById('disp-hydration-sub');
+      if (hydSubEl) {
+        if (waterPct >= 50) { hydSubEl.textContent = 'Hücre İçi Sıvı Yeterli'; hydSubEl.style.color = '#059669'; }
+        else { hydSubEl.textContent = 'Sıvı Desteği Önerilir'; hydSubEl.style.color = '#b45309'; }
+        hydSubEl.style.fontWeight = '700';
+      }
 
       if (barFat) barFat.style.width = `${Math.min(100, fatPct * 2.5)}%`;
       if (barMuscle) barMuscle.style.width = `${Math.min(100, (muscleKg / Math.max(weight, 1)) * 140)}%`;
