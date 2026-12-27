@@ -63,20 +63,28 @@
     }
   }
 
-  async function getProfile(userId) {
+  async function getProfileDetailed(userId) {
     var sb = getClient();
-    if (!sb || !userId) return null;
+    if (!sb) return { data: null, error: { code: 'CLIENT_INIT', message: 'Supabase istemcisi başlatılamadı.' } };
+    if (!userId) return { data: null, error: { code: 'NO_USER_ID', message: 'Aktif kullanıcı ID bulunamadı.' } };
     try {
       var res = await sb
         .from('profiles')
-        .select('id, email, full_name, clinic_name, phone, role, plan, is_vip, plan_expires_at, last_sign_in_at, created_at')
+        .select('*')
         .eq('id', userId)
         .maybeSingle();
-      if (res && !res.error && res.data) return res.data;
-      return null;
+      if (res && res.error) {
+        return { data: null, error: res.error };
+      }
+      return { data: (res && res.data) ? res.data : null, error: null };
     } catch (e) {
-      return null;
+      return { data: null, error: { code: 'NETWORK_ERR', message: (e && e.message) ? e.message : String(e) } };
     }
+  }
+
+  async function getProfile(userId) {
+    var res = await getProfileDetailed(userId);
+    return res && !res.error ? res.data : null;
   }
 
   /**
@@ -146,6 +154,7 @@
     getClient: getClient,
     getSession: getSession,
     getProfile: getProfile,
+    getProfileDetailed: getProfileDetailed,
     resolveEffectivePlan: resolveEffectivePlan,
     normalizePlanSlug: normalizePlanSlug,
     logUsageEvent: logUsageEvent,

@@ -74,7 +74,7 @@
   <script src="dk-reels-engine.js?v=20261213x"></script>
   <link rel="stylesheet" href="dk-saas-forms.css?v=20261222">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js?v=20261227"></script>
+  <script src="supabase-config.js?v=20261227b"></script>
   <script>
     window.safeStorage = {
       get: function(k, fb) { try { var v = localStorage.getItem(k); return v === null ? (fb !== undefined ? fb : null) : v; } catch (e) { return fb !== undefined ? fb : null; } },
@@ -17958,7 +17958,11 @@ body.theme-dark .food-gi-pill.dk-gi-high { background: rgba(239,68,68,0.16) !imp
       return null;
     }
 
-    var profile = await window.DKSupabase.getProfile(session.user.id);
+    var profRes = await window.DKSupabase.getProfileDetailed(session.user.id);
+    if (profRes && profRes.error && typeof dkNotify === 'function') {
+      dkNotify('Profil okunamadı [' + (profRes.error.code || 'ERR') + ']: ' + (profRes.error.message || ''), 'warning');
+    }
+    var profile = profRes && profRes.data ? profRes.data : null;
     if (!profile) {
       profile = {
         id: session.user.id,

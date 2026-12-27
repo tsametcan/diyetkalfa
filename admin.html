@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js?v=20261227"></script>
+  <script src="supabase-config.js?v=20261227b"></script>
   <style>
     :root {
       --bg: #f8fafc;
@@ -553,11 +553,30 @@
       showAuthScreen();
       return;
     }
-    var profile = await window.DKSupabase.getProfile(session.user.id);
-    if (!profile || String(profile.role || '').toLowerCase() !== 'owner') {
+    var profRes = await window.DKSupabase.getProfileDetailed(session.user.id);
+    if (profRes.error) {
+      showAuthScreen();
+      showAuthError(
+        'Supabase profiles sorgu hatası [' + (profRes.error.code || 'ERR') + ']: ' +
+        (profRes.error.message || 'Bilinmeyen hata') +
+        (profRes.error.details ? ' — ' + profRes.error.details : '') +
+        ' (user_id: ' + session.user.id + ')'
+      );
+      return;
+    }
+    var profile = profRes.data;
+    if (!profile) {
+      showAuthScreen();
+      showAuthError(
+        'public.profiles tablosunda bu kullanıcı için satır dönmedi (null). ' +
+        'RLS SELECT politikasını veya id eşleşmesini kontrol edin. (user_id: ' + session.user.id + ', email: ' + (session.user.email || '-') + ')'
+      );
+      return;
+    }
+    if (String(profile.role || '').toLowerCase() !== 'owner') {
       await window.DKSupabase.signOut();
       showAuthScreen();
-      showAuthError('Erişim reddedildi: Bu panele yalnızca kurucu (owner) hesabı giriş yapabilir. Oturumunuz kapatıldı.');
+      showAuthError('Erişim reddedildi: Mevcut rol "' + (profile.role || 'yok') + '". Yalnızca "owner" rolü erişebilir.');
       return;
     }
     showDashboard(profile.email || session.user.email);
@@ -595,10 +614,13 @@
     if (!sb) return;
     try {
       var [pRes, cRes, eRes] = await Promise.all([
-        sb.from('profiles').select('id, email, full_name, clinic_name, phone, role, plan, is_vip, plan_expires_at, last_sign_in_at, created_at').order('created_at', { ascending: false }),
+        sb.from('profiles').select('*').order('created_at', { ascending: false }),
         sb.from('invite_codes').select('*').order('created_at', { ascending: false }),
         sb.from('usage_events').select('*').order('created_at', { ascending: false }).limit(120)
       ]);
+      if (pRes && pRes.error) toast('profiles hatası [' + (pRes.error.code || '') + ']: ' + pRes.error.message);
+      if (cRes && cRes.error) toast('invite_codes hatası [' + (cRes.error.code || '') + ']: ' + cRes.error.message);
+      if (eRes && eRes.error) toast('usage_events hatası [' + (eRes.error.code || '') + ']: ' + eRes.error.message);
       ALL_PROFILES = (pRes && pRes.data) ? pRes.data : [];
       ALL_CODES = (cRes && cRes.data) ? cRes.data : [];
       ALL_EVENTS = (eRes && eRes.data) ? eRes.data : [];
