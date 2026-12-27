@@ -731,7 +731,14 @@
       'header.app-header.dk-top-architecture .dropdown-solutions-container { position: static !important; display: inline-flex !important; align-items: center !important; }\n' +
       'header.app-header.dk-top-architecture .dk-segmented-nav > a.dk-nav-pill, header.app-header.dk-top-architecture .dk-segmented-nav > a.dk-nav-pill.active, header.app-header.dk-top-architecture .dk-segmented-nav > a.dk-nav-pill[aria-current="page"], header.app-header.dk-top-architecture #btn-toggle-solutions { font-family: "Plus Jakarta Sans", "Inter", sans-serif !important; font-size: 15px !important; font-weight: 600 !important; letter-spacing: -0.01em !important; color: #1e293b !important; white-space: nowrap !important; text-decoration: none !important; background: transparent !important; background-color: transparent !important; border: none !important; border-bottom: none !important; padding: 8px 4px !important; border-radius: 0 !important; display: inline-flex !important; align-items: center !important; gap: 5px !important; cursor: pointer !important; transition: color 0.2s ease !important; box-shadow: none !important; }\n' +
       'header.app-header.dk-top-architecture .dk-segmented-nav > a.dk-nav-pill:hover, header.app-header.dk-top-architecture #btn-toggle-solutions:hover { color: #065f46 !important; background: transparent !important; background-color: transparent !important; border: none !important; box-shadow: none !important; }\n' +
-      'header.app-header.dk-top-architecture #solutions-dropdown-panel.dk-bento-mega-menu, header.app-header.dk-top-architecture #solutions-dropdown-panel.solutions-dropdown-box { position: absolute !important; top: calc(100% + 10px) !important; left: 50% !important; right: auto !important; animation: none !important; transform: translateX(-50%) !important; width: min(1140px, calc(100vw - 32px)) !important; max-width: 1140px !important; padding: 26px 28px !important; border-radius: 22px !important; box-sizing: border-box !important; background: #ffffff !important; border: 1px solid rgba(15, 23, 42, 0.09) !important; box-shadow: 0 32px 72px -18px rgba(15, 23, 42, 0.22) !important; z-index: 10050 !important; overflow: hidden !important; }\n' +
+      'html, body { background-color: #f8fafc; }\n' +
+      'header.app-header.dk-top-architecture #solutions-dropdown-panel.dk-bento-mega-menu, header.app-header.dk-top-architecture #solutions-dropdown-panel.solutions-dropdown-box { position: absolute !important; top: calc(100% + 10px) !important; left: 50% !important; right: auto !important; animation: none !important; transform: translateX(-50%) !important; width: min(1140px, calc(100vw - 32px)) !important; max-width: 1140px !important; padding: 26px 28px !important; border-radius: 22px !important; box-sizing: border-box !important; background: #ffffff !important; border: 1px solid rgba(15, 23, 42, 0.09) !important; box-shadow: 0 32px 72px -18px rgba(15, 23, 42, 0.22) !important; z-index: 10050 !important; overflow: hidden !important; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease; }\n' +
+      'header.app-header.dk-top-architecture #solutions-dropdown-panel.dk-mega-open, header.app-header.dk-top-architecture #solutions-dropdown-panel.open, header.app-header.dk-top-architecture #solutions-dropdown-panel.show { display: block !important; pointer-events: auto !important; visibility: visible !important; opacity: 1 !important; }\n' +
+      '.dk-page-glass-transition { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 999999; background: radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.08) 0%, rgba(248, 250, 252, 0.94) 60%, rgba(241, 245, 249, 0.96) 100%); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; opacity: 0; pointer-events: none; transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1); }\n' +
+      '.dk-page-glass-transition.is-visible { opacity: 1; pointer-events: auto; }\n' +
+      '@keyframes dkSoftReveal { from { opacity: 0; transform: translate3d(0, 12px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }\n' +
+      '.dk-stagger-in { animation: dkSoftReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; will-change: transform, opacity; }\n' +
+      '@media (prefers-reduced-motion: reduce) { .dk-stagger-in, #solutions-dropdown-panel, .dk-page-glass-transition { animation: none !important; transition: none !important; transform: none !important; } }\n' +
       '#solutions-dropdown-panel a, #solutions-dropdown-panel span, #solutions-dropdown-panel p, #solutions-dropdown-panel div, #solutions-dropdown-panel h3 { white-space: normal !important; word-break: normal !important; overflow-wrap: break-word !important; }\n' +
       '#solutions-dropdown-panel .dk-mega-split { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) 250px !important; gap: 22px !important; align-items: stretch !important; width: 100% !important; }\n' +
       '#solutions-dropdown-panel .dk-mega-col { min-width: 0 !important; display: flex !important; flex-direction: column !important; }\n' +
@@ -918,43 +925,177 @@
           '</div>' +
         '</aside>' +
       '</div>';
+
+    // Çözümler açılır menüsünün takılı kalmasını kesin önleyen evrensel kapatma yöneticisi
+    if (!window.__dkMegaGuardBound) {
+      window.__dkMegaGuardBound = true;
+      var closeMega = function () {
+        var p = document.getElementById('solutions-dropdown-panel');
+        var b = document.getElementById('btn-toggle-solutions');
+        if (p) {
+          p.classList.remove('dk-mega-open', 'open', 'show');
+          p.style.display = 'none';
+        }
+        if (b) b.setAttribute('aria-expanded', 'false');
+      };
+      window.dkCloseSolutionsMega = closeMega;
+
+      var toggleBtn = document.getElementById('btn-toggle-solutions');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          var p = document.getElementById('solutions-dropdown-panel');
+          if (!p) return;
+          var willOpen = !p.classList.contains('dk-mega-open');
+          if (willOpen) {
+            p.style.display = 'block';
+            p.classList.add('dk-mega-open');
+            toggleBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            closeMega();
+          }
+        });
+      }
+
+      document.addEventListener('click', function (ev) {
+        var p = document.getElementById('solutions-dropdown-panel');
+        if (!p || !p.classList.contains('dk-mega-open')) return;
+        var container = ev.target && ev.target.closest ? ev.target.closest('.dropdown-solutions-container') : null;
+        if (!container) closeMega();
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') closeMega();
+      });
+      window.addEventListener('scroll', closeMega, { passive: true });
+      window.addEventListener('blur', closeMega);
+      panel.addEventListener('click', function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest('a')) closeMega();
+      });
+    }
   }
 
-  function hasActivePanelSession() {
+  window.dkShowTransitionOverlay = function (subtitle) {
     try {
-      var rawSess = localStorage.getItem('dk_user_session');
-      var status = localStorage.getItem('dk_license_status');
-      if (!rawSess || status !== 'active') return false;
-      var sess = JSON.parse(rawSess);
-      if (!sess || (!sess.email && !sess.name && !sess.licenseKey)) return false;
-      var exp = localStorage.getItem('dk_license_expires_at') || localStorage.getItem('dk_license_expiry') || sess.expiresAt;
-      if (exp && new Date(exp).getTime() <= Date.now()) return false;
-      return true;
+      var el = document.getElementById('dk-glass-transition');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'dk-glass-transition';
+        el.className = 'dk-page-glass-transition';
+        el.innerHTML =
+          '<div style="display:inline-flex;align-items:center;gap:10px;">' +
+            '<img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:40px;width:auto;object-fit:contain;">' +
+            '<span style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:24px;font-weight:800;letter-spacing:-0.025em;"><span style="color:#0f172a;">Diyet</span><span style="color:#059669;">Kalfa</span></span>' +
+          '</div>' +
+          '<div id="dk-glass-trans-sub" style="font-family:\'Inter\',sans-serif;font-size:13px;font-weight:600;color:#475569;"></div>' +
+          '<div style="width:180px;height:3px;background:#e2e8f0;border-radius:999px;overflow:hidden;">' +
+            '<div style="width:72%;height:100%;background:linear-gradient(90deg,#10b981,#059669);border-radius:999px;"></div>' +
+          '</div>';
+        document.body.appendChild(el);
+      }
+      var subEl = document.getElementById('dk-glass-trans-sub');
+      if (subEl) subEl.textContent = subtitle || 'Yükleniyor...';
+      requestAnimationFrame(function () { el.classList.add('is-visible'); });
+    } catch (e) {}
+  };
+
+  function hasValidSupabaseTokenSync() {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      if (q.get('auth_required') === '1' || q.get('session_replaced') === '1') {
+        localStorage.removeItem('dk_user_session');
+        localStorage.removeItem('dk_license_status');
+        return false;
+      }
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && /^sb-.*-auth-token$/.test(k)) {
+          var raw = localStorage.getItem(k);
+          if (!raw) continue;
+          var parsed = JSON.parse(raw);
+          var token = parsed && (parsed.access_token || (parsed.currentSession && parsed.currentSession.access_token));
+          var expAt = parsed && (parsed.expires_at || (parsed.currentSession && parsed.currentSession.expires_at));
+          if (token && (!expAt || (expAt * 1000) > Date.now())) {
+            return true;
+          }
+        }
+      }
+      return false;
     } catch (e) {
       return false;
     }
   }
 
-  /* Bespoke Mobile Header Actions & Frosted Drawer + Session-Aware Panele Dön */
-  function initMobileNavDrawer() {
-    upgradeSolutionsMegaMenu();
-    var hdr = document.querySelector('header.app-header.dk-top-architecture');
+  function applyHeaderSessionState(hdr, isLoggedIn) {
     if (!hdr) return;
-    var isLoggedIn = hasActivePanelSession();
     var actionPod = hdr.querySelector('.dk-action-pod');
-    if (actionPod && isLoggedIn) {
+    if (!actionPod) return;
+    var isLoginPage = /giris\.html/i.test(window.location.pathname || '');
+    var loginBtn = actionPod.querySelector('.dk-btn-login');
+    var startBtn = actionPod.querySelector('.dk-btn-start:not(.dk-btn-panel-return)');
+    var retBtn = actionPod.querySelector('.dk-btn-panel-return');
+
+    if (isLoggedIn) {
       actionPod.classList.add('dk-is-logged-in');
-      var loginBtn = actionPod.querySelector('.dk-btn-login');
-      var startBtn = actionPod.querySelector('.dk-btn-start:not(.dk-btn-panel-return)');
       if (loginBtn) loginBtn.style.setProperty('display', 'none', 'important');
       if (startBtn) startBtn.style.setProperty('display', 'none', 'important');
-      if (!actionPod.querySelector('.dk-btn-panel-return')) {
-        var retBtn = document.createElement('a');
+      if (!retBtn) {
+        retBtn = document.createElement('a');
         retBtn.href = 'panel.html';
         retBtn.className = 'dk-btn-start dk-btn-panel-return';
         retBtn.innerHTML = '<span>Panele Dön</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
         actionPod.appendChild(retBtn);
       }
+      retBtn.style.removeProperty('display');
+    } else {
+      actionPod.classList.remove('dk-is-logged-in');
+      if (retBtn) retBtn.remove();
+      if (loginBtn) {
+        if (isLoginPage) {
+          loginBtn.style.setProperty('display', 'none', 'important');
+        } else {
+          loginBtn.style.removeProperty('display');
+        }
+      }
+      if (startBtn) {
+        startBtn.style.removeProperty('display');
+        if (isLoginPage) {
+          startBtn.href = 'kayit.html?paket=ucretsiz';
+          startBtn.innerHTML = '<span>Ücretsiz Kayıt Ol &rarr;</span>';
+        }
+      }
+    }
+
+    var mobCta = hdr.querySelector('.dk-mobile-cta');
+    if (mobCta) {
+      if (isLoggedIn) {
+        mobCta.href = 'panel.html';
+        mobCta.textContent = 'Panele Dön →';
+        mobCta.style.cssText = 'background:#059669 !important;color:#ffffff !important;border-color:#059669 !important;';
+      } else {
+        mobCta.href = isLoginPage ? 'kayit.html?paket=ucretsiz' : 'giris.html';
+        mobCta.textContent = isLoginPage ? 'Kayıt Ol' : 'Giriş Yap';
+        mobCta.style.cssText = '';
+      }
+    }
+    var mobFootPri = document.querySelector('#dk-mobile-drawer .dk-mobile-footer-primary');
+    if (mobFootPri) {
+      mobFootPri.href = isLoggedIn ? 'panel.html' : 'kayit.html?paket=ucretsiz';
+      mobFootPri.textContent = isLoggedIn ? 'Panele Dön →' : 'Ücretsiz Başla →';
+    }
+  }
+
+  /* Bespoke Mobile Header Actions & Frosted Drawer + Real Supabase Session-Aware Panele Dön */
+  function initMobileNavDrawer() {
+    upgradeSolutionsMegaMenu();
+    var hdr = document.querySelector('header.app-header.dk-top-architecture');
+    if (!hdr) return;
+    var isLoggedIn = hasValidSupabaseTokenSync();
+    var actionPod = hdr.querySelector('.dk-action-pod');
+    applyHeaderSessionState(hdr, isLoggedIn);
+    if (window.DKSupabase && typeof window.DKSupabase.getSession === 'function') {
+      window.DKSupabase.getSession().then(function (sess) {
+        applyHeaderSessionState(hdr, Boolean(sess && sess.user));
+      }).catch(function () {});
     }
     if (actionPod && !hdr.querySelector('.dk-mobile-actions')) {
       var mobActions = document.createElement('div');
