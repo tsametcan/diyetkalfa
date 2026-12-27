@@ -1668,8 +1668,9 @@ body {
     }
     .dk-setup-studio { padding: 12px 12px 48px !important; }
     .dk-setup-form-card, .dk-setup-showcase { padding: 20px 16px !important; border-radius: 18px !important; }
-    .dk-reg-seg-bar { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .dk-reg-seg-btn { padding: 0 6px; font-size: 11.5px; }
+    .dk-reg-seg-bar { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .dk-reg-seg-btn { padding: 0 4px !important; font-size: 11px !important; gap: 3px !important; }
+    .dk-seg-disc { font-size: 9px !important; padding: 1px 4px !important; }
   }
   .dk-mini-a4-paper {
     background: #ffffff; border-radius: 16px; padding: 18px; color: #0f172a;
