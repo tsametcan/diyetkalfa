@@ -72,7 +72,7 @@
   <script src="diyetkalfa_notify.js"></script>
   <script src="dk-license.js"></script>
   <script src="dk-reels-engine.js?v=20261213x"></script>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261227">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261227s">
   <style>html,body{background-color:#f8fafc !important;}</style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=20261227c"></script>
@@ -2819,11 +2819,12 @@ a.dk-brand-pod, .dk-brand-pod {
 <div class="dk-panel-layout">
   <!-- SOL DİKEY NAVİGASYON MENÜSÜ (LEFT SIDEBAR — SADE & KAYDIRMASIZ) -->
   <aside id="dk-panel-sidebar" class="dk-panel-sidebar" aria-label="Panel Modül Navigasyonu">
-    <div class="dk-sb-brand" style="padding: 12px 16px; border-bottom: 1px solid #e2e8f0; flex-shrink: 0;">
+    <div class="dk-sb-brand">
       <a href="panel.html" class="dk-brand-lockup-link" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none;" title="DiyetKalfa Beslenme Merkezi Yönetim Paneli">
         <img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" class="dk-logo-processed" style="height:28px;width:auto;">
-        <span class="dk-brand-lockup-text" style="font-size:18px;"><span class="dk-brand-lockup-diyet" style="color:#0f172a;">Diyet</span><span class="dk-brand-lockup-kalfa" style="color:#059669;">Kalfa</span></span>
+        <span class="dk-brand-lockup-text" style="font-size:19px;"><span class="dk-brand-lockup-diyet" style="color:#0f172a;">Diyet</span><span class="dk-brand-lockup-kalfa" style="color:#059669;">Kalfa</span></span>
       </a>
+      <div><span class="dk-sb-brand-sub">KLİNİK PANEL</span></div>
     </div>
 
     <nav class="dk-sb-nav" aria-label="Modül Kategorileri">
@@ -2890,19 +2891,28 @@ a.dk-brand-pod, .dk-brand-pod {
       </div>
     </nav>
 
-    <div class="dk-sb-footer">
-      <button type="button" class="dk-sb-btn" onclick="openClinicModal(); dkTogglePanelSidebar(false);">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span>Merkez &amp; Marka Ayarları</span>
+    <div class="dk-sb-bottom-wrap">
+      <button type="button" id="dk-sb-profile-card" class="dk-sb-profile-card" onclick="openLicenseModal()" title="Hesap ve Abonelik Detayları">
+        <span id="dk-sb-avatar" class="dk-sb-avatar">DK</span>
+        <span class="dk-sb-profile-meta">
+          <span id="dk-sb-user-name" class="dk-sb-profile-name">Beslenme Merkezi</span>
+          <span id="dk-sb-plan-badge" class="dk-sb-profile-plan">Doğrulanıyor...</span>
+        </span>
       </button>
-      <a href="index.html" class="dk-sb-btn" id="dk-sb-home-return" style="text-decoration:none;" title="Oturumunuz korunarak ana sayfaya döner">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        <span>Ana Sayfaya Dön</span>
-      </a>
-      <button type="button" class="dk-sb-btn" onclick="lockApplication()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        <span>Güvenli Çıkış</span>
-      </button>
+      <div class="dk-sb-footer">
+        <button type="button" class="dk-sb-btn" onclick="openClinicModal(); dkTogglePanelSidebar(false);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Merkez &amp; Marka Ayarları</span>
+        </button>
+        <a href="index.html" class="dk-sb-btn" id="dk-sb-home-return" style="text-decoration:none;" title="Oturumunuz korunarak ana sayfaya döner">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Ana Sayfaya Dön</span>
+        </a>
+        <button type="button" class="dk-sb-btn dk-sb-logout" onclick="lockApplication()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Güvenli Çıkış</span>
+        </button>
+      </div>
     </div>
   </aside>
 
@@ -4123,7 +4133,7 @@ a.dk-brand-pod, .dk-brand-pod {
               <th style="min-width: 140px;">Diyet Protokolü</th>
               <th style="min-width: 140px; white-space: nowrap;">Sonraki Randevu</th>
               <th style="width: 100px;">Kalan Seans</th>
-              <th style="min-width: 126px; white-space: nowrap;">Ödeme</th>
+              <th style="min-width: 146px; white-space: nowrap;">Ödeme</th>
               <th style="min-width: 160px; text-align: center;">Hızlı İşlemler</th>
             </tr>
           </thead>
@@ -4135,7 +4145,7 @@ a.dk-brand-pod, .dk-brand-pod {
 
       <div style="margin-top: 10px; padding-bottom: 96px; display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text-muted); flex-wrap: wrap; gap: 8px;">
         <div><b>İpucu:</b> Hücrelerin üzerine tıklayarak verileri Excel gibi doğrudan düzenleyebilirsiniz. Değişiklikler anında kaydedilir.</div>
-        <div>Tüm verileriniz tarayıcınızın yerel güvenli hafızasında (Local Storage) korunur.</div>
+        <div>Danışan kayıtlarınız 6698 sayılı KVKK ilkelerine uygun şekilde korunur ve tek tıkla JSON olarak yedeklenebilir.</div>
       </div>
     </div>
 
@@ -5627,6 +5637,23 @@ a.dk-brand-pod, .dk-brand-pod {
       if (hp) hp.classList.toggle('is-gold', p.slug === 'kurumsal');
       var hu = document.getElementById('dk-header-upgrade-link');
       if (hu) hu.style.display = (p.slug === 'kurumsal') ? 'none' : 'inline-block';
+
+      var sbPlanBadge = document.getElementById('dk-sb-plan-badge');
+      if (sbPlanBadge) sbPlanBadge.textContent = p.name + ' · ' + openMods + '/12';
+      var sbUserEl = document.getElementById('dk-sb-user-name');
+      var sbAvatarEl = document.getElementById('dk-sb-avatar');
+      try {
+        var prof = window.__dkSupabaseProfile || null;
+        var accCache = JSON.parse(localStorage.getItem('dk_account') || 'null');
+        var dispName = (prof && (prof.email || prof.clinic_name || prof.full_name))
+          || (accCache && (accCache.email || accCache.centerName || accCache.fullName))
+          || (isDemoFreeExplore() ? 'Canlı Demo Hesabı' : 'Beslenme Merkezi');
+        if (sbUserEl) sbUserEl.textContent = dispName;
+        if (sbAvatarEl) {
+          var clean = String(dispName || 'DK').replace(/[^A-Za-zÇĞİÖŞÜçğıöşü0-9 ]/g, '').trim();
+          sbAvatarEl.textContent = (clean.slice(0, 2) || 'DK').toUpperCase();
+        }
+      } catch (sbErr) {}
 
       var lockSvg = '<span class="dk-sb-lock-ico" style="margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:22px;height:20px;border-radius:6px;background:#f1f5f9;border:1px solid #e2e8f0;color:#64748b;flex-shrink:0;" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>';
       document.querySelectorAll('#dk-panel-sidebar .dk-sb-btn[data-sb-id]').forEach(function(btn) {
@@ -10595,8 +10622,8 @@ a.dk-brand-pod, .dk-brand-pod {
           <td>
             <input type="text" class="excel-cell-input" value="${c.sessions || ''}" placeholder="1/4" onchange="updateExcelCell('${c.id}', 'sessions', this.value)">
           </td>
-          <td style="min-width: 126px; white-space: nowrap;">
-            <select class="excel-cell-input" style="min-width: 118px; width: auto; padding: 4px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; ${payClass}" onchange="updateExcelCell('${c.id}', 'payment', this.value)">
+          <td style="min-width: 146px; white-space: nowrap;">
+            <select class="excel-cell-input" style="min-width: 134px; width: auto; padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; ${payClass}" onchange="updateExcelCell('${c.id}', 'payment', this.value)">
               <option value="Ödendi" ${c.payment === 'Ödendi' ? 'selected' : ''}>₺ Ödendi</option>
               <option value="Bekliyor" ${c.payment === 'Bekliyor' ? 'selected' : ''}>₺ Bekliyor</option>
               <option value="Taksitli" ${c.payment === 'Taksitli' ? 'selected' : ''}>Taksitli</option>
