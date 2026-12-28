@@ -2533,16 +2533,27 @@ footer.dk-light-footer.no-cta-stage {
   letter-spacing: 0;
 }
 
-@media (max-width: 640px) {
-  .dk-lab-2col {
-    grid-template-columns: 1fr;
+@media (max-width: 768px) {
+  #view-lab .workspace-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
   }
+  #view-lab .workspace-grid > *,
   #view-lab .card,
   #view-lab .card-body,
+  #view-lab .dk-lab-2col,
+  #view-lab .dk-lab-2col > *,
+  #view-lab .form-group,
   #view-lab .form-input {
+    width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
     box-sizing: border-box !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .dk-lab-2col {
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 }
 

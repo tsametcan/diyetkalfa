@@ -132,7 +132,7 @@
   <script src="diyetkalfa_notify.js"></script>
   <script src="dk-license.js"></script>
   <script src="dk-reels-engine.js?v=20261228a"></script>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261228b">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261228c">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=20261227c"></script>
   <script>
@@ -4358,19 +4358,19 @@ a.dk-brand-pod, .dk-brand-pod {
         <table class="excel-table" id="excel-main-table">
           <thead>
             <tr>
-              <th style="width: 3%; text-align: center;">#</th>
-              <th style="width: 13.5%;">Danışan Adı Soyadı</th>
-              <th style="width: 10.5%; white-space: nowrap;">Telefon</th>
-              <th style="width: 6%;">Yaş/C.</th>
-              <th style="width: 5.5%;">İlk</th>
-              <th style="width: 6%;">Güncel</th>
-              <th style="width: 5.5%;">Hedef</th>
+              <th style="width: 2.5%; text-align: center;">#</th>
+              <th style="width: 12.5%;">Danışan Adı Soyadı</th>
+              <th style="width: 9.5%; white-space: nowrap;">Telefon</th>
+              <th style="width: 5.5%;">Yaş/C.</th>
+              <th style="width: 5%;">İlk</th>
+              <th style="width: 5.5%;">Güncel</th>
+              <th style="width: 5%;">Hedef</th>
               <th style="width: 6.5%;">Değişim</th>
-              <th style="width: 10.5%;">Protokol</th>
+              <th style="width: 9.5%;">Protokol</th>
               <th style="width: 8.5%; white-space: nowrap;">Randevu</th>
-              <th style="width: 5.5%;">Seans</th>
-              <th style="width: 10.5%; white-space: nowrap;">Ödeme</th>
-              <th style="width: 8.5%; text-align: center;">İşlemler</th>
+              <th style="width: 5%;">Seans</th>
+              <th style="width: 11.5%; white-space: nowrap;">Ödeme</th>
+              <th style="width: 13.5%; text-align: center;">İşlemler</th>
             </tr>
           </thead>
           <tbody id="excel-table-body">
@@ -10923,9 +10923,9 @@ a.dk-brand-pod, .dk-brand-pod {
       const packEl = document.getElementById('stat-excel-active-packages');
       const realExcel = getRealExcelClients(excelClientsList);
       const savedMapCount = (typeof savedClientsData === 'object' && savedClientsData) ? Object.keys(savedClientsData).length : 0;
-      const unifiedCount = Math.max(realExcel.length, savedMapCount);
+      const unifiedCount = Math.max(excelClientsList.length, savedMapCount);
       if (totalEl) totalEl.innerText = unifiedCount + ' Danışan';
-      if (packEl) packEl.innerText = realExcel.length + ' Paket';
+      if (packEl) packEl.innerText = Math.max(realExcel.length, excelClientsList.length) + ' Paket';
 
       if (realExcel.length > 0) {
         let totalLoss = 0;
@@ -10989,8 +10989,8 @@ a.dk-brand-pod, .dk-brand-pod {
           <td>
             <input type="text" class="excel-cell-input" value="${c.name || ''}" placeholder="Ad Soyad" onchange="updateExcelCell('${c.id}', 'name', this.value)" style="font-weight: 800; color: #065f46;">
           </td>
-          <td style="min-width: 132px; white-space: nowrap;">
-            <input type="text" class="excel-cell-input" value="${c.phone || ''}" placeholder="05xx..." onchange="updateExcelCell('${c.id}', 'phone', this.value)" style="min-width: 120px;">
+          <td>
+            <input type="text" class="excel-cell-input" value="${c.phone || ''}" placeholder="05xx..." onchange="updateExcelCell('${c.id}', 'phone', this.value)">
           </td>
           <td>
             <input type="text" class="excel-cell-input" value="${c.ageGender || ''}" placeholder="30 / K" onchange="updateExcelCell('${c.id}', 'ageGender', this.value)">
@@ -11010,29 +11010,25 @@ a.dk-brand-pod, .dk-brand-pod {
           <td>
             <input type="text" class="excel-cell-input" value="${c.protocol || ''}" placeholder="Diyet Türü" onchange="updateExcelCell('${c.id}', 'protocol', this.value)">
           </td>
-          <td style="min-width: 140px; white-space: nowrap;">
-            <input type="text" class="excel-cell-input" value="${c.nextApt || ''}" placeholder="YYYY-AA-GG SS:DD" onchange="updateExcelCell('${c.id}', 'nextApt', this.value)" style="min-width: 128px;">
+          <td>
+            <input type="text" class="excel-cell-input" value="${c.nextApt || ''}" placeholder="YYYY-AA-GG" onchange="updateExcelCell('${c.id}', 'nextApt', this.value)">
           </td>
           <td>
             <input type="text" class="excel-cell-input" value="${c.sessions || ''}" placeholder="1/4" onchange="updateExcelCell('${c.id}', 'sessions', this.value)">
           </td>
-          <td style="min-width: 146px; white-space: nowrap;">
-            <select class="excel-cell-input" style="min-width: 134px; width: auto; padding: 5px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; ${payClass}" onchange="updateExcelCell('${c.id}', 'payment', this.value)">
+          <td>
+            <select class="excel-cell-input" style="width: 100%; border-radius: 999px; font-size: 11px; font-weight: 700; ${payClass}" onchange="updateExcelCell('${c.id}', 'payment', this.value)">
               <option value="Ödendi" ${c.payment === 'Ödendi' ? 'selected' : ''}>₺ Ödendi</option>
               <option value="Bekliyor" ${c.payment === 'Bekliyor' ? 'selected' : ''}>₺ Bekliyor</option>
               <option value="Taksitli" ${c.payment === 'Taksitli' ? 'selected' : ''}>Taksitli</option>
             </select>
           </td>
-          <td style="text-align: center; white-space: nowrap;">
-            <button onclick="scheduleAptFromExcel('${c.id}')" class="btn btn-pastel-green" style="padding: 4px 8px; font-size: 10.5px;" title="Randevu Takvimine Ekle">
-              Takvim
-            </button>
-            <button onclick="quickSmsFromExcel('${c.id}')" class="btn" style="padding: 4px 8px; font-size: 10.5px; background: #ecfdf5; color: #065f46; border: 1px solid #bae6fd; font-weight: 800;" title="Kısa SMS Gönder">
-              SMS
-            </button>
-            <button onclick="deleteExcelRow('${c.id}')" class="btn btn-secondary" style="padding: 4px 6px; font-size: 10px; color: #ef4444;" title="Satırı Sil">
-              ✕
-            </button>
+          <td style="text-align: center;">
+            <div style="display: inline-flex; align-items: center; justify-content: center; gap: 3px; flex-wrap: nowrap; max-width: 100%;">
+              <button onclick="scheduleAptFromExcel('${c.id}')" class="btn btn-pastel-green" style="padding: 3px 6px; font-size: 10px; min-height: 26px; height: 26px;" title="Randevu Takvimine Ekle">Takvim</button>
+              <button onclick="quickSmsFromExcel('${c.id}')" class="btn" style="padding: 3px 6px; font-size: 10px; min-height: 26px; height: 26px; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; font-weight: 800;" title="Kısa SMS Gönder">SMS</button>
+              <button onclick="deleteExcelRow('${c.id}')" class="btn btn-secondary" style="padding: 3px 5px; font-size: 10px; min-height: 26px; height: 26px; color: #ef4444;" title="Satırı Sil">✕</button>
+            </div>
           </td>
         `;
         tbody.appendChild(tr);
