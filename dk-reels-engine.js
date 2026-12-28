@@ -203,14 +203,29 @@
   }
 
   function buildHashtags(topicText) {
-    var slug = String(topicText || 'beslenme')
+    var raw = String(topicText || 'beslenme')
       .toLocaleLowerCase('tr-TR')
-      .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c')
-      .replace(/[^a-z0-9]+/g, '')
-      .slice(0, 22);
-    var tags = ['#diyetisyen', '#sagliklibeslenme', '#beslenmeuzmani', '#dengelitabak', '#turkmutfagi', '#dso2024'];
-    if (slug && slug.length > 3) tags.unshift('#' + slug);
-    return tags.join(' ');
+      .replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ı/g, 'i').replace(/ö/g, 'o').replace(/ç/g, 'c');
+    var stopWords = { ve: 1, ile: 1, icin: 1, bir: 1, en: 1, da: 1, de: 1, ki: 1, bu: 1, ne: 1, mi: 1 };
+    var words = raw.split(/[^a-z0-9]+/).filter(function(w) { return w.length >= 3 && !stopWords[w]; });
+    var topicTags = [];
+    if (words.length >= 2) {
+      var pair1 = words[0] + words[1];
+      if (pair1.length <= 18) topicTags.push('#' + pair1);
+      else topicTags.push('#' + words[0]);
+      if (words.length >= 4) {
+        var pair2 = words[2] + words[3];
+        if (pair2.length <= 18) topicTags.push('#' + pair2);
+        else topicTags.push('#' + words[2]);
+      } else if (words.length === 3 && words[2].length <= 16) {
+        topicTags.push('#' + words[2]);
+      }
+    } else if (words.length === 1) {
+      topicTags.push('#' + words[0].slice(0, 18));
+    }
+    var baseTags = ['#diyetisyen', '#sagliklibeslenme', '#beslenmeuzmani', '#dengelitabak', '#turkmutfagi', '#dso2024'];
+    var merged = topicTags.concat(baseTags).filter(function(v, i, a) { return a.indexOf(v) === i; });
+    return merged.slice(0, 7).join(' ');
   }
 
   function generate(opts) {
@@ -250,12 +265,15 @@
       '3. Evde kolayca ulaşılabilen yerel Türk mutfağı öğünleriyle sürdürülebilir rutin kurun.\n\n' +
       ctaText + '\n\n' + hashtags;
 
+    var durationText = duration === '60' ? '45–60 Saniye' : '15–30 Saniye';
     return {
       title: topicTitle,
       targetAudience: personaLabel,
       personaLabel: personaLabel,
       toneLabel: toneLabel,
       durationLabel: duration === '60' ? '45–60 sn' : '15–30 sn',
+      estimatedDuration: durationText,
+      variationNo: hist.length,
       hookType: hPick.val.type,
       hook: hookText,
       hookOverlayText: overlay,
