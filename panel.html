@@ -15301,7 +15301,7 @@ function initLicenseUI() {
     if (showBanner && bannerText) bannerText.innerHTML = bannerHtml;
   }
 }
-window.syncLicenseUI = syncLicenseUI;
+window.syncLicenseUI = initLicenseUI;
 
 function orderPlanWhatsApp(planName) {
   openCheckoutModal(planName, (typeof currentBillingCycle !== 'undefined' ? currentBillingCycle : '12'));
