@@ -1019,11 +1019,33 @@ async function handleFullPageLogin(e) {
 
     var redirectTab = '';
     try { redirectTab = new URLSearchParams(window.location.search).get('redirect_tab') || ''; } catch(ex) {}
-    if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.launchPanelWithTransition === 'function') {
-      window.DiyetKalfaDB.launchPanelWithTransition('login', { name: fullName, email: user.email || email, clinic: clinicName }, redirectTab);
-    } else {
-      window.location.href = 'panel.html' + (redirectTab ? ('?tab=' + encodeURIComponent(redirectTab)) : '');
-    }
+    var targetPanelUrl = 'panel.html' + (redirectTab ? ('?tab=' + encodeURIComponent(redirectTab)) : '');
+
+    try {
+      document.documentElement.style.background = '#041F18';
+      document.body.style.background = '#041F18';
+      var existOv = document.getElementById('dk-giris-transition-splash');
+      if (existOv) existOv.remove();
+      var ov = document.createElement('div');
+      ov.id = 'dk-giris-transition-splash';
+      ov.style.cssText = 'position:fixed;inset:0;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 40%, #065F46 0%, #04231B 55%, #021410 100%);color:#ffffff;font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;opacity:1;visibility:visible;pointer-events:all;';
+      ov.innerHTML =
+        '<div style="display:inline-flex;align-items:center;gap:12px;">' +
+          '<img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:44px;width:auto;object-fit:contain;">' +
+          '<span style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1;"><span style="color:#ffffff;">Diyet</span><span style="color:#34d399;">Kalfa</span></span>' +
+        '</div>' +
+        '<div style="width:200px;height:3px;border-radius:999px;background:rgba(255,255,255,0.14);overflow:hidden;position:relative;">' +
+          '<div style="width:65%;height:100%;border-radius:999px;background:linear-gradient(90deg,transparent 0%,#10B981 50%,#6EE7B7 100%);"></div>' +
+        '</div>' +
+        '<div style="font-size:13.5px;font-weight:500;color:rgba(236,253,245,0.88);letter-spacing:0.01em;">Giriş doğrulandı, panel açılıyor...</div>';
+      document.body.appendChild(ov);
+    } catch (ovErr) {}
+
+    requestAnimationFrame(function() {
+      setTimeout(function() {
+        window.location.replace(targetPanelUrl);
+      }, 120);
+    });
   } catch (loginEx) {
     if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origHtml; }
     if (errEl) { errEl.textContent = 'Giriş sırasında bağlantı hatası oluştu. Lütfen tekrar deneyin.'; errEl.style.display = 'block'; }

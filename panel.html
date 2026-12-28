@@ -1,6 +1,11 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" style="background:#041F18;">
 <head>
+  <style id="dk-first-paint-critical">
+    html, body { background: #041F18 !important; background-color: #041F18 !important; margin: 0; padding: 0; }
+    html.dk-panel-ready, body.dk-panel-ready { background: #F8FAFC !important; background-color: #F8FAFC !important; }
+    #dk-splash { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 16px; background: radial-gradient(circle at 50% 40%, #065F46 0%, #04231B 55%, #021410 100%); opacity: 1; visibility: visible; pointer-events: all; }
+  </style>
   <link rel="preconnect" href="https://ntdipjrdvqyyhqvkkruh.supabase.co" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -132,7 +137,7 @@
   <script src="diyetkalfa_notify.js"></script>
   <script src="dk-license.js"></script>
   <script src="dk-reels-engine.js?v=20261228a"></script>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261228c">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261228d">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=20261227c"></script>
   <script>
@@ -2882,7 +2887,15 @@ a.dk-brand-pod, .dk-brand-pod {
 
 </style>  <link rel="prefetch" href="cozumler.html">
 </head>
-<body class="app-unlocked" style="background: #f4f7fb;">
+<body class="app-unlocked" style="background:#041F18; margin:0;">
+<div id="dk-splash" data-legacy-id="dk-boot-splash" role="status" aria-live="polite">
+  <div class="dk-splash-logo-wrap">
+    <img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:44px;width:auto;object-fit:contain;">
+    <span style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1;"><span style="color:#ffffff;">Diyet</span><span style="color:#34d399;">Kalfa</span></span>
+  </div>
+  <div class="dk-splash-bar-track" aria-hidden="true"><div class="dk-splash-bar-fill"></div></div>
+  <div id="dk-boot-splash-msg" style="font-size:13px;font-weight:500;color:rgba(236,253,245,0.82);letter-spacing:0.01em;">Çalışma alanınız hazırlanıyor...</div>
+</div>
 
     <!-- ============================================================ -->
   <!-- 1. ÜST BAR: DiyetKalfa & White-Label Klinik Markası   -->
@@ -3008,14 +3021,6 @@ a.dk-brand-pod, .dk-brand-pod {
     text-decoration: underline;
   }
 </style>
-<div id="dk-splash" data-legacy-id="dk-boot-splash" role="status" aria-live="polite">
-  <div class="dk-splash-logo-wrap">
-    <img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:44px;width:auto;object-fit:contain;">
-    <span style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1;"><span style="color:#ffffff;">Diyet</span><span style="color:#34d399;">Kalfa</span></span>
-  </div>
-  <div class="dk-splash-bar-track" aria-hidden="true"><div class="dk-splash-bar-fill"></div></div>
-  <div id="dk-boot-splash-msg" style="font-size:13px;font-weight:500;color:rgba(236,253,245,0.82);letter-spacing:0.01em;">Çalışma alanınız hazırlanıyor...</div>
-</div>
 <div class="dk-panel-layout">
   <div id="dk-sidebar-backdrop" class="dk-sidebar-backdrop" onclick="dkTogglePanelSidebar(false)"></div>
   <!-- SOL DİKEY NAVİGASYON MENÜSÜ (LEFT SIDEBAR — SADE & KAYDIRMASIZ) -->
@@ -3096,17 +3101,22 @@ a.dk-brand-pod, .dk-brand-pod {
 
     <div class="dk-sb-bottom-wrap">
       <button type="button" id="dk-sb-profile-card" class="dk-sb-profile-card" onclick="openClinicModal(); dkTogglePanelSidebar(false);" title="Merkez & Kurumsal Marka Ayarları">
-        <span class="dk-sb-avatar-wrap">
-          <span id="dk-sb-avatar" class="dk-sb-avatar">DK</span>
-          <span class="dk-sb-online-dot" aria-hidden="true"></span>
+        <span class="dk-sb-profile-top">
+          <span class="dk-sb-avatar-wrap">
+            <span id="dk-sb-avatar" class="dk-sb-avatar">DK</span>
+            <span class="dk-sb-online-dot" aria-hidden="true"></span>
+          </span>
+          <span class="dk-sb-profile-meta">
+            <span id="dk-sb-user-name" class="dk-sb-profile-name">Beslenme Uzmanı</span>
+            <span id="dk-sb-user-email" class="dk-sb-profile-email">hesap@diyetkalfa.com</span>
+          </span>
+          <span class="dk-sb-profile-chev" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </span>
         </span>
-        <span class="dk-sb-profile-meta">
-          <span id="dk-sb-user-name" class="dk-sb-profile-name">Beslenme Merkezi</span>
-          <span id="dk-sb-user-email" class="dk-sb-profile-email">hesap@diyetkalfa.com</span>
-          <span id="dk-sb-plan-badge" class="dk-sb-profile-plan">Doğrulanıyor...</span>
-        </span>
-        <span class="dk-sb-profile-chev" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+        <span class="dk-sb-profile-bottom">
+          <span id="dk-sb-plan-badge" class="dk-sb-profile-plan-star">★ Kalfa Kurumsal</span>
+          <span id="dk-sb-plan-mods" class="dk-sb-profile-mods">12/12 Modül</span>
         </span>
       </button>
       <div class="dk-sb-footer">
@@ -3989,72 +3999,69 @@ a.dk-brand-pod, .dk-brand-pod {
 
     </div> <!-- /#view-reels -->
 
-    <!-- 3. GÖRÜNÜM: HAFTALIK PAZAR & MARKET ALIŞVERİŞ LİSTESİ -->
+    <!-- 3. GÖRÜNÜM: HAFTALIK PAZAR & MARKET ALIŞVERİŞ LİSTESİ (MASTER-DETAIL) -->
     <div id="view-grocery" style="display: none;">
-      <div class="card">
-        <div class="card-header" style="background: var(--surface); flex-wrap: wrap; gap: 12px; align-items: center;">
-          <div>
+      <div class="card" style="border: 1px solid #E2E8F0; border-radius: 18px; overflow: hidden;">
+        <!-- A. Üst Komuta Şeridi -->
+        <div class="card-header" style="background: #FFFFFF; border-bottom: 1px solid #F1F5F9; padding: 18px 22px; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
+          <div style="min-width: 0;">
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-              <span style="font-size: 18px; font-weight: 700; color: var(--dark-slate);">7 Günlük Akıllı Pazar &amp; Market Listesi</span>
-              <span class="logo-badge" id="grocery-active-client-badge">Sıfır İsraf • Danışana Hazır</span>
+              <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 800; color: #0F172A; letter-spacing: -0.02em;">7 Günlük Akıllı Pazar &amp; Market Listesi</span>
+              <span id="grocery-active-client-badge" style="font-size: 11px; font-weight: 700; color: #065F46; background: #ECFDF5; border: 1px solid #A7F3D0; padding: 3px 10px; border-radius: 999px; white-space: nowrap;">Sıfır İsraf &middot; Danışana Hazır</span>
             </div>
-            <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
-              7 günlük menüdeki tüm malzemeler akıllı reyonlara göre tekilleştirildi. Aldıklarınızı işaretleyin, kopyalayın veya A4 PDF alın.
+            <div style="display: flex; align-items: center; gap: 12px; margin-top: 10px; max-width: 440px;">
+              <span id="grocery-progress-label" style="font-size: 12px; font-weight: 700; color: #334155; white-space: nowrap; font-variant-numeric: tabular-nums;">0 / 0 ürün alındı</span>
+              <div style="flex: 1; height: 6px; border-radius: 999px; background: #E2E8F0; overflow: hidden; min-width: 110px;">
+                <div id="grocery-progress-bar" style="width: 0%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10B981 0%, #059669 100%); transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);"></div>
+              </div>
+              <span id="grocery-progress-pct" style="font-size: 12px; font-weight: 800; color: #059669; font-variant-numeric: tabular-nums; min-width: 34px; text-align: right;">%0</span>
             </div>
           </div>
-          <div class="action-button-group" style="width: auto; flex-wrap: wrap; gap: 8px;">
-            <button type="button" onclick="copyGroceryText(this)" class="btn dk-btn-secondary-clean" style="padding: 9px 16px;">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span>Listeyi Kopyala</span>
+
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <button type="button" id="dk-groc-copy-btn" onclick="copyGroceryText(this)" class="btn dk-btn-secondary-clean" style="height: 38px; padding: 0 14px; font-size: 12.5px; font-weight: 700;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>WhatsApp / Kopyala</span>
             </button>
-            <button type="button" onclick="printClientGroceryHandout()" class="btn btn-pastel-green dk-btn-primary-pdf" style="padding: 9px 18px;">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <button type="button" onclick="printClientGroceryHandout()" class="btn btn-pastel-green" style="height: 38px; padding: 0 15px; font-size: 12.5px; font-weight: 700; background: #059669; color: #FFFFFF; border: none;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
               <span>A4 PDF Al</span>
+            </button>
+            <button type="button" id="dk-groc-toggle-add-btn" onclick="toggleGroceryAddDrawer()" class="btn dk-btn-secondary-clean" style="height: 38px; padding: 0 14px; font-size: 12.5px; font-weight: 700; border-color: #A7F3D0; color: #065F46; background: #F0FDF4;">
+              <span>+ Ürün Ekle</span>
             </button>
           </div>
         </div>
 
-        <div class="card-body">
-          <!-- Kompakt Üst Kontrol Çubuğu: İlerleme + Filtreler + Hızlı Aksiyonlar -->
-          <div class="dk-groc-ctrl-bar">
-            <div class="dk-groc-prog-wrap">
-              <span id="grocery-progress-label" class="dk-groc-prog-txt">0 / 0 ürün alındı</span>
-              <div class="dk-groc-prog-track">
-                <div id="grocery-progress-bar" class="dk-groc-prog-fill"></div>
-              </div>
-            </div>
-
-            <div class="dk-groc-filters" role="tablist" aria-label="Pazar Listesi Filtresi">
-              <button type="button" class="dk-groc-flt-btn is-active" data-groc-filter="all" onclick="setGroceryFilter('all', this)">Tümü</button>
-              <button type="button" class="dk-groc-flt-btn" data-groc-filter="todo" onclick="setGroceryFilter('todo', this)">Alınacaklar</button>
-              <button type="button" class="dk-groc-flt-btn" data-groc-filter="done" onclick="setGroceryFilter('done', this)">Alınanlar</button>
-            </div>
-
-            <div class="dk-groc-actions">
-              <button type="button" id="dk-groc-copy-btn" class="dk-groc-act-btn" onclick="copyGroceryText(this)">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                <span>WhatsApp / Metin Kopyala</span>
-              </button>
-              <button type="button" class="dk-groc-act-btn" onclick="resetGroceryChecks()">Seçimleri Sıfırla</button>
-              <button type="button" id="dk-groc-toggle-add-btn" class="dk-groc-act-btn is-primary" onclick="toggleGroceryAddDrawer()">+ Ürün Ekle</button>
-            </div>
-          </div>
-
+        <div class="card-body" style="padding: 18px 22px 24px; background: #FAFCFB;">
           <!-- Hızlı Özel Ürün Ekleme Çekmecesi -->
           <form id="dk-groc-add-drawer" class="dk-groc-add-drawer" onsubmit="addCustomGroceryItem(event)">
             <input type="text" id="grocery-custom-item-input" class="form-input" placeholder="Ürün veya not yazın (ör. Semizotu, Kefir)..." style="flex: 1; min-width: 180px;">
             <select id="grocery-custom-cat" class="form-select" style="width: auto; min-width: 185px;">
-              <option value="produce">Manav &amp; Taze Yeşillikler</option>
+              <option value="produce">Manav &amp; Yeşillikler</option>
+              <option value="dairy">Süt &amp; Probiyotikler</option>
+              <option value="superfood">Kuruyemiş &amp; Çaylar</option>
+              <option value="pantry">Bakliyat &amp; Yağlar</option>
               <option value="protein">Et, Balık &amp; Yumurta</option>
-              <option value="dairy">Süt, Peynir &amp; Probiyotikler</option>
-              <option value="pantry">Bakliyat, Tahıl &amp; Sağlıklı Yağlar</option>
-              <option value="superfood">Kuruyemiş, Tohum &amp; Bitki Çayları</option>
             </select>
             <button type="submit" class="dk-groc-act-btn is-primary" style="height: 38px; padding: 0 16px;">Kaydet</button>
           </form>
 
-          <div class="grocery-grid" id="grocery-cards-container">
-            <!-- Dinamik Olarak JavaScript ile Doldurulacak -->
+          <!-- B. Üstte Seçilebilir 5 Reyon Kartı + Tüm Gruplar Toggle -->
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+            <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #64748B;">Besin Grubu (Reyon) Seçin</div>
+            <button type="button" id="dk-groc-all-toggle" class="dk-groc-all-toggle" onclick="toggleGroceryAllMode()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+              <span>Tüm Gruplar</span>
+            </button>
+          </div>
+          <div id="dk-groc-aisle-strip" class="dk-groc-aisle-strip" role="tablist" aria-label="Pazar Reyonları">
+            <!-- JS ile 5 reyon kartı doldurulur -->
+          </div>
+
+          <!-- C. Seçili Reyonun Akıllı Ürün Paneli -->
+          <div id="grocery-cards-container" class="dk-groc-detail-panel">
+            <!-- JS ile seçili reyon veya tüm gruplar akordeonu doldurulur -->
           </div>
         </div>
       </div>
@@ -5887,7 +5894,9 @@ a.dk-brand-pod, .dk-brand-pod {
       if (hu) hu.style.display = (p.slug === 'kurumsal') ? 'none' : 'inline-block';
 
       var sbPlanBadge = document.getElementById('dk-sb-plan-badge');
-      if (sbPlanBadge) sbPlanBadge.textContent = p.name + ' · ' + openMods + '/12';
+      var sbPlanMods = document.getElementById('dk-sb-plan-mods');
+      if (sbPlanBadge) sbPlanBadge.textContent = '★ ' + p.name;
+      if (sbPlanMods) sbPlanMods.textContent = openMods + '/12 Modül';
       var sbUserEl = document.getElementById('dk-sb-user-name');
       var sbEmailEl = document.getElementById('dk-sb-user-email');
       var sbAvatarEl = document.getElementById('dk-sb-avatar');
@@ -5895,18 +5904,36 @@ a.dk-brand-pod, .dk-brand-pod {
         var prof = window.__dkSupabaseProfile || null;
         var accCache = JSON.parse(localStorage.getItem('dk_account') || 'null');
         var cpCache = JSON.parse(localStorage.getItem('diyetkalfa_clinic_profile') || 'null');
-        var centerDisp = (cpCache && cpCache.clinicName)
-          || (prof && (prof.clinic_name || prof.full_name))
-          || (accCache && (accCache.centerName || accCache.fullName))
-          || (isDemoFreeExplore() ? 'Canlı Demo Merkezi' : 'DiyetKalfa Merkezi');
+        var genericNames = ['uzman diyetisyen', 'dyt. adınız soyadınız', 'beslenme uzmanı', 'diyetkalfa beslenme merkezi', 'diyetkalfa klinik', 'sağlıklı yaşam & beslenme merkezi', ''];
+        var pickName = function(cand) {
+          var s = String(cand || '').trim();
+          return (s && genericNames.indexOf(s.toLowerCase()) < 0) ? s : '';
+        };
         var emailDisp = (prof && prof.email)
           || (accCache && accCache.email)
           || (isDemoFreeExplore() ? 'demo@diyetkalfa.com' : '');
-        if (sbUserEl) sbUserEl.textContent = centerDisp;
+        var userDisp = pickName(prof && prof.full_name)
+          || pickName(accCache && (accCache.fullName || accCache.name))
+          || pickName(cpCache && cpCache.dietitianName)
+          || pickName(prof && prof.clinic_name)
+          || pickName(cpCache && cpCache.clinicName)
+          || (isDemoFreeExplore() ? 'Dyt. Elif Aydın' : (emailDisp ? emailDisp.split('@')[0] : 'Uzman Hesabı'));
+        if (sbUserEl) sbUserEl.textContent = userDisp;
         if (sbEmailEl) sbEmailEl.textContent = emailDisp || 'Yetkili Uzman Hesabı';
         if (sbAvatarEl) {
-          var words = String(centerDisp || 'DK').replace(/[^A-Za-zÇĞİÖŞÜçğıöşü0-9 ]/g, '').trim().split(/\s+/).filter(Boolean);
-          sbAvatarEl.textContent = (words.length >= 2 ? (words[0][0] + words[1][0]) : (words[0] || 'DK').slice(0, 2)).toUpperCase();
+          var cleanWords = String(userDisp || '').replace(/^(dyt\.?|uzm\.?|dr\.?|prof\.?)\s+/i, '').replace(/[^A-Za-zÇĞİÖŞÜçğıöşü0-9 ]/g, '').trim().split(/\s+/).filter(Boolean);
+          var ini = '';
+          if (cleanWords.length >= 2) {
+            ini = cleanWords[0].charAt(0) + cleanWords[cleanWords.length - 1].charAt(0);
+          } else if (emailDisp && emailDisp.indexOf('@') > 0) {
+            var localPart = emailDisp.split('@')[0].replace(/[^a-zA-Z0-9]/g, '');
+            ini = (localPart.slice(0, 2) || 'DK');
+          } else if (cleanWords.length === 1) {
+            ini = cleanWords[0].slice(0, 2);
+          } else {
+            ini = 'DK';
+          }
+          sbAvatarEl.textContent = ini.toUpperCase();
         }
       } catch (sbErr) {}
 
@@ -5925,45 +5952,7 @@ a.dk-brand-pod, .dk-brand-pod {
       });
     }
 
-    // Modern Tam Ekran SaaS Açılış Ekranı (Boot / Auth Splash)
-    try {
-      var entryQ = new URLSearchParams(window.location.search).get('entry');
-      if (entryQ === 'login' || entryQ === 'paid' || entryQ === 'register') {
-        var sp = document.createElement('div');
-        sp.id = 'dk-studio-entry-splash';
-        sp.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:99999;background:radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.08) 0%, #f8fafc 60%, #f1f5f9 100%);display:flex;align-items:center;justify-content:center;padding:24px;opacity:1;transition:opacity 0.24s cubic-bezier(0.22,1,0.36,1);';
-        sp.innerHTML =
-          '<div style="max-width:360px;width:100%;text-align:center;">' +
-            '<div style="display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px;">' +
-              '<img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:44px;width:auto;object-fit:contain;display:block;">' +
-              '<span style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1;"><span style="color:#0f172a;">Diyet</span><span style="color:#059669;">Kalfa</span></span>' +
-            '</div>' +
-            '<div style="font-family:\'Inter\',sans-serif;font-size:13.5px;font-weight:600;color:#475569;margin-bottom:22px;">Klinik Çalışma Alanı Hazırlanıyor</div>' +
-            '<div style="width:100%;height:3px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:12px;">' +
-              '<div id="dk-studio-entry-bar" style="width:18%;height:100%;background:linear-gradient(90deg,#10b981 0%,#059669 100%);border-radius:999px;transition:width 0.34s cubic-bezier(0.22,1,0.36,1);"></div>' +
-            '</div>' +
-            '<div id="dk-studio-entry-stage" style="font-family:\'Inter\',sans-serif;font-size:12px;font-weight:500;color:#64748b;">Oturum doğrulanıyor...</div>' +
-          '</div>';
-        document.body.appendChild(sp);
-        requestAnimationFrame(function() {
-          var b = document.getElementById('dk-studio-entry-bar');
-          var stg = document.getElementById('dk-studio-entry-stage');
-          if (b) b.style.width = '68%';
-          if (stg) stg.textContent = 'Danışan kasası yükleniyor...';
-        });
-        setTimeout(function() {
-          var b = document.getElementById('dk-studio-entry-bar');
-          var stg = document.getElementById('dk-studio-entry-stage');
-          if (b) b.style.width = '100%';
-          if (stg) stg.textContent = 'Hazır';
-        }, 180);
-        setTimeout(function() {
-          sp.style.opacity = '0';
-          sp.style.pointerEvents = 'none';
-          setTimeout(function() { if (sp && sp.parentNode) sp.parentNode.removeChild(sp); }, 250);
-        }, 380);
-      }
-    } catch (spErr) {}
+    // Legacy white entry splash removed — #dk-splash handles zero-flash emerald reveal.
 
     return {
       getPlan: getPlan,
@@ -6120,7 +6109,7 @@ a.dk-brand-pod, .dk-brand-pod {
           <div id="dk-vip-redeem-msg" style="font-size:11.5px;color:#047857;margin-top:2px;">Özel davet veya VIP kodunuz varsa girerek planınızı anında güncelleyin.</div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <input type="text" id="dk-vip-code-input" placeholder="Örn: KALFA-VIP-2026" style="height:36px;padding:0 12px;border-radius:10px;border:1px solid #a7f3d0;background:#ffffff;color:#0f172a;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;text-transform:uppercase;width:190px;outline:none;">
+          <input type="text" id="dk-vip-code-input" placeholder="Kodunuzu girin" style="height:36px;padding:0 12px;border-radius:10px;border:1px solid #a7f3d0;background:#ffffff;color:#0f172a;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600;text-transform:uppercase;width:190px;outline:none;">
           <button type="button" id="dk-vip-redeem-btn" onclick="window.dkRedeemVipInviteCode()" style="height:36px;padding:0 14px;border-radius:10px;border:none;background:#059669;color:#ffffff;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;">Kodu Uygula</button>
         </div>
       </div>
@@ -7741,6 +7730,50 @@ a.dk-brand-pod, .dk-brand-pod {
     };
 
     let dkGroceryFilter = 'all';
+    let dkGrocerySearch = '';
+    let dkGroceryAllMode = false;
+    let dkGroceryActiveCat = (function() {
+      try { return localStorage.getItem('diyetkalfa_grocery_active_cat') || 'produce'; } catch (e) { return 'produce'; }
+    })();
+
+    const DK_GROCERY_AISLE_ORDER = ['produce', 'dairy', 'superfood', 'pantry', 'protein'];
+    const DK_GROCERY_AISLE_UI = {
+      produce:   { shortTitle: 'Manav & Yeşillikler',  bg: '#ECFDF5', color: '#059669' },
+      dairy:     { shortTitle: 'Süt & Probiyotikler',  bg: '#EFF6FF', color: '#2563EB' },
+      superfood: { shortTitle: 'Kuruyemiş & Çaylar',   bg: '#F0FDF4', color: '#4D7C0F' },
+      pantry:    { shortTitle: 'Bakliyat & Yağlar',    bg: '#FFFBEB', color: '#D97706' },
+      protein:   { shortTitle: 'Et, Balık & Yumurta',  bg: '#FFF1F2', color: '#E11D48' }
+    };
+
+    function selectGroceryAisle(catKey) {
+      dkGroceryAllMode = false;
+      dkGroceryActiveCat = catKey || 'produce';
+      try { localStorage.setItem('diyetkalfa_grocery_active_cat', dkGroceryActiveCat); } catch (e) {}
+      renderGroceryList();
+    }
+
+    function toggleGroceryAllMode() {
+      dkGroceryAllMode = !dkGroceryAllMode;
+      renderGroceryList();
+    }
+
+    function setGrocerySearch(val) {
+      dkGrocerySearch = String(val || '').trim().toLocaleLowerCase('tr-TR');
+      renderGroceryList(true);
+    }
+
+    function toggleGroceryAisleAll(catKey) {
+      const catData = generateWeeklyGroceryList();
+      const cat = catData[catKey];
+      if (!cat) return;
+      const entries = Array.from(cat.itemMap.values());
+      if (!entries.length) return;
+      const checks = getGroceryChecksMap();
+      const allChecked = entries.every(e => !!checks[e.name]);
+      entries.forEach(e => { checks[e.name] = !allChecked; });
+      saveGroceryChecksMap(checks);
+      renderGroceryList();
+    }
 
     function getGroceryStorageScope() {
       try {
@@ -7971,9 +8004,11 @@ a.dk-brand-pod, .dk-brand-pod {
     function updateGroceryProgress(totalCount, checkedCount) {
       const lbl = document.getElementById('grocery-progress-label');
       const bar = document.getElementById('grocery-progress-bar');
+      const pctEl = document.getElementById('grocery-progress-pct');
       const pct = totalCount > 0 ? Math.round((checkedCount / totalCount) * 100) : 0;
       if (lbl) lbl.textContent = `${checkedCount} / ${totalCount} ürün alındı`;
       if (bar) bar.style.width = pct + '%';
+      if (pctEl) pctEl.textContent = `%${pct}`;
     }
 
     function toggleGroceryItemCheck(itemName) {
@@ -8011,82 +8046,152 @@ a.dk-brand-pod, .dk-brand-pod {
       renderGroceryList();
     }
 
-    function renderGroceryList() {
+    function renderGroceryList(preserveSearchFocus) {
       const container = document.getElementById('grocery-cards-container');
+      const strip = document.getElementById('dk-groc-aisle-strip');
       if (!container) return;
 
       const clientBadge = document.getElementById('grocery-active-client-badge');
       const inpNameEl = document.getElementById('inp-name');
       if (clientBadge) {
         const cName = inpNameEl && inpNameEl.value.trim() ? inpNameEl.value.trim() : '';
-        clientBadge.textContent = cName ? `${cName} • Danışana Hazır` : 'Sıfır İsraf • Danışana Hazır';
+        clientBadge.textContent = cName ? `${cName} · Danışana Hazır` : 'Sıfır İsraf · Danışana Hazır';
       }
 
       const catData = generateWeeklyGroceryList();
       const checks = getGroceryChecksMap();
-      let html = '';
       let totalCount = 0;
       let checkedCount = 0;
+      const catStats = {};
 
-      Object.values(catData).forEach(cat => {
-        const entries = Array.from(cat.itemMap.values());
-        if (entries.length === 0) return;
-        const meta = DK_GROCERY_CAT_META[cat.key] || DK_GROCERY_CAT_META.produce;
-        let catChecked = 0;
-
-        const visibleEntries = [];
-        entries.forEach(entry => {
+      DK_GROCERY_AISLE_ORDER.forEach(key => {
+        const cat = catData[key];
+        const entries = cat ? Array.from(cat.itemMap.values()) : [];
+        let done = 0;
+        entries.forEach(e => {
           totalCount++;
-          const isChecked = !!checks[entry.name];
-          if (isChecked) { checkedCount++; catChecked++; }
-          if (dkGroceryFilter === 'todo' && isChecked) return;
-          if (dkGroceryFilter === 'done' && !isChecked) return;
-          visibleEntries.push({ entry, isChecked });
+          if (checks[e.name]) { checkedCount++; done++; }
         });
-
-        if (visibleEntries.length === 0) return;
-
-        const listItems = visibleEntries.map(({ entry, isChecked }) => {
-          const safeArg = entry.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-          const metaLabel = entry.isCustom ? 'Özel Eklendi' : `Haftalık ${entry.count} Öğün`;
-          const customDel = entry.isCustom
-            ? `<button type="button" onclick="event.stopPropagation(); removeCustomGroceryItem('${safeArg}')" title="Özel ürünü kaldır" style="background:transparent;border:none;color:#dc2626;cursor:pointer;font-size:12px;font-weight:700;padding:2px 4px;">✕</button>`
-            : '';
-
-          return `
-            <li onclick="toggleGroceryItemCheck('${safeArg}')" class="dk-groc-row ${isChecked ? 'checked' : ''}">
-              <span class="dk-groc-left">
-                <span class="dk-groc-chk">${isChecked ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}</span>
-                <span class="dk-groc-item-text">${dkEscapeHtml(entry.name)}</span>
-              </span>
-              <span style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0;">
-                <span class="dk-groc-meta">${metaLabel}</span>
-                ${customDel}
-              </span>
-            </li>`;
-        }).join('');
-
-        const badgeTxt = catChecked > 0 ? `${catChecked}/${entries.length} Alındı` : `${entries.length} Ürün`;
-        html += `
-          <div class="grocery-card" data-cat="${cat.key}">
-            <div class="grocery-card-head">
-              <span class="grocery-card-title-wrap">
-                <span class="grocery-card-ico">${meta.iconSvg}</span>
-                <span class="grocery-card-title">${dkEscapeHtml(cat.title)}</span>
-              </span>
-              <span class="grocery-card-count ${catChecked > 0 ? 'has-progress' : ''}">${badgeTxt}</span>
-            </div>
-            <ul class="grocery-item-list">
-              ${listItems}
-            </ul>
-          </div>
-        `;
+        catStats[key] = { entries, total: entries.length, done };
       });
 
-      const emptyMsg = dkGroceryFilter === 'done'
-        ? 'Henüz işaretlenmiş (alınan) ürün bulunmuyor.'
-        : (dkGroceryFilter === 'todo' ? 'Harika! Listedeki tüm ürünler alındı.' : 'Haftalık planda henüz malzeme bulunmuyor. Diyet Planlayıcı veya "+ Ürün Ekle" üzerinden malzeme oluşturabilirsiniz.');
-      container.innerHTML = html || `<div style="text-align:center;padding:32px 20px;color:#64748b;font-size:13.5px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:14px;">${emptyMsg}</div>`;
+      if (!catStats[dkGroceryActiveCat] || catStats[dkGroceryActiveCat].total === 0) {
+        const firstNonEmpty = DK_GROCERY_AISLE_ORDER.find(k => catStats[k] && catStats[k].total > 0);
+        if (firstNonEmpty) dkGroceryActiveCat = firstNonEmpty;
+      }
+
+      const allToggleBtn = document.getElementById('dk-groc-all-toggle');
+      if (allToggleBtn) allToggleBtn.classList.toggle('is-active', dkGroceryAllMode);
+
+      if (strip) {
+        strip.innerHTML = DK_GROCERY_AISLE_ORDER.map(key => {
+          const ui = DK_GROCERY_AISLE_UI[key];
+          const meta = DK_GROCERY_CAT_META[key] || DK_GROCERY_CAT_META.produce;
+          const st = catStats[key] || { total: 0, done: 0 };
+          const pct = st.total > 0 ? Math.round((st.done / st.total) * 100) : 0;
+          const isDone = st.total > 0 && st.done === st.total;
+          const isActive = !dkGroceryAllMode && dkGroceryActiveCat === key;
+          return `
+            <button type="button" role="tab" aria-selected="${isActive ? 'true' : 'false'}" data-aisle="${key}" onclick="selectGroceryAisle('${key}')" class="dk-groc-aisle-card ${isActive ? 'is-active' : ''} ${isDone ? 'is-complete' : ''}">
+              <span class="dk-groc-aisle-top">
+                <span class="dk-groc-aisle-ico" style="background:${ui.bg};color:${ui.color};">${meta.iconSvg}</span>
+                <span class="dk-groc-aisle-count">${isDone ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;"><polyline points="20 6 9 17 4 12"/></svg>' : ''}${st.done}/${st.total}</span>
+              </span>
+              <span class="dk-groc-aisle-name">${dkEscapeHtml(ui.shortTitle)}</span>
+              <span class="dk-groc-aisle-bar"><span style="width:${pct}%;"></span></span>
+            </button>`;
+        }).join('');
+      }
+
+      const buildItemCards = (entries) => {
+        const filtered = entries.filter(entry => {
+          const isChecked = !!checks[entry.name];
+          if (dkGroceryFilter === 'todo' && isChecked) return false;
+          if (dkGroceryFilter === 'done' && !isChecked) return false;
+          if (dkGrocerySearch && entry.name.toLocaleLowerCase('tr-TR').indexOf(dkGrocerySearch) < 0) return false;
+          return true;
+        });
+        if (!filtered.length) {
+          const msg = dkGrocerySearch
+            ? `"${dkEscapeHtml(dkGrocerySearch)}" ile eşleşen ürün bulunamadı.`
+            : (dkGroceryFilter === 'done' ? 'Bu grupta henüz işaretlenmiş ürün yok.' : (dkGroceryFilter === 'todo' ? 'Bu reyondaki tüm ürünler alındı!' : 'Bu reyonda ürün bulunmuyor.'));
+          return `<div style="grid-column:1/-1;text-align:center;padding:28px 16px;color:#64748b;font-size:13px;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:12px;">${msg}</div>`;
+        }
+        return filtered.map(entry => {
+          const isChecked = !!checks[entry.name];
+          const safeArg = entry.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+          const pillTxt = entry.isCustom ? 'Özel' : `${entry.count} öğün`;
+          const customDel = entry.isCustom
+            ? `<button type="button" onclick="event.stopPropagation(); removeCustomGroceryItem('${safeArg}')" title="Özel ürünü kaldır" style="background:transparent;border:none;color:#dc2626;cursor:pointer;font-size:12px;font-weight:700;padding:0 2px;">✕</button>`
+            : '';
+          return `
+            <div onclick="toggleGroceryItemCheck('${safeArg}')" class="dk-groc-item-card ${isChecked ? 'is-checked' : ''}" role="checkbox" aria-checked="${isChecked ? 'true' : 'false'}" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleGroceryItemCheck('${safeArg}');}">
+              <span class="dk-groc-chk-circle">${isChecked ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}</span>
+              <span class="dk-groc-item-name">${dkEscapeHtml(entry.name)}</span>
+              <span class="dk-groc-item-right">
+                <span class="dk-groc-meal-pill">${pillTxt}</span>
+                ${customDel}
+              </span>
+            </div>`;
+        }).join('');
+      };
+
+      const toolbarHtml = (titleTxt, showCompleteBtn, catKey, allChecked) => `
+        <div class="dk-groc-detail-bar">
+          <div class="dk-groc-detail-left">
+            <h4 class="dk-groc-detail-title">${dkEscapeHtml(titleTxt)}</h4>
+            ${showCompleteBtn ? `<button type="button" onclick="toggleGroceryAisleAll('${catKey}')" class="dk-groc-complete-link">${allChecked ? 'Reyon İşaretlerini Kaldır' : 'Bu Reyonu Tamamla'}</button>` : ''}
+          </div>
+          <div class="dk-groc-detail-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="grocery-search-input" value="${dkEscapeHtml(dkGrocerySearch)}" placeholder="Ürün ara..." oninput="setGrocerySearch(this.value)">
+          </div>
+          <div class="dk-groc-detail-right">
+            <div class="dk-groc-filters" role="tablist" aria-label="Durum Filtresi">
+              <button type="button" class="dk-groc-flt-btn ${dkGroceryFilter === 'all' ? 'is-active' : ''}" data-groc-filter="all" onclick="setGroceryFilter('all', this)">Tümü</button>
+              <button type="button" class="dk-groc-flt-btn ${dkGroceryFilter === 'todo' ? 'is-active' : ''}" data-groc-filter="todo" onclick="setGroceryFilter('todo', this)">Alınacaklar</button>
+              <button type="button" class="dk-groc-flt-btn ${dkGroceryFilter === 'done' ? 'is-active' : ''}" data-groc-filter="done" onclick="setGroceryFilter('done', this)">Alınanlar</button>
+            </div>
+            <button type="button" onclick="resetGroceryChecks()" class="dk-groc-reset-link">Seçimleri Sıfırla</button>
+          </div>
+        </div>`;
+
+      if (dkGroceryAllMode) {
+        const accordions = DK_GROCERY_AISLE_ORDER.map(key => {
+          const cat = catData[key];
+          const st = catStats[key];
+          if (!cat || !st || !st.total) return '';
+          const ui = DK_GROCERY_AISLE_UI[key];
+          const meta = DK_GROCERY_CAT_META[key] || DK_GROCERY_CAT_META.produce;
+          return `
+            <details class="dk-groc-acc" open>
+              <summary class="dk-groc-acc-head">
+                <span style="display:inline-flex;align-items:center;gap:9px;">
+                  <span class="dk-groc-aisle-ico" style="background:${ui.bg};color:${ui.color};width:28px;height:28px;">${meta.iconSvg}</span>
+                  <span>${dkEscapeHtml(cat.title)}</span>
+                </span>
+                <span class="dk-groc-aisle-count">${st.done}/${st.total}</span>
+              </summary>
+              <div class="dk-groc-items-grid" style="padding: 12px 14px 16px;">${buildItemCards(st.entries)}</div>
+            </details>`;
+        }).join('');
+        container.innerHTML = toolbarHtml('Tüm Reyonlar (Kompakt Görünüm)', false, '', false) + `<div style="display:flex;flex-direction:column;gap:10px;">${accordions}</div>`;
+      } else {
+        const activeCat = catData[dkGroceryActiveCat] || catData.produce;
+        const st = catStats[dkGroceryActiveCat] || { entries: [], total: 0, done: 0 };
+        const allChecked = st.total > 0 && st.done === st.total;
+        container.innerHTML = toolbarHtml(activeCat ? activeCat.title : 'Pazar Listesi', st.total > 0, dkGroceryActiveCat, allChecked) +
+          `<div class="dk-groc-items-grid dk-groc-fade-in">${buildItemCards(st.entries)}</div>`;
+      }
+
+      if (preserveSearchFocus) {
+        const si = document.getElementById('grocery-search-input');
+        if (si) {
+          si.focus();
+          const len = si.value.length;
+          try { si.setSelectionRange(len, len); } catch (e) {}
+        }
+      }
       updateGroceryProgress(totalCount, checkedCount);
     }
 
@@ -14291,90 +14396,117 @@ function lockApplication() {
     var st = document.createElement('style');
     st.id = 'dk-logout-modal-css';
     st.textContent =
-      '#dk-logout-overlay{position:fixed;inset:0;z-index:10060;background:rgba(15,23,42,0.48);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px;transition:opacity 0.22s cubic-bezier(0.22,1,0.36,1);}' +
-      '.dk-logout-confirm-card{max-width:440px;width:calc(100% - 24px);background:#ffffff;border:1px solid #e2e8f0;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px -16px rgba(15,23,42,0.22);transition:opacity 0.24s cubic-bezier(0.22,1,0.36,1),transform 0.24s cubic-bezier(0.22,1,0.36,1);}' +
-      '.dk-logout-btn-grid{padding:14px 24px 20px;background:#ffffff;border-top:1px solid #f1f5f9;display:flex;gap:10px;}' +
-      '.dk-logout-btn-cancel{flex:1;height:42px;border-radius:10px;background:#ffffff;border:1px solid #cbd5e1;color:#334155 !important;font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:border-color 0.16s ease,background-color 0.16s ease;}' +
-      '.dk-logout-btn-cancel:hover{border-color:#94a3b8;background:#f8fafc;}' +
-      '.dk-logout-btn-confirm{flex:1.2;height:42px;border-radius:10px;background:#0f172a;border:none;color:#ffffff !important;font-family:"Plus Jakarta Sans",sans-serif;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background-color 0.16s ease,transform 0.16s ease;}' +
-      '.dk-logout-btn-confirm:hover{background:#1e293b;transform:translateY(-1px);}' +
-      '.dk-logout-backup-card{width:100%;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left;transition:background 0.16s ease,border-color 0.16s ease;}' +
-      '.dk-logout-backup-card:hover{background:#f0fdf4;border-color:#10b981;}' +
-      '@media(max-width:460px){.dk-logout-btn-grid{flex-direction:column;}}';
+      '@keyframes dkLogoutCardIn{from{opacity:0;transform:scale(0.94) translateY(10px);}to{opacity:1;transform:scale(1) translateY(0);}}' +
+      '@keyframes dkSyncPulse{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,0.55);}50%{box-shadow:0 0 0 6px rgba(16,185,129,0);}}' +
+      '#dk-logout-overlay{position:fixed;inset:0;z-index:10060;background:rgba(2,20,16,0.62);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);display:flex;align-items:center;justify-content:center;padding:16px;transition:opacity 0.22s cubic-bezier(0.22,1,0.36,1);}' +
+      '.dk-logout-confirm-card{max-width:460px;width:92%;background:#ffffff;border-radius:22px;overflow:hidden;box-shadow:0 32px 80px -16px rgba(2,28,22,0.45),0 0 0 1px rgba(255,255,255,0.12);animation:dkLogoutCardIn 0.28s cubic-bezier(0.22,1,0.36,1) both;}' +
+      '.dk-logout-hero{position:relative;padding:26px 26px 22px;background:radial-gradient(circle at 85% 15%, rgba(16,185,129,0.22) 0%, transparent 55%), linear-gradient(145deg, #064E3B 0%, #03221A 100%);color:#ffffff;}' +
+      '.dk-logout-close-glass{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.85);cursor:pointer;font-size:17px;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:background 0.16s ease,color 0.16s ease;}' +
+      '.dk-logout-close-glass:hover{background:rgba(255,255,255,0.18);color:#ffffff;}' +
+      '.dk-logout-shield-ring{width:48px;height:48px;border-radius:14px;background:rgba(16,185,129,0.16);border:1px solid rgba(110,231,183,0.32);box-shadow:0 0 0 6px rgba(16,185,129,0.07);color:#6EE7B7;display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px;}' +
+      '.dk-logout-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}' +
+      '.dk-logout-stat-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:13px;padding:11px 13px;}' +
+      '.dk-logout-sync-dot{width:8px;height:8px;border-radius:50%;background:#10B981;display:inline-block;animation:dkSyncPulse 2s ease-in-out infinite;flex-shrink:0;}' +
+      '.dk-logout-btn-grid{padding:14px 24px 22px;background:#ffffff;border-top:1px solid #F1F5F9;display:flex;gap:10px;}' +
+      '.dk-logout-btn-cancel{flex:1;height:44px;border-radius:12px;background:#ffffff;border:1px solid #CBD5E1;color:#334155 !important;font-family:"Plus Jakarta Sans",sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;transition:border-color 0.16s ease,background-color 0.16s ease;}' +
+      '.dk-logout-btn-cancel:hover{border-color:#94A3B8;background:#F8FAFC;}' +
+      '.dk-logout-btn-confirm{flex:1.25;height:44px;border-radius:12px;background:linear-gradient(135deg,#059669 0%,#047857 100%);border:none;color:#ffffff !important;font-family:"Plus Jakarta Sans",sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 8px 20px -6px rgba(5,150,105,0.45);transition:filter 0.16s ease,transform 0.16s ease,box-shadow 0.16s ease;}' +
+      '.dk-logout-btn-confirm:hover{filter:brightness(1.05);transform:translateY(-1px);box-shadow:0 12px 24px -6px rgba(5,150,105,0.55);}' +
+      '.dk-logout-backup-card{width:100%;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:13px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left;transition:background 0.16s ease,border-color 0.16s ease;}' +
+      '.dk-logout-backup-card:hover{background:#F0FDF4;border-color:#10B981;}' +
+      '@media(max-width:460px){.dk-logout-btn-grid{flex-direction:column;}.dk-logout-stat-grid{grid-template-columns:1fr;}}';
     document.head.appendChild(st);
   }
 
   var activeEmail = 'Aktif Çalışma Alanı';
-  var activeName = 'Beslenme Uzmanı';
+  var activeName = 'Uzman Hesabı';
   var activePlanLabel = (window.DKPlanGuard && typeof window.DKPlanGuard.getPlan === 'function') ? window.DKPlanGuard.getPlan().name : 'Kalfa Ücretsiz';
   var clientCount = 0;
   try {
+    var sbProf = window.__dkSupabaseProfile || null;
     var acc = JSON.parse(localStorage.getItem('dk_account') || 'null');
-    if (acc && acc.email) activeEmail = acc.email;
+    if (sbProf && sbProf.email) activeEmail = sbProf.email;
+    else if (acc && acc.email) activeEmail = acc.email;
     else if (window.DiyetKalfaDB && typeof window.DiyetKalfaDB.getActiveSession === 'function') {
       var s = window.DiyetKalfaDB.getActiveSession();
       if (s && s.email) activeEmail = s.email;
     }
-    if (acc && (acc.fullName || acc.name)) activeName = acc.fullName || acc.name;
+    var sbNameEl = document.getElementById('dk-sb-user-name');
+    if (sbProf && sbProf.full_name) activeName = sbProf.full_name;
+    else if (acc && (acc.fullName || acc.name)) activeName = acc.fullName || acc.name;
+    else if (sbNameEl && sbNameEl.textContent.trim()) activeName = sbNameEl.textContent.trim();
+
     var cl = JSON.parse(localStorage.getItem('diyetkalfa_clients') || '{}');
     if (Array.isArray(cl)) clientCount = cl.length;
     else if (cl && typeof cl === 'object') clientCount = Object.keys(cl).length;
-    var excRaw = JSON.parse(localStorage.getItem('diyetkalfa_excel_clients') || '[]');
-    if (Array.isArray(excRaw)) {
-      var realExc = excRaw.filter(function(r){ return r && String(r.name || '').trim() && String(r.name || '').trim() !== 'Yeni Danışan'; });
-      clientCount = Math.max(clientCount, realExc.length);
+    if (typeof excelClientsList !== 'undefined' && Array.isArray(excelClientsList)) {
+      clientCount = Math.max(clientCount, excelClientsList.length);
+    } else {
+      var excRaw = JSON.parse(localStorage.getItem('diyetkalfa_excel_clients') || '[]');
+      if (Array.isArray(excRaw)) clientCount = Math.max(clientCount, excRaw.length);
     }
   } catch (e) {}
 
-  var initials = (function(str){
-    var parts = String(str || '').trim().split(/\s+/).filter(function(w){ return !/^(uzm\.?|dyt\.?|dr\.?|prof\.?)$/i.test(w); });
-    if (!parts.length) return 'DK';
-    var a = (parts[0] || 'D').charAt(0).toUpperCase();
-    var b = (parts.length > 1 ? parts[parts.length - 1] : (parts[0] || 'K').slice(1)).charAt(0).toUpperCase();
-    return (a + (b || '')).slice(0, 2) || 'DK';
-  })(activeName !== 'Beslenme Uzmanı' ? activeName : activeEmail);
+  var sbAvEl = document.getElementById('dk-sb-avatar');
+  var initials = (sbAvEl && sbAvEl.textContent.trim()) ? sbAvEl.textContent.trim().slice(0, 2).toUpperCase() : 'DK';
+
+  var escHandler = function(ev) {
+    if (ev.key === 'Escape') {
+      document.removeEventListener('keydown', escHandler);
+      closeLogoutConfirmModal();
+    }
+  };
+  document.addEventListener('keydown', escHandler);
 
   var overlay = document.createElement('div');
   overlay.id = 'dk-logout-overlay';
-  overlay.onclick = function(e) { if (e.target === overlay) closeLogoutConfirmModal(); };
+  overlay.onclick = function(e) {
+    if (e.target === overlay) {
+      document.removeEventListener('keydown', escHandler);
+      closeLogoutConfirmModal();
+    }
+  };
   overlay.innerHTML =
     '<div id="dk-logout-modal-card" class="dk-logout-confirm-card">' +
-      '<div style="padding:24px 24px 16px;border-bottom:1px solid #f1f5f9;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">' +
-        '<div style="display:flex;align-items:flex-start;gap:13px;min-width:0;">' +
-          '<div style="width:42px;height:42px;border-radius:12px;background:#ecfdf5;border:1px solid #d1fae5;color:#059669;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">' +
-            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' +
-          '</div>' +
-          '<div style="min-width:0;">' +
-            '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:10px;font-weight:800;letter-spacing:0.08em;color:#059669;text-transform:uppercase;margin-bottom:4px;">6698 KVKK YEREL KASA KORUMASI</div>' +
-            '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:18px;font-weight:700;color:#0f172a;line-height:1.25;letter-spacing:-0.015em;">Oturumu Kapat ve Kilitle</div>' +
-            '<div style="font-family:\'Inter\',sans-serif;font-size:13px;line-height:1.45;color:#64748b;margin-top:5px;">Çıkış yaptığınızda verileriniz bu cihazda güvenle saklanmaya devam eder.</div>' +
-          '</div>' +
+      '<div class="dk-logout-hero">' +
+        '<button type="button" class="dk-logout-close-glass" onclick="closeLogoutConfirmModal()" aria-label="Kapat">&times;</button>' +
+        '<div class="dk-logout-shield-ring" aria-hidden="true">' +
+          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9a2 2 0 1 1 4 0v2"/></svg>' +
         '</div>' +
-        '<button type="button" onclick="closeLogoutConfirmModal()" aria-label="Kapat" style="width:32px;height:32px;border-radius:10px;border:1px solid #e2e8f0;background:#f8fafc;color:#475569;cursor:pointer;font-size:17px;line-height:1;flex-shrink:0;">&times;</button>' +
+        '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:0.1em;color:#6EE7B7;text-transform:uppercase;margin-bottom:6px;">6698 KVKK &middot; GÜVENLİ OTURUM</div>' +
+        '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:22px;font-weight:800;color:#ffffff;line-height:1.2;letter-spacing:-0.02em;">Oturumu Kapat ve Kilitle</div>' +
+        '<div style="font-family:\'Inter\',sans-serif;font-size:13px;line-height:1.5;color:rgba(236,253,245,0.8);margin-top:6px;">Çıkış yaptığınızda klinik ayarlarınız ve kayıtlarınız güvenle korunur.</div>' +
       '</div>' +
-      '<div style="background:#ffffff;padding:18px 24px 20px;display:flex;flex-direction:column;gap:12px;">' +
-        '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">' +
-          '<div style="padding:12px 14px;display:flex;align-items:center;gap:10px;">' +
-            '<div style="width:34px;height:34px;border-radius:50%;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-family:\'Plus Jakarta Sans\',sans-serif;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">' + initials + '</div>' +
-            '<div style="flex:1;min-width:0;font-size:13px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + activeEmail + '</div>' +
-            '<span style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:11px;font-weight:600;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;padding:3px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0;">' + activePlanLabel + '</span>' +
+      '<div style="background:#ffffff;padding:20px 24px 18px;display:flex;flex-direction:column;gap:12px;">' +
+        '<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:11px;">' +
+          '<div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#065F46 0%,#022C22 100%);color:#ffffff;font-family:\'Plus Jakarta Sans\',sans-serif;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">' + initials + '</div>' +
+          '<div style="flex:1;min-width:0;">' +
+            '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:13px;font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + activeName + '</div>' +
+            '<div style="font-size:11.5px;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + activeEmail + '</div>' +
           '</div>' +
-          '<div style="padding:10px 14px;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;">' +
-            '<span style="color:#64748b;">Kayıtlı Danışan: <strong style="color:#0f172a;">' + clientCount + ' Kayıt</strong></span>' +
-            '<span style="display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#047857;"><span style="width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981;"></span>Yerel Kasa Aktif</span>' +
+          '<span style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:10.5px;font-weight:700;color:#065F46;background:#ECFDF5;border:1px solid #A7F3D0;padding:4px 10px;border-radius:999px;white-space:nowrap;flex-shrink:0;">&#9733; ' + activePlanLabel + '</span>' +
+        '</div>' +
+        '<div class="dk-logout-stat-grid">' +
+          '<div class="dk-logout-stat-box">' +
+            '<div style="font-size:11px;font-weight:600;color:#64748B;">Kayıtlı Danışan</div>' +
+            '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:16px;font-weight:800;color:#0F172A;margin-top:3px;font-variant-numeric:tabular-nums;">' + clientCount + ' Kayıt</div>' +
+          '</div>' +
+          '<div class="dk-logout-stat-box">' +
+            '<div style="font-size:11px;font-weight:600;color:#64748B;">Veri Güvenliği</div>' +
+            '<div style="display:inline-flex;align-items:center;gap:6px;font-family:\'Plus Jakarta Sans\',sans-serif;font-size:13px;font-weight:700;color:#047857;margin-top:5px;"><span class="dk-logout-sync-dot"></span>Güvenli Senkron</div>' +
           '</div>' +
         '</div>' +
         '<button type="button" class="dk-logout-backup-card" onclick="window.dkDownloadQuickJsonBackup(this)">' +
           '<div style="display:flex;align-items:center;gap:10px;min-width:0;">' +
-            '<div style="width:32px;height:32px;border-radius:9px;background:#f8fafc;border:1px solid #e2e8f0;color:#059669;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">' +
-              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>' +
+            '<div style="width:34px;height:34px;border-radius:10px;background:#ffffff;border:1px solid #E2E8F0;color:#059669;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>' +
             '</div>' +
             '<div style="min-width:0;">' +
-              '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:13px;font-weight:700;color:#0f172a;">JSON Yedeği İndir</div>' +
-              '<div style="font-size:11.5px;color:#64748b;margin-top:1px;">Danışan ve ayar verileri .json</div>' +
+              '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:13px;font-weight:700;color:#0F172A;">JSON Yedeği İndir</div>' +
+              '<div style="font-size:11.5px;color:#64748B;margin-top:1px;">Danışan ve ayar verilerini cihazınıza kaydedin</div>' +
             '</div>' +
           '</div>' +
-          '<span style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:11.5px;font-weight:700;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;padding:4px 10px;border-radius:999px;white-space:nowrap;flex-shrink:0;">İndir &darr;</span>' +
+          '<span style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:11.5px;font-weight:700;color:#ffffff;background:#059669;padding:5px 12px;border-radius:999px;white-space:nowrap;flex-shrink:0;">İndir</span>' +
         '</button>' +
       '</div>' +
       '<div class="dk-logout-btn-grid">' +
@@ -18367,9 +18499,11 @@ body.theme-dark .food-gi-pill.dk-gi-high { background: rgba(239,68,68,0.16) !imp
   function revealPanelWorkspace() {
     if (window.__dkPanelRevealed) return;
     window.__dkPanelRevealed = true;
+    document.documentElement.style.background = '#F8FAFC';
+    document.body.style.background = '#F8FAFC';
+    document.documentElement.classList.add('dk-panel-ready');
+    document.body.classList.add('dk-panel-ready');
     requestAnimationFrame(function() {
-      document.documentElement.classList.add('dk-panel-ready');
-      document.body.classList.add('dk-panel-ready');
       var sp = document.getElementById('dk-splash') || document.getElementById('dk-boot-splash');
       if (sp) sp.classList.add('is-hidden');
     });
