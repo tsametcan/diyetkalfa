@@ -504,20 +504,75 @@ html body .dk-btn-primary {
   cursor: pointer;
 }
 
+html body .btn-primary,
+html body .dk-btn-primary,
+html body .btn-pastel-green,
+html body .dk-wt-btn-primary {
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 11px;
+  background: var(--dk-primary, #059669) !important;
+  background-color: var(--dk-primary, #059669) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--dk-primary, #059669) !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
+}
+
 html body .btn-primary:hover,
-html body .dk-btn-primary:hover {
+html body .btn-primary:focus,
+html body .btn-primary:focus-visible,
+html body .btn-primary:active,
+html body .dk-btn-primary:hover,
+html body .dk-btn-primary:focus,
+html body .dk-btn-primary:active,
+html body .btn-pastel-green:hover,
+html body .btn-pastel-green:focus,
+html body .btn-pastel-green:focus-visible,
+html body .btn-pastel-green:active,
+html body .dk-wt-btn-primary:hover,
+html body .dk-wt-btn-primary:focus,
+html body .dk-wt-btn-primary:focus-visible,
+html body .dk-wt-btn-primary:active {
   background: var(--dk-primary-dark, #047857) !important;
+  background-color: var(--dk-primary-dark, #047857) !important;
   border-color: var(--dk-primary-dark, #047857) !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+html body .btn-primary span,
+html body .btn-primary svg,
+html body .btn-pastel-green span,
+html body .btn-pastel-green svg,
+html body .dk-wt-btn-primary span,
+html body .dk-wt-btn-primary svg {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
 html body .btn-secondary,
 html body .dk-btn-secondary,
-html body .btn-pastel-green,
-html body .btn-pastel-sage {
-  height: 40px;
-  padding: 0 16px;
+html body .btn-pastel-sage,
+html body .btn-outline-pink,
+html body .dk-btn-secondary-clean {
+  min-height: 38px;
+  padding: 0 15px;
   border-radius: 11px;
   background: #ffffff !important;
+  background-color: #ffffff !important;
   color: #1e293b !important;
   border: 1px solid #cbd5e1 !important;
   font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
@@ -527,17 +582,37 @@ html body .btn-pastel-sage {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  transition: all 0.2s ease;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
   cursor: pointer;
 }
 
 html body .btn-secondary:hover,
+html body .btn-secondary:focus,
+html body .btn-secondary:active,
 html body .dk-btn-secondary:hover,
-html body .btn-pastel-green:hover,
-html body .btn-pastel-sage:hover {
+html body .dk-btn-secondary:focus,
+html body .btn-pastel-sage:hover,
+html body .btn-pastel-sage:focus,
+html body .btn-outline-pink:hover,
+html body .btn-outline-pink:focus,
+html body .dk-btn-secondary-clean:hover,
+html body .dk-btn-secondary-clean:focus {
   border-color: var(--dk-primary, #059669) !important;
-  color: var(--dk-primary-dark, #047857) !important;
+  color: var(--dk-primary-dark, #065f46) !important;
   background: var(--dk-primary-soft, #ecfdf5) !important;
+  background-color: var(--dk-primary-soft, #ecfdf5) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+@keyframes dkBtnSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.dk-btn-spin-ico {
+  animation: dkBtnSpin 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html body .dk-filter-btn,
@@ -1878,28 +1953,37 @@ footer.dk-light-footer.no-cta-stage {
 }
 
 .dk-sb-brand {
-  padding: 14px 16px 11px;
+  padding: 13px 16px 11px;
   border-bottom: 1px solid #EDF2F7;
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.dk-sb-brand-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
 }
 
 .dk-sb-brand-sub {
   display: inline-block;
   margin-top: 0;
-  padding: 2px 7px;
-  border-radius: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
   background: #ECFDF5;
-  border: 1px solid rgba(5, 150, 105, 0.2);
-  color: #065F46;
+  border: 1px solid rgba(5, 150, 105, 0.18);
+  color: #059669;
   font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
   font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  line-height: 1.3;
   white-space: nowrap;
 }
 
