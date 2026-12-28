@@ -132,7 +132,7 @@
   <script src="diyetkalfa_notify.js"></script>
   <script src="dk-license.js"></script>
   <script src="dk-reels-engine.js?v=20261228a"></script>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261228a">
+  <link rel="stylesheet" href="dk-saas-forms.css?v=20261228b">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-config.js?v=20261227c"></script>
   <script>
@@ -512,11 +512,11 @@ body:not(.app-locked) .header-landing-actions {
 
 
 
-    /* KÖKTEN ÇÖZÜM: Tüm yatay kaymaları ve taşmaları engelle */
+    /* KÖKTEN ÇÖZÜM: Tüm yatay kaymaları ve taşmaları engelle (position:sticky koruyarak) */
     html, body {
       width: 100%;
       max-width: 100vw;
-      overflow-x: hidden !important;
+      overflow-x: clip !important;
       position: relative;
       margin: 0;
       padding: 0;
@@ -3016,8 +3016,8 @@ a.dk-brand-pod, .dk-brand-pod {
   <div class="dk-splash-bar-track" aria-hidden="true"><div class="dk-splash-bar-fill"></div></div>
   <div id="dk-boot-splash-msg" style="font-size:13px;font-weight:500;color:rgba(236,253,245,0.82);letter-spacing:0.01em;">Çalışma alanınız hazırlanıyor...</div>
 </div>
-<div id="dk-sidebar-backdrop" class="dk-sidebar-backdrop" onclick="dkTogglePanelSidebar(false)"></div>
 <div class="dk-panel-layout">
+  <div id="dk-sidebar-backdrop" class="dk-sidebar-backdrop" onclick="dkTogglePanelSidebar(false)"></div>
   <!-- SOL DİKEY NAVİGASYON MENÜSÜ (LEFT SIDEBAR — SADE & KAYDIRMASIZ) -->
   <aside id="dk-panel-sidebar" class="dk-panel-sidebar" aria-label="Panel Modül Navigasyonu">
     <div class="dk-sb-brand">
@@ -4342,33 +4342,35 @@ a.dk-brand-pod, .dk-brand-pod {
 
       <!-- Interactive Spreadsheet Table -->
       <style>
-        #excel-main-table { width: 100%; table-layout: auto; }
-        #excel-main-table th, #excel-main-table td { padding: 7px 6px !important; font-size: 12px !important; }
-        #excel-main-table .excel-cell-input { padding: 4px 6px !important; font-size: 12px !important; min-width: 0 !important; }
+        #excel-main-table { width: 100% !important; min-width: 0 !important; table-layout: fixed; }
+        #excel-main-table th, #excel-main-table td { padding: 6px 4px !important; font-size: 11.5px !important; overflow: hidden; text-overflow: ellipsis; }
+        #excel-main-table .excel-cell-input { padding: 4px 5px !important; font-size: 11.5px !important; min-width: 0 !important; width: 100% !important; box-sizing: border-box; }
+        #excel-main-table select.excel-cell-input { padding-right: 18px !important; background-position: right 4px center !important; background-size: 12px 12px !important; height: 32px !important; min-height: 32px !important; }
         @media (min-width: 1025px) {
           .excel-table-container { overflow-x: visible !important; }
         }
         @media (max-width: 1024px) {
           .excel-table-container { overflow-x: auto !important; }
+          #excel-main-table { min-width: 960px !important; }
         }
       </style>
       <div class="excel-table-container" style="-webkit-overflow-scrolling: touch;">
         <table class="excel-table" id="excel-main-table">
           <thead>
             <tr>
-              <th style="width: 28px; text-align: center;">#</th>
-              <th style="min-width: 118px;">Danışan Adı Soyadı</th>
-              <th style="min-width: 106px; white-space: nowrap;">Telefon</th>
-              <th style="width: 62px;">Yaş/C.</th>
-              <th style="width: 56px;">İlk</th>
-              <th style="width: 56px;">Güncel</th>
-              <th style="width: 56px;">Hedef</th>
-              <th style="width: 66px;">Değişim</th>
-              <th style="min-width: 102px;">Protokol</th>
-              <th style="min-width: 96px; white-space: nowrap;">Randevu</th>
-              <th style="width: 58px;">Seans</th>
-              <th style="min-width: 114px; white-space: nowrap;">Ödeme</th>
-              <th style="min-width: 118px; text-align: center;">İşlemler</th>
+              <th style="width: 3%; text-align: center;">#</th>
+              <th style="width: 13.5%;">Danışan Adı Soyadı</th>
+              <th style="width: 10.5%; white-space: nowrap;">Telefon</th>
+              <th style="width: 6%;">Yaş/C.</th>
+              <th style="width: 5.5%;">İlk</th>
+              <th style="width: 6%;">Güncel</th>
+              <th style="width: 5.5%;">Hedef</th>
+              <th style="width: 6.5%;">Değişim</th>
+              <th style="width: 10.5%;">Protokol</th>
+              <th style="width: 8.5%; white-space: nowrap;">Randevu</th>
+              <th style="width: 5.5%;">Seans</th>
+              <th style="width: 10.5%; white-space: nowrap;">Ödeme</th>
+              <th style="width: 8.5%; text-align: center;">İşlemler</th>
             </tr>
           </thead>
           <tbody id="excel-table-body">
@@ -7490,6 +7492,10 @@ a.dk-brand-pod, .dk-brand-pod {
         } else if (pl === 'ucretsiz') {
           renewalTxt = 'Ücretsiz Başlangıç';
         }
+      } else if (activePlanObj && activePlanObj.slug && activePlanObj.slug !== 'ucretsiz') {
+        planNameTxt = activePlanObj.name || 'Kalfa Kurumsal';
+        renewalTxt = (new URLSearchParams(window.location.search).get('entry') === 'demo') ? 'Demo Keşif Modu' : 'Aktif Abonelik';
+        cardMaskTxt = (new URLSearchParams(window.location.search).get('entry') === 'demo') ? 'Demo Hesap' : 'Kayıtlı Kart Yok';
       } else if (window.DKSecurity && typeof window.DKSecurity.verifySignedAccount === 'function') {
         var ver = window.DKSecurity.verifySignedAccount();
         var acc = ver && ver.account ? ver.account : {};
@@ -10942,8 +10948,8 @@ a.dk-brand-pod, .dk-brand-pod {
     function renderExcelSheet(filteredList) {
       const tbody = document.getElementById('excel-table-body');
       const totalSyncEl = document.getElementById('stat-excel-total');
-      if (totalSyncEl && Array.isArray(excelClients)) {
-        totalSyncEl.textContent = excelClients.length + ' Danışan';
+      if (totalSyncEl && Array.isArray(excelClientsList)) {
+        totalSyncEl.textContent = excelClientsList.length + ' Danışan';
       }
       if (!tbody) return;
       tbody.innerHTML = '';
