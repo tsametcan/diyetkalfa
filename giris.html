@@ -1,1121 +1,1220 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" style="background:#041F18;">
 <head>
-  <style id="dk-zero-flash">html, body { background: #F6FBF8 !important; background-color: #F6FBF8 !important; color: #0f172a; margin: 0; padding: 0; opacity: 1 !important; visibility: visible !important; } @view-transition { navigation: auto; } header.app-header .dk-segmented-nav > a, header.app-header .dk-segmented-nav > a.active, header.app-header #btn-toggle-solutions, header.app-header .dk-btn-sim { background: transparent !important; border: none !important; box-shadow: none !important; color: #1e293b !important; } header a:focus, nav a:focus, header button:focus, nav button:focus { outline: none !important; box-shadow: none !important; background-color: transparent !important; } .dk-brand-lockup-link { display: inline-flex !important; align-items: center !important; gap: 10px !important; text-decoration: none !important; } .dk-brand-lockup-text { display: inline-flex !important; align-items: baseline !important; font-family: "Plus Jakarta Sans", Inter, sans-serif !important; font-size: 20px !important; font-weight: 800 !important; letter-spacing: -0.03em !important; line-height: 1 !important; } .dk-brand-lockup-diyet { color: #0f172a !important; } .dk-brand-lockup-kalfa { color: #059669 !important; } header.app-header .dk-embossed-logo { height: 34px !important; width: auto !important; } footer.dk-light-footer .dk-brand-lockup-diyet { color: #ffffff !important; } footer.dk-light-footer .dk-brand-lockup-kalfa { color: #34d399 !important; }</style>
   <meta charset="UTF-8">
-  <script src="dk-security-core.js?v=20261215c"></script>
-  <script src="diyetkalfa_notify.js"></script>
-  <script src="dk-license.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <title>Diyetisyen &amp; Merkez Girişi | DiyetKalfa</title>
-  <meta name="description" content="DiyetKalfa lisanslı beslenme merkezinize ve danışan yönetim panelinize güvenle giriş yapın.">
-  <meta property="og:title" content="Diyetisyen &amp; Merkez Girişi | DiyetKalfa">
-  <meta property="og:description" content="256-Bit SSL şifreli bağlantı üzerinden DiyetKalfa çalışma alanınıza giriş yapın.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://tsametcan.github.io/diyetkalfa/giris.html">
-  <meta property="og:image" content="https://tsametcan.github.io/diyetkalfa/logo-emblem.png?v=20261215">
-  <meta property="og:locale" content="tr_TR">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Diyetisyen &amp; Merkez Girişi | DiyetKalfa">
-  <meta name="twitter:description" content="DiyetKalfa çalışma alanınıza güvenli giriş yapın.">
-  <meta name="twitter:image" content="https://tsametcan.github.io/diyetkalfa/logo-emblem.png?v=20261215">
+  <title>DiyetKalfa — Giriş &amp; Klinik Kurulum Merkezi</title>
+  <meta name="description" content="DiyetKalfa çalışma alanınıza giriş yapın veya 3 dakikada ücretsiz dijital beslenme merkezinizi kurun.">
   <link rel="canonical" href="https://tsametcan.github.io/diyetkalfa/giris.html">
   <link rel="icon" type="image/png" href="logo-emblem.png?v=20261215">
-
+  <link rel="preconnect" href="https://ntdipjrdvqyyhqvkkruh.supabase.co" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="diyetkalfa_luxury_showcase.css">
-
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js?v=20261227c"></script>
+  <script src="dk-security-core.js?v=20261215c"></script>
+  <script src="diyetkalfa_notify.js"></script>
+  <script src="diyetkalfa_legal_modal.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 0% 0%, rgba(5, 150, 105, 0.09) 0%, transparent 45%),
-                  radial-gradient(circle at 100% 100%, rgba(15, 23, 42, 0.06) 0%, transparent 45%),
-                  #f8fafc;
-      color: #0f172a;
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      width: 100%;
+      background: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
+    h1, h2, h3, button { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
 
-    h1, h2, h3, .login-side-title, .login-form-head h1 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      letter-spacing: -0.025em;
-    }
-
-    .dk-btn-login.active {
-      background: #ecfdf5 !important;
-      color: #059669 !important;
-      border: 1px solid rgba(5, 150, 105, 0.25) !important;
-      box-shadow: none !important;
-    }
-
-    /* FULL-SCREEN AIRY SPLIT LOGIN */
-    .login-fullscreen {
-      flex: 1;
+    /* SPLIT-SCREEN SHELL */
+    .dk-auth-shell {
+      min-height: 100vh;
       width: 100%;
-      min-height: calc(100vh - 76px);
-      display: flex;
-      align-items: center;
-      padding: 40px 24px;
-      background: transparent;
-    }
-
-    .login-container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 28px auto 64px;
-      background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      border-radius: 28px;
-      box-shadow: 0 32px 80px -20px rgba(15, 23, 42, 0.14);
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      overflow: hidden;
+      grid-template-columns: 42% 58%;
+      background: #F8FAFC;
     }
 
-    .login-brand-side {
-      background: radial-gradient(circle at 25% 20%, #0d5c46 0%, #05291f 55%, #02140f 100%);
-      color: #ffffff;
-      padding: 52px 48px;
+    /* LEFT: DEEP EMERALD-GRAPHITE BRAND PANEL */
+    .dk-auth-brand {
+      position: relative;
+      background: radial-gradient(circle at 20% 20%, #065F46 0%, #04231B 58%, #021410 100%);
+      color: #FFFFFF;
+      padding: 36px 42px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
       overflow: hidden;
     }
-
-    .dk-holo-halo {
-      position: absolute;
-      top: -40px;
-      left: -40px;
-      width: 320px;
-      height: 320px;
-      background: radial-gradient(circle, rgba(52, 211, 153, 0.24) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .dk-holo-logo-wrap {
-      position: relative;
-      display: inline-flex;
-      padding: 12px 18px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      overflow: hidden;
-      width: fit-content;
-      margin-bottom: 34px;
-    }
-
-    .dk-holo-logo-wrap::after {
+    .dk-auth-brand::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: -120%;
-      width: 90%;
-      height: 100%;
-      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
-      animation: dkHoloSweep 6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+      background-size: 36px 36px;
       pointer-events: none;
+      mask-image: radial-gradient(circle at 30% 30%, rgba(0, 0, 0, 0.9), transparent 80%);
+      -webkit-mask-image: radial-gradient(circle at 30% 30%, rgba(0, 0, 0, 0.9), transparent 80%);
     }
-
-    @keyframes dkHoloSweep {
-      0% { left: -120%; }
-      35%, 100% { left: 160%; }
-    }
-
-    .dk-rotator-box {
-      min-height: 152px;
+    .dk-brand-top {
+      position: relative;
+      z-index: 2;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
-      margin-bottom: 28px;
-    }
-
-    .dk-rotator-cat {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #6ee7b7;
-      margin-bottom: 10px;
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .dk-rotator-cat.is-fading {
-      opacity: 0;
-      transform: translateY(6px);
-    }
-
-    .dk-rotator-quote {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(20px, 2.1vw, 25px);
-      font-weight: 700;
-      line-height: 1.38;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-      margin: 0 0 20px;
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .dk-rotator-quote.is-fading {
-      opacity: 0;
-      transform: translateY(10px);
-      filter: blur(4px);
-    }
-
-    .dk-rotator-bars {
-      display: flex;
-      gap: 7px;
       align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-
-    .dk-rotator-bar {
-      height: 4px;
-      width: 24px;
-      padding: 0;
-      border: none;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22);
-      cursor: pointer;
-      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+    .dk-brand-logo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
     }
-
-    .dk-rotator-bar:hover {
-      background: rgba(110, 231, 183, 0.6);
-    }
-
-    .dk-rotator-bar.is-active {
-      width: 48px;
-      background: #34d399;
-    }
-
-    .dk-brand-manifesto {
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding-top: 24px;
-      font-size: 13.5px;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.8);
-    }
-
-    .dk-brand-manifesto blockquote {
-      margin: 0 0 8px;
-      font-style: italic;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .login-form-side {
-      padding: 52px 48px;
-      background: #ffffff;
+    .dk-brand-logo-stack {
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      align-items: flex-start;
+      gap: 3px;
+    }
+    .dk-brand-wordmark {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .dk-brand-micro {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #6EE7B7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .dk-home-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(236, 253, 245, 0.78);
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .dk-home-link:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
     }
 
-    .login-form-box {
-      width: 100%;
+    .dk-brand-mid {
+      position: relative;
+      z-index: 2;
+      margin: 36px 0;
+    }
+    .dk-brand-copy {
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dk-brand-copy[hidden] { display: none !important; }
+    .dk-brand-title {
+      font-size: clamp(26px, 2.5vw, 34px);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+    }
+    .dk-brand-sub {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: rgba(236, 253, 245, 0.78);
+      max-width: 420px;
+      margin-bottom: 26px;
     }
 
-    .login-form-eyebrow {
+    .dk-perk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .dk-perk-pill {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(8px);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ECFDF5;
+    }
+    .dk-perk-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6EE7B7;
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Register 2-step indicator on Left Panel */
+    .dk-wiz-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .dk-wiz-step-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      opacity: 0.65;
+      transition: all 220ms ease;
+    }
+    .dk-wiz-step-row.is-active {
+      opacity: 1;
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(110, 231, 183, 0.42);
+    }
+    .dk-wiz-step-row.is-done {
+      opacity: 0.92;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .dk-wiz-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .dk-wiz-step-row.is-active .dk-wiz-num,
+    .dk-wiz-step-row.is-done .dk-wiz-num {
+      background: #10B981;
+      color: #022C22;
+    }
+
+    .dk-trust-strip {
+      position: relative;
+      z-index: 2;
+      padding: 12px 15px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(236, 253, 245, 0.88);
+      display: flex;
       align-items: center;
       gap: 8px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #059669;
-      margin-bottom: 10px;
     }
 
-    .login-form-eyebrow::before {
-      content: '';
-      width: 18px;
-      height: 1.5px;
-      background: #059669;
+    /* RIGHT: FORM PANEL */
+    .dk-auth-main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 28px;
+      background: #F8FAFC;
+    }
+    .dk-auth-card {
+      width: 100%;
+      max-width: 560px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 22px;
+      padding: 28px 30px;
+      box-shadow: 0 20px 50px -24px rgba(15, 23, 42, 0.14);
     }
 
-    .login-form-head {
+    /* SLIDING PILL TOGGLE */
+    .dk-mode-toggle {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 4px;
       margin-bottom: 24px;
     }
+    .dk-mode-slider {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      height: calc(100% - 8px);
+      border-radius: 10px;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      box-shadow: 0 4px 12px -2px rgba(5, 150, 105, 0.35);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      z-index: 1;
+    }
+    .dk-mode-toggle[data-mode="kayit"] .dk-mode-slider {
+      transform: translateX(100%);
+    }
+    .dk-mode-btn {
+      position: relative;
+      z-index: 2;
+      height: 38px;
+      border: none;
+      background: transparent;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: color 220ms ease;
+    }
+    .dk-mode-btn.is-active { color: #FFFFFF; }
 
-    .login-form-head h1 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 26px;
-      font-weight: 800;
-      color: #0f172a;
-      letter-spacing: -0.025em;
-      margin: 0 0 6px;
-      line-height: 1.2;
+    /* PANEL SWITCH ANIMATION */
+    .dk-view-stage {
+      position: relative;
+      overflow: hidden;
+    }
+    .dk-auth-pane {
+      display: none;
+      opacity: 0;
+      transform: translateX(18px);
+      transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .dk-auth-pane.is-active {
+      display: block;
+      opacity: 1;
+      transform: translateX(0);
     }
 
-    .login-form-head p {
-      font-size: 14px;
-      color: #64748b;
-      margin: 0;
+    .dk-pane-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .dk-pane-desc {
+      font-size: 13.5px;
+      color: #64748B;
+      margin-bottom: 20px;
       line-height: 1.5;
     }
 
-    .login-seg-tabs {
-      background: #f1f5f9;
-      padding: 4px;
-      border-radius: 12px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      margin-bottom: 22px;
-    }
-
-    .login-seg-btn {
-      border: none;
-      background: transparent;
-      color: #475569;
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .login-seg-btn.active {
-      background: #ffffff;
-      color: #0f172a;
-      font-weight: 700;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-    }
-
-    .fld-group {
-      margin-bottom: 18px;
-    }
-
-    .fld-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .dk-alert {
+      display: none;
+      padding: 11px 14px;
+      border-radius: 11px;
       font-size: 12.5px;
       font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+    .dk-alert.is-err { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+    .dk-alert.is-info { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; }
+
+    /* FORM FIELDS */
+    .dk-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .dk-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+      min-width: 0;
+    }
+    .dk-grid-2 .dk-field { margin-bottom: 0; }
+    .dk-label {
+      font-size: 11.5px;
+      font-weight: 700;
       color: #334155;
-      margin-bottom: 7px;
+      letter-spacing: 0.01em;
     }
-
-    .fld-input {
+    .dk-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .dk-input {
       width: 100%;
-      height: 48px;
-      padding: 0 16px;
-      border-radius: 12px;
-      border: 1.5px solid #e2e8f0;
-      background: #f8fafc;
-      color: #0f172a;
-      font-size: 14.5px;
-      font-weight: 500;
+      height: 42px;
+      padding: 0 13px;
+      border-radius: 11px;
+      border: 1.5px solid #E2E8F0;
+      background: #FFFFFF;
+      color: #0F172A;
       font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
       outline: none;
-      transition: all 0.2s ease;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
     }
-
-    .fld-input:focus {
-      background: #ffffff;
+    .dk-input:focus {
       border-color: #059669;
-      box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.10);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.13);
     }
-
-    .btn-eye-toggle {
+    .dk-input.has-eye { padding-right: 40px; }
+    .dk-eye-btn {
       position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: transparent;
+      right: 8px;
+      width: 30px;
+      height: 30px;
       border: none;
-      color: #64748b;
+      background: transparent;
+      color: #64748B;
       cursor: pointer;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: color 0.15s ease, background-color 0.15s ease;
+      border-radius: 7px;
     }
+    .dk-eye-btn:hover { color: #059669; background: #F0FDF4; }
 
-    .btn-eye-toggle:hover {
-      color: #0f172a;
-      background: #e2e8f0;
-    }
-
-    .btn-login-submit {
+    .dk-btn-primary {
       width: 100%;
-      height: 50px;
-      background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
-      color: #ffffff;
+      height: 45px;
+      border-radius: 12px;
       border: none;
-      padding: 0 20px;
-      border-radius: 13px;
-      font-size: 15px;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: #FFFFFF;
+      font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 12px 26px -6px rgba(5, 150, 105, 0.42);
-      transition: all 0.2s ease;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      box-shadow: 0 10px 22px -8px rgba(5, 150, 105, 0.45);
+      transition: filter 160ms ease, transform 160ms ease;
     }
+    .dk-btn-primary:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .dk-btn-primary:disabled { opacity: 0.7; cursor: wait; transform: none; }
 
-    .btn-login-submit:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 14px 30px -6px rgba(5, 150, 105, 0.42);
+    .dk-btn-secondary {
+      height: 45px;
+      padding: 0 18px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 160ms ease, background 160ms ease;
     }
+    .dk-btn-secondary:hover { border-color: #94A3B8; background: #F8FAFC; }
 
-    .login-divider {
+    .dk-row-between {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin: 22px 0 16px;
-      color: #94a3b8;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 4px 0 16px;
+      font-size: 12.5px;
+    }
+    .dk-link-btn {
+      background: none;
+      border: none;
+      color: #059669;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .dk-link-btn:hover { text-decoration: underline; }
+
+    /* STEP 2: PERIOD TOGGLE & COMPACT PLAN CARDS */
+    .dk-period-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+    .dk-period-btn {
+      height: 34px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: #475569;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 160ms ease;
+    }
+    .dk-period-btn.is-active {
+      background: #FFFFFF;
+      color: #0F172A;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .dk-period-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: #065F46;
+      background: #DCFCE7;
+      padding: 1px 6px;
+      border-radius: 999px;
     }
 
-    .login-divider::before,
-    .login-divider::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: #e2e8f0;
+    .dk-plan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
     }
-
-    .login-alt-links {
+    .dk-plan-card {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
-      font-size: 13.5px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1.5px solid #E2E8F0;
+      background: #FFFFFF;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
     }
-
-    .login-alt-links a {
-      text-decoration: none;
-      font-weight: 600;
-      transition: opacity 0.15s ease;
+    .dk-plan-card:hover { border-color: #A7F3D0; }
+    .dk-plan-card.is-selected {
+      border-color: #059669;
+      background: #F0FDF4;
+      box-shadow: 0 6px 16px -8px rgba(5, 150, 105, 0.3);
     }
-
-    .login-alt-links a:hover {
-      text-decoration: underline;
+    .dk-plan-radio {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
+    .dk-plan-card.is-selected .dk-plan-radio {
+      border-color: #059669;
+      background: #059669;
+      box-shadow: inset 0 0 0 3px #FFFFFF;
+    }
+    .dk-plan-info { flex: 1; min-width: 0; }
+    .dk-plan-name-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .dk-plan-name { font-size: 14px; font-weight: 800; color: #0F172A; }
+    .dk-plan-rec {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #92400E;
+      background: #FEF3C7;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .dk-plan-sub { font-size: 12px; color: #64748B; margin-top: 2px; }
+    .dk-plan-price {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: #065F46;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .dk-plan-price small { display: block; font-size: 10.5px; font-weight: 600; color: #64748B; }
 
-    @media (max-width: 960px) {
-      .login-fullscreen { padding: 16px 14px 48px; }
-      .login-container { grid-template-columns: 1fr; margin: 12px auto 36px; border-radius: 22px; }
-      .login-brand-side { padding: 36px 26px; }
-      .login-form-side { padding: 36px 24px; }
+    .dk-kvkk-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      cursor: pointer;
+    }
+    .dk-kvkk-row input {
+      margin-top: 2px;
+      accent-color: #059669;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .dk-kvkk-row a { color: #059669; font-weight: 700; text-decoration: none; }
+    .dk-kvkk-row a:hover { text-decoration: underline; }
+
+    .dk-step2-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dk-step2-actions .dk-btn-primary { flex: 1; }
+
+    .dk-wizard-step[hidden] { display: none !important; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .dk-auth-shell { grid-template-columns: 1fr; min-height: 100vh; }
+      .dk-auth-brand { padding: 20px 18px 18px; }
+      .dk-brand-mid { margin: 14px 0 12px; }
+      .dk-brand-title { font-size: 20px; margin-bottom: 6px; }
+      .dk-brand-sub { font-size: 13px; margin-bottom: 0; }
+      .dk-perk-list, .dk-wiz-steps, .dk-trust-strip { display: none; }
+      .dk-auth-main { padding: 20px 14px 32px; justify-content: flex-start; }
+      .dk-auth-card { padding: 20px 18px; border-radius: 18px; }
+    }
+    @media (max-width: 600px) {
+      .dk-grid-2 { grid-template-columns: 1fr; }
+      .dk-step2-actions { flex-direction: column-reverse; }
+      .dk-step2-actions .dk-btn-secondary,
+      .dk-step2-actions .dk-btn-primary { width: 100%; }
+      .dk-period-btn { font-size: 11px; padding: 0 4px; }
     }
   </style>
-
-<style id="dk-service-title-only-css">
-.dk-service-title-only {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 11px;
-  border-radius: 11px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  font-size: 12.5px;
-  font-weight: 800;
-  color: #0f172a;
-  cursor: default;
-  user-select: none;
-}
-.dk-service-title-only .dk-srv-ico {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  border: 1px solid;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-/* Ensure no icon next to text looks washed out or transparent */
-.dk-iso-icon-wrap svg, .module-icon-wrap, .contact-icon-bubble svg {
-  opacity: 1 !important;
-}
-</style>
-
-<style id="dk-vivid-service-icons-css">
-.dk-service-title-only {
-  display: flex !important;
-  align-items: center !important;
-  gap: 11px !important;
-  padding: 9px 12px !important;
-  border-radius: 12px !important;
-  background: #ffffff !important;
-  border: 1.5px solid #e2e8f0 !important;
-  color: #0f172a !important;
-  font-size: 12.5px !important;
-  font-weight: 800 !important;
-  cursor: default !important;
-  user-select: none !important;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03) !important;
-  transition: all 0.2s ease !important;
-}
-.dk-service-title-only:hover {
-  transform: translateY(-1px) !important;
-  background: #f0fdf4 !important;
-  border-color: rgba(5, 150, 105, 0.35) !important;
-  box-shadow: 0 6px 14px rgba(5, 150, 105, 0.08) !important;
-}
-.dk-service-title-only .dk-srv-ico {
-  width: 36px !important;
-  height: 36px !important;
-  border-radius: 10px !important;
-  background: #ecfdf5 !important;
-  border: 1px solid rgba(5, 150, 105, 0.16) !important;
-  color: #059669 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  flex-shrink: 0 !important;
-  opacity: 1 !important;
-  transition: all 0.2s ease !important;
-}
-.dk-service-title-only .dk-srv-ico svg {
-  width: 18px !important;
-  height: 18px !important;
-  stroke: #059669 !important;
-  stroke-width: 1.75 !important;
-  opacity: 1 !important;
-  transition: all 0.2s ease !important;
-}
-.dk-service-title-only:hover .dk-srv-ico {
-  background: #059669 !important;
-  border-color: #059669 !important;
-  color: #ffffff !important;
-}
-.dk-service-title-only:hover .dk-srv-ico svg {
-  stroke: #ffffff !important;
-}
-</style>
-  <link rel="stylesheet" href="dk-saas-forms.css?v=20261215b">
-  <link rel="prefetch" href="ozellikler.html">
-  <link rel="prefetch" href="fiyatlar.html">
-  <link rel="prefetch" href="giris.html">
-  <link rel="prefetch" href="kayit.html">
-  <link rel="prefetch" href="sss.html">
-  <link rel="prefetch" href="iletisim.html">  <link rel="prefetch" href="cozumler.html">
-  <style>html,body{background-color:#f8fafc !important;}</style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-config.js?v=20261227c"></script>
 </head>
 <body>
+  <div class="dk-auth-shell">
+    <!-- SOL MARKA PANELİ (%42) -->
+    <aside class="dk-auth-brand">
+      <div class="dk-brand-top">
+        <a href="index.html" class="dk-brand-logo-link" title="DiyetKalfa Ana Sayfa">
+          <img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:34px;width:auto;object-fit:contain;">
+          <span class="dk-brand-logo-stack">
+            <span class="dk-brand-wordmark"><span style="color:#FFFFFF;">Diyet</span><span style="color:#34D399;">Kalfa</span></span>
+            <span class="dk-brand-micro">KLİNİK PLATFORM</span>
+          </span>
+        </a>
+        <a href="index.html" class="dk-home-link">&larr; Ana Sayfa</a>
+      </div>
 
-<header class="app-header dk-top-architecture">
-  <div class="dk-command-inner">
-    <a href="index.html" class="dk-brand-pod dk-brand-lockup-link" title="DiyetKalfa Beslenme Merkezi &amp; Diyetisyen Platformu">
-      <img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" class="dk-embossed-logo dk-logo-processed"><span class="dk-brand-lockup-text"><span class="dk-brand-lockup-diyet">Diyet</span><span class="dk-brand-lockup-kalfa">Kalfa</span></span>
-    </a>
+      <div class="dk-brand-mid">
+        <!-- Giriş Modu Sol İçerik -->
+        <div id="dk-brand-login" class="dk-brand-copy">
+          <h1 class="dk-brand-title">Klinik Çalışma Alanınıza Hoş Geldiniz</h1>
+          <p class="dk-brand-sub">7 günlük beslenme planlayıcı, biyokimya analizi ve kurumsal A4 PDF çıktılarınız tek güvenli merkezde hazır.</p>
+          <div class="dk-perk-list">
+            <div class="dk-perk-pill">
+              <span class="dk-perk-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+              <span>7 Günlük Plan Motoru</span>
+            </div>
+            <div class="dk-perk-pill">
+              <span class="dk-perk-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/></svg></span>
+              <span>Biyokimya &amp; HOMA-IR</span>
+            </div>
+            <div class="dk-perk-pill">
+              <span class="dk-perk-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+              <span>Kurumsal A4 PDF</span>
+            </div>
+          </div>
+        </div>
 
-    <nav class="header-nav header-nav-links dk-segmented-nav">
-      <a href="index.html" class="dk-nav-pill">Ana Sayfa</a>
-      <a href="ozellikler.html" class="dk-nav-pill">Özellikler</a>
-
-      <div class="dropdown-solutions-container" style="position: relative; display: inline-block;">
-        <button type="button" id="btn-toggle-solutions" onclick="toggleSolutionsMenu(event)" class="dk-nav-pill">
-          <span>Çözümler</span>
-          <span id="solutions-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
-        </button>
-                          <div id="solutions-dropdown-panel" class="solutions-dropdown-box dk-bento-mega-menu">
-            <div class="dk-mega-layout">
-              <div class="dk-mega-grid">
-                <a href="cozumler.html?modul=diyet-planlayici" class="dk-mega-item">
-                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
-                  <div><div class="dk-mega-title">7 Günlük Beslenme Planlayıcı</div><div class="dk-mega-desc">DSÖ 2024 ve TÜBER bilimsel kılavuzları bazlı otomatik makro ve öğün motoru</div></div>
-                </a>
-                <a href="cozumler.html?modul=biyokimya" class="dk-mega-item">
-                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/></svg></span>
-                  <div><div class="dk-mega-title">Biyokimya &amp; HOMA-IR Takibi</div><div class="dk-mega-desc">Kan parametreleri ve insülin direnci referans analizi</div></div>
-                </a>
-                <a href="cozumler.html?modul=turkomp" class="dk-mega-item">
-                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-                  <div><div class="dk-mega-title">Besin Değişim Cetveli (Kaynak: Türkomp)</div><div class="dk-mega-desc">Glisemik indeks ve porsiyon değişim kütüphanesi</div></div>
-                </a>
-                <a href="cozumler.html?modul=a4-pdf" class="dk-mega-item">
-                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></span>
-                  <div><div class="dk-mega-title">Kurumsal Antetli A4 PDF</div><div class="dk-mega-desc">Kendi logonuz ve markanızla tek tıkla danışan çıktısı</div></div>
-                </a>
-                <a href="cozumler.html?modul=danisan-kasasi" class="dk-mega-item">
-                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-                  <div><div class="dk-mega-title">Danışan Kasası &amp; Anamnez</div><div class="dk-mega-desc">Dijital ölçüm, vücut analizi ve yerel danışan arşivi</div></div>
-                </a>
-                <a href="cozumler.html?modul=randevu-tahsilat" class="dk-mega-item">
-                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
-                  <div><div class="dk-mega-title">Randevu &amp; Tahsilat Yönetimi</div><div class="dk-mega-desc">Seans paketleri, bakiye takibi ve WhatsApp hatırlatma</div></div>
-                </a>
-                <a href="cozumler.html?modul=bio-link" class="dk-mega-item">
-                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-                  <div><div class="dk-mega-title">Bio Link &amp; Dijital Vitrin</div><div class="dk-mega-desc">Instagram profiliniz için kişisel randevu kartviziti</div></div>
-                </a>
-                <a href="cozumler.html?modul=reels-studyosu" class="dk-mega-item">
-                  <span class="dk-mega-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
-                  <div><div class="dk-mega-title">Reels &amp; İçerik Stüdyosu</div><div class="dk-mega-desc">Diyetisyenlere özel viral içerik senaryo ve kanca üretici</div></div>
-                </a>
+        <!-- Kayıt Modu Sol İçerik -->
+        <div id="dk-brand-kayit" class="dk-brand-copy" hidden>
+          <h1 class="dk-brand-title">3 Dakikada Dijital Kliniğinizi Kurun</h1>
+          <p class="dk-brand-sub">Kredi kartı gerekmeden 3 danışana kadar ücretsiz başlayın; merkeziniz büyüdükçe tek tıkla yükseltin.</p>
+          <div class="dk-wiz-steps">
+            <div id="dk-side-step-1" class="dk-wiz-step-row is-active">
+              <span class="dk-wiz-num">1</span>
+              <div>
+                <div style="font-size:13.5px;font-weight:700;color:#FFFFFF;">Hesap Bilgileri</div>
+                <div style="font-size:12px;color:rgba(236,253,245,0.72);">Uzman, merkez ve giriş bilgileri</div>
               </div>
-              <div class="dk-mega-spotlight">
-                <div>
-                  <span style="display: inline-block; background: #ffffff; color: #065f46; border: 1px solid rgba(5, 150, 105, 0.2); font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;">14 ENTEGRE MODÜL</span>
-                  <div style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 700; color: #0f172a; line-height: 1.3; margin-bottom: 8px;">Paneli Kurulumsuz Canlı Deneyin</div>
-                  <p style="font-family: 'Inter', sans-serif; font-size: 12.5px; color: #475569; line-height: 1.5; margin: 0;">Kayıt olmadan tüm modülleri gerçek verilerle test edin.</p>
+            </div>
+            <div id="dk-side-step-2" class="dk-wiz-step-row">
+              <span class="dk-wiz-num">2</span>
+              <div>
+                <div style="font-size:13.5px;font-weight:700;color:#FFFFFF;">Plan Seçimi</div>
+                <div style="font-size:12px;color:rgba(236,253,245,0.72);">Ücretsiz başlangıç veya profesyonel paket</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dk-trust-strip">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2.2" style="flex-shrink:0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        <span>6698 KVKK Uyumlu &middot; Anında Kurulum &middot; Kredi Kartı Gerekmez</span>
+      </div>
+    </aside>
+
+    <!-- SAĞ FORM PANELİ (%58) -->
+    <main class="dk-auth-main">
+      <div class="dk-auth-card">
+        <!-- Kayar Kapsül (Sliding Pill Toggle) -->
+        <div id="dk-mode-toggle" class="dk-mode-toggle" data-mode="giris" role="tablist" aria-label="Giriş veya Kayıt">
+          <div class="dk-mode-slider" aria-hidden="true"></div>
+          <button type="button" id="dk-tab-giris" class="dk-mode-btn is-active" role="tab" aria-selected="true" onclick="dkSetAuthMode('giris', true)">Giriş Yap</button>
+          <button type="button" id="dk-tab-kayit" class="dk-mode-btn" role="tab" aria-selected="false" onclick="dkSetAuthMode('kayit', true)">Ücretsiz Kaydol</button>
+        </div>
+
+        <div class="dk-view-stage">
+          <!-- ==================== GİRİŞ PANELİ ==================== -->
+          <section id="dk-pane-giris" class="dk-auth-pane is-active" aria-labelledby="dk-tab-giris">
+            <h2 class="dk-pane-title">Oturum Açın</h2>
+            <p class="dk-pane-desc">Kayıtlı e-posta adresiniz ve şifrenizle beslenme merkezinize devam edin.</p>
+
+            <div id="dk-login-redirect-banner" class="dk-alert is-info">Devam etmek için lütfen DiyetKalfa hesabınızla giriş yapın.</div>
+            <div id="dk-login-error" class="dk-alert is-err" role="alert"></div>
+            <div id="dk-login-info" class="dk-alert is-info" role="status"></div>
+
+            <form id="dk-login-form" onsubmit="handleAuthLogin(event)" novalidate>
+              <div class="dk-field">
+                <label class="dk-label" for="login-email">E-Posta Adresi</label>
+                <input type="email" id="login-email" class="dk-input" autocomplete="email" placeholder="uzman@merkeziniz.com" required>
+              </div>
+              <div class="dk-field">
+                <label class="dk-label" for="login-pass">Şifre</label>
+                <div class="dk-input-wrap">
+                  <input type="password" id="login-pass" class="dk-input has-eye" autocomplete="current-password" placeholder="••••••••" required>
+                  <button type="button" class="dk-eye-btn" onclick="dkTogglePass('login-pass', this)" aria-label="Şifreyi göster/gizle">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
                 </div>
-                <a href="demo.html" class="dk-btn-primary" style="width: 100%; margin-top: 16px; text-decoration: none; justify-content: center;">Canlı Demoyu Aç →</a>
               </div>
-            </div>
-            <div class="dk-mega-footer">
-              <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: #334155;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-                <span>KVKK Uyumlu %100 Yerel Veri Güvenliği</span>
+
+              <div class="dk-row-between">
+                <span style="color:#64748B;">Henüz hesabınız yok mu? <button type="button" class="dk-link-btn" onclick="dkSetAuthMode('kayit', true)">Ücretsiz Kaydol</button></span>
+                <button type="button" class="dk-link-btn" onclick="handlePasswordReset()">Şifremi Unuttum</button>
               </div>
-              <a href="index.html#ozellikler" style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12.5px; font-weight: 700; color: #059669; text-decoration: none;">Tüm Özellikleri İncele →</a>
-            </div>
-          </div>
-        </div>        <a href="fiyatlar.html" class="dk-nav-pill">Fiyatlar</a>
-      <a href="sss.html" class="dk-nav-pill">SSS</a>
-      <a href="iletisim.html" class="dk-nav-pill">İletişim</a>
-    </nav>
 
-    <div class="header-actions dk-action-pod">
-      <a href="demo.html" class="dk-btn-sim">Canlı Demo</a>
-      <span class="dk-action-divider" aria-hidden="true"></span>
-      <a href="giris.html" class="dk-btn-login active">Giriş Yap</a>
-      <a href="kayit.html?paket=ucretsiz" class="dk-btn-start"><span>Ücretsiz Başla</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-    </div>
-  </div>
-</header>
+              <button type="submit" id="dk-login-submit" class="dk-btn-primary">
+                <span>Panele Giriş Yap &rarr;</span>
+              </button>
+            </form>
+          </section>
 
-<main class="login-fullscreen">
-  <div class="login-container">
-    <!-- SOL SÜTUN: DERİN OBSİDYEN & HOLOGRAM MARKA SAHNESİ -->
-    <section class="login-brand-side">
-      <div class="dk-holo-halo" aria-hidden="true"></div>
-      <div>
-        <div class="dk-holo-logo-wrap" style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);">
-          <img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height: 32px; width: auto;">
-          <span style="font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -0.03em; line-height: 1;"><span style="color:#ffffff;">Diyet</span><span style="color:#34d399;">Kalfa</span></span>
-        </div>
+          <!-- ==================== KAYIT WIZARD (2 ADIM) ==================== -->
+          <section id="dk-pane-kayit" class="dk-auth-pane" aria-labelledby="dk-tab-kayit">
+            <div id="dk-reg-error" class="dk-alert is-err" role="alert"></div>
 
-        <div class="dk-rotator-box">
-          <div id="dk-login-rotator-cat" class="dk-rotator-cat">BESLENME PLANLAMA MOTORU</div>
-          <p id="dk-login-rotator-text" class="dk-rotator-quote">
-            “Bilimsel referanslarla kişiye özel 7 günlük beslenme planlarını saniyeler içinde kurgulayın.”
-          </p>
-          <div class="dk-rotator-bars" role="tablist" aria-label="Platform Yetenekleri">
-            <button type="button" class="dk-rotator-bar is-active" data-rot-idx="0" onclick="dkSetLoginSlide(0)" aria-label="1. Mesaj: Beslenme Planlama Motoru"></button>
-            <button type="button" class="dk-rotator-bar" data-rot-idx="1" onclick="dkSetLoginSlide(1)" aria-label="2. Mesaj: Biyokimya ve Analiz Takibi"></button>
-            <button type="button" class="dk-rotator-bar" data-rot-idx="2" onclick="dkSetLoginSlide(2)" aria-label="3. Mesaj: Türkomp Veri Tabanı"></button>
-            <button type="button" class="dk-rotator-bar" data-rot-idx="3" onclick="dkSetLoginSlide(3)" aria-label="4. Mesaj: Kurumsal Marka ve A4 PDF"></button>
-            <button type="button" class="dk-rotator-bar" data-rot-idx="4" onclick="dkSetLoginSlide(4)" aria-label="5. Mesaj: KVKK Uyumlu Mimari"></button>
-            <button type="button" class="dk-rotator-bar" data-rot-idx="5" onclick="dkSetLoginSlide(5)" aria-label="6. Mesaj: Randevu ve Tahsilat Operasyonu"></button>
-          </div>
-        </div>
-      </div>
+            <form id="dk-reg-form" onsubmit="handleAuthRegister(event)" novalidate>
+              <!-- ADIM 01: Uzman & Merkez Bilgileri -->
+              <div id="dk-reg-step-1" class="dk-wizard-step">
+                <h2 class="dk-pane-title">Uzman &amp; Merkez Bilgileri</h2>
+                <p class="dk-pane-desc">Adım 1/2 — Hesabınızı ve kurumsal A4 antet kimliğinizi oluşturun.</p>
 
-      <div class="dk-brand-manifesto">
-        <blockquote>“Beslenme bilimi; doğru verinin, düzenli takibin ve kişiye özel disiplinin birleştiği yerde kalıcı sağlığa dönüşür.”</blockquote>
-        <strong style="color: #6ee7b7; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12.5px;">— DiyetKalfa Beslenme Yönetim Altyapısı</strong>
-      </div>
-    </section>
+                <div class="dk-grid-2" style="margin-bottom:12px;">
+                  <div class="dk-field">
+                    <label class="dk-label" for="reg-first">Ad *</label>
+                    <input type="text" id="reg-first" class="dk-input" autocomplete="given-name" placeholder="Örn: Elif" required>
+                  </div>
+                  <div class="dk-field">
+                    <label class="dk-label" for="reg-last">Soyad *</label>
+                    <input type="text" id="reg-last" class="dk-input" autocomplete="family-name" placeholder="Örn: Aydın" required>
+                  </div>
+                  <div class="dk-field">
+                    <label class="dk-label" for="reg-clinic">Beslenme Merkezi Adı *</label>
+                    <input type="text" id="reg-clinic" class="dk-input" placeholder="Örn: Ege Beslenme Merkezi" required>
+                  </div>
+                  <div class="dk-field">
+                    <label class="dk-label" for="reg-title">Mesleki Unvan</label>
+                    <input type="text" id="reg-title" class="dk-input" value="Uzman Diyetisyen" placeholder="Uzman Diyetisyen">
+                  </div>
+                  <div class="dk-field">
+                    <label class="dk-label" for="reg-email">E-Posta Adresi *</label>
+                    <input type="email" id="reg-email" class="dk-input" autocomplete="email" placeholder="uzman@merkeziniz.com" required>
+                  </div>
+                  <div class="dk-field">
+                    <label class="dk-label" for="reg-phone">Telefon</label>
+                    <input type="tel" id="reg-phone" class="dk-input" autocomplete="tel" placeholder="05XX XXX XX XX">
+                  </div>
+                  <div class="dk-field">
+                    <label class="dk-label" for="reg-pass">Şifre *</label>
+                    <div class="dk-input-wrap">
+                      <input type="password" id="reg-pass" class="dk-input has-eye" autocomplete="new-password" placeholder="En az 6 karakter" required>
+                      <button type="button" class="dk-eye-btn" onclick="dkTogglePass('reg-pass', this)" aria-label="Şifreyi göster/gizle">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="dk-field">
+                    <label class="dk-label" for="reg-pass2">Şifre Tekrar *</label>
+                    <div class="dk-input-wrap">
+                      <input type="password" id="reg-pass2" class="dk-input has-eye" autocomplete="new-password" placeholder="Şifrenizi doğrulayın" required>
+                      <button type="button" class="dk-eye-btn" onclick="dkTogglePass('reg-pass2', this)" aria-label="Şifreyi göster/gizle">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
 
-    <!-- SAĞ SÜTUN: YALIN, ÜST SEGMENT & GÜVEN VEREN GİRİŞ FORMU -->
-    <section class="login-form-side">
-      <div class="login-form-box">
-        <div class="login-form-eyebrow">DİYETİSYEN &amp; MERKEZ PORTALI</div>
-        <div class="login-form-head">
-          <h1>Yönetim Paneline Giriş</h1>
-          <p>E-posta adresiniz ve şifrenizle çalışma alanınıza güvenle oturum açın.</p>
-        </div>
-
-        <div id="dk-login-redirect-banner" style="display: none; background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #065f46; border-radius: 12px; padding: 11px 14px; margin-bottom: 16px; font-size: 12.5px; font-weight: 700; line-height: 1.45;">
-          Giriş yaptıktan sonra seçtiğiniz canlı panel modülüne otomatik yönlendirileceksiniz.
-        </div>
-
-        <form id="fullpage-login-form" onsubmit="handleFullPageLogin(event)" novalidate>
-          <div id="login-email-fields">
-            <div class="fld-group">
-              <label class="fld-label" for="login-page-email">
-                <span>E-Posta Adresi</span>
-              </label>
-              <input type="email" id="login-page-email" class="fld-input" placeholder="diyetisyen@merkeziniz.com" autofocus>
-            </div>
-
-            <div class="fld-group">
-              <label class="fld-label" for="login-page-password">
-                <span>Şifre</span>
-                <a href="javascript:void(0)" onclick="openForgotPasswordModal(event)" style="color: #059669; font-weight: 600; text-decoration: underline;">Şifremi Unuttum</a>
-              </label>
-              <div style="position: relative;">
-                <input type="password" id="login-page-password" class="fld-input" placeholder="••••••••••" style="padding-right: 52px;">
-                <button type="button" id="btn-toggle-pwd" onclick="toggleLoginPassword()" class="btn-eye-toggle" aria-label="Şifreyi göster veya gizle">
-                  <svg id="eye-icon-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                  <svg id="eye-icon-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+                <button type="button" id="dk-reg-next-btn" class="dk-btn-primary" onclick="dkGoRegStep(2)" style="margin-top:6px;">
+                  <span>Devam Et &middot; Plan Seç &rarr;</span>
                 </button>
               </div>
-            </div>
-          </div>
 
-          <div id="login-inline-error" style="display: none; margin-bottom: 14px; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600;"></div>
+              <!-- ADIM 02: Plan Seçimi -->
+              <div id="dk-reg-step-2" class="dk-wizard-step" hidden>
+                <h2 class="dk-pane-title">Planınızı Seçin</h2>
+                <p class="dk-pane-desc">Adım 2/2 — Ücretsiz başlayabilir veya sınırsız danışanlı profesyonel pakete geçebilirsiniz.</p>
 
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; font-size: 13px; color: #475569;">
-            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 500;">
-              <input type="checkbox" id="login-page-remember" checked style="accent-color: #059669; width: 16px; height: 16px;">
-              <span>Oturumu açık tut</span>
-            </label>
-            <span style="color: #059669; font-weight: 700; font-size: 12px; display:inline-flex;align-items:center;gap:5px;">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <span>256-Bit SSL</span>
-            </span>
-          </div>
+                <div class="dk-period-bar" role="tablist" aria-label="Abonelik Dönemi">
+                  <button type="button" class="dk-period-btn is-active" data-period="aylik" onclick="dkSetRegPeriod('aylik')">Aylık</button>
+                  <button type="button" class="dk-period-btn" data-period="6aylik" onclick="dkSetRegPeriod('6aylik')">6 Aylık <span class="dk-period-tag">-%15</span></button>
+                  <button type="button" class="dk-period-btn" data-period="yillik" onclick="dkSetRegPeriod('yillik')">Yıllık <span class="dk-period-tag">-%24</span></button>
+                </div>
 
-          <button type="submit" class="btn-login-submit">
-            <span>Yönetim Paneline Geç →</span>
-          </button>
-        </form>
+                <div class="dk-plan-list" role="radiogroup" aria-label="Abonelik Planı">
+                  <button type="button" class="dk-plan-card is-selected" data-plan="ucretsiz" onclick="dkSelectRegPlan('ucretsiz')">
+                    <span class="dk-plan-radio" aria-hidden="true"></span>
+                    <span class="dk-plan-info">
+                      <span class="dk-plan-name-row"><span class="dk-plan-name">Kalfa Ücretsiz</span></span>
+                      <span class="dk-plan-sub">3 Danışan &middot; 3 Çekirdek Modül &middot; Kredi kartı gerekmez</span>
+                    </span>
+                    <span class="dk-plan-price">₺0<small>Ücretsiz</small></span>
+                  </button>
 
-        <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; color: #475569;">
-          <span>Henüz hesabınız yok mu? <a href="kayit.html?paket=ucretsiz" style="color: #059669; font-weight: 700; text-decoration: none; white-space: nowrap; display: inline-block;">3 Danışana Kadar Ücretsiz Başlayın →</a></span>
-          <span>Sistemi incelemek için <a href="demo.html" style="color: #0f172a; font-weight: 700; text-decoration: none;">Canlı Demo</a></span>
+                  <button type="button" class="dk-plan-card" data-plan="profesyonel" onclick="dkSelectRegPlan('profesyonel')">
+                    <span class="dk-plan-radio" aria-hidden="true"></span>
+                    <span class="dk-plan-info">
+                      <span class="dk-plan-name-row"><span class="dk-plan-name">Kalfa Pro</span></span>
+                      <span class="dk-plan-sub">Sınırsız Danışan &middot; 9 Modül (Biyokimya, BIA, Randevu)</span>
+                    </span>
+                    <span class="dk-plan-price" id="dk-price-pro">₺2.190<small>/ Ay</small></span>
+                  </button>
+
+                  <button type="button" class="dk-plan-card" data-plan="kurumsal" onclick="dkSelectRegPlan('kurumsal')">
+                    <span class="dk-plan-radio" aria-hidden="true"></span>
+                    <span class="dk-plan-info">
+                      <span class="dk-plan-name-row">
+                        <span class="dk-plan-name">Kalfa Kurumsal</span>
+                        <span class="dk-plan-rec">ÖNERİLEN</span>
+                      </span>
+                      <span class="dk-plan-sub">Sınırsız Danışan &middot; 12 Tam Modül &middot; Bio Link &amp; Reels Stüdyosu</span>
+                    </span>
+                    <span class="dk-plan-price" id="dk-price-kurumsal">₺3.300<small>/ Ay</small></span>
+                  </button>
+                </div>
+
+                <label class="dk-kvkk-row">
+                  <input type="checkbox" id="reg-kvkk" required>
+                  <span><a href="javascript:void(0)" onclick="if(typeof openLegalModal==='function') openLegalModal('kvkk')">6698 KVKK Aydınlatma Metni</a> ve <a href="javascript:void(0)" onclick="if(typeof openLegalModal==='function') openLegalModal('terms')">Kullanım Koşulları</a>'nı okudum, onaylıyorum.</span>
+                </label>
+
+                <div class="dk-step2-actions">
+                  <button type="button" id="dk-reg-back-btn" class="dk-btn-secondary" onclick="dkGoRegStep(1)">&larr; Geri Dön</button>
+                  <button type="submit" id="dk-reg-submit" class="dk-btn-primary">
+                    <span id="dk-reg-submit-label">Ücretsiz Çalışma Alanımı Oluştur &rarr;</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
         </div>
       </div>
-    </section>
+    </main>
   </div>
-</main>
-<script>
-  (function() {
-    var slides = [
-      {
-        cat: 'BESLENME PLANLAMA MOTORU',
-        text: '“Bilimsel referanslarla kişiye özel 7 günlük beslenme planlarını saniyeler içinde kurgulayın.”'
-      },
-      {
-        cat: 'BİYOKİMYA & ANALİZ TAKİBİ',
-        text: '“HOMA-IR, HbA1c, lipid profili ve antropometrik değişimleri tek merkezden düzenli takip edin.”'
-      },
-      {
-        cat: '13.440+ TÜRKOMP VERİ TABANI',
-        text: '“Ulusal besin bileşimi ve standart değişim cetveliyle her öğünün makro dengesini hatasız hesaplayın.”'
-      },
-      {
-        cat: 'KURUMSAL MARKA & A4 PDF',
-        text: '“Kendi merkezinizin logosu, rengi ve antetiyle danışana hazır A4 PDF beslenme planları üretin.”'
-      },
-      {
-        cat: '6698 SAYILI KVKK UYUMLU MİMARİ',
-        text: '“Danışan kayıtlarınız bulut sunuculara aktarılmadan yalnızca kendi cihazınızda güvenle saklanır.”'
-      },
-      {
-        cat: 'RANDEVU & TAHSİLAT OPERASYONU',
-        text: '“Seans paketleri, tahsilat kayıtları ve SMS/WhatsApp hatırlatmalarıyla merkez akışınızı otomatikleştirin.”'
-      }
-    ];
-    var idx = 0;
-    var timerId = null;
 
-    function renderSlide(targetIdx) {
-      var catEl = document.getElementById('dk-login-rotator-cat');
-      var el = document.getElementById('dk-login-rotator-text');
-      if (!el) return;
-      el.classList.add('is-fading');
-      if (catEl) catEl.classList.add('is-fading');
-      setTimeout(function() {
-        idx = ((targetIdx % slides.length) + slides.length) % slides.length;
-        if (catEl) catEl.textContent = slides[idx].cat;
-        el.textContent = slides[idx].text;
-        document.querySelectorAll('.dk-rotator-bar').forEach(function(b, i) {
-          b.classList.toggle('is-active', i === idx);
+  <script>
+    (function() {
+      var authMode = 'giris';
+      var regStep = 1;
+      var regPlan = 'ucretsiz';
+      var regPeriod = 'aylik';
+
+      var PRICES = {
+        aylik:  { profesyonel: '₺2.190', kurumsal: '₺3.300', sub: '/ Ay' },
+        '6aylik': { profesyonel: '₺1.860', kurumsal: '₺2.805', sub: '/ Ay (6 Aylık)' },
+        yillik: { profesyonel: '₺1.660', kurumsal: '₺2.500', sub: '/ Ay (Yıllık)' }
+      };
+
+      function showTransitionOverlay(msg, targetUrl) {
+        try {
+          document.documentElement.style.background = '#041F18';
+          document.body.style.background = '#041F18';
+          var old = document.getElementById('dk-giris-transition-splash');
+          if (old) old.remove();
+          var ov = document.createElement('div');
+          ov.id = 'dk-giris-transition-splash';
+          ov.style.cssText = 'position:fixed;inset:0;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 40%, #065F46 0%, #04231B 55%, #021410 100%);color:#ffffff;font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;opacity:1;visibility:visible;pointer-events:all;';
+          ov.innerHTML =
+            '<div style="display:inline-flex;align-items:center;gap:12px;">' +
+              '<img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:44px;width:auto;object-fit:contain;">' +
+              '<span style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1;"><span style="color:#ffffff;">Diyet</span><span style="color:#34d399;">Kalfa</span></span>' +
+            '</div>' +
+            '<div style="width:200px;height:3px;border-radius:999px;background:rgba(255,255,255,0.14);overflow:hidden;position:relative;">' +
+              '<div style="width:68%;height:100%;border-radius:999px;background:linear-gradient(90deg,transparent 0%,#10B981 50%,#6EE7B7 100%);"></div>' +
+            '</div>' +
+            '<div style="font-size:13.5px;font-weight:500;color:rgba(236,253,245,0.88);letter-spacing:0.01em;">' + msg + '</div>';
+          document.body.appendChild(ov);
+        } catch (e) {}
+        requestAnimationFrame(function() {
+          setTimeout(function() {
+            window.location.replace(targetUrl);
+          }, 120);
         });
-        el.classList.remove('is-fading');
-        if (catEl) catEl.classList.remove('is-fading');
-      }, 280);
-    }
-
-    function startTimer() {
-      if (timerId) clearInterval(timerId);
-      timerId = setInterval(function() { renderSlide(idx + 1); }, 4500);
-    }
-
-    window.dkSetLoginSlide = function(i) {
-      if (i === idx) { startTimer(); return; }
-      renderSlide(i);
-      startTimer();
-    };
-
-    startTimer();
-  })();
-</script>
-
-<!-- ŞİFREMİ UNUTTUM MODALI -->
-<div id="modal-forgot-password" class="modal-backdrop" style="display: none; position: fixed; inset: 0; z-index: 10025; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);" onclick="if(event.target===this) closeForgotPasswordModal();">
-  <div style="background: #ffffff; border-radius: 20px; max-width: 440px; width: 100%; padding: 26px 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); border: 1px solid #e2e8f0; color: #0f172a;">
-    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <span style="width: 36px; height: 36px; border-radius: 10px; background: #ecfdf5; border: 1px solid rgba(5,150,105,0.22); display: inline-flex; align-items: center; justify-content: center;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        </span>
-        <h3 style="margin: 0; font-size: 16.5px; font-weight: 800;">Şifre Yenileme</h3>
-      </div>
-      <button type="button" onclick="closeForgotPasswordModal()" style="background: #f1f5f9; border: 1px solid #e2e8f0; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: 700; color: #475569;">✕</button>
-    </div>
-    <p style="font-size: 13px; color: #475569; line-height: 1.55; margin-bottom: 14px;">
-      Kayıtlı e-posta adresinizi girin; şifre sıfırlama bağlantısını hemen gönderelim.
-    </p>
-    <form onsubmit="submitForgotPassword(event)" novalidate>
-      <div class="fld-group" style="margin-bottom: 16px;">
-        <label class="fld-label" for="forgot-email-input">E-Posta Adresiniz</label>
-        <input type="email" id="forgot-email-input" class="fld-input" placeholder="diyetisyen@merkeziniz.com">
-      </div>
-      <div style="display: flex; justify-content: flex-end; gap: 8px;">
-        <button type="button" onclick="closeForgotPasswordModal()" style="background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;">Vazgeç</button>
-        <button type="submit" style="background: #059669; color: #ffffff; border: none; padding: 10px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;">Bağlantı Gönder</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<footer id="section-contact" class="dk-light-footer no-cta-stage">
-  <div class="dk-lf-inner">
-    <div class="dk-lf-grid">
-      <div>
-        <a href="index.html" class="dk-brand-lockup-link" style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;"><img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" class="dk-logo-processed" style="height:36px;width:auto;object-fit:contain;"><span class="dk-brand-lockup-text" style="font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.025em;"><span style="color:#ffffff;">Diyet</span><span style="color:#34d399;">Kalfa</span></span></a>
-        <p class="dk-lf-brand-desc">Beslenme uzmanları ve danışmanlık merkezleri için DSÖ 2024 ve TÜBER bilimsel kılavuzları ile Türkomp verileri baz alınarak geliştirilmiş yeni nesil beslenme planlama ve merkez yönetim platformu.</p>
-        <div class="dk-lf-badges">
-          <span class="dk-lf-badge">KVKK Uyumlu Altyapı</span>
-          <span class="dk-lf-badge">256-Bit SSL</span>
-        </div>
-      </div>
-      <div>
-        <div class="dk-lf-col-title">Çözüm Modülleri</div>
-        <ul class="dk-lf-links">
-          <li><a href="cozumler.html?modul=beslenme-planlayici">7 Günlük Beslenme Planlayıcı</a></li>
-          <li><a href="cozumler.html?modul=besin-degisimi">Akıllı Besin Değişim Cetveli</a></li>
-          <li><a href="cozumler.html?modul=biyokimya">Biyokimya &amp; HOMA-IR Takibi</a></li>
-          <li><a href="cozumler.html?modul=turkomp">Besin Değişim &amp; Türkomp Kaynaklı Cetvel</a></li>
-          <li><a href="cozumler.html?modul=kurumsal-pdf">Kurumsal Antetli A4 PDF</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="dk-lf-col-title">Platform &amp; Kurumsal</div>
-        <ul class="dk-lf-links">
-          <li><a href="ozellikler.html">Özellikler</a></li>
-          <li><a href="fiyatlar.html">Fiyatlar &amp; Paketler</a></li>
-          <li><a href="demo.html">Canlı Demo</a></li>
-          <li><a href="sss.html">Sıkça Sorulan Sorular (SSS)</a></li>
-          <li><a href="iletisim.html">İletişim &amp; Destek</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="dk-lf-col-title">Yasal &amp; Sözleşmeler</div>
-        <ul class="dk-lf-links">
-          <li><a href="javascript:void(0)" onclick="openLegalModal('kvkk')">KVKK Aydınlatma Metni</a></li>
-          <li><a href="javascript:void(0)" onclick="openLegalModal('terms')">Kullanım Koşulları</a></li>
-          <li><a href="javascript:void(0)" onclick="openLegalModal('distance')">Mesafeli Satış Sözleşmesi</a></li>
-          <li><a href="javascript:void(0)" onclick="openLegalModal('refund')">İptal ve İade Koşulları</a></li>
-          <li><a href="javascript:void(0)" onclick="openLegalModal('cookies')">Çerez Politikası</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="dk-lf-legal-box">
-      <strong>Yasal Uyarı &amp; Tıbbi Sorumluluk Reddi:</strong> DiyetKalfa, yalnızca yetkili beslenme uzmanlarının planlama süreçlerini kolaylaştıran bir karar destek yazılımıdır; tıbbi tanı veya tedavi amacı taşımaz. DSÖ 2024 ve TÜBER Bilimsel Kılavuzları Baz Alınarak Hesaplanmıştır | Kaynak: Türkomp Ulusal Gıda Kompozisyon Veri Tabanı.
-    </div>
-    <div class="dk-lf-bottom"><span>© 2026 DiyetKalfa Yazılım ve Teknoloji Hizmetleri | Türkiye</span></div>
-  </div>
-</footer>
-
-<!-- SOLUTIONS MODAL CONTAINER -->
-<div id="modal-solution-viewer" class="modal-backdrop modal-overlay" onclick="if(event.target === this) closeSolutionModal();" style="display: none; align-items: center; justify-content: center; z-index: 10006; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 16px;">
-  <div class="dk-modal-card-flex" style="background: #ffffff; border-radius: 24px; max-width: 780px; width: 100%; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; padding: 0; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35); border: 1.5px solid #cbd5e1; position: relative;">
-    <div class="dk-modal-header" style="padding: 22px 26px 16px; border-bottom: 1.5px solid #e2e8f0; background: #ffffff; flex-shrink: 0; position: relative;">
-      <button type="button" onclick="closeSolutionModal()" style="position: absolute; top: 18px; right: 18px; background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; font-weight: 800; color: #0f172a; cursor: pointer; display: flex; align-items: center; justify-content: center;">✕</button>
-      <div style="display: flex; align-items: center; gap: 14px; padding-right: 36px;">
-        <div id="sol-modal-icon-badge" style="width: 50px; height: 50px; border-radius: 12px; background: #ecfdf5; color: #059669; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(5, 150, 105, 0.22); flex-shrink: 0;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
-        <div>
-          <div style="font-size: 11px; font-weight: 800; color: #059669; text-transform: uppercase; letter-spacing: 0.06em;">DİYETKALFA PLATFORM ÇÖZÜMÜ</div>
-          <h2 id="sol-modal-title" style="font-size: 22px; font-weight: 900; color: #0f172a; margin: 2px 0 0;">Diyet Programı Hazırlama</h2>
-          <p id="sol-modal-desc" style="font-size: 13px; color: #475569; margin: 3px 0 0;"></p>
-        </div>
-      </div>
-    </div>
-    <div id="sol-modal-body" class="dk-modal-body" style="padding: 20px 26px; overflow-y: auto; flex: 1; min-height: 180px;"></div>
-    <div class="dk-modal-footer" style="padding: 16px 26px; border-top: 1.5px solid #e2e8f0; background: #f8fafc; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-      <span style="font-size: 12px; color: #475569;">3 danışana kadar ücretsiz başlayın. Kart bilgisi gerekmez.</span>
-      <button type="button" onclick="startClinicTrialOrRegister('Profesyonel Paket')" style="background: linear-gradient(135deg, #065f46 0%, #047857 100%); color: #ffffff; border: none; padding: 11px 20px; border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer;">Merkezimde Başlat (Ücretsiz Dene) →</button>
-    </div>
-  </div>
-</div>
-
-
-    <script src="diyetkalfa_license_db.js?v=20261227c"></script>
-<script src="diyetkalfa_luxury_ui.js"></script>
-<script src="diyetkalfa_solutions_engine.js"></script>
-<script src="diyetkalfa_legal_modal.js?v=20261227f"></script>
-<script src="dk-kalfa-assistant.js?v=20261215k"></script>
-<script>
-var dkLoginMode = 'email';
-
-function toggleLoginPassword() {
-  var inp = document.getElementById('login-page-password');
-  var eyeOpen = document.getElementById('eye-icon-open');
-  var eyeOff = document.getElementById('eye-icon-off');
-  if (!inp) return;
-  var show = inp.type === 'password';
-  inp.type = show ? 'text' : 'password';
-  if (eyeOpen) eyeOpen.style.display = show ? 'none' : 'block';
-  if (eyeOff) eyeOff.style.display = show ? 'block' : 'none';
-}
-
-function switchLoginMethod(mode) {
-  dkLoginMode = mode === 'license' ? 'license' : 'email';
-  var bEmail = document.getElementById('seg-btn-email');
-  var bLic = document.getElementById('seg-btn-license');
-  var grpEmail = document.getElementById('login-email-fields');
-  var grpLic = document.getElementById('login-license-fields');
-  var errEl = document.getElementById('login-inline-error');
-  if (errEl) errEl.style.display = 'none';
-  if (bEmail) bEmail.classList.toggle('active', dkLoginMode === 'email');
-  if (bLic) bLic.classList.toggle('active', dkLoginMode === 'license');
-  if (grpEmail) grpEmail.style.display = dkLoginMode === 'email' ? 'block' : 'none';
-  if (grpLic) grpLic.style.display = dkLoginMode === 'license' ? 'block' : 'none';
-  var targetInp = document.getElementById(dkLoginMode === 'license' ? 'login-page-license' : 'login-page-email');
-  if (targetInp) setTimeout(function() { targetInp.focus(); }, 20);
-}
-
-function openForgotPasswordModal(e) {
-  if (e && e.preventDefault) e.preventDefault();
-  var m = document.getElementById('modal-forgot-password');
-  var em = document.getElementById('login-page-email');
-  var fInp = document.getElementById('forgot-email-input');
-  if (fInp && em && em.value.indexOf('@') > 0) fInp.value = em.value.trim();
-  if (m) m.style.display = 'flex';
-  if (fInp) setTimeout(function() { fInp.focus(); }, 30);
-}
-
-function closeForgotPasswordModal() {
-  var m = document.getElementById('modal-forgot-password');
-  if (m) m.style.display = 'none';
-}
-
-async function submitForgotPassword(e) {
-  if (e) e.preventDefault();
-  var fInp = document.getElementById('forgot-email-input');
-  var val = fInp ? fInp.value.trim() : '';
-  if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-    if (typeof dkNotify === 'function') dkNotify('Lütfen geçerli bir e-posta adresi giriniz.', 'warning', { focus: 'forgot-email-input' });
-    return;
-  }
-  try {
-    var sb = window.DKSupabase && window.DKSupabase.getClient ? window.DKSupabase.getClient() : null;
-    if (sb) {
-      await sb.auth.resetPasswordForEmail(val, { redirectTo: window.location.origin + window.location.pathname.replace(/[^/]*$/, 'giris.html') });
-    }
-  } catch (re) {}
-  closeForgotPasswordModal();
-  if (typeof dkNotify === 'function') {
-    dkNotify('Şifre yenileme bağlantısı e-posta adresinize gönderildi.', 'success');
-  }
-}
-
-async function handleFullPageLogin(e) {
-  if (e) e.preventDefault();
-  var errEl = document.getElementById('login-inline-error');
-  if (errEl) errEl.style.display = 'none';
-
-  var email = document.getElementById('login-page-email') ? document.getElementById('login-page-email').value.trim() : '';
-  var pass = document.getElementById('login-page-password') ? document.getElementById('login-page-password').value : '';
-  if (!email || !pass) {
-    if (errEl) {
-      errEl.textContent = 'Lütfen e-posta adresinizi ve şifrenizi giriniz.';
-      errEl.style.display = 'block';
-    }
-    if (typeof dkNotify === 'function') dkNotify('Lütfen e-posta adresinizi ve şifrenizi giriniz.', 'warning', { focus: !email ? 'login-page-email' : 'login-page-password' });
-    return;
-  }
-  if (window.DKSecurity && window.DKSecurity.isDisposableEmail(email)) {
-    var msgTemp = 'Geçici (tek kullanımlık) e-posta adresleriyle giriş yapılamaz.';
-    if (errEl) { errEl.textContent = msgTemp; errEl.style.display = 'block'; }
-    if (typeof dkNotify === 'function') dkNotify(msgTemp, 'warning', { focus: 'login-page-email' });
-    return;
-  }
-
-  var submitBtn = document.querySelector('#fullpage-login-form button[type="submit"]');
-  var origHtml = submitBtn ? submitBtn.innerHTML : '';
-  if (submitBtn) {
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = 'Oturum doğrulanıyor...';
-  }
-
-  var sb = window.DKSupabase && window.DKSupabase.getClient ? window.DKSupabase.getClient() : null;
-  if (!sb) {
-    if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origHtml; }
-    if (errEl) { errEl.textContent = 'Kimlik doğrulama servisine ulaşılamadı. Lütfen sayfayı yenileyin.'; errEl.style.display = 'block'; }
-    return;
-  }
-
-  try {
-    var authRes = await sb.auth.signInWithPassword({ email: email, password: pass });
-    if (authRes.error || !authRes.data || !authRes.data.user) {
-      var rawErr = String((authRes.error && authRes.error.message) || '').toLowerCase();
-      var trMsg = 'Girdiğiniz e-posta adresi veya şifre hatalı. Lütfen kontrol edip tekrar deneyin.';
-      if (rawErr.indexOf('email not confirmed') >= 0) {
-        trMsg = 'E-posta adresiniz henüz onaylanmamış. Lütfen gelen kutunuzdaki onay bağlantısına tıklayın.';
-      } else if (rawErr.indexOf('too many') >= 0 || rawErr.indexOf('rate limit') >= 0) {
-        trMsg = 'Çok fazla başarısız deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.';
       }
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origHtml; }
-      if (errEl) { errEl.textContent = trMsg; errEl.style.display = 'block'; }
-      return;
-    }
 
-    var user = authRes.data.user;
-    var profile = await window.DKSupabase.getProfile(user.id);
-    var effPlan = window.DKSupabase.resolveEffectivePlan(profile);
-    var fullName = (profile && profile.full_name) || (user.user_metadata && user.user_metadata.full_name) || 'Uzman Diyetisyen';
-    var clinicName = (profile && profile.clinic_name) || (user.user_metadata && user.user_metadata.clinic_name) || 'Beslenme Merkezi';
-    var userRole = (profile && profile.role) || 'member';
+      function normalizePlan(raw) {
+        var s = String(raw || '').trim().toLowerCase();
+        if (s === 'pro' || s === 'profesyonel' || s === 'standart') return 'profesyonel';
+        if (s === 'kurumsal' || s === 'enterprise') return 'kurumsal';
+        return 'ucretsiz';
+      }
 
-    try {
-      localStorage.setItem('dk_account', JSON.stringify({
-        id: user.id,
-        email: user.email || email,
-        fullName: fullName,
-        centerName: clinicName,
-        phone: (profile && profile.phone) || (user.user_metadata && user.user_metadata.phone) || '',
-        role: userRole,
-        plan: effPlan,
-        is_vip: Boolean(profile && profile.is_vip),
-        plan_expires_at: (profile && profile.plan_expires_at) || null,
-        paymentStatus: effPlan === 'ucretsiz' ? 'free' : 'verified',
-        paymentVerified: effPlan !== 'ucretsiz'
-      }));
-      localStorage.setItem('dk_user_session', JSON.stringify({
-        userId: user.id,
-        name: fullName,
-        email: user.email || email,
-        clinic: clinicName,
-        role: userRole,
-        planSlug: effPlan,
-        expiresAt: (profile && profile.plan_expires_at) || '2099-12-31T23:59:59.000Z'
-      }));
-      localStorage.setItem('dk_license_status', 'active');
-      localStorage.setItem('dk_license_plan_slug', effPlan);
-    } catch (stErr) {}
+      window.dkSetAuthMode = function(mode, updateHash) {
+        authMode = (mode === 'kayit') ? 'kayit' : 'giris';
+        var toggle = document.getElementById('dk-mode-toggle');
+        var tabG = document.getElementById('dk-tab-giris');
+        var tabK = document.getElementById('dk-tab-kayit');
+        var paneG = document.getElementById('dk-pane-giris');
+        var paneK = document.getElementById('dk-pane-kayit');
+        var brandG = document.getElementById('dk-brand-login');
+        var brandK = document.getElementById('dk-brand-kayit');
 
-    window.DKSupabase.logUsageEvent('login', { plan: effPlan, source: 'giris' });
+        if (toggle) toggle.setAttribute('data-mode', authMode);
+        if (tabG) { tabG.classList.toggle('is-active', authMode === 'giris'); tabG.setAttribute('aria-selected', authMode === 'giris' ? 'true' : 'false'); }
+        if (tabK) { tabK.classList.toggle('is-active', authMode === 'kayit'); tabK.setAttribute('aria-selected', authMode === 'kayit' ? 'true' : 'false'); }
 
-    var redirectTab = '';
-    try { redirectTab = new URLSearchParams(window.location.search).get('redirect_tab') || ''; } catch(ex) {}
-    var targetPanelUrl = 'panel.html' + (redirectTab ? ('?tab=' + encodeURIComponent(redirectTab)) : '');
+        if (paneG && paneK) {
+          paneG.classList.toggle('is-active', authMode === 'giris');
+          paneK.classList.toggle('is-active', authMode === 'kayit');
+        }
+        if (brandG) brandG.hidden = (authMode !== 'giris');
+        if (brandK) brandK.hidden = (authMode !== 'kayit');
 
-    try {
-      document.documentElement.style.background = '#041F18';
-      document.body.style.background = '#041F18';
-      var existOv = document.getElementById('dk-giris-transition-splash');
-      if (existOv) existOv.remove();
-      var ov = document.createElement('div');
-      ov.id = 'dk-giris-transition-splash';
-      ov.style.cssText = 'position:fixed;inset:0;z-index:999999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 40%, #065F46 0%, #04231B 55%, #021410 100%);color:#ffffff;font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif;opacity:1;visibility:visible;pointer-events:all;';
-      ov.innerHTML =
-        '<div style="display:inline-flex;align-items:center;gap:12px;">' +
-          '<img src="logo-emblem.png?v=20261215" alt="DiyetKalfa" style="height:44px;width:auto;object-fit:contain;">' +
-          '<span style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1;"><span style="color:#ffffff;">Diyet</span><span style="color:#34d399;">Kalfa</span></span>' +
-        '</div>' +
-        '<div style="width:200px;height:3px;border-radius:999px;background:rgba(255,255,255,0.14);overflow:hidden;position:relative;">' +
-          '<div style="width:65%;height:100%;border-radius:999px;background:linear-gradient(90deg,transparent 0%,#10B981 50%,#6EE7B7 100%);"></div>' +
-        '</div>' +
-        '<div style="font-size:13.5px;font-weight:500;color:rgba(236,253,245,0.88);letter-spacing:0.01em;">Giriş doğrulandı, panel açılıyor...</div>';
-      document.body.appendChild(ov);
-    } catch (ovErr) {}
+        document.title = authMode === 'kayit'
+          ? 'Ücretsiz Klinik Kurulumu | DiyetKalfa'
+          : 'Diyetisyen & Merkez Girişi | DiyetKalfa';
 
-    requestAnimationFrame(function() {
-      setTimeout(function() {
-        window.location.replace(targetPanelUrl);
-      }, 120);
-    });
-  } catch (loginEx) {
-    if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origHtml; }
-    if (errEl) { errEl.textContent = 'Giriş sırasında bağlantı hatası oluştu. Lütfen tekrar deneyin.'; errEl.style.display = 'block'; }
-  }
-}
-window.addEventListener('DOMContentLoaded', function() {
-  try {
-    var p = new URLSearchParams(window.location.search);
-    var rt = p.get('redirect_tab') || '';
-    var banner = document.getElementById('dk-login-redirect-banner');
-    if (banner && (rt || p.get('auth_required') === '1')) {
-      banner.style.display = 'block';
-    }
-    if (rt) {
-      document.querySelectorAll('a[href="kayit.html"]').forEach(function(a) {
-        a.href = 'kayit.html?trial=1&redirect_tab=' + encodeURIComponent(rt);
+        if (updateHash) {
+          var targetHash = '#' + authMode;
+          if (window.location.hash !== targetHash) {
+            try { history.pushState({ mode: authMode }, '', window.location.pathname + window.location.search + targetHash); }
+            catch (e) { window.location.hash = targetHash; }
+          }
+        }
+      };
+
+      window.dkTogglePass = function(inputId, btn) {
+        var el = document.getElementById(inputId);
+        if (!el) return;
+        el.type = (el.type === 'password') ? 'text' : 'password';
+        if (btn) btn.style.color = (el.type === 'text') ? '#059669' : '#64748B';
+      };
+
+      function showRegErr(msg) {
+        var el = document.getElementById('dk-reg-error');
+        if (!el) return;
+        if (!msg) { el.style.display = 'none'; el.textContent = ''; return; }
+        el.textContent = msg;
+        el.style.display = 'block';
+      }
+
+      window.dkGoRegStep = function(stepNum) {
+        showRegErr('');
+        if (stepNum === 2) {
+          var first = (document.getElementById('reg-first').value || '').trim();
+          var last = (document.getElementById('reg-last').value || '').trim();
+          var clinic = (document.getElementById('reg-clinic').value || '').trim();
+          var email = (document.getElementById('reg-email').value || '').trim();
+          var p1 = document.getElementById('reg-pass').value || '';
+          var p2 = document.getElementById('reg-pass2').value || '';
+
+          if (!first || !last) { showRegErr('Lütfen ad ve soyad bilgilerinizi eksiksiz girin.'); return; }
+          if (!clinic) { showRegErr('Lütfen beslenme merkezi veya ofis adınızı girin.'); return; }
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showRegErr('Lütfen geçerli bir e-posta adresi girin.'); return; }
+          if (p1.length < 6) { showRegErr('Şifreniz en az 6 karakter uzunluğunda olmalıdır.'); return; }
+          if (p1 !== p2) { showRegErr('Girdiğiniz şifreler eşleşmiyor. Lütfen kontrol edin.'); return; }
+        }
+        regStep = stepNum === 2 ? 2 : 1;
+        var s1 = document.getElementById('dk-reg-step-1');
+        var s2 = document.getElementById('dk-reg-step-2');
+        var side1 = document.getElementById('dk-side-step-1');
+        var side2 = document.getElementById('dk-side-step-2');
+        if (s1) s1.hidden = (regStep !== 1);
+        if (s2) s2.hidden = (regStep !== 2);
+        if (side1) { side1.classList.toggle('is-active', regStep === 1); side1.classList.toggle('is-done', regStep === 2); }
+        if (side2) { side2.classList.toggle('is-active', regStep === 2); }
+      };
+
+      window.dkSetRegPeriod = function(per) {
+        regPeriod = PRICES[per] ? per : 'aylik';
+        document.querySelectorAll('.dk-period-btn').forEach(function(b) {
+          b.classList.toggle('is-active', b.getAttribute('data-period') === regPeriod);
+        });
+        var p = PRICES[regPeriod];
+        var proEl = document.getElementById('dk-price-pro');
+        var krmEl = document.getElementById('dk-price-kurumsal');
+        if (proEl) proEl.innerHTML = p.profesyonel + '<small>' + p.sub + '</small>';
+        if (krmEl) krmEl.innerHTML = p.kurumsal + '<small>' + p.sub + '</small>';
+      };
+
+      window.dkSelectRegPlan = function(plan) {
+        regPlan = normalizePlan(plan);
+        document.querySelectorAll('.dk-plan-card').forEach(function(c) {
+          c.classList.toggle('is-selected', c.getAttribute('data-plan') === regPlan);
+        });
+        var lbl = document.getElementById('dk-reg-submit-label');
+        if (lbl) {
+          lbl.innerHTML = (regPlan === 'ucretsiz')
+            ? 'Ücretsiz Çalışma Alanımı Oluştur &rarr;'
+            : 'Hesabı Oluştur &amp; Ödemeye Geç &rarr;';
+        }
+      };
+
+      window.handlePasswordReset = async function() {
+        var email = (document.getElementById('login-email').value || '').trim();
+        var errEl = document.getElementById('dk-login-error');
+        var infoEl = document.getElementById('dk-login-info');
+        if (errEl) errEl.style.display = 'none';
+        if (infoEl) infoEl.style.display = 'none';
+        if (!email || email.indexOf('@') < 0) {
+          if (errEl) { errEl.textContent = 'Şifre sıfırlama bağlantısı için önce e-posta adresinizi yazın.'; errEl.style.display = 'block'; }
+          return;
+        }
+        var sb = window.DKSupabase && window.DKSupabase.getClient ? window.DKSupabase.getClient() : null;
+        if (!sb) return;
+        try {
+          await sb.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + window.location.pathname });
+          if (infoEl) { infoEl.textContent = 'Şifre sıfırlama bağlantısı ' + email + ' adresine gönderildi.'; infoEl.style.display = 'block'; }
+        } catch (e) {
+          if (errEl) { errEl.textContent = 'Sıfırlama bağlantısı gönderilemedi. Lütfen tekrar deneyin.'; errEl.style.display = 'block'; }
+        }
+      };
+
+      window.handleAuthLogin = async function(e) {
+        if (e) e.preventDefault();
+        var email = (document.getElementById('login-email').value || '').trim();
+        var pass = document.getElementById('login-pass').value || '';
+        var errEl = document.getElementById('dk-login-error');
+        var infoEl = document.getElementById('dk-login-info');
+        var btn = document.getElementById('dk-login-submit');
+        if (errEl) errEl.style.display = 'none';
+        if (infoEl) infoEl.style.display = 'none';
+
+        if (!email || !pass) {
+          if (errEl) { errEl.textContent = 'Lütfen e-posta adresinizi ve şifrenizi girin.'; errEl.style.display = 'block'; }
+          return;
+        }
+
+        var sb = window.DKSupabase && window.DKSupabase.getClient ? window.DKSupabase.getClient() : null;
+        if (!sb) {
+          if (errEl) { errEl.textContent = 'Kimlik doğrulama servisine ulaşılamadı. Lütfen sayfayı yenileyin.'; errEl.style.display = 'block'; }
+          return;
+        }
+
+        var origHtml = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = '<span>Doğrulanıyor...</span>'; }
+
+        try {
+          var authRes = await sb.auth.signInWithPassword({ email: email, password: pass });
+          if (authRes.error || !authRes.data || !authRes.data.user) {
+            var rawErr = String((authRes.error && authRes.error.message) || '').toLowerCase();
+            var trMsg = 'Girdiğiniz e-posta adresi veya şifre hatalı. Lütfen kontrol edip tekrar deneyin.';
+            if (rawErr.indexOf('email not confirmed') >= 0) trMsg = 'E-posta adresiniz henüz onaylanmamış. Lütfen gelen kutunuzdaki onay bağlantısına tıklayın.';
+            else if (rawErr.indexOf('too many') >= 0 || rawErr.indexOf('rate limit') >= 0) trMsg = 'Çok fazla başarısız deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.';
+            if (btn) { btn.disabled = false; btn.innerHTML = origHtml; }
+            if (errEl) { errEl.textContent = trMsg; errEl.style.display = 'block'; }
+            return;
+          }
+
+          var user = authRes.data.user;
+          var profile = await window.DKSupabase.getProfile(user.id);
+          var effPlan = window.DKSupabase.resolveEffectivePlan(profile);
+          var fullName = (profile && profile.full_name) || (user.user_metadata && user.user_metadata.full_name) || 'Uzman Diyetisyen';
+          var clinicName = (profile && profile.clinic_name) || (user.user_metadata && user.user_metadata.clinic_name) || 'Beslenme Merkezi';
+          var userRole = (profile && profile.role) || 'member';
+
+          try {
+            localStorage.setItem('dk_account', JSON.stringify({
+              id: user.id,
+              email: user.email || email,
+              fullName: fullName,
+              centerName: clinicName,
+              phone: (profile && profile.phone) || (user.user_metadata && user.user_metadata.phone) || '',
+              role: userRole,
+              plan: effPlan,
+              is_vip: Boolean(profile && profile.is_vip),
+              plan_expires_at: (profile && profile.plan_expires_at) || null,
+              paymentStatus: effPlan === 'ucretsiz' ? 'free' : 'verified',
+              paymentVerified: effPlan !== 'ucretsiz'
+            }));
+            localStorage.setItem('dk_user_session', JSON.stringify({
+              userId: user.id,
+              name: fullName,
+              email: user.email || email,
+              clinic: clinicName,
+              role: userRole,
+              planSlug: effPlan,
+              expiresAt: (profile && profile.plan_expires_at) || '2099-12-31T23:59:59.000Z'
+            }));
+            localStorage.setItem('dk_license_status', 'active');
+            localStorage.setItem('dk_license_plan_slug', effPlan);
+          } catch (stErr) {}
+
+          window.DKSupabase.logUsageEvent('login', { plan: effPlan, source: 'giris' });
+          var redirectTab = '';
+          try { redirectTab = new URLSearchParams(window.location.search).get('redirect_tab') || ''; } catch (ex) {}
+          var targetPanelUrl = 'panel.html' + (redirectTab ? ('?tab=' + encodeURIComponent(redirectTab)) : '');
+          showTransitionOverlay('Giriş doğrulandı, panel açılıyor...', targetPanelUrl);
+        } catch (loginEx) {
+          if (btn) { btn.disabled = false; btn.innerHTML = origHtml; }
+          if (errEl) { errEl.textContent = 'Giriş sırasında bağlantı hatası oluştu. Lütfen tekrar deneyin.'; errEl.style.display = 'block'; }
+        }
+      };
+
+      window.handleAuthRegister = async function(e) {
+        if (e) e.preventDefault();
+        showRegErr('');
+        var kvkk = document.getElementById('reg-kvkk');
+        if (kvkk && !kvkk.checked) {
+          showRegErr('Devam etmek için 6698 KVKK Aydınlatma Metni ve Kullanım Koşulları onayını işaretleyin.');
+          return;
+        }
+        var firstName = (document.getElementById('reg-first').value || '').trim();
+        var lastName = (document.getElementById('reg-last').value || '').trim();
+        var name = (firstName + ' ' + lastName).trim();
+        var clinic = (document.getElementById('reg-clinic').value || '').trim();
+        var title = (document.getElementById('reg-title').value || '').trim() || 'Uzman Diyetisyen';
+        var email = (document.getElementById('reg-email').value || '').trim();
+        var phone = (document.getElementById('reg-phone').value || '').trim();
+        var pass = document.getElementById('reg-pass').value || '';
+
+        var sb = window.DKSupabase && window.DKSupabase.getClient ? window.DKSupabase.getClient() : null;
+        if (!sb) {
+          showRegErr('Kimlik doğrulama servisine ulaşılamadı. Lütfen sayfayı yenileyip tekrar deneyin.');
+          return;
+        }
+
+        var btn = document.getElementById('dk-reg-submit');
+        var origHtml = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = '<span>Hesabınız oluşturuluyor...</span>'; }
+
+        try {
+          var signUpRes = await sb.auth.signUp({
+            email: email,
+            password: pass,
+            options: {
+              data: { full_name: name, clinic_name: clinic, phone: phone }
+            }
+          });
+          if (signUpRes.error) {
+            var rawMsg = String(signUpRes.error.message || '').toLowerCase();
+            var trMsg = 'Kayıt işlemi tamamlanamadı: ' + signUpRes.error.message;
+            if (rawMsg.indexOf('already registered') >= 0 || rawMsg.indexOf('already exists') >= 0) trMsg = 'Bu e-posta adresi zaten kayıtlı. Giriş Yap sekmesinden oturum açabilirsiniz.';
+            else if (rawMsg.indexOf('rate limit') >= 0) trMsg = 'Çok fazla deneme yapıldı. Lütfen birkaç dakika sonra tekrar deneyin.';
+            if (btn) { btn.disabled = false; btn.innerHTML = origHtml; }
+            showRegErr(trMsg);
+            return;
+          }
+        } catch (authEx) {
+          if (btn) { btn.disabled = false; btn.innerHTML = origHtml; }
+          showRegErr('Bağlantı hatası oluştu. Lütfen internet bağlantınızı kontrol edip tekrar deneyin.');
+          return;
+        }
+
+        try {
+          localStorage.setItem('dk_account', JSON.stringify({
+            firstName: firstName,
+            lastName: lastName,
+            fullName: name,
+            title: title,
+            phone: phone,
+            centerName: clinic,
+            email: email,
+            plan: 'ucretsiz',
+            period: regPeriod,
+            paymentStatus: 'free',
+            paymentVerified: false
+          }));
+          var prof = {};
+          try { prof = JSON.parse(localStorage.getItem('diyetkalfa_clinic_profile') || '{}') || {}; } catch (pe2) {}
+          prof.clinicName = clinic;
+          prof.dietitianName = name;
+          prof.title = title;
+          prof.phone = phone;
+          prof.email = email;
+          localStorage.setItem('diyetkalfa_clinic_profile', JSON.stringify(prof));
+        } catch (accErr) {}
+
+        var redirectTab = '';
+        try { redirectTab = new URLSearchParams(window.location.search).get('redirect_tab') || ''; } catch (ex) {}
+
+        if (regPlan !== 'ucretsiz') {
+          var planNames = { profesyonel: 'Kalfa Pro', kurumsal: 'Kalfa Kurumsal' };
+          try {
+            localStorage.setItem('dk_pending_checkout', JSON.stringify({
+              firstName: firstName,
+              lastName: lastName,
+              name: name,
+              title: title,
+              email: email,
+              phone: phone,
+              clinic: clinic,
+              planSlug: regPlan,
+              planName: planNames[regPlan] || 'Kalfa Kurumsal',
+              period: regPeriod
+            }));
+          } catch (pe) {}
+          showTransitionOverlay('Ödeme ekranı hazırlanıyor...', 'odeme.html?plan=' + encodeURIComponent(regPlan) + '&paket=' + encodeURIComponent(regPlan) + '&donem=' + encodeURIComponent(regPeriod));
+          return;
+        }
+
+        showTransitionOverlay('Çalışma alanınız hazırlanıyor...', 'panel.html' + (redirectTab ? ('?tab=' + encodeURIComponent(redirectTab)) : ''));
+      };
+
+      function syncFromLocation() {
+        var params = new URLSearchParams(window.location.search);
+        var hash = String(window.location.hash || '').replace('#', '').toLowerCase();
+        var pkt = params.get('paket') || params.get('plan') || '';
+        var donem = params.get('donem') || '';
+        if (pkt) dkSelectRegPlan(pkt);
+        if (donem) dkSetRegPeriod(donem);
+
+        var wantMode = (hash === 'kayit' || params.get('mode') === 'kayit' || (pkt && hash !== 'giris')) ? 'kayit' : 'giris';
+        dkSetAuthMode(wantMode, false);
+
+        var banner = document.getElementById('dk-login-redirect-banner');
+        if (banner) {
+          banner.style.display = (params.get('auth_required') === '1' || params.get('redirect_tab')) ? 'block' : 'none';
+        }
+      }
+
+      window.addEventListener('hashchange', syncFromLocation);
+      window.addEventListener('popstate', syncFromLocation);
+      document.addEventListener('DOMContentLoaded', function() {
+        syncFromLocation();
+        if (!window.location.hash) {
+          try { history.replaceState({ mode: authMode }, '', window.location.pathname + window.location.search + '#' + authMode); } catch (e) {}
+        }
       });
-    }
-  } catch(e) {}
-});
-function openLoginModal() {
-  window.location.href = 'giris.html';
-}
-</script>
-
-<!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-START -->
-<style id="dk-vivid-harmony-css">
-  .dk-service-title-only {
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    padding: 9px 11px !important;
-    border-radius: 11px !important;
-    background: #f8fafc !important;
-    border: 1px solid #e2e8f0 !important;
-    color: #0f172a !important;
-    font-size: 12.5px !important;
-    font-weight: 800 !important;
-    cursor: default !important;
-    user-select: none !important;
-    line-height: 1.3 !important;
-  }
-  .dk-srv-ico {
-    width: 36px !important;
-    height: 36px !important;
-    border-radius: 9px !important;
-    border: 1px solid !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    flex-shrink: 0 !important;
-    opacity: 1 !important;
-  }
-  /* Ensure ALL side-by-side icons across cards/lists have vivid color & 100% opacity */
-  .module-icon-wrap, .dk-iso-icon-wrap, .contact-icon-bubble, .trust-icon, .demo-card-icon, .bench-card-icon {
-    opacity: 1 !important;
-    filter: none !important;
-  }
-  .icon-green { background: #ecfdf5 !important; color: #047857 !important; border: 1.5px solid #6ee7b7 !important; }
-  .icon-brown { background: #ecfdf5 !important; color: #059669 !important; border: 1.5px solid #93c5fd !important; }
-  .icon-gold { background: #fffbeb !important; color: #b45309 !important; border: 1.5px solid #fcd34d !important; }
-  .icon-espresso { background: #f0fdfa !important; color: #0f766e !important; border: 1.5px solid #5eead4 !important; }
-  /* Frosted dark glass modal backdrops */
-  .modal-backdrop, .modal-overlay {
-    background: rgba(15, 23, 42, 0.62) !important;
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
-  }
-</style>
-<!-- DK-VIVID-HARMONY-AND-SERVICE-TITLES-END -->
-<script src="diyetkalfa_checkout_engine.js"></script>
+    })();
+  </script>
 </body>
 </html>

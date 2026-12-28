@@ -4390,7 +4390,7 @@ a.dk-brand-pod, .dk-brand-pod {
 
       <div style="margin-top: 10px; padding-bottom: 96px; display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text-muted); flex-wrap: wrap; gap: 8px;">
         <div><b>İpucu:</b> Hücrelerin üzerine tıklayarak verileri Excel gibi doğrudan düzenleyebilirsiniz. Değişiklikler anında kaydedilir.</div>
-        <div>Danışan kayıtlarınız 6698 sayılı KVKK ilkelerine uygun şekilde korunur ve tek tıkla JSON olarak yedeklenebilir.</div>
+        <div>Danışan kayıtlarınız 6698 sayılı KVKK ilkelerine uygun şekilde güvenle korunur.</div>
       </div>
     </div>
 
@@ -14463,8 +14463,7 @@ function lockApplication() {
       '.dk-logout-btn-cancel:hover{border-color:#94A3B8;background:#F8FAFC;}' +
       '.dk-logout-btn-confirm{flex:1.25;height:44px;border-radius:12px;background:linear-gradient(135deg,#059669 0%,#047857 100%);border:none;color:#ffffff !important;font-family:"Plus Jakarta Sans",sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 8px 20px -6px rgba(5,150,105,0.45);transition:filter 0.16s ease,transform 0.16s ease,box-shadow 0.16s ease;}' +
       '.dk-logout-btn-confirm:hover{filter:brightness(1.05);transform:translateY(-1px);box-shadow:0 12px 24px -6px rgba(5,150,105,0.55);}' +
-      '.dk-logout-backup-card{width:100%;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:13px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left;transition:background 0.16s ease,border-color 0.16s ease;}' +
-      '.dk-logout-backup-card:hover{background:#F0FDF4;border-color:#10B981;}' +
+      '.dk-logout-sec-note{background:#F0FDF4;border:1px solid #D1FAE5;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.45;color:#065F46;display:flex;align-items:flex-start;gap:9px;}' +
       '@media(max-width:460px){.dk-logout-btn-grid{flex-direction:column;}.dk-logout-stat-grid{grid-template-columns:1fr;}}';
     document.head.appendChild(st);
   }
@@ -14528,7 +14527,7 @@ function lockApplication() {
         '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:22px;font-weight:800;color:#ffffff;line-height:1.2;letter-spacing:-0.02em;">Oturumu Kapat ve Kilitle</div>' +
         '<div style="font-family:\'Inter\',sans-serif;font-size:13px;line-height:1.5;color:rgba(236,253,245,0.8);margin-top:6px;">Çıkış yaptığınızda klinik ayarlarınız ve kayıtlarınız güvenle korunur.</div>' +
       '</div>' +
-      '<div style="background:#ffffff;padding:20px 24px 18px;display:flex;flex-direction:column;gap:12px;">' +
+      '<div style="background:#ffffff;padding:18px 24px 16px;display:flex;flex-direction:column;gap:12px;">' +
         '<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:11px;">' +
           '<div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#065F46 0%,#022C22 100%);color:#ffffff;font-family:\'Plus Jakarta Sans\',sans-serif;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">' + initials + '</div>' +
           '<div style="flex:1;min-width:0;">' +
@@ -14547,18 +14546,10 @@ function lockApplication() {
             '<div style="display:inline-flex;align-items:center;gap:6px;font-family:\'Plus Jakarta Sans\',sans-serif;font-size:13px;font-weight:700;color:#047857;margin-top:5px;"><span class="dk-logout-sync-dot"></span>Güvenli Senkron</div>' +
           '</div>' +
         '</div>' +
-        '<button type="button" class="dk-logout-backup-card" onclick="window.dkDownloadQuickJsonBackup(this)">' +
-          '<div style="display:flex;align-items:center;gap:10px;min-width:0;">' +
-            '<div style="width:34px;height:34px;border-radius:10px;background:#ffffff;border:1px solid #E2E8F0;color:#059669;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">' +
-              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>' +
-            '</div>' +
-            '<div style="min-width:0;">' +
-              '<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:13px;font-weight:700;color:#0F172A;">JSON Yedeği İndir</div>' +
-              '<div style="font-size:11.5px;color:#64748B;margin-top:1px;">Danışan ve ayar verilerini cihazınıza kaydedin</div>' +
-            '</div>' +
-          '</div>' +
-          '<span style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:11.5px;font-weight:700;color:#ffffff;background:#059669;padding:5px 12px;border-radius:999px;white-space:nowrap;flex-shrink:0;">İndir</span>' +
-        '</button>' +
+        '<div class="dk-logout-sec-note">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>' +
+          '<span>Çıkış yaptığınızda bu cihazdaki oturumunuz sonlandırılır; tüm kayıtlarınız ve ayarlarınız güvenle korunur.</span>' +
+        '</div>' +
       '</div>' +
       '<div class="dk-logout-btn-grid">' +
         '<button type="button" id="dk-logout-cancel-btn" class="dk-logout-btn-cancel" onclick="closeLogoutConfirmModal()">Panele Dön</button>' +
